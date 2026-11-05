@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.8
+- Mob parts: the Rabbit has rabbit ears and a tail. The ears twitch, flop back when running and lie flat when cursed, and the fur matches the biome
+- Mob parts: the Vex has vex wings, goes see-through while phasing, and its eyes glow red during a Charge
+- Mob parts: the Breeze has its wind swirling around its legs, bigger during Whirlwind
 # Season 3 Alpha 0.2.7
 - Fixed: the Bat's ears and wings flickering
 # Season 3 Alpha 0.2.6

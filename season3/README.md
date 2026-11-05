@@ -87,7 +87,11 @@ Improvements are welcome.
   | Bat | the bat's wings on the back and its ears on the head | the wings beat while flying and fold up otherwise |
   | Blaze | the blaze's twelve rods spinning around you in three rings | always lit, and spin faster during Fire Shield and the Combat Phase |
 
-  The Ender Dragon, Bat and Blaze parts are the vanilla models' own parts, so they match the real mobs exactly.
+  | Rabbit | the rabbit's ears on the head and its tail | the ears twitch now and then, flop back when running and lie flat while cursed. White fur in snowy biomes, gold in the desert, brown elsewhere |
+  | Vex | the vex's wings | always fluttering, beating hard in flight. See-through while phasing, and red glowing eyes during a Charge |
+  | Breeze | the breeze's wind swirl around the legs | grows during Whirlwind |
+
+  Apart from the Elder Guardian's spikes and the Vex's eyes, the parts are the vanilla models' own parts, so they match the real mobs exactly.
 
 - **Armor upgrades.** Mob drops that attach to armor. Hold the helmet or
   chestplate in your main hand and the upgrade in your off hand, then

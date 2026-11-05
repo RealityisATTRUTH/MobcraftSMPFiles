@@ -12,6 +12,9 @@ import net.minecraft.server.level.ServerPlayer;
  *   SENSING   Warden: tendrils shaking, while it senses something
  *   FLYING    Ender Dragon and Bat: wings spread and flapping
  *   SHIELD    Blaze: Fire Shield on, rods spinning faster
+ *   PHASING   Vex: see-through while phasing
+ *   CHARGING  Vex: eyes glowing red during a Charge
+ *   WHIRL     Breeze: the wind swirl grows during Whirlwind
  */
 public final class MobLook {
 
@@ -21,6 +24,9 @@ public final class MobLook {
     public static final int SENSING = 8;
     public static final int FLYING = 16;
     public static final int SHIELD = 32;
+    public static final int PHASING = 64;
+    public static final int CHARGING = 128;
+    public static final int WHIRL = 256;
 
     private MobLook() { }
 

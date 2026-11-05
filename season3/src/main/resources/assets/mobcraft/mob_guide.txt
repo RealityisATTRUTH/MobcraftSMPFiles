@@ -5,6 +5,7 @@
 ## change them in Controls. Lines starting with ## don't show.
 # RABBIT
 - Passive: Speed II, Jump Boost III, half size, instant respawn
+- Ears and tail: the rabbit's ears on your head and its puffy tail. The ears twitch now and then, flop back when you run and lie flat while you're cursed. Your fur turns white in the snow and gold in the desert.
 - Escorts: R, or left-click while holding a rabbit's foot: up to 5 killer rabbits, 15.5s cooldown, 25 alive at once. They follow, defend and attack per the Mob Behavior settings, and take RTS orders.
 - Home: Desert, Snowy Plains, Snowy Taiga: escorts get Speed I and half of Strength I ("The Rabbit King Must Protect"). Killer rabbits never flee ("Keep Fighting for the King").
 - Double jump: press jump in midair to jump again, 3 energy each. As many as your energy allows before you land.
@@ -100,6 +101,7 @@
 - Ultimate, U: Void Rift. Every enemy within 16 blocks is teleported to a random spot 8 to 16 blocks from where they stood, with Nausea for 8s. Players are blinded for 3s too.
 # VEX
 - Passive: vanilla vex size, flight at walking speed, no fall damage
+- Wings: the vex's wings, always fluttering and beating hard while you fly. You go see-through while phasing, and your eyes glow red during a Charge.
 - Phase, R: toggle: fly through blocks. Costs 2 energy a second. You can't attack, open containers or use items while phasing. Ends by itself at 0 energy. If you end inside a block you're pushed to the nearest open space.
 - Charge, G: dash forward and strike whatever's in front of you within 6 blocks with your held weapon. 15 energy, 6s cooldown.
 - Borrowed Time: at 0 energy you take half a heart every 3s until energy recovers
@@ -209,6 +211,7 @@
 - Ultimate, U: Abyssal Gaze. Every enemy within 32 blocks (48 in a monument) sees the ghost face, takes 4 hearts of magic damage, and gets Mining Fatigue III for 1:00 and Slowness II for 6s.
 # BREEZE
 - Passives: no fall damage, Jump Boost II. Arrows and tridents bounce off, except in water. Takes 1.5 times the knockback.
+- Wind: the breeze's own wind swirls around your legs, and grows during Whirlwind.
 - Gust, R: a wind charge where you look. 10 energy, 2s cooldown.
 - Leap, G: launches you high and forward. 15 energy, 6s cooldown.
 - Whirlwind, V: players within 5 blocks are thrown up and away. 35 energy, 30s cooldown.

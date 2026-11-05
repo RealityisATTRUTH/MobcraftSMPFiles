@@ -55,7 +55,14 @@ import java.util.Map;
  *                   rings, always lit. They spin faster during Fire Shield and
  *                   the combat phase.
  *
- * The dragon, bat and blaze parts are the vanilla models' own parts, baked from
+ *   Rabbit          the rabbit's ears on the head and its tail. The ears twitch now and
+ *                   then, flop back when running, and lie flat while cursed. The fur
+ *                   matches the biome: white in snow, gold in the desert, brown elsewhere.
+ *   Vex             the vex's wings, fluttering, and beating hard in flight. See-through
+ *                   while phasing, and red glowing eyes during a Charge.
+ *   Breeze          the breeze's wind swirl around the legs, growing during Whirlwind.
+ *
+ * The dragon, bat, blaze, rabbit, vex and breeze parts are the vanilla models' own parts, baked from
  * the game's model layers, so they match the real mobs exactly.
  *
  * What each player's mob is doing comes from MobLook, synced from the server.
@@ -77,6 +84,12 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> FLAP_TIP = RenderStateDataKey.create(() -> "mobcraft wing tip");
     public static final RenderStateDataKey<Float> FLAP_SWEEP = RenderStateDataKey.create(() -> "mobcraft wing sweep");
     public static final RenderStateDataKey<Float> FLAP_TWIST = RenderStateDataKey.create(() -> "mobcraft wing twist");
+    public static final RenderStateDataKey<Float> SPEED = RenderStateDataKey.create(() -> "mobcraft speed");
+    public static final RenderStateDataKey<Boolean> CURSED = RenderStateDataKey.create(() -> "mobcraft cursed");
+    public static final RenderStateDataKey<Integer> FUR = RenderStateDataKey.create(() -> "mobcraft rabbit fur");
+    public static final RenderStateDataKey<Boolean> PHASING = RenderStateDataKey.create(() -> "mobcraft vex phasing");
+    public static final RenderStateDataKey<Boolean> CHARGING = RenderStateDataKey.create(() -> "mobcraft vex charging");
+    public static final RenderStateDataKey<Float> WHIRL = RenderStateDataKey.create(() -> "mobcraft breeze whirl");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
     private static final Identifier SWIRL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/creeper/creeper_armor.png");
@@ -84,6 +97,16 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier DRAGON_TEXTURE = Identifier.withDefaultNamespace("textures/entity/enderdragon/dragon.png");
     private static final Identifier BAT_TEXTURE = Identifier.withDefaultNamespace("textures/entity/bat/bat.png");
     private static final Identifier BLAZE_TEXTURE = Identifier.withDefaultNamespace("textures/entity/blaze/blaze.png");
+    private static final Identifier[] RABBIT_TEXTURES = {
+            Identifier.withDefaultNamespace("textures/entity/rabbit/rabbit_brown.png"),
+            Identifier.withDefaultNamespace("textures/entity/rabbit/rabbit_white.png"),
+            Identifier.withDefaultNamespace("textures/entity/rabbit/rabbit_gold.png"),
+    };
+    private static final Identifier VEX_TEXTURE = Identifier.withDefaultNamespace("textures/entity/illager/vex.png");
+    private static final Identifier VEX_CHARGING_TEXTURE = Identifier.withDefaultNamespace("textures/entity/illager/vex_charging.png");
+    private static final Identifier VEX_EYES_TEXTURE = MobCraft.id("textures/entity/vex_eyes.png");
+    private static final Identifier BREEZE_WIND_TEXTURE = Identifier.withDefaultNamespace("textures/entity/breeze/breeze_wind.png");
+    private static final ModelLayerLocation VEX_EYES_LAYER = layer("vex_eyes");
 
     private static final ModelLayerLocation TENDRIL_LEFT_LAYER = layer("tendril_left");
     private static final ModelLayerLocation TENDRIL_RIGHT_LAYER = layer("tendril_right");
@@ -114,6 +137,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> batEarLeft;
     private final EntityModel<AvatarRenderState> batEarRight;
     private final EntityModel<AvatarRenderState> blazeRods;
+    private final EntityModel<AvatarRenderState> rabbitEars;
+    private final EntityModel<AvatarRenderState> rabbitTail;
+    private final EntityModel<AvatarRenderState> vexWings;
+    private final EntityModel<AvatarRenderState> vexEyes;
+    private final EntityModel<AvatarRenderState> breezeWind;
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
         super(parent);
@@ -132,6 +160,100 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         ModelPart[] rods = new ModelPart[12];
         for (int i = 0; i < rods.length; i++) rods[i] = blaze.getChild("part" + i);
         blazeRods = blazeRodModel(rods);
+        ModelPart rabbitBody = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.RABBIT).getChild("body");
+        ModelPart rabbitHead = rabbitBody.getChild("head");
+        rabbitEars = rabbitEarModel(rabbitHead.getChild("left_ear"), rabbitHead.getChild("right_ear"));
+        rabbitTail = rabbitTailModel(rabbitBody.getChild("tail"));
+        ModelPart vexBody = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.VEX).getChild("root").getChild("body");
+        vexWings = vexWingModel(vexBody.getChild("left_wing"), vexBody.getChild("right_wing"));
+        vexEyes = new EntityModel<AvatarRenderState>(context.bakeLayer(VEX_EYES_LAYER)) {};
+        breezeWind = breezeWindModel(context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.BREEZE_WIND).getChild("wind_body"));
+    }
+
+    /** The rabbit's two ears on top of the head. */
+    private static EntityModel<AvatarRenderState> rabbitEarModel(ModelPart left, ModelPart right) {
+        ModelPart leftMount = mount(left), rightMount = mount(right);
+        ModelPart root = under(PartNames.HEAD, Map.of("left", leftMount, "right", rightMount));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                boolean helmet = Boolean.TRUE.equals(state.getData(HELMET));
+                float y = helmet ? -9f : -8f;
+                place(leftMount, 2f, y, 0f, 0f, 0f, 0f);
+                place(rightMount, -2f, y, 0f, 0f, 0f, 0f);
+                scale(leftMount, 1.6f);
+                scale(rightMount, 1.6f);
+                float run = Mth.clamp(data(state, SPEED) / 0.25f, 0f, 1f);
+                boolean cursed = Boolean.TRUE.equals(state.getData(CURSED));
+                // Now and then one ear twitches, the other a moment later.
+                float t = state.ageInTicks;
+                float twitchL = Math.max(0f, Mth.sin(t * 0.07f) - 0.93f) * 6f * Mth.sin(t * 1.7f);
+                float twitchR = Math.max(0f, Mth.sin(t * 0.07f - 0.6f) - 0.93f) * 6f * Mth.sin(t * 1.9f);
+                // Up and a little back, flopping back when running, flat back when cursed.
+                float back = cursed ? 1.35f : 0.15f + run * 0.6f;
+                place(left, 0f, 0f, 0f, back, 0f, (cursed ? 0.5f : 0.12f) + twitchL);
+                place(right, 0f, 0f, 0f, back, 0f, -(cursed ? 0.5f : 0.12f) - twitchR);
+            }
+        };
+    }
+
+    /** The rabbit's puffy tail on the lower back, wagging a little when moving. */
+    private static EntityModel<AvatarRenderState> rabbitTailModel(ModelPart tail) {
+        ModelPart tailMount = mount(tail);
+        ModelPart root = under(PartNames.BODY, Map.of("tail", tailMount));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float run = Mth.clamp(data(state, SPEED) / 0.25f, 0f, 1f);
+                place(tailMount, 0f, 9.5f, 2.6f, 0f, Mth.sin(state.ageInTicks * 0.8f) * 0.3f * run, 0f);
+                scale(tailMount, 1.3f);
+                place(tail, 0f, 0f, 0f, 0f, 0f, 0f);
+            }
+        };
+    }
+
+    /** The vex's wings: always fluttering a little, like a vex, and beating hard in flight. */
+    private static EntityModel<AvatarRenderState> vexWingModel(ModelPart left, ModelPart right) {
+        ModelPart leftMount = mount(left), rightMount = mount(right);
+        ModelPart root = under(PartNames.BODY, Map.of("left", leftMount, "right", rightMount));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                place(leftMount, 0.8f, 1.5f, 2.4f, 0f, 0f, 0f);
+                place(rightMount, -0.8f, 1.5f, 2.4f, 0f, 0f, 0f);
+                scale(leftMount, 1.5f);
+                scale(rightMount, 1.5f);
+                float o = open(state);
+                // The wings stick out behind. Turning them spreads them to the sides.
+                float flutter = 0.75f + Mth.sin(state.ageInTicks * 0.9f) * 0.12f;
+                float spread = lerp(o, flutter, 0.6f + data(state, FLAP_UP) * 0.55f);
+                place(right, 0f, 0f, 0f, 0.3f, -spread, 0.35f);
+                place(left, 0f, 0f, 0f, 0.3f, spread, -0.35f);
+            }
+        };
+    }
+
+    /** The breeze's wind, a spinning funnel from the feet up, bigger during Whirlwind. */
+    private static EntityModel<AvatarRenderState> breezeWindModel(ModelPart windBody) {
+        ModelPart bottom = windBody.getChild("wind_bottom");
+        ModelPart mid = bottom.getChild("wind_mid");
+        ModelPart top = mid.getChild("wind_top");
+        // Not named like any player part, so it stays put at the feet instead of following the legs.
+        ModelPart windMount = mount(windBody);
+        ModelPart root = new ModelPart(java.util.List.of(), Map.of("mobcraft_wind", windMount));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float w = data(state, WHIRL);
+                place(windMount, 0f, 24f, 0f, 0f, 0f, 0f);
+                scale(windMount, lerp(w, 0.62f, 0.95f));
+                bottom.y = 0f;
+                float spin = state.ageInTicks * (0.25f + w * 0.5f);
+                bottom.yRot = spin * 0.6f;
+                mid.yRot = spin * 0.4f;
+                top.yRot = spin * 0.5f;
+            }
+        };
     }
 
     // --- Vanilla parts on the player --------------------------------------------------------------
@@ -301,6 +423,10 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 CubeListBuilder.create().texOffs(26, 16).addBox(-8f, -6.5f, 0f, 8f, 8f, 0f)));
         ModelLayerRegistry.registerModelLayer(SWIRL_LAYER, MobLookLayer::swirlMesh);
         ModelLayerRegistry.registerModelLayer(SPIKES_LAYER, MobLookLayer::spikesMesh);
+        // Two glowing red eyes, on a sheet just in front of the face and its hat layer, where most skins
+        // have their eyes: row 4, columns 1-2 and 5-6. vex_eyes.png is clear apart from those.
+        ModelLayerRegistry.registerModelLayer(VEX_EYES_LAYER, () -> headPiece(16, 8,
+                CubeListBuilder.create().texOffs(0, 0).addBox(-4f, -8f, -4.6f, 8f, 8f, 0f)));
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
             if (entityRenderer instanceof AvatarRenderer) helper.register(new MobLookLayer((AvatarRenderer) entityRenderer, context));
         });
@@ -392,7 +518,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
         String mob = state.getData(MOB);
-        if (mob == null || state.isInvisible) return;
+        boolean phasing = Boolean.TRUE.equals(state.getData(PHASING));
+        if (mob == null || (state.isInvisible && !phasing)) return;
         switch (mob) {
             case "warden" -> {
                 String helmet = state.getData(HelmetUpgradeLayer.UPGRADE);
@@ -422,6 +549,19 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             // Blaze rods are always lit, like the blaze itself.
             case "blaze" -> draw(blazeRods, true, RenderTypes.entityCutout(BLAZE_TEXTURE), poseStack, collector,
                     net.minecraft.util.LightCoordsUtil.FULL_BRIGHT, state);
+            case "rabbit" -> {
+                Integer fur = state.getData(FUR);
+                Identifier tex = RABBIT_TEXTURES[fur == null ? 0 : fur];
+                draw(rabbitEars, true, RenderTypes.entityCutout(tex), poseStack, collector, light, state);
+                draw(rabbitTail, true, RenderTypes.entityCutout(tex), poseStack, collector, light, state);
+            }
+            case "vex" -> {
+                boolean charging = Boolean.TRUE.equals(state.getData(CHARGING));
+                draw(vexWings, true, RenderTypes.entityTranslucent(charging ? VEX_CHARGING_TEXTURE : VEX_TEXTURE), poseStack, collector, light, state);
+                if (charging) draw(vexEyes, false, RenderTypes.eyes(VEX_EYES_TEXTURE), poseStack, collector, light, state);
+            }
+            case "breeze" -> draw(breezeWind, true, RenderTypes.breezeWind(BREEZE_WIND_TEXTURE, (state.ageInTicks * 0.02f) % 1f, 0f),
+                    poseStack, collector, light, state);
             case "elder_guardian" -> {
                 Float e = state.getData(SPIKES);
                 if (e != null && e > 0.02f) draw(spikes, true, RenderTypes.armorCutoutNoCull(ELDER_TEXTURE), poseStack, collector, light, state);
@@ -444,6 +584,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, float[]> SPIKE_STATE = new HashMap<>();   // {on 0 or 1, changed at, extension then}
     private static final Map<Integer, float[]> SHAKE_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WING_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> WHIRL_STATE = new HashMap<>();
 
     /** Called by AvatarHelmetMixin for every player drawn. */
     public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
@@ -472,7 +613,28 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         state.setData(FULL_WINGS, Boolean.TRUE.equals(entity.getAttached(MobAttachments.DRAGON_WINGS)));
         state.setData(SHIELD, (look & MobLook.SHIELD) != 0);
         if (WING_STATE.size() > 256) WING_STATE.clear();
-        if (mob.equals("ender_dragon") || mob.equals("bat")) flap(entity, state, id, now, mob.equals("bat"));
+        if (mob.equals("ender_dragon") || mob.equals("bat") || mob.equals("vex")) flap(entity, state, id, now, !mob.equals("ender_dragon"));
+        double sx = entity.getX() - entity.xo, sz = entity.getZ() - entity.zo;
+        state.setData(SPEED, (float) Math.sqrt(sx * sx + sz * sz));
+        Integer curse = entity.getAttached(MobAttachments.CURSE_TICKS);
+        state.setData(CURSED, curse != null && curse > 0);
+        if (mob.equals("rabbit")) {
+            // The rabbit's fur follows its home biomes: white in the snow, gold in the desert.
+            var biome = entity.level().getBiome(entity.blockPosition());
+            int fur = biome.is(net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS) || biome.is(net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA) ? 1
+                    : biome.is(net.minecraft.world.level.biome.Biomes.DESERT) ? 2 : 0;
+            state.setData(FUR, fur);
+        }
+        boolean phasing = mob.equals("vex") && (look & MobLook.PHASING) != 0;
+        state.setData(PHASING, phasing);
+        state.setData(CHARGING, mob.equals("vex") && (look & MobLook.CHARGING) != 0);
+        // Phasing shows the vex see-through, the way the game shows an invisible teammate.
+        if (phasing && !entity.isInvisible()) {
+            state.isInvisible = true;
+            state.isInvisibleToPlayer = false;
+        }
+        state.setData(WHIRL, ease(WHIRL_STATE, id, (look & MobLook.WHIRL) != 0, now, 4f, 12f));
+        if (WHIRL_STATE.size() > 256) WHIRL_STATE.clear();
         if (FUSE_START.size() > 256) FUSE_START.clear();
         if (SPIKE_STATE.size() > 256) SPIKE_STATE.clear();
         if (SHAKE_STATE.size() > 256) SHAKE_STATE.clear();
