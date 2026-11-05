@@ -91,6 +91,8 @@ Improvements are welcome.
   | Vex | the vex's wings | always fluttering, beating hard in flight. See-through while phasing, and red glowing eyes during a Charge |
   | Breeze | the breeze's wind swirl around the legs | grows during Whirlwind |
 
+  Invisible players show none of their mob parts.
+
   Apart from the Elder Guardian's spikes and the Vex's eyes, the parts are the vanilla models' own parts, so they match the real mobs exactly.
 
 - **Armor upgrades.** Mob drops that attach to armor. Hold the helmet or

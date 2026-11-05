@@ -90,6 +90,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Boolean> PHASING = RenderStateDataKey.create(() -> "mobcraft vex phasing");
     public static final RenderStateDataKey<Boolean> CHARGING = RenderStateDataKey.create(() -> "mobcraft vex charging");
     public static final RenderStateDataKey<Float> WHIRL = RenderStateDataKey.create(() -> "mobcraft breeze whirl");
+    public static final RenderStateDataKey<Boolean> REALLY_INVISIBLE = RenderStateDataKey.create(() -> "mobcraft really invisible");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
     private static final Identifier SWIRL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/creeper/creeper_armor.png");
@@ -205,8 +206,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             @Override
             public void setupAnim(AvatarRenderState state) {
                 float run = Mth.clamp(data(state, SPEED) / 0.25f, 0f, 1f);
-                place(tailMount, 0f, 9.5f, 2.6f, 0f, Mth.sin(state.ageInTicks * 0.8f) * 0.3f * run, 0f);
-                scale(tailMount, 1.3f);
+                place(tailMount, 0f, 9.5f, 2.4f, 0f, Mth.sin(state.ageInTicks * 0.8f) * 0.3f * run, 0f);
+                scale(tailMount, 1.05f);
                 place(tail, 0f, 0f, 0f, 0f, 0f, 0f);
             }
         };
@@ -246,7 +247,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             public void setupAnim(AvatarRenderState state) {
                 float w = data(state, WHIRL);
                 place(windMount, 0f, 24f, 0f, 0f, 0f, 0f);
-                scale(windMount, lerp(w, 0.62f, 0.95f));
+                scale(windMount, lerp(w, 0.72f, 1.05f));
                 bottom.y = 0f;
                 float spin = state.ageInTicks * (0.25f + w * 0.5f);
                 bottom.yRot = spin * 0.6f;
@@ -518,8 +519,10 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
         String mob = state.getData(MOB);
+        // Invisible players show none of their mob parts. A phasing Vex is drawn see-through on
+        // purpose (extract() marks it invisible), so its wings stay, unless it's really invisible too.
         boolean phasing = Boolean.TRUE.equals(state.getData(PHASING));
-        if (mob == null || (state.isInvisible && !phasing)) return;
+        if (mob == null || Boolean.TRUE.equals(state.getData(REALLY_INVISIBLE)) || (state.isInvisible && !phasing)) return;
         switch (mob) {
             case "warden" -> {
                 String helmet = state.getData(HelmetUpgradeLayer.UPGRADE);
@@ -591,6 +594,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         String mob = entity.getAttached(MobAttachments.MOB);
         state.setData(MOB, mob);
         state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
+        state.setData(REALLY_INVISIBLE, entity.isInvisible());
         if (mob == null) return;
         Integer bits = entity.getAttached(MobAttachments.LOOK);
         int look = bits == null ? 0 : bits;
