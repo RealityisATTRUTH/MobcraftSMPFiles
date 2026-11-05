@@ -33,6 +33,7 @@
 # AXOLOTL
 - Passive: Water Breathing, Dolphin's Grace, instant respawn. Regeneration II only in water or rain.
 - Drying out: after 5 minutes dry, takes half a heart every 2 seconds until wet
+- Gills: the axolotl's pink gills around your head. They fan out and flutter in water or rain, and droop back when you're dry.
 - Play Dead: R, in water: 10s frozen, can't attack, mobs lose interest, Regeneration III. 25 energy, 45s cooldown.
 - Call the Pod: G, in water: 3 axolotls you can command in RTS. 30 energy, 30s cooldown.
 - Hunting Partner: a teammate who kills something you hurt in the last 10s gets Regeneration I for 5s and loses Mining Fatigue
@@ -92,7 +93,7 @@
 - Curse: no totem self-give
 - Ultimate, U: Fang Storm. Three rings of fangs burst out around you one after another, 42 fangs in all, and 3 vexes join you (up to the usual 9).
 # ENDERMAN
-- Teleport, R: to the block you're looking at, up to 32 blocks away. 15 energy, 3s cooldown.
+- Teleport, R: to the block you're looking at, up to 32 blocks away. You glow purple in a cloud of portal particles for half a second, then go. 15 energy, 3s cooldown.
 - Auto Dodge: passive: a projectile that would hit you teleports you up to 8 blocks away instead. 5 energy each time. Switch off in /mobcraftsettings.
 - Water: water and rain hurt you, half a heart a second
 - Ender pearls: no pearl damage
@@ -111,7 +112,8 @@
 - Ultimate, U: Spectral Legion. 5 vexes fight for you for 30s and take RTS orders, and you get Strength I and Speed I for 10s.
 # SHULKER
 - Shell defense: stand still for 2s: Resistance I (II in the End) and projectiles bounce off you back at whoever shot them
-- Blocking, R: close your shell for 5s: Resistance II and Blindness (no Blindness in the End), then Slowness I for 3s. 10 energy, 15s cooldown.
+- Blocking, R: your shell appears and snaps shut around you for 5s: Resistance II and Blindness (no Blindness in the End), then Slowness I for 3s. 10 energy, 15s cooldown.
+- Shell: during Blocking the shulker's shell shows around you. The base at your feet and the lid above your head, then the lid comes down and shuts you in.
 - Teleport, G: to a random safe spot within 8 blocks. 5s cooldown.
 - Shulker Bullet, V: at whatever you're looking at within 32 blocks. 5 energy, 2s cooldown. Turns off shell defense for 5s.
 - Elytra Gamble, Sneak+V: 1 in 50 chance at an Elytra. 50 energy a roll.
@@ -139,7 +141,7 @@
 - Ultimate, U: Hall of Mirrors. 6 clones appear around you while you turn invisible for 10s, and every enemy player within 20 blocks is blinded for 6s.
 # WARDEN
 - Passive: +9 attack damage, Resistance I, Fire Resistance
-- Tendrils: the warden's tendrils on your head shake while you sense something, like with Echolocation or Sniffing, or when an enemy nearby moves without sneaking.
+- Tendrils: when an enemy within 16 blocks moves without sneaking, a vibration flies to the tendrils on your head. When it lands they click, twitch and glow, then wait 2s before the next one. They also twitch and glow through Echolocation and Sniffing.
 - Sonic Shriek, R: a sonic boom 15 blocks ahead, through walls and armor, 10 damage and knockback. 30 energy, 10s cooldown.
 - Rage, Sneak+R: Strength I and Speed I for 15s. 40 energy, 1:00 cooldown.
 - Echolocation, G: for 10s, white ghosts show where everything nearby was 1s ago. Sneaking makes no vibration, so it leaves none. 15 energy, 20s cooldown.

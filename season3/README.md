@@ -80,20 +80,22 @@ Improvements are welcome.
 
   | Mob | Part | What it does |
   |---|---|---|
-  | Warden | the warden's tendrils on the head | shake while it senses something: Echolocation, Sniffing, or an enemy within 16 blocks moving without sneaking |
+  | Warden | the warden's tendrils on the head | twitch and glow while it senses something. An enemy within 16 blocks moving without sneaking sends a vibration flying to the tendrils, like a real warden's: when it lands they click, twitch and glow, then there's a 2s wait before the next one. They keep going through Echolocation and Sniffing |
   | Creeper | the whole body | swells and flashes white during Gunpowder Blast's 1.5s fuse and the Supernova, and the charged-creeper swirl covers you after Self Charge |
   | Elder Guardian | the guardian's spikes on the back and shoulders | shoot out for 1.5s when you're hit up close, and the attacker takes 1 heart of thorns |
   | Ender Dragon | the dragon's wings on the back | flap while flying, and hang down the back like a folded elytra on the ground. Right-click an elytra to merge it into them: they grow to an elytra's size and she flies faster, until she stops being the Ender Dragon. An elytra is never drawn on her |
   | Bat | the bat's wings on the back and its ears on the head | the wings beat while flying and fold up otherwise |
   | Blaze | the blaze's twelve rods spinning around you in three rings | always lit, and spin faster during Fire Shield and the Combat Phase |
-
   | Rabbit | the rabbit's ears on the head and its tail | the ears twitch now and then, flop back when running and lie flat while cursed. White fur in snowy biomes, gold in the desert, brown elsewhere |
   | Vex | the vex's wings | always fluttering, beating hard in flight. See-through while phasing, and red glowing eyes during a Charge |
   | Breeze | the breeze's wind swirl around the legs | grows during Whirlwind |
+  | Enderman | a purple glow over the whole body | builds up for half a second before Teleport goes, with portal particles, and fades where you land. Auto Dodge stays instant, with a flash where you land |
+  | Axolotl | the axolotl's pink gills around the head | fan out and flutter in water or rain, and droop back when dry |
+  | Shulker | the shulker's shell | during Blocking, the base appears at your feet and the lid above your head, then the lid comes down and shuts you in. It opens and goes when Blocking ends |
 
   Invisible players show none of their mob parts.
 
-  Apart from the Elder Guardian's spikes and the Vex's eyes, the parts are the vanilla models' own parts, so they match the real mobs exactly.
+  Apart from the Elder Guardian's spikes, the Vex's eyes and the Enderman's glow, the parts are the vanilla models' own parts, so they match the real mobs exactly.
 
 - **Armor upgrades.** Mob drops that attach to armor. Hold the helmet or
   chestplate in your main hand and the upgrade in your off hand, then

@@ -2,6 +2,7 @@ package com.reality.mobcraft.mob.kit;
 
 import com.reality.mobcraft.mob.MobAbilities;
 import com.reality.mobcraft.mob.MobKit;
+import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import net.minecraft.core.BlockPos;
@@ -45,7 +46,7 @@ import java.util.Comparator;
  *
  *   Shell defense   stand still for 2s: Resistance I (II in the End) and
  *                   projectiles bounce off you back at whoever shot them
- *   R  Blocking     close your shell for 5s: Resistance II and Blindness
+ *   R  Blocking     your shell appears and snaps shut around you for 5s: Resistance II and Blindness
  *                   (no Blindness in the End), then Slowness I for 3s.
  *                   10 energy, 15s cooldown.
  *   G  Teleport     to a random safe spot within 8 blocks. 5s cooldown.
@@ -104,6 +105,7 @@ public final class ShulkerKit implements MobKit {
             KitUtil.effect(player, MobEffects.SLOWNESS, 60, 0); // shell opening
         }
         WAS_BLOCKING.set(player, blocking);
+        MobLook.set(player, MobLook.SHELL, blocking);
 
         int resistance = -1;
         if (defending(player)) resistance = inEnd ? 1 : 0;
@@ -117,6 +119,7 @@ public final class ShulkerKit implements MobKit {
     public void onRemoved(ServerPlayer player) {
         KitUtil.modifier(player, Attributes.SCALE, "shulker_scale", 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, false);
         KitUtil.passive(player, MobEffects.RESISTANCE, 0, false);
+        MobLook.clear(player);
         forget(player);
     }
 

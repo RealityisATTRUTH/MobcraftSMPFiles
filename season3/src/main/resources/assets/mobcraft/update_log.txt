@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.10
+- Mob parts: the Enderman glows purple in a cloud of portal particles for half a second before it teleports
+- Mob parts: the Axolotl has its pink gills. They flutter in water or rain and droop when dry
+- Mob parts: the Shulker's shell appears around it during Blocking. The base at the feet, the lid above the head, then it shuts
+- Warden: hearing works like a real warden's. A vibration flies to the tendrils, and they click, twitch and glow, with 2s between
 # Season 3 Alpha 0.2.9
 - Rabbit tail a little smaller, Breeze wind a little bigger
 - Mob parts are hidden on invisible players, including a phasing Vex that's also invisible

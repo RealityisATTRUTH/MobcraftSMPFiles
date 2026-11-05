@@ -15,6 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
  *   PHASING   Vex: see-through while phasing
  *   CHARGING  Vex: eyes glowing red during a Charge
  *   WHIRL     Breeze: the wind swirl grows during Whirlwind
+ *   TELEPORTING  Enderman: glowing purple just before and after a teleport
+ *   SHELL     Shulker: the shell closed around it while Blocking
  */
 public final class MobLook {
 
@@ -27,6 +29,8 @@ public final class MobLook {
     public static final int PHASING = 64;
     public static final int CHARGING = 128;
     public static final int WHIRL = 256;
+    public static final int TELEPORTING = 512;
+    public static final int SHELL = 1024;
 
     private MobLook() { }
 

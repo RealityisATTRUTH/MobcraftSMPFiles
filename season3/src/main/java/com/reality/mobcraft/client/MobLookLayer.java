@@ -40,8 +40,9 @@ import java.util.Map;
  * Mob parts on players, drawn with the real mobs' own textures, so resource
  * packs change them too. Every player sees them, since everyone has the mod.
  *
- *   Warden          the warden's tendrils on the sides of the head. They shake
- *                   while it senses something, the way a real warden's do.
+ *   Warden          the warden's tendrils on the sides of the head. When a vibration
+ *                   reaches them they twitch and glow, the way a real warden's do, and
+ *                   they keep going while Echolocation or Sniffing is on.
  *   Creeper         swells and flashes white during the fuse (see the scale and
  *                   white-flash mixins), and the charged-creeper energy swirls
  *                   around it while charged.
@@ -61,8 +62,14 @@ import java.util.Map;
  *   Vex             the vex's wings, fluttering, and beating hard in flight. See-through
  *                   while phasing, and red glowing eyes during a Charge.
  *   Breeze          the breeze's wind swirl around the legs, growing during Whirlwind.
+ *   Enderman        a purple glow swirling over the whole body just before a teleport,
+ *                   fading out where it lands. The server adds the portal particles.
+ *   Axolotl         the axolotl's pink gills around the head. They fan out and flutter
+ *                   in water or rain, and droop back slowly when dry.
+ *   Shulker         the shulker's shell while Blocking: the base appears at the feet and
+ *                   the lid above the head, then the lid comes down and shuts them in.
  *
- * The dragon, bat, blaze, rabbit, vex and breeze parts are the vanilla models' own parts, baked from
+ * The dragon, bat, blaze, rabbit, vex, breeze, axolotl and shulker parts are the vanilla models' own parts, baked from
  * the game's model layers, so they match the real mobs exactly.
  *
  * What each player's mob is doing comes from MobLook, synced from the server.
@@ -90,6 +97,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Boolean> PHASING = RenderStateDataKey.create(() -> "mobcraft vex phasing");
     public static final RenderStateDataKey<Boolean> CHARGING = RenderStateDataKey.create(() -> "mobcraft vex charging");
     public static final RenderStateDataKey<Float> WHIRL = RenderStateDataKey.create(() -> "mobcraft breeze whirl");
+    public static final RenderStateDataKey<Float> GLOW = RenderStateDataKey.create(() -> "mobcraft ender glow");
+    public static final RenderStateDataKey<Float> SHELL = RenderStateDataKey.create(() -> "mobcraft shulker shell");
+    public static final RenderStateDataKey<Float> WET = RenderStateDataKey.create(() -> "mobcraft axolotl wet");
     public static final RenderStateDataKey<Boolean> REALLY_INVISIBLE = RenderStateDataKey.create(() -> "mobcraft really invisible");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
@@ -107,6 +117,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier VEX_CHARGING_TEXTURE = Identifier.withDefaultNamespace("textures/entity/illager/vex_charging.png");
     private static final Identifier VEX_EYES_TEXTURE = MobCraft.id("textures/entity/vex_eyes.png");
     private static final Identifier BREEZE_WIND_TEXTURE = Identifier.withDefaultNamespace("textures/entity/breeze/breeze_wind.png");
+    private static final Identifier ENDER_GLOW_TEXTURE = MobCraft.id("textures/entity/ender_glow.png");
+    private static final Identifier AXOLOTL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/axolotl/axolotl_lucy.png");
+    private static final Identifier SHULKER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/shulker/shulker.png");
     private static final ModelLayerLocation VEX_EYES_LAYER = layer("vex_eyes");
 
     private static final ModelLayerLocation TENDRIL_LEFT_LAYER = layer("tendril_left");
@@ -128,6 +141,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     };
     private static final float SPIKE_SIZE = 0.6f;
     private static final float TENDRIL_SCALE = 1.25f;
+    /** Twice the shulker's size is one block on the Shulker player, a bit more to clear a helmet. */
+    private static final float SHELL_SIZE = 2.1f;
 
     private final EntityModel<AvatarRenderState> tendrilLeft;
     private final EntityModel<AvatarRenderState> tendrilRight;
@@ -143,6 +158,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> vexWings;
     private final EntityModel<AvatarRenderState> vexEyes;
     private final EntityModel<AvatarRenderState> breezeWind;
+    private final EntityModel<AvatarRenderState> axolotlGills;
+    private final EntityModel<AvatarRenderState> shulkerShell;
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
         super(parent);
@@ -169,6 +186,64 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         vexWings = vexWingModel(vexBody.getChild("left_wing"), vexBody.getChild("right_wing"));
         vexEyes = new EntityModel<AvatarRenderState>(context.bakeLayer(VEX_EYES_LAYER)) {};
         breezeWind = breezeWindModel(context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.BREEZE_WIND).getChild("wind_body"));
+        ModelPart axolotlHead = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.AXOLOTL).getChild("body").getChild("head");
+        axolotlGills = axolotlGillModel(axolotlHead.getChild("top_gills"), axolotlHead.getChild("left_gills"), axolotlHead.getChild("right_gills"));
+        ModelPart shulker = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SHULKER);
+        shulkerShell = shulkerShellModel(shulker.getChild("base"), shulker.getChild("lid"));
+    }
+
+    /**
+     * The axolotl's three gills: one fan on top of the head and one on each side, toward the back
+     * like a real axolotl's. Wet, they fan out and flutter. Dry, they droop back and barely move.
+     */
+    private static EntityModel<AvatarRenderState> axolotlGillModel(ModelPart top, ModelPart left, ModelPart right) {
+        ModelPart root = under(PartNames.HEAD, Map.of("top", top, "left", left, "right", right));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                boolean helmet = Boolean.TRUE.equals(state.getData(HELMET));
+                float out = helmet ? 1f : 0f;
+                float wet = data(state, WET);
+                float t = state.ageInTicks;
+                // Wet: quick flutter, fanned out. Dry: slow breathing, laid back.
+                float flutter = lerp(wet, Mth.sin(t * 0.09f) * 0.05f, Mth.sin(t * 0.33f) * 0.2f);
+                float lay = lerp(wet, 0.95f, 0.45f);
+                // The top fan stands on the head and leans back. The side fans (each box reaches
+                // outward from its edge) sweep back and droop down when dry.
+                place(top, 0f, -8f - out, 2f, -lay - flutter, 0f, 0f);
+                place(left, -4f - out, -3.5f - out, 2f, 0f, lay + flutter, lerp(wet, -0.35f, 0f));
+                place(right, 4f + out, -3.5f - out, 2f, 0f, -lay - flutter, lerp(wet, 0.35f, 0f));
+                for (ModelPart p : new ModelPart[]{top, left, right}) scale(p, 1.2f);
+            }
+        };
+    }
+
+    /**
+     * The shulker's shell, at a real shulker's size: one block, which is the whole Shulker player.
+     * It stays put at the feet (the root isn't named like any player part). Opening the ability:
+     * the base grows up from the feet while the lid appears above the head, then the lid comes
+     * down, turning a little like a real shulker's, and shuts the player in. Ending runs it backward.
+     */
+    private static EntityModel<AvatarRenderState> shulkerShellModel(ModelPart base, ModelPart lid) {
+        ModelPart shell = new ModelPart(java.util.List.of(), Map.of("base", base, "lid", lid));
+        ModelPart root = new ModelPart(java.util.List.of(), Map.of("mobcraft_shell", shell));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float c = data(state, SHELL);
+                float appear = Mth.clamp(c / 0.35f, 0f, 1f);
+                float close = Mth.clamp((c - 0.35f) / 0.65f, 0f, 1f);
+                close = close * close;                     // speeds up and snaps shut
+                place(shell, 0f, 24f, 0f, 0f, 0f, 0f);
+                scale(shell, SHELL_SIZE);
+                place(base, 0f, 0f, 0f, 0f, 0f, 0f);
+                base.xScale = base.zScale = 1f;
+                base.yScale = appear;
+                // Above the head when open, down on the base when shut.
+                place(lid, 0f, lerp(close, -13f, 0f), 0f, 0f, (1f - close) * 0.6f, 0f);
+                scale(lid, appear);
+            }
+        };
     }
 
     /** The rabbit's two ears on top of the head. */
@@ -528,8 +603,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 String helmet = state.getData(HelmetUpgradeLayer.UPGRADE);
                 boolean left = ArmorUpgrades.TENDRIL_LEFT.equals(helmet) || ArmorUpgrades.TENDRIL_BOTH.equals(helmet);
                 boolean right = ArmorUpgrades.TENDRIL_RIGHT.equals(helmet) || ArmorUpgrades.TENDRIL_BOTH.equals(helmet);
-                if (!left) draw(tendrilLeft, true, RenderTypes.armorCutoutNoCull(WARDEN_TEXTURE), poseStack, collector, light, state);
-                if (!right) draw(tendrilRight, true, RenderTypes.armorCutoutNoCull(WARDEN_TEXTURE), poseStack, collector, light, state);
+                // The tendrils light up as they twitch, pulsing a little, as if lit from inside.
+                float glow = data(state, SHAKE) * (0.8f + 0.2f * Mth.sin(state.ageInTicks * 0.6f));
+                int lit = glowing(light, glow);
+                if (!left) draw(tendrilLeft, true, RenderTypes.armorCutoutNoCull(WARDEN_TEXTURE), poseStack, collector, lit, state);
+                if (!right) draw(tendrilRight, true, RenderTypes.armorCutoutNoCull(WARDEN_TEXTURE), poseStack, collector, lit, state);
             }
             case "creeper" -> {
                 if (Boolean.TRUE.equals(state.getData(CHARGED))) {
@@ -565,6 +643,21 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             }
             case "breeze" -> draw(breezeWind, true, RenderTypes.breezeWind(BREEZE_WIND_TEXTURE, (state.ageInTicks * 0.02f) % 1f, 0f),
                     poseStack, collector, light, state);
+            case "enderman" -> {
+                float g = data(state, GLOW);
+                if (g > 0.02f) {
+                    float f = state.ageInTicks * 0.03f;
+                    // The glow adds light, so a darker color is a fainter glow.
+                    int v = Math.round(Mth.clamp(g, 0f, 1f) * 255f);
+                    drawTinted(swirl, false, RenderTypes.energySwirl(ENDER_GLOW_TEXTURE, f % 1f, (f * 0.7f) % 1f), poseStack, collector, light, state,
+                            0xFF000000 | v << 16 | v << 8 | v);
+                }
+            }
+            // Each gill is a flat sheet with its picture on one face only, so both sides show that face.
+            case "axolotl" -> draw(axolotlGills, true, RenderTypes.entityCutout(AXOLOTL_TEXTURE), poseStack, collector, light, state);
+            case "shulker" -> {
+                if (data(state, SHELL) > 0.01f) draw(shulkerShell, true, RenderTypes.entityCutout(SHULKER_TEXTURE), poseStack, collector, light, state);
+            }
             case "elder_guardian" -> {
                 Float e = state.getData(SPIKES);
                 if (e != null && e > 0.02f) draw(spikes, true, RenderTypes.armorCutoutNoCull(ELDER_TEXTURE), poseStack, collector, light, state);
@@ -580,6 +673,25 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 poseStack, type, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
     }
 
+    /** The light for something glowing by `glow` (0 to 1): its own light rises toward full brightness. */
+    private static int glowing(int light, float glow) {
+        int block = (light >> 4) & 0xF, sky = (light >> 20) & 0xF;
+        block = Math.max(block, Math.round(Mth.clamp(glow, 0f, 1f) * 15f));
+        sky = Math.max(sky, Math.round(Mth.clamp(glow, 0f, 1f) * 15f));
+        return sky << 20 | block << 4;
+    }
+
+    /** Like draw(), but colored: `color` is ARGB, for fading a glow in and out. */
+    private void drawTinted(EntityModel<AvatarRenderState> piece, boolean animated, net.minecraft.client.renderer.rendertype.RenderType type,
+                            PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, int color) {
+        ModelPart from = getParentModel().root(), to = piece.root();
+        for (String name : new String[]{PartNames.HEAD, PartNames.BODY, PartNames.RIGHT_ARM, PartNames.LEFT_ARM, PartNames.RIGHT_LEG, PartNames.LEFT_LEG}) {
+            if (to.hasChild(name)) to.getChild(name).loadPose(from.getChild(name).storePose());
+        }
+        if (animated) piece.setupAnim(state);
+        collector.order(1).submitModel(piece, state, poseStack, type, light, OverlayTexture.NO_OVERLAY, color, null, state.outlineColor);
+    }
+
     // --- From the player to the render state ------------------------------------------------------
 
     /** When each player's creeper fuse started, and when their spikes or tendrils last changed, by entity id. */
@@ -588,6 +700,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, float[]> SHAKE_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WING_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WHIRL_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> GLOW_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> SHELL_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> WET_STATE = new HashMap<>();
 
     /** Called by AvatarHelmetMixin for every player drawn. */
     public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
@@ -639,6 +754,16 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         }
         state.setData(WHIRL, ease(WHIRL_STATE, id, (look & MobLook.WHIRL) != 0, now, 4f, 12f));
         if (WHIRL_STATE.size() > 256) WHIRL_STATE.clear();
+        // The glow builds over the half-second wind-up and fades quickly after landing.
+        state.setData(GLOW, ease(GLOW_STATE, id, (look & MobLook.TELEPORTING) != 0, now, 8f, 6f));
+        state.setData(SHELL, ease(SHELL_STATE, id, (look & MobLook.SHELL) != 0, now, 12f, 10f));
+        if (mob.equals("axolotl")) {
+            boolean cursed = curse != null && curse > 0;
+            state.setData(WET, ease(WET_STATE, id, !cursed && entity.isInWaterOrRain(), now, 6f, 30f));
+        }
+        if (GLOW_STATE.size() > 256) GLOW_STATE.clear();
+        if (SHELL_STATE.size() > 256) SHELL_STATE.clear();
+        if (WET_STATE.size() > 256) WET_STATE.clear();
         if (FUSE_START.size() > 256) FUSE_START.clear();
         if (SPIKE_STATE.size() > 256) SPIKE_STATE.clear();
         if (SHAKE_STATE.size() > 256) SHAKE_STATE.clear();
