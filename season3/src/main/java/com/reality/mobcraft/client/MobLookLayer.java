@@ -75,7 +75,8 @@ import java.util.Map;
  *                   armor swirls over the body.
  *   Silverfish      the silverfish's body as a tail, wiggling the way a silverfish does.
  *   Ghast           wisps of cloud drift off the body. In flight it rides a puffy cloud
- *                   under its feet, shedding wisps behind it.
+ *                   under its feet, shedding wisps behind it. In the Nether it's an ash
+ *                   cloud instead: dark smoke with glowing embers, raining ash below it.
  *
  * The dragon, bat, blaze, rabbit, vex, breeze, axolotl, shulker, piglin, wither and silverfish parts are the vanilla models' own parts, baked from
  * the game's model layers, so they match the real mobs exactly.
@@ -112,6 +113,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<float[]> WITHER_LOOK = RenderStateDataKey.create(() -> "mobcraft wither heads");
     public static final RenderStateDataKey<Boolean> WITHER_ARMOR = RenderStateDataKey.create(() -> "mobcraft wither armor");
     public static final RenderStateDataKey<Float> CLOUD = RenderStateDataKey.create(() -> "mobcraft ghast cloud");
+    public static final RenderStateDataKey<Boolean> ASH = RenderStateDataKey.create(() -> "mobcraft ghast ash cloud");
     public static final RenderStateDataKey<Boolean> REALLY_INVISIBLE = RenderStateDataKey.create(() -> "mobcraft really invisible");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
@@ -138,6 +140,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier WITHER_ARMOR_TEXTURE = Identifier.withDefaultNamespace("textures/entity/wither/wither_armor.png");
     private static final Identifier SILVERFISH_TEXTURE = Identifier.withDefaultNamespace("textures/entity/silverfish/silverfish.png");
     private static final Identifier GHAST_CLOUD_TEXTURE = MobCraft.id("textures/entity/ghast_cloud.png");
+    private static final Identifier GHAST_ASH_CLOUD_TEXTURE = MobCraft.id("textures/entity/ghast_ash_cloud.png");
     private static final ModelLayerLocation GHAST_CLOUD_LAYER = layer("ghast_cloud");
     private static final ModelLayerLocation VEX_EYES_LAYER = layer("vex_eyes");
 
@@ -809,9 +812,10 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 }
             }
             case "ghast" -> {
-                // Lit up a little, like the bright clouds in the sky.
-                if (data(state, CLOUD) > 0.01f) draw(ghastCloud, true, RenderTypes.entityTranslucent(GHAST_CLOUD_TEXTURE), poseStack, collector,
-                        glowing(light, 0.75f), state);
+                // Lit up a little, like the bright clouds in the sky. The ash cloud's embers glow a bit too.
+                boolean ash = Boolean.TRUE.equals(state.getData(ASH));
+                if (data(state, CLOUD) > 0.01f) draw(ghastCloud, true, RenderTypes.entityTranslucent(ash ? GHAST_ASH_CLOUD_TEXTURE : GHAST_CLOUD_TEXTURE),
+                        poseStack, collector, glowing(light, ash ? 0.5f : 0.75f), state);
             }
             case "silverfish" -> draw(silverfishTail, true, RenderTypes.entityCutout(SILVERFISH_TEXTURE), poseStack, collector, light, state);
             case "elder_guardian" -> {
@@ -922,6 +926,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         if (mob.equals("ghast")) {
             boolean flying = (look & MobLook.FLYING) != 0;
             state.setData(CLOUD, ease(CLOUD_STATE, id, flying, now, 8f, 8f));
+            state.setData(ASH, entity.level().dimension() == net.minecraft.world.level.Level.NETHER);
             ghastWisps(entity, id, flying);
         }
         if (CLOUD_STATE.size() > 256) CLOUD_STATE.clear();
@@ -942,7 +947,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     /**
      * Wisps of cloud drifting off a Ghast player, seen by everyone nearby. On the ground they
      * come off the body now and then and float up. Flying, they puff off the edge of its cloud
-     * and trail behind, more the faster it goes.
+     * and trail behind, more the faster it goes. In the Nether the wisps are smoke, and ash
+     * rains from under the cloud.
      */
     private static void ghastWisps(Avatar e, int id, boolean flying) {
         long tick = e.level().getGameTime();
@@ -955,6 +961,18 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         boolean moving = vx * vx + vy * vy + vz * vz > 0.002;
         int n = flying ? (moving ? 2 : (r.nextFloat() < 0.5f ? 1 : 0)) : (moving ? 2 : 1);
         float s = e.getScale();
+        boolean nether = level.dimension() == net.minecraft.world.level.Level.NETHER;
+        var wisp = nether ? net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE : net.minecraft.core.particles.ParticleTypes.POOF;
+        if (nether && flying) {
+            // Ash falling from anywhere under the cloud.
+            // Mostly dark ash, some lighter flakes so it shows against dark ground.
+            for (int i = 0; i < 4; i++) {
+                double angle = r.nextDouble() * Math.PI * 2, radius = Math.sqrt(r.nextDouble()) * 0.85 * s;
+                level.addParticle(r.nextFloat() < 0.35f ? net.minecraft.core.particles.ParticleTypes.WHITE_ASH : net.minecraft.core.particles.ParticleTypes.ASH,
+                        e.getX() + Math.cos(angle) * radius,
+                        e.getY() - 0.3 * s, e.getZ() + Math.sin(angle) * radius, 0, -0.05, 0);
+            }
+        }
         for (int i = 0; i < n; i++) {
             double angle = r.nextDouble() * Math.PI * 2;
             double ox = Math.cos(angle), oz = Math.sin(angle);
@@ -971,7 +989,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 y = e.getY() + (0.1 + r.nextDouble() * 0.85) * e.getBbHeight();
                 z = e.getZ() + oz * radius;
             }
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.POOF, x, y, z,
+            level.addParticle(wisp, x, y, z,
                     ox * 0.02 - vx * 0.4, (flying ? -0.02 : 0.01) - vy * 0.3, oz * 0.02 - vz * 0.4);
         }
     }

@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.13
+- Ghast: in the Nether your cloud is an ash cloud, dark smoke with glowing embers, and it rains ash
 # Season 3 Alpha 0.2.12
 - Mob parts: the Ghast sheds wisps of cloud, and rides a puffy cloud while flying
 # Season 3 Alpha 0.2.11
