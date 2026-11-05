@@ -43,6 +43,7 @@
 - Ultimate, U: Tidal Surge. You and teammates within 10 blocks get Regeneration III and Resistance I for 10s. Enemies within 10 blocks are washed back and slowed for 8s.
 # PIGLIN
 - Passive: Strength I. Inside a Bastion Remnant: Strength II and Resistance I.
+- Ears: the piglin's ears on your head, flapping as you walk and flopping out when you're hit. Zombified ears while you're cursed.
 - Allies: piglins and piglin brutes, so mining gold never angers them
 - Gold Rush, R: Speed II for 8s. 20 energy, 30s cooldown.
 - Crossbow, G: a crossbow for 1:00 with Piercing V, Multishot I and Curse of Vanishing. It vanishes if you die. 2:00 cooldown after it's gone.
@@ -75,6 +76,7 @@
 - Ultimate, U: Supernova. You glow and hiss for 1.5s, then blow up at power 7.5, over twice a charged Gunpowder Blast. It never hurts you. A cat nearby stops it.
 # SILVERFISH
 - Passive: tiny, Haste II
+- Tail: the silverfish's body trails from your back as a tail, wiggling like a silverfish, more when you move.
 - Stone Swim, R: toggle: sink into the stone you're standing on or facing and swim through it in any direction. You can pass through every kind of stone, gravel and stone ores, plus air, nothing else. Inside stone you float, so jump and sneak move you up and down. In open air you fall and walk like normal until you're back in stone. You're hidden inside the rock, can't attack or use items, and don't regenerate energy. 10 energy to enter. Press R again to climb out at the nearest open spot.
 - Infest, Sneak+R: stone-type blocks within 3 blocks turn into infested blocks that release silverfish when broken. Up to 24 blocks. 20 energy, 20s cooldown.
 - Summon Silverfish, G: 3 silverfish you can command in RTS. 12 alive at most. 25 energy, 30s cooldown.
@@ -123,6 +125,7 @@
 - Ultimate, U: Bullet Storm. Shulker bullets at up to 10 enemies within 24 blocks, more bullets each when there are fewer targets (3 at most). Resistance II for 5s.
 # WITHER
 - Flight: double-tap jump to fly, a bit faster than walking
+- Heads: the wither's two side heads ride on your shoulders. Each turns to look at someone nearby. Below half health the wither's blue armor swirls over you. It's only a look, it doesn't block arrows.
 - Nether: Speed I anywhere in the Nether, Speed II within 200 blocks of a fortress, Strength I only inside a fortress
 - Undead: immune to Wither and poison, Instant Damage heals and Instant Health hurts
 - Black Skull, R: a wither skull where you look. 10 energy, 1s cooldown.

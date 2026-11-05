@@ -68,8 +68,14 @@ import java.util.Map;
  *                   in water or rain, and droop back slowly when dry.
  *   Shulker         the shulker's shell while Blocking: the base appears at the feet and
  *                   the lid above the head, then the lid comes down and shuts them in.
+ *   Piglin          the piglin's ears, flapping as it walks and flopping when hit. A
+ *                   zombified (cursed) Piglin has zombified ears.
+ *   Wither          the wither's two side heads on the shoulders. Each turns to look at
+ *                   someone nearby, like the boss's. Below half health the wither's blue
+ *                   armor swirls over the body.
+ *   Silverfish      the silverfish's body as a tail, wiggling the way a silverfish does.
  *
- * The dragon, bat, blaze, rabbit, vex, breeze, axolotl and shulker parts are the vanilla models' own parts, baked from
+ * The dragon, bat, blaze, rabbit, vex, breeze, axolotl, shulker, piglin, wither and silverfish parts are the vanilla models' own parts, baked from
  * the game's model layers, so they match the real mobs exactly.
  *
  * What each player's mob is doing comes from MobLook, synced from the server.
@@ -100,6 +106,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> GLOW = RenderStateDataKey.create(() -> "mobcraft ender glow");
     public static final RenderStateDataKey<Float> SHELL = RenderStateDataKey.create(() -> "mobcraft shulker shell");
     public static final RenderStateDataKey<Float> WET = RenderStateDataKey.create(() -> "mobcraft axolotl wet");
+    /** The wither's side heads: left yaw, left pitch, right yaw, right pitch, in degrees. */
+    public static final RenderStateDataKey<float[]> WITHER_LOOK = RenderStateDataKey.create(() -> "mobcraft wither heads");
+    public static final RenderStateDataKey<Boolean> WITHER_ARMOR = RenderStateDataKey.create(() -> "mobcraft wither armor");
     public static final RenderStateDataKey<Boolean> REALLY_INVISIBLE = RenderStateDataKey.create(() -> "mobcraft really invisible");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
@@ -120,6 +129,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier ENDER_GLOW_TEXTURE = MobCraft.id("textures/entity/ender_glow.png");
     private static final Identifier AXOLOTL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/axolotl/axolotl_lucy.png");
     private static final Identifier SHULKER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/shulker/shulker.png");
+    private static final Identifier PIGLIN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/piglin/piglin.png");
+    private static final Identifier ZOMBIFIED_PIGLIN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/piglin/zombified_piglin.png");
+    private static final Identifier WITHER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/wither/wither.png");
+    private static final Identifier WITHER_ARMOR_TEXTURE = Identifier.withDefaultNamespace("textures/entity/wither/wither_armor.png");
+    private static final Identifier SILVERFISH_TEXTURE = Identifier.withDefaultNamespace("textures/entity/silverfish/silverfish.png");
     private static final ModelLayerLocation VEX_EYES_LAYER = layer("vex_eyes");
 
     private static final ModelLayerLocation TENDRIL_LEFT_LAYER = layer("tendril_left");
@@ -143,6 +157,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final float TENDRIL_SCALE = 1.25f;
     /** Twice the shulker's size is one block on the Shulker player, a bit more to clear a helmet. */
     private static final float SHELL_SIZE = 2.1f;
+    /** How far the silverfish tail tips down from straight back. */
+    private static final float TAIL_DROOP = -0.45f;
 
     private final EntityModel<AvatarRenderState> tendrilLeft;
     private final EntityModel<AvatarRenderState> tendrilRight;
@@ -160,6 +176,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> breezeWind;
     private final EntityModel<AvatarRenderState> axolotlGills;
     private final EntityModel<AvatarRenderState> shulkerShell;
+    private final EntityModel<AvatarRenderState> piglinEars;
+    private final EntityModel<AvatarRenderState> witherHeads;
+    private final EntityModel<AvatarRenderState> silverfishTail;
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
         super(parent);
@@ -190,6 +209,82 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         axolotlGills = axolotlGillModel(axolotlHead.getChild("top_gills"), axolotlHead.getChild("left_gills"), axolotlHead.getChild("right_gills"));
         ModelPart shulker = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SHULKER);
         shulkerShell = shulkerShellModel(shulker.getChild("base"), shulker.getChild("lid"));
+        ModelPart piglinHead = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.PIGLIN).getChild("head");
+        piglinEars = piglinEarModel(piglinHead.getChild("left_ear"), piglinHead.getChild("right_ear"));
+        ModelPart wither = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.WITHER);
+        witherHeads = witherHeadModel(wither.getChild("left_head"), wither.getChild("right_head"));
+        ModelPart silverfish = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SILVERFISH);
+        ModelPart[] tail = new ModelPart[5];
+        for (int i = 0; i < tail.length; i++) tail[i] = silverfish.getChild("segment" + (i + 2));
+        silverfishTail = silverfishTailModel(tail, silverfish.getChild("layer1"));
+    }
+
+    /** The piglin's ears on the sides of the head, flapping like PiglinModel's as it walks, and flopping when hit. */
+    private static EntityModel<AvatarRenderState> piglinEarModel(ModelPart left, ModelPart right) {
+        ModelPart root = under(PartNames.HEAD, Map.of("left", left, "right", right));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                boolean helmet = Boolean.TRUE.equals(state.getData(HELMET));
+                float out = helmet ? 5.2f : 4.6f;
+                float t = state.ageInTicks * 0.1f + state.walkAnimationPos * 0.5f;
+                float amount = 0.08f + state.walkAnimationSpeed * 0.4f;
+                // A hit makes them flop out hard for a moment.
+                float hit = state.hasRedOverlay ? 0.45f + Mth.sin(state.ageInTicks * 2.2f) * 0.25f : 0f;
+                place(left, out, helmet ? -6.5f : -6f, 0f, 0f, 0f, -Mth.PI / 6f - Mth.cos(t * 1.2f) * amount - hit);
+                place(right, -out, helmet ? -6.5f : -6f, 0f, 0f, 0f, Mth.PI / 6f + Mth.cos(t) * amount + hit);
+            }
+        };
+    }
+
+    /**
+     * The wither's two side heads, one on each shoulder. Each turns to look at someone nearby,
+     * worked out in witherLook(), and looks around when there's no one.
+     */
+    private static EntityModel<AvatarRenderState> witherHeadModel(ModelPart left, ModelPart right) {
+        ModelPart root = under(PartNames.BODY, Map.of("left", left, "right", right));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float[] look = state.getData(WITHER_LOOK);
+                if (look == null) look = new float[4];
+                // Each head's box sits a pixel off its pivot, so the two pivots differ by a pixel to
+                // line the heads up evenly. They rest on the shoulders, beside the player's head.
+                place(left, 8f, -2f, 0.5f, look[1] * Mth.DEG_TO_RAD, look[0] * Mth.DEG_TO_RAD, 0f);
+                place(right, -6f, -2f, 0.5f, look[3] * Mth.DEG_TO_RAD, look[2] * Mth.DEG_TO_RAD, 0f);
+            }
+        };
+    }
+
+    /**
+     * The silverfish's back half as a tail from the lower back: its five tail segments, biggest
+     * first, and the fuzzy layer over the middle. It wiggles the way SilverfishModel does, more
+     * when moving.
+     */
+    private static EntityModel<AvatarRenderState> silverfishTailModel(ModelPart[] segments, ModelPart fuzz) {
+        Map<String, ModelPart> parts = new HashMap<>();
+        for (int i = 0; i < segments.length; i++) parts.put("segment" + i, segments[i]);
+        parts.put("fuzz", fuzz);
+        ModelPart tail = new ModelPart(java.util.List.of(), parts);
+        ModelPart root = under(PartNames.BODY, Map.of("tail", tail));
+        // Where each segment sits along the tail, and how tall it is, in pixels.
+        float[] along = {1.5f, 4.5f, 7.5f, 10f, 12f};
+        float[] height = {4f, 3f, 2f, 1f, 1f};
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                place(tail, 0f, 10.5f, 1.6f, TAIL_DROOP, 0f, 0f);
+                float wiggle = 0.35f + 0.65f * Mth.clamp(data(state, SPEED) / 0.1f, 0f, 1f);
+                for (int i = 0; i < segments.length; i++) {
+                    int n = i + 2;   // the segment's number in the silverfish
+                    float a = state.ageInTicks * 0.9f + n * 0.15f * Mth.PI;
+                    float side = Mth.sin(a) * Mth.PI * 0.2f * i * wiggle;
+                    float turn = Mth.cos(a) * Mth.PI * 0.05f * (1 + i) * wiggle;
+                    place(segments[i], side, -height[i] / 2f, along[i], 0f, turn, 0f);
+                    if (i == 2) place(fuzz, side, -2.5f, along[i], 0f, turn, 0f);
+                }
+            }
+        };
     }
 
     /**
@@ -658,6 +753,18 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             case "shulker" -> {
                 if (data(state, SHELL) > 0.01f) draw(shulkerShell, true, RenderTypes.entityCutout(SHULKER_TEXTURE), poseStack, collector, light, state);
             }
+            case "piglin" -> draw(piglinEars, true, RenderTypes.entityCutout(
+                    Boolean.TRUE.equals(state.getData(CURSED)) ? ZOMBIFIED_PIGLIN_TEXTURE : PIGLIN_TEXTURE), poseStack, collector, light, state);
+            case "wither" -> {
+                draw(witherHeads, true, RenderTypes.entityCutout(WITHER_TEXTURE), poseStack, collector, light, state);
+                if (Boolean.TRUE.equals(state.getData(WITHER_ARMOR))) {
+                    // The boss's own armor, with its colors and drift.
+                    float t = state.ageInTicks;
+                    drawTinted(swirl, false, RenderTypes.energySwirl(WITHER_ARMOR_TEXTURE, (Mth.cos(t * 0.02f) * 3f) % 1f, (t * 0.01f) % 1f),
+                            poseStack, collector, light, state, 0xFF808080);
+                }
+            }
+            case "silverfish" -> draw(silverfishTail, true, RenderTypes.entityCutout(SILVERFISH_TEXTURE), poseStack, collector, light, state);
             case "elder_guardian" -> {
                 Float e = state.getData(SPIKES);
                 if (e != null && e > 0.02f) draw(spikes, true, RenderTypes.armorCutoutNoCull(ELDER_TEXTURE), poseStack, collector, light, state);
@@ -762,11 +869,54 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             state.setData(WET, ease(WET_STATE, id, !cursed && entity.isInWaterOrRain(), now, 6f, 30f));
         }
         if (GLOW_STATE.size() > 256) GLOW_STATE.clear();
+        if (mob.equals("wither")) {
+            witherLook(entity, state, id, now);
+            state.setData(WITHER_ARMOR, entity.getHealth() <= entity.getMaxHealth() / 2f);
+        }
         if (SHELL_STATE.size() > 256) SHELL_STATE.clear();
         if (WET_STATE.size() > 256) WET_STATE.clear();
         if (FUSE_START.size() > 256) FUSE_START.clear();
         if (SPIKE_STATE.size() > 256) SPIKE_STATE.clear();
         if (SHAKE_STATE.size() > 256) SHAKE_STATE.clear();
+    }
+
+    /** Each Wither player's side heads: {left yaw, left pitch, right yaw, right pitch, last time}. */
+    private static final Map<Integer, float[]> WITHER_HEADS = new HashMap<>();
+
+    /**
+     * Points each side head at someone nearby, like the boss's: the left at the closest player or
+     * monster within 20 blocks, the right at the next closest (or the same one). With no one around
+     * they look about. They turn smoothly, and only so far round.
+     */
+    private static void witherLook(Avatar entity, AvatarRenderState state, int id, float now) {
+        java.util.List<net.minecraft.world.entity.LivingEntity> near = entity.level().getEntitiesOfClass(
+                net.minecraft.world.entity.LivingEntity.class, entity.getBoundingBox().inflate(20),
+                e -> e != entity && e.isAlive() && !e.isSpectator() && !e.isInvisible()
+                        && (e instanceof net.minecraft.world.entity.player.Player || e instanceof net.minecraft.world.entity.monster.Enemy));
+        near.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(entity)));
+        float[] s = WITHER_HEADS.computeIfAbsent(id, k -> new float[]{0f, 0f, 0f, 0f, now});
+        float dt = Mth.clamp(now - s[4], 0f, 5f);
+        s[4] = now;
+        float k = 1f - (float) Math.exp(-dt * 0.25f);
+        double eyeY = entity.getY() + entity.getBbHeight() * 0.8;
+        for (int side = 0; side < 2; side++) {
+            var target = near.isEmpty() ? null : near.get(Math.min(side, near.size() - 1));
+            float yaw, pitch;
+            if (target != null) {
+                double dx = target.getX() - entity.getX(), dz = target.getZ() - entity.getZ();
+                double dy = target.getEyeY() - eyeY;
+                float worldYaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90f;
+                yaw = Mth.clamp(Mth.wrapDegrees(worldYaw - state.bodyRot), -110f, 110f);
+                pitch = Mth.clamp((float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG), -60f, 60f);
+            } else {
+                yaw = (side == 0 ? 30f : -30f) + Mth.sin(now * 0.04f + side * 2f) * 25f;
+                pitch = Mth.sin(now * 0.03f + side) * 10f;
+            }
+            s[side * 2] += (yaw - s[side * 2]) * k;
+            s[side * 2 + 1] += (pitch - s[side * 2 + 1]) * k;
+        }
+        state.setData(WITHER_LOOK, new float[]{s[0], s[1], s[2], s[3]});
+        if (WITHER_HEADS.size() > 256) WITHER_HEADS.clear();
     }
 
     /** Each flying player's wingbeat: where in the beat they are, and how hard and fast they're beating. */

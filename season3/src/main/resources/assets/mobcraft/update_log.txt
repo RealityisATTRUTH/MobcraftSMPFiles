@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.11
+- Mob parts: the Piglin has piglin ears that flap as it walks and flop when hit, zombified while cursed
+- Mob parts: the Wither has two wither heads on its shoulders that look at whoever's nearby, and the wither's blue armor below half health
+- Mob parts: the Silverfish has a silverfish tail that wiggles
 # Season 3 Alpha 0.2.10
 - Mob parts: the Enderman glows purple in a cloud of portal particles for half a second before it teleports
 - Mob parts: the Axolotl has its pink gills. They flutter in water or rain and droop when dry

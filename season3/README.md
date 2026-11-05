@@ -91,6 +91,9 @@ Improvements are welcome.
   | Breeze | the breeze's wind swirl around the legs | grows during Whirlwind |
   | Enderman | a purple glow over the whole body | builds up for half a second before Teleport goes, with portal particles, and fades where you land. Auto Dodge stays instant, with a flash where you land |
   | Axolotl | the axolotl's pink gills around the head | fan out and flutter in water or rain, and droop back when dry |
+  | Piglin | the piglin's ears on the head | flap as you walk and flop out when you're hit. Zombified ears while cursed |
+  | Wither | the wither's two side heads on the shoulders | each turns to look at the closest players or monsters within 20 blocks, and looks around when there's no one. Below half health the wither's blue armor swirls over you. It's only a look |
+  | Silverfish | the silverfish's body as a tail from the lower back | wiggles like a silverfish, more when you move |
   | Shulker | the shulker's shell | during Blocking, the base appears at your feet and the lid above your head, then the lid comes down and shuts you in. It opens and goes when Blocking ends |
 
   Invisible players show none of their mob parts.
