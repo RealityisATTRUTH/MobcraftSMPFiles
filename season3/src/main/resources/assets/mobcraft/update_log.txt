@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.6
+- Dragon and Bat wings sit behind the back now, so they don't clip into the body or arms
+- A real wingbeat: big slow strokes when hovering, harder when climbing, shallower when flying fast, and gliding when diving. A quick downstroke, a slower upstroke, and the wingtips trail behind
 # Season 3 Alpha 0.2.5
 - Ender Dragon: the elytra merges into the wings. They grow to an elytra's size, and the elytra itself never shows, even when worn
 - Ender Dragon: resting wings hang down the back like a folded elytra

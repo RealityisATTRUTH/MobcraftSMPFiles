@@ -72,6 +72,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> WINGS_OPEN = RenderStateDataKey.create(() -> "mobcraft wings open");
     public static final RenderStateDataKey<Boolean> FULL_WINGS = RenderStateDataKey.create(() -> "mobcraft dragon full wings");
     public static final RenderStateDataKey<Boolean> SHIELD = RenderStateDataKey.create(() -> "mobcraft blaze shield");
+    // The wingbeat, worked out each frame by flap().
+    public static final RenderStateDataKey<Float> FLAP_UP = RenderStateDataKey.create(() -> "mobcraft wing up");
+    public static final RenderStateDataKey<Float> FLAP_TIP = RenderStateDataKey.create(() -> "mobcraft wing tip");
+    public static final RenderStateDataKey<Float> FLAP_SWEEP = RenderStateDataKey.create(() -> "mobcraft wing sweep");
+    public static final RenderStateDataKey<Float> FLAP_TWIST = RenderStateDataKey.create(() -> "mobcraft wing twist");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
     private static final Identifier SWIRL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/creeper/creeper_armor.png");
@@ -165,7 +170,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static EntityModel<AvatarRenderState> dragonWingModel(ModelPart left, ModelPart right) {
         ModelPart leftTip = left.getChild("left_wing_tip"), rightTip = right.getChild("right_wing_tip");
         ModelPart leftMount = mount(left), rightMount = mount(right);
-        ModelPart root = under(PartNames.BODY, Map.of("left", leftMount, "right", rightMount));
+        // The lean tips the wings away from the back as they go down, so they clear the body and the arms.
+        ModelPart lean = new ModelPart(java.util.List.of(), Map.of("left", leftMount, "right", rightMount));
+        ModelPart root = under(PartNames.BODY, Map.of("lean", lean));
         return new EntityModel<AvatarRenderState>(root) {
             @Override
             public void setupAnim(AvatarRenderState state) {
@@ -173,26 +180,27 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 float o = open(state);
                 float size = Boolean.TRUE.equals(state.getData(FULL_WINGS)) ? 0.18f : 0.1f;
                 float idle = Mth.sin(state.ageInTicks * 0.08f) * 0.04f;
+                // The wing bone is thick, so the wings sit a little behind the back, clear of the jacket layer.
+                place(lean, 0f, 0f, 3.1f + size * 2f, lerp(o, 0.35f, 0f), 0f, 0f);
                 // Resting: turned so the bone points down and the skin out to the side (zRot a quarter
                 // turn, less a splay like an elytra's). Flying: tipped up so the skin trails behind.
                 float tilt = -Mth.HALF_PI + 0.35f;
                 float mx = lerp(o, Mth.HALF_PI, tilt);
                 float mz = lerp(o, Mth.HALF_PI - 0.26f + idle, 0f);
-                place(leftMount, lerp(o, 0.8f, 1f), lerp(o, 0.5f, 2.5f), 2.3f, mx, 0f, mz);
-                place(rightMount, lerp(o, -0.8f, -1f), lerp(o, 0.5f, 2.5f), 2.3f, mx, 0f, -mz);
+                place(leftMount, lerp(o, 0.8f, 1f), lerp(o, 0.5f, 2.5f), 0f, mx, 0f, mz);
+                place(rightMount, lerp(o, -0.8f, -1f), lerp(o, 0.5f, 2.5f), 0f, mx, 0f, -mz);
                 scale(leftMount, size);
                 scale(rightMount, size);
-                // The dragon's own flap, from EnderDragonModel. Resting, the wing lies straight.
-                float f = state.ageInTicks * 0.09f * Mth.TWO_PI;
-                float xRot = lerp(o, 0f, 0.125f - Mth.cos(f) * 0.2f);
-                // Raised a little so the tips rise above the shoulders, beating up and down as they sweep.
-                float yRot = lerp(o, 0f, 0.3f + Mth.sin(f) * 0.3f);
-                float zRot = lerp(o, 0f, -(Mth.sin(f) + 0.125f) * 0.8f);
-                float tipZ = lerp(o, 0f, (Mth.sin(f + 2f) + 0.5f) * 0.75f);
+                // In flight, the wingbeat from flap(): up and down, a forward sweep on the downstroke,
+                // a twist, and the outer half trailing behind. Raised a little at rest, like a glider.
+                float up = data(state, FLAP_UP), tip = data(state, FLAP_TIP), sweep = data(state, FLAP_SWEEP), twist = data(state, FLAP_TWIST);
+                float yRot = lerp(o, 0f, 0.25f + up * 0.75f);
+                float zRot = lerp(o, 0f, sweep);
+                float xRot = lerp(o, 0f, twist);
                 place(left, 0f, 0f, 0f, xRot, yRot, zRot);
                 place(right, 0f, 0f, 0f, xRot, -yRot, -zRot);
-                leftTip.zRot = tipZ;
-                rightTip.zRot = -tipZ;
+                leftTip.yRot = lerp(o, 0f, tip);
+                rightTip.yRot = -lerp(o, 0f, tip);
             }
         };
     }
@@ -205,22 +213,29 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         return new EntityModel<AvatarRenderState>(root) {
             @Override
             public void setupAnim(AvatarRenderState state) {
-                place(leftMount, 1.5f, 3f, 2.3f, 0f, 0f, 0f);
-                place(rightMount, -1.5f, 3f, 2.3f, 0f, 0f, 0f);
+                // Just behind the back, clear of the jacket layer.
+                place(leftMount, 1.5f, 3f, 2.7f, 0f, 0f, 0f);
+                place(rightMount, -1.5f, 3f, 2.7f, 0f, 0f, 0f);
                 scale(leftMount, 1.3f);
                 scale(rightMount, 1.3f);
                 float o = open(state);
-                float beat = Mth.cos(state.ageInTicks * 1.3f) * Mth.PI * 0.25f;
                 float idle = Mth.sin(state.ageInTicks * 0.1f) * 0.06f;
+                float up = data(state, FLAP_UP), tip = data(state, FLAP_TIP);
                 // Right wing: positive turns it back. Folded wings tuck back and down, and twitch a little.
-                float yRot = lerp(o, 1.25f + idle, beat);
-                float tip = lerp(o, 1.1f, beat * 0.5f);
+                // In flight the wings sweep forward hard on the downstroke and back on the upstroke.
+                float yRot = lerp(o, 1.25f + idle, 0.35f - up * 0.8f);
+                float tipRot = lerp(o, 1.1f, -tip);
                 place(right, 0f, 0f, 0f, 0f, yRot, lerp(o, 0.25f, 0f));
                 place(left, 0f, 0f, 0f, 0f, -yRot, -lerp(o, 0.25f, 0f));
-                rightTip.yRot = tip;
-                leftTip.yRot = -tip;
+                rightTip.yRot = tipRot;
+                leftTip.yRot = -tipRot;
             }
         };
+    }
+
+    private static float data(AvatarRenderState state, RenderStateDataKey<Float> key) {
+        Float v = state.getData(key);
+        return v == null ? 0f : v;
     }
 
     /** One of the bat's ears, on top of the head. side is 1 for the left one. */
@@ -454,9 +469,60 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         state.setData(FULL_WINGS, Boolean.TRUE.equals(entity.getAttached(MobAttachments.DRAGON_WINGS)));
         state.setData(SHIELD, (look & MobLook.SHIELD) != 0);
         if (WING_STATE.size() > 256) WING_STATE.clear();
+        if (mob.equals("ender_dragon") || mob.equals("bat")) flap(entity, state, id, now, mob.equals("bat"));
         if (FUSE_START.size() > 256) FUSE_START.clear();
         if (SPIKE_STATE.size() > 256) SPIKE_STATE.clear();
         if (SHAKE_STATE.size() > 256) SHAKE_STATE.clear();
+    }
+
+    /** Each flying player's wingbeat: where in the beat they are, and how hard and fast they're beating. */
+    private static final class Flap {
+        float phase, last = Float.NaN, amp = 1f, rate = 0.045f;
+    }
+
+    private static final Map<Integer, Flap> FLAPS = new HashMap<>();
+
+    /**
+     * A wingbeat that follows how the player is flying, like a real flier's:
+     *   hovering    big, slow, full strokes
+     *   climbing    harder and faster
+     *   fast flight shallower strokes
+     *   diving      wings held out, gliding, barely beating
+     * The downstroke is quicker than the upstroke, the wing sweeps forward as it comes down,
+     * and the outer half trails behind the inner half. Changes ease in over about a second.
+     */
+    private static void flap(Avatar entity, AvatarRenderState state, int id, float now, boolean bat) {
+        Flap f = FLAPS.computeIfAbsent(id, k -> new Flap());
+        float dt = Float.isNaN(f.last) ? 0f : Mth.clamp(now - f.last, 0f, 5f);
+        f.last = now;
+        double vx = entity.getX() - entity.xo, vy = entity.getY() - entity.yo, vz = entity.getZ() - entity.zo;
+        float fast = Mth.clamp((float) Math.sqrt(vx * vx + vz * vz) / 0.5f, 0f, 1f);
+        float climb = Mth.clamp((float) vy / 0.25f, -1f, 1f);
+        float wantAmp, wantRate;
+        if (climb < -0.15f) {
+            wantAmp = 0.15f;                       // gliding down
+            wantRate = 0.02f;
+        } else {
+            wantAmp = lerp(fast, 1f, 0.6f) + Math.max(0f, climb) * 0.4f;
+            wantRate = lerp(fast, 0.045f, 0.035f) + Math.max(0f, climb) * 0.03f;
+        }
+        if (bat) wantRate *= 3.2f;                 // bats beat much faster
+        float k = 1f - (float) Math.exp(-dt * 0.12f);
+        f.amp += (wantAmp - f.amp) * k;
+        f.rate += (wantRate - f.rate) * k;
+        f.phase = (f.phase + dt * f.rate) % 1f;
+        float v = stroke(f.phase);
+        state.setData(FLAP_UP, v * f.amp);
+        state.setData(FLAP_TIP, (stroke(f.phase - 0.12f) - v) * 0.7f * f.amp);
+        state.setData(FLAP_SWEEP, Mth.sin(f.phase * Mth.TWO_PI) * 0.25f * f.amp);
+        state.setData(FLAP_TWIST, v * 0.15f * f.amp);
+        if (FLAPS.size() > 256) FLAPS.clear();
+    }
+
+    /** One wingbeat: 1 at the top, -1 at the bottom. Down in the first 40% of the beat, back up in the rest. */
+    private static float stroke(float p) {
+        p -= Mth.floor(p);
+        return p < 0.4f ? Mth.cos(Mth.PI * p / 0.4f) : -Mth.cos(Mth.PI * (p - 0.4f) / 0.6f);
     }
 
     /** Goes from 0 to 1 over `up` ticks after switching on, and back to 0 over `down` ticks after switching off. */
