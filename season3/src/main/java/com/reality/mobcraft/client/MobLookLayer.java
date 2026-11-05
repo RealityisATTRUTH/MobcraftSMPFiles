@@ -74,6 +74,9 @@ import java.util.Map;
  *                   someone nearby, like the boss's. Below half health the wither's blue
  *                   armor swirls over the body.
  *   Silverfish      the silverfish's body as a tail, wiggling the way a silverfish does.
+ *   Skeleton        a leather quiver slung across the back, arrows poking out when it has
+ *                   any. The lid shuts while flying with an elytra. Tipped arrows' colors
+ *                   come out of it as particles (sent by SkeletonKit).
  *   Ghast           wisps of cloud drift off the body. In flight it rides a puffy cloud
  *                   under its feet, shedding wisps behind it. In the Nether it's an ash
  *                   cloud instead: dark smoke with glowing embers, raining ash below it.
@@ -114,6 +117,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Boolean> WITHER_ARMOR = RenderStateDataKey.create(() -> "mobcraft wither armor");
     public static final RenderStateDataKey<Float> CLOUD = RenderStateDataKey.create(() -> "mobcraft ghast cloud");
     public static final RenderStateDataKey<Boolean> ASH = RenderStateDataKey.create(() -> "mobcraft ghast ash cloud");
+    public static final RenderStateDataKey<Float> QUIVER_SHUT = RenderStateDataKey.create(() -> "mobcraft quiver shut");
+    public static final RenderStateDataKey<Boolean> QUIVER_FULL = RenderStateDataKey.create(() -> "mobcraft quiver full");
     public static final RenderStateDataKey<Boolean> REALLY_INVISIBLE = RenderStateDataKey.create(() -> "mobcraft really invisible");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
@@ -141,6 +146,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier SILVERFISH_TEXTURE = Identifier.withDefaultNamespace("textures/entity/silverfish/silverfish.png");
     private static final Identifier GHAST_CLOUD_TEXTURE = MobCraft.id("textures/entity/ghast_cloud.png");
     private static final Identifier GHAST_ASH_CLOUD_TEXTURE = MobCraft.id("textures/entity/ghast_ash_cloud.png");
+    private static final Identifier QUIVER_TEXTURE = MobCraft.id("textures/entity/quiver.png");
+    private static final ModelLayerLocation QUIVER_LAYER = layer("quiver");
     private static final ModelLayerLocation GHAST_CLOUD_LAYER = layer("ghast_cloud");
     private static final ModelLayerLocation VEX_EYES_LAYER = layer("vex_eyes");
 
@@ -190,6 +197,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> witherHeads;
     private final EntityModel<AvatarRenderState> silverfishTail;
     private final EntityModel<AvatarRenderState> ghastCloud;
+    private final EntityModel<AvatarRenderState> quiver;
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
         super(parent);
@@ -229,6 +237,46 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         for (int i = 0; i < tail.length; i++) tail[i] = silverfish.getChild("segment" + (i + 2));
         silverfishTail = silverfishTailModel(tail, silverfish.getChild("layer1"));
         ghastCloud = ghastCloudModel(context.bakeLayer(GHAST_CLOUD_LAYER));
+        quiver = quiverModel(context.bakeLayer(QUIVER_LAYER));
+    }
+
+    /**
+     * The Skeleton's quiver, slung across the back from the right hip to the left shoulder.
+     * Arrows stick out of the top when there are any. While flying with an elytra the arrows
+     * drop in and the lid flips shut over them.
+     */
+    private static EntityModel<AvatarRenderState> quiverModel(ModelPart root) {
+        ModelPart sling = root.getChild(PartNames.BODY).getChild("quiver");
+        ModelPart arrows = sling.getChild("arrows");
+        ModelPart lid = sling.getChild("lid");
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float shut = data(state, QUIVER_SHUT);
+                boolean full = Boolean.TRUE.equals(state.getData(QUIVER_FULL));
+                place(sling, 0f, 6f, 4f, 0f, 0f, 0.45f);
+                // Open, the lid hangs down the back of the quiver. Shut, it lies over the mouth.
+                lid.xRot = lerp(shut, -2.8f, 0f);
+                arrows.visible = full;
+                arrows.y = -7f + shut * 3.5f;
+            }
+        };
+    }
+
+    private static LayerDefinition quiverMesh() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition body = mesh.getRoot().addOrReplaceChild(PartNames.BODY, CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition sling = body.addOrReplaceChild("quiver", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-1.5f, -6f, -1.5f, 3f, 10f, 3f)      // the leather tube
+                .texOffs(12, 0).addBox(-2f, -7f, -2f, 4f, 1f, 4f),         // the rim
+                PartPose.ZERO);
+        sling.addOrReplaceChild("arrows", CubeListBuilder.create()
+                .texOffs(0, 16).addBox(-1.4f, -3f, -0.6f, 1f, 3f, 1f)
+                .texOffs(0, 16).addBox(-0.4f, -3.6f, 0.1f, 1f, 3f, 1f)
+                .texOffs(0, 16).addBox(0.5f, -2.7f, -0.9f, 1f, 3f, 1f), PartPose.offset(0f, -7f, 0f));
+        // Hinged on the rim's outer edge.
+        sling.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(12, 6).addBox(-2f, -1f, -4f, 4f, 1f, 4f), PartPose.offset(0f, -7f, 2f));
+        return LayerDefinition.create(mesh, 32, 32);
     }
 
     /** The Ghast's cloud: it puffs up under the feet when flying, bobs and drifts a little, and shrinks away on landing. */
@@ -641,6 +689,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         ModelLayerRegistry.registerModelLayer(SWIRL_LAYER, MobLookLayer::swirlMesh);
         ModelLayerRegistry.registerModelLayer(SPIKES_LAYER, MobLookLayer::spikesMesh);
         ModelLayerRegistry.registerModelLayer(GHAST_CLOUD_LAYER, MobLookLayer::ghastCloudMesh);
+        ModelLayerRegistry.registerModelLayer(QUIVER_LAYER, MobLookLayer::quiverMesh);
         // Two glowing red eyes, on a sheet just in front of the face and its hat layer, where most skins
         // have their eyes: row 4, columns 1-2 and 5-6. vex_eyes.png is clear apart from those.
         ModelLayerRegistry.registerModelLayer(VEX_EYES_LAYER, () -> headPiece(16, 8,
@@ -817,6 +866,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 if (data(state, CLOUD) > 0.01f) draw(ghastCloud, true, RenderTypes.entityTranslucent(ash ? GHAST_ASH_CLOUD_TEXTURE : GHAST_CLOUD_TEXTURE),
                         poseStack, collector, glowing(light, ash ? 0.5f : 0.75f), state);
             }
+            case "skeleton" -> draw(quiver, true, RenderTypes.entityCutout(QUIVER_TEXTURE), poseStack, collector, light, state);
             case "silverfish" -> draw(silverfishTail, true, RenderTypes.entityCutout(SILVERFISH_TEXTURE), poseStack, collector, light, state);
             case "elder_guardian" -> {
                 Float e = state.getData(SPIKES);
@@ -864,6 +914,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, float[]> SHELL_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WET_STATE = new HashMap<>();
     private static final Map<Integer, float[]> CLOUD_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> QUIVER_STATE = new HashMap<>();
 
     /** Called by AvatarHelmetMixin for every player drawn. */
     public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
@@ -930,6 +981,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             ghastWisps(entity, id, flying);
         }
         if (CLOUD_STATE.size() > 256) CLOUD_STATE.clear();
+        if (mob.equals("skeleton")) {
+            state.setData(QUIVER_FULL, (look & MobLook.ARROWS) != 0);
+            state.setData(QUIVER_SHUT, ease(QUIVER_STATE, id, entity instanceof net.minecraft.world.entity.LivingEntity l && l.isFallFlying(), now, 6f, 6f));
+        }
+        if (QUIVER_STATE.size() > 256) QUIVER_STATE.clear();
         if (mob.equals("wither")) {
             witherLook(entity, state, id, now);
             state.setData(WITHER_ARMOR, entity.getHealth() <= entity.getMaxHealth() / 2f);

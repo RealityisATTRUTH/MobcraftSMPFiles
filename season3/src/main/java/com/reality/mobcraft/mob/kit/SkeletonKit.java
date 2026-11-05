@@ -1,5 +1,9 @@
 package com.reality.mobcraft.mob.kit;
 
+import net.minecraft.world.item.Items;
+
+import com.reality.mobcraft.mob.MobLook;
+
 import com.reality.mobcraft.mob.MobKit;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
@@ -102,12 +106,51 @@ public final class SkeletonKit implements MobKit {
         KitUtil.calmAllies(player, 32, ALLIES);
 
         steerHomingArrows(player);
+
+        // The quiver on your back: full when you carry arrows, giving off the colors of any
+        // tipped ones, like tipped arrows do in flight. Shut while flying with an elytra.
+        if (player.tickCount % 10 == 0) MobLook.set(player, MobLook.ARROWS, hasArrows(player));
+        if (player.tickCount % 4 == 0 && !player.isFallFlying() && !player.isInvisible()) quiverSparkle(player);
+    }
+
+    private static boolean hasArrows(ServerPlayer player) {
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack stack = inv.getItem(i);
+            if (stack.is(Items.ARROW) || stack.is(Items.TIPPED_ARROW) || stack.is(Items.SPECTRAL_ARROW)) return true;
+        }
+        return false;
+    }
+
+    /** One spell particle out of the quiver's mouth, taking turns through the tipped arrows' colors. */
+    private static void quiverSparkle(ServerPlayer player) {
+        java.util.List<Integer> colors = new java.util.ArrayList<>();
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize() && colors.size() < 4; i++) {
+            ItemStack stack = inv.getItem(i);
+            if (!stack.is(Items.TIPPED_ARROW)) continue;
+            var potion = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+            if (potion == null) continue;
+            int color = potion.getColor();
+            if (!colors.contains(color)) colors.add(color);
+        }
+        if (colors.isEmpty()) return;
+        int color = colors.get((player.tickCount / 4) % colors.size());
+        // The mouth of the quiver, over your left shoulder, just behind you.
+        float s = player.getScale();
+        double yaw = Math.toRadians(player.yBodyRot);
+        double leftX = Math.cos(yaw), leftZ = Math.sin(yaw), backX = Math.sin(yaw), backZ = -Math.cos(yaw);
+        double x = player.getX() + (leftX * 0.18 + backX * 0.25) * s;
+        double z = player.getZ() + (leftZ * 0.18 + backZ * 0.25) * s;
+        player.level().sendParticles(net.minecraft.core.particles.ColorParticleOption.create(
+                net.minecraft.core.particles.ParticleTypes.ENTITY_EFFECT, 0xFF000000 | color), x, player.getY() + 1.5 * s, z, 1, 0.04, 0.04, 0.04, 0.0);
     }
 
     @Override
     public void onRemoved(ServerPlayer player) {
         KitUtil.passive(player, MobEffects.SPEED, 0, false);
         KitUtil.passive(player, MobEffects.WEAKNESS, 0, false);
+        MobLook.clear(player);
         forget(player);
     }
 

@@ -14,6 +14,7 @@
 - Ultimate, U: Killer Stampede. Up to 10 killer rabbits at once, no rabbit's foot needed, still 25 at most. Every escort within 32 blocks gets Strength I and Speed II for 20s.
 # IRON_GOLEM
 - Passive: Resistance I, +3 hearts attack damage, 1.4 size, knockback immunity, no fall damage, Slowness I. Mace smash does half damage.
+- Breaking down: every hit knocks gray-white chips of iron off you, more for harder hits and more again the more worn down you are.
 - Golem Toss, R: your next empty-hand hit launches the target upward. A tossed player is stunned for 2s: no moving, jumping or attacking. 15 energy, 8s cooldown.
 - Iron Repair: right-click an iron ingot: heal 4 hearts, 10s cooldown. Teammates can right-click you with an ingot to repair you.
 - Allies: villagers and iron golems
@@ -22,6 +23,7 @@
 - Ultimate, U: Earthquake. You slam the ground. Enemies within 7 blocks take 4 hearts and are thrown up. Players are stunned for 3s, mobs slowed to a crawl.
 # SKELETON
 - Self-give: bow with Power III and Curse of Vanishing, arrows, bones
+- Quiver: a leather quiver across your back, with arrows poking out when you carry any. Tipped arrows give off their colors from it. It shuts while you fly with an elytra.
 - Biome arrows: where he fires decides the effect: Desert Weakness 30s, snowy biomes Slowness 30s, swamps Poison 4s
 - Lock On, R: your next 3 arrows home in. 25 energy, 20s cooldown.
 - Skeleton Horse, G: a saddled skeleton horse you ride at once. 40 energy, 2:00 cooldown. Calling a new one sends the old one away.
@@ -87,6 +89,7 @@
 - Ultimate, U: Infestation. 8 silverfish swarm out for 1:00, on top of your usual 12, and take RTS orders. Enemies within 8 blocks get Mining Fatigue II and Weakness I for 15s.
 # EVOKER
 - Fangs, R with a totem in your main hand: a line of fangs where you look. Sneak+R: a ring of fangs around you. 5 energy, 1s cooldown.
+- Spells: casting Fangs or Summon Vexes swirls spell particles round your hands, like a real evoker. As raid captain you give off raid omen swirls.
 - Summon Vexes, G: 2 second charge, then 3 vexes that attack whoever you hit and can be commanded in RTS. They fade after 60s. 30 energy, 20s cooldown, 9 alive at most.
 - Raid Captain: Put an ominous banner on your head (right-click it, only the Evoker can) and you become a raid captain for 1:00. Pillagers, vindicators, evokers, illusioners, ravagers and witches within 32 blocks won't attack you, go after whatever you hit or whatever hits you, and get Strength I and Speed I within 16 blocks. Whoever kills you while you're captain gets Bad Omen. Taking the banner off ends it. 35 energy, 2:30 cooldown after the minute.
 - Self-give: totems only out of combat (15s since you last hit or were hit), emeralds any time
@@ -138,6 +141,7 @@
 - Ultimate, U: Skull Storm. 16 black skulls fly out in a ring and 3 blue skulls go where you look. Enemies within 10 blocks get Wither II for 10s.
 # ILLUSIONER
 - Clones, R: turn invisible for 8s while 3 illusioner clones appear around you and fight for you. They vanish after 15s. 30 energy, 30s cooldown.
+- Spells: making clones leaves a puff of smoke and blue sparkles where you vanish and where each clone appears. Blindness swirls dark spell particles round your hands and over the target.
 - Arrow Burst, G: 8 arrows fanned out where you look. 20 energy, 10s cooldown.
 - Blindness, V: whatever you're looking at within 24 blocks is blinded for 6s. 15 energy, 20s cooldown.
 - Allies: illagers: pillagers, vindicators, evokers, illusioners
@@ -167,6 +171,7 @@
 - Commands: he's a server operator while powered up.
 ## Hidden: * Shut down
 ## Hidden: - A plain Villager with normal energy. Gives himself emeralds, but only within 5 blocks of a crafting table or a villager job block. Raid mobs (pillagers, vindicators, evokers, illusioners, ravagers, witches) do half again as much damage to him.
+- Moods: when something hits you, an angry storm cloud puffs over your head. Giving yourself emeralds makes green sparkles, like a happy villager after a trade.
 - Allies: villagers and iron golems, either way.
 - Ultimate, U: Call the Guard. 3 iron golems come to defend you for 1:00 and take RTS orders, powered up or not.
 # ENDER_DRAGON

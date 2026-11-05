@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.14
+- Mob parts: the Skeleton has a quiver on its back. Tipped arrows give off their colors from it, and it shuts while flying with an elytra
+- Iron Golem: gray-white iron chips fly off every time you're hit
+- Evoker and Illusioner: spell particles while casting, like the real illagers, and smoke puffs when clones appear
+- Villager: angry when hit, happy green sparkles when giving yourself emeralds
 # Season 3 Alpha 0.2.13
 - Ghast: in the Nether your cloud is an ash cloud, dark smoke with glowing embers, and it rains ash
 # Season 3 Alpha 0.2.12

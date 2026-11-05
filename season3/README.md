@@ -94,8 +94,18 @@ Improvements are welcome.
   | Piglin | the piglin's ears on the head | flap as you walk and flop out when you're hit. Zombified ears while cursed |
   | Wither | the wither's two side heads on the shoulders | each turns to look at the closest players or monsters within 20 blocks, and looks around when there's no one. Below half health the wither's blue armor swirls over you. It's only a look |
   | Ghast | wisps of cloud, and a cloud to ride | wisps drift off the body. While flying you stand on a puffy blocky cloud that grows under your feet, bobs and sheds wisps behind you, and shrinks away when you land. In the Nether it's an ash cloud instead: dark smoky gray with glowing embers, shedding smoke, with ash raining from underneath |
+  | Skeleton | a leather quiver across the back | arrows poke out when you carry any. Tipped arrows give off their potion colors from its mouth. Shuts while flying with an elytra |
   | Silverfish | the silverfish's body as a tail from the lower back | wiggles like a silverfish, more when you move |
   | Shulker | the shulker's shell | during Blocking, the base appears at your feet and the lid above your head, then the lid comes down and shuts you in. It opens and goes when Blocking ends |
+
+  Some mobs have particles instead of parts. Everyone nearby sees them.
+
+  | Mob | Particles |
+  |---|---|
+  | Iron Golem | gray-white iron chips fly off every hit, more for harder hits and when worn down |
+  | Evoker | spell swirls round the hands while casting Fangs (dusky) or Summon Vexes (pale), like a real evoker. Raid omen swirls while raid captain |
+  | Illusioner | a puff of smoke and blue sparkles where you vanish and where each clone appears. Dark spell swirls for Blindness, on you and the target |
+  | Villager | an angry storm cloud when hit, green sparkles when giving yourself emeralds |
 
   Invisible players show none of their mob parts.
 
