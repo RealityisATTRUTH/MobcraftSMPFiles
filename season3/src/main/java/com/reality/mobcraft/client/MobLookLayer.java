@@ -407,14 +407,17 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                     draw(swirl, false, RenderTypes.energySwirl(SWIRL_TEXTURE, f % 1f, f % 1f), poseStack, collector, light, state);
                 }
             }
+            // The dragon's wing skin is one flat face, so both sides of it are drawn.
             case "ender_dragon" -> draw(dragonWings, true, RenderTypes.entityCutout(DRAGON_TEXTURE), poseStack, collector, light, state);
             case "bat" -> {
-                draw(batWings, true, RenderTypes.entityCutout(BAT_TEXTURE), poseStack, collector, light, state);
+                // The bat's wings and ears are flat sheets with a different picture on each face, in the same
+                // spot. Drawing both at once makes them fight and flicker, so only the face toward you is drawn.
+                draw(batWings, true, RenderTypes.entityCutoutCull(BAT_TEXTURE), poseStack, collector, light, state);
                 String helmet = state.getData(HelmetUpgradeLayer.UPGRADE);
                 boolean left = ArmorUpgrades.EAR_LEFT.equals(helmet) || ArmorUpgrades.EAR_BOTH.equals(helmet);
                 boolean right = ArmorUpgrades.EAR_RIGHT.equals(helmet) || ArmorUpgrades.EAR_BOTH.equals(helmet);
-                if (!left) draw(batEarLeft, true, RenderTypes.entityCutout(BAT_TEXTURE), poseStack, collector, light, state);
-                if (!right) draw(batEarRight, true, RenderTypes.entityCutout(BAT_TEXTURE), poseStack, collector, light, state);
+                if (!left) draw(batEarLeft, true, RenderTypes.entityCutoutCull(BAT_TEXTURE), poseStack, collector, light, state);
+                if (!right) draw(batEarRight, true, RenderTypes.entityCutoutCull(BAT_TEXTURE), poseStack, collector, light, state);
             }
             // Blaze rods are always lit, like the blaze itself.
             case "blaze" -> draw(blazeRods, true, RenderTypes.entityCutout(BLAZE_TEXTURE), poseStack, collector,
