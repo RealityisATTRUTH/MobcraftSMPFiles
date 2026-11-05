@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.15
+- Skeleton: a bigger quiver with real arrows in it, one for each kind you carry. Tipped arrows show their potion's color on the feathers
 # Season 3 Alpha 0.2.14
 - Mob parts: the Skeleton has a quiver on its back. Tipped arrows give off their colors from it, and it shuts while flying with an elytra
 - Iron Golem: gray-white iron chips fly off every time you're hit

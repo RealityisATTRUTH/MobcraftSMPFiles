@@ -223,6 +223,15 @@ public final class MobAttachments {
             builder -> builder.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
     );
 
+    /**
+     * On a Skeleton player: the arrows to show in the quiver on its back, as feather colors,
+     * up to three. Tipped arrows by their potion's color, spectral gold, plain white. Not saved.
+     */
+    public static final AttachmentType<java.util.List<Integer>> QUIVER = AttachmentRegistry.create(
+            MobCraft.id("quiver"),
+            builder -> builder.syncWith(ByteBufCodecs.INT.apply(ByteBufCodecs.list(3)), AttachmentSyncPredicate.all())
+    );
+
     /** On an Ender Dragon player: she fed an elytra to her wings, so they're full size and she flies faster. */
     public static final AttachmentType<Boolean> DRAGON_WINGS = AttachmentRegistry.create(
             MobCraft.id("dragon_wings"),

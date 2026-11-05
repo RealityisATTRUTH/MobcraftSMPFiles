@@ -74,9 +74,11 @@ import java.util.Map;
  *                   someone nearby, like the boss's. Below half health the wither's blue
  *                   armor swirls over the body.
  *   Silverfish      the silverfish's body as a tail, wiggling the way a silverfish does.
- *   Skeleton        a leather quiver slung across the back, arrows poking out when it has
- *                   any. The lid shuts while flying with an elytra. Tipped arrows' colors
- *                   come out of it as particles (sent by SkeletonKit).
+ *   Skeleton        a leather quiver slung across the back, with an arrow poking out for
+ *                   each kind it carries: feathers in a tipped arrow's potion color, gold for
+ *                   spectral, white for plain. The arrows drop in and the lid shuts while
+ *                   flying with an elytra. Tipped arrows' colors also come out of it as
+ *                   particles (sent by SkeletonKit).
  *   Ghast           wisps of cloud drift off the body. In flight it rides a puffy cloud
  *                   under its feet, shedding wisps behind it. In the Nether it's an ash
  *                   cloud instead: dark smoke with glowing embers, raining ash below it.
@@ -118,7 +120,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> CLOUD = RenderStateDataKey.create(() -> "mobcraft ghast cloud");
     public static final RenderStateDataKey<Boolean> ASH = RenderStateDataKey.create(() -> "mobcraft ghast ash cloud");
     public static final RenderStateDataKey<Float> QUIVER_SHUT = RenderStateDataKey.create(() -> "mobcraft quiver shut");
-    public static final RenderStateDataKey<Boolean> QUIVER_FULL = RenderStateDataKey.create(() -> "mobcraft quiver full");
+    /** The feather color of each arrow in the Skeleton's quiver, or empty for no arrows. */
+    public static final RenderStateDataKey<int[]> QUIVER_ARROW_COLORS = RenderStateDataKey.create(() -> "mobcraft quiver arrows");
     public static final RenderStateDataKey<Boolean> REALLY_INVISIBLE = RenderStateDataKey.create(() -> "mobcraft really invisible");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
@@ -148,6 +151,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier GHAST_ASH_CLOUD_TEXTURE = MobCraft.id("textures/entity/ghast_ash_cloud.png");
     private static final Identifier QUIVER_TEXTURE = MobCraft.id("textures/entity/quiver.png");
     private static final ModelLayerLocation QUIVER_LAYER = layer("quiver");
+    private static final ModelLayerLocation QUIVER_ARROW_LAYER = layer("quiver_arrow");
     private static final ModelLayerLocation GHAST_CLOUD_LAYER = layer("ghast_cloud");
     private static final ModelLayerLocation VEX_EYES_LAYER = layer("vex_eyes");
 
@@ -198,6 +202,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> silverfishTail;
     private final EntityModel<AvatarRenderState> ghastCloud;
     private final EntityModel<AvatarRenderState> quiver;
+    /** The arrows in the quiver: shafts, and their feathers drawn again in each arrow's color. */
+    private final EntityModel<AvatarRenderState>[] quiverShafts;
+    private final EntityModel<AvatarRenderState>[] quiverFeathers;
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
         super(parent);
@@ -238,45 +245,94 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         silverfishTail = silverfishTailModel(tail, silverfish.getChild("layer1"));
         ghastCloud = ghastCloudModel(context.bakeLayer(GHAST_CLOUD_LAYER));
         quiver = quiverModel(context.bakeLayer(QUIVER_LAYER));
+        quiverShafts = newModels(QUIVER_ARROWS);
+        quiverFeathers = newModels(QUIVER_ARROWS);
+        for (int i = 0; i < QUIVER_ARROWS; i++) {
+            quiverShafts[i] = quiverArrowModel(context.bakeLayer(QUIVER_ARROW_LAYER), i, false);
+            quiverFeathers[i] = quiverArrowModel(context.bakeLayer(QUIVER_ARROW_LAYER), i, true);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static EntityModel<AvatarRenderState>[] newModels(int n) {
+        return (EntityModel<AvatarRenderState>[]) new EntityModel[n];
+    }
+
+    /** How many arrows show in the quiver, and where each sits in its mouth: {x, z, lean}. */
+    private static final int QUIVER_ARROWS = 3;
+    private static final float[][] ARROW_SPOTS = {{-1.1f, 0.4f, -0.14f}, {0.2f, -0.6f, 0.04f}, {1.2f, 0.6f, 0.16f}};
+
+    /** Where the quiver hangs, so the quiver and its arrows line up. */
+    private static void sling(ModelPart sling) {
+        place(sling, 0f, 6.5f, 4.5f, 0f, 0f, 0.45f);
     }
 
     /**
      * The Skeleton's quiver, slung across the back from the right hip to the left shoulder.
-     * Arrows stick out of the top when there are any. While flying with an elytra the arrows
-     * drop in and the lid flips shut over them.
+     * While flying with an elytra a lid swings shut over the mouth (the arrows drop in, see
+     * quiverArrowModel).
      */
     private static EntityModel<AvatarRenderState> quiverModel(ModelPart root) {
         ModelPart sling = root.getChild(PartNames.BODY).getChild("quiver");
-        ModelPart arrows = sling.getChild("arrows");
         ModelPart lid = sling.getChild("lid");
         return new EntityModel<AvatarRenderState>(root) {
             @Override
             public void setupAnim(AvatarRenderState state) {
+                sling(sling);
+                // The lid only shows when it's needed: it swings up from the back edge and down
+                // over the mouth as the quiver shuts, and back up and away as it opens.
                 float shut = data(state, QUIVER_SHUT);
-                boolean full = Boolean.TRUE.equals(state.getData(QUIVER_FULL));
-                place(sling, 0f, 6f, 4f, 0f, 0f, 0.45f);
-                // Open, the lid hangs down the back of the quiver. Shut, it lies over the mouth.
-                lid.xRot = lerp(shut, -2.8f, 0f);
-                arrows.visible = full;
-                arrows.y = -7f + shut * 3.5f;
+                lid.visible = shut > 0.02f;
+                lid.xRot = lerp(shut, -1.6f, 0f);
             }
         };
+    }
+
+    /**
+     * One arrow standing in the quiver, point down, fletching up: a wooden shaft with a nock
+     * and two crossed feathers. Drawn twice, the shaft (feathers=false) and then the feathers
+     * alone (feathers=true) in the arrow's color, white feathers taking the color.
+     */
+    private static EntityModel<AvatarRenderState> quiverArrowModel(ModelPart root, int slot, boolean feathers) {
+        ModelPart sling = root.getChild(PartNames.BODY).getChild("quiver");
+        ModelPart arrow = sling.getChild("arrow");
+        arrow.getChild("shaft").visible = !feathers;
+        arrow.getChild("feather_a").visible = feathers;
+        arrow.getChild("feather_b").visible = feathers;
+        float[] spot = ARROW_SPOTS[slot];
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                sling(sling);
+                // Shut, the arrows drop down inside, under the lid.
+                place(arrow, spot[0], -8f + data(state, QUIVER_SHUT) * 7.5f, spot[1], 0f, slot * 0.7f, spot[2]);
+            }
+        };
+    }
+
+    private static LayerDefinition quiverArrowMesh() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition body = mesh.getRoot().addOrReplaceChild(PartNames.BODY, CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition sling = body.addOrReplaceChild("quiver", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition arrow = sling.addOrReplaceChild("arrow", CubeListBuilder.create(), PartPose.ZERO);
+        // Standing out of the rim, 7 pixels of shaft with the nock on top.
+        arrow.addOrReplaceChild("shaft", CubeListBuilder.create().texOffs(40, 0).addBox(-0.5f, -7f, -0.5f, 1f, 7f, 1f), PartPose.ZERO);
+        // Two feathers crossed round the shaft near the top.
+        arrow.addOrReplaceChild("feather_a", CubeListBuilder.create().texOffs(40, 8).addBox(-1.5f, -6.5f, 0f, 3f, 4f, 0f), PartPose.ZERO);
+        arrow.addOrReplaceChild("feather_b", CubeListBuilder.create().texOffs(48, 8).addBox(0f, -6.5f, -1.5f, 0f, 4f, 3f), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 32);
     }
 
     private static LayerDefinition quiverMesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition body = mesh.getRoot().addOrReplaceChild(PartNames.BODY, CubeListBuilder.create(), PartPose.ZERO);
         PartDefinition sling = body.addOrReplaceChild("quiver", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-1.5f, -6f, -1.5f, 3f, 10f, 3f)      // the leather tube
-                .texOffs(12, 0).addBox(-2f, -7f, -2f, 4f, 1f, 4f),         // the rim
+                .texOffs(0, 0).addBox(-2f, -7f, -2f, 4f, 12f, 4f)          // the leather tube
+                .texOffs(16, 0).addBox(-2.5f, -8f, -2.5f, 5f, 1f, 5f),     // the rim
                 PartPose.ZERO);
-        sling.addOrReplaceChild("arrows", CubeListBuilder.create()
-                .texOffs(0, 16).addBox(-1.4f, -3f, -0.6f, 1f, 3f, 1f)
-                .texOffs(0, 16).addBox(-0.4f, -3.6f, 0.1f, 1f, 3f, 1f)
-                .texOffs(0, 16).addBox(0.5f, -2.7f, -0.9f, 1f, 3f, 1f), PartPose.offset(0f, -7f, 0f));
         // Hinged on the rim's outer edge.
-        sling.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(12, 6).addBox(-2f, -1f, -4f, 4f, 1f, 4f), PartPose.offset(0f, -7f, 2f));
-        return LayerDefinition.create(mesh, 32, 32);
+        sling.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(16, 8).addBox(-2.5f, -1f, -5f, 5f, 1f, 5f), PartPose.offset(0f, -8f, 2.5f));
+        return LayerDefinition.create(mesh, 64, 32);
     }
 
     /** The Ghast's cloud: it puffs up under the feet when flying, bobs and drifts a little, and shrinks away on landing. */
@@ -690,6 +746,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         ModelLayerRegistry.registerModelLayer(SPIKES_LAYER, MobLookLayer::spikesMesh);
         ModelLayerRegistry.registerModelLayer(GHAST_CLOUD_LAYER, MobLookLayer::ghastCloudMesh);
         ModelLayerRegistry.registerModelLayer(QUIVER_LAYER, MobLookLayer::quiverMesh);
+        ModelLayerRegistry.registerModelLayer(QUIVER_ARROW_LAYER, MobLookLayer::quiverArrowMesh);
         // Two glowing red eyes, on a sheet just in front of the face and its hat layer, where most skins
         // have their eyes: row 4, columns 1-2 and 5-6. vex_eyes.png is clear apart from those.
         ModelLayerRegistry.registerModelLayer(VEX_EYES_LAYER, () -> headPiece(16, 8,
@@ -866,7 +923,19 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 if (data(state, CLOUD) > 0.01f) draw(ghastCloud, true, RenderTypes.entityTranslucent(ash ? GHAST_ASH_CLOUD_TEXTURE : GHAST_CLOUD_TEXTURE),
                         poseStack, collector, glowing(light, ash ? 0.5f : 0.75f), state);
             }
-            case "skeleton" -> draw(quiver, true, RenderTypes.entityCutout(QUIVER_TEXTURE), poseStack, collector, light, state);
+            case "skeleton" -> {
+                draw(quiver, true, RenderTypes.entityCutout(QUIVER_TEXTURE), poseStack, collector, light, state);
+                int[] arrows = state.getData(QUIVER_ARROW_COLORS);
+                if (arrows != null && arrows.length > 0) {
+                    for (int i = 0; i < QUIVER_ARROWS; i++) {
+                        // One arrow per kind; with fewer kinds, the first ones repeat to fill the quiver.
+                        int color = 0xFF000000 | arrows[i % arrows.length];
+                        drawTinted(quiverShafts[i], true, RenderTypes.entityCutout(QUIVER_TEXTURE), poseStack, collector, light, state, 0xFFFFFFFF);
+                        // Each feather is a flat sheet with a face on both sides, so only the side facing you is drawn.
+                        drawTinted(quiverFeathers[i], true, RenderTypes.entityCutoutCull(QUIVER_TEXTURE), poseStack, collector, light, state, color);
+                    }
+                }
+            }
             case "silverfish" -> draw(silverfishTail, true, RenderTypes.entityCutout(SILVERFISH_TEXTURE), poseStack, collector, light, state);
             case "elder_guardian" -> {
                 Float e = state.getData(SPIKES);
@@ -982,7 +1051,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         }
         if (CLOUD_STATE.size() > 256) CLOUD_STATE.clear();
         if (mob.equals("skeleton")) {
-            state.setData(QUIVER_FULL, (look & MobLook.ARROWS) != 0);
+            java.util.List<Integer> arrows = entity.getAttached(MobAttachments.QUIVER);
+            state.setData(QUIVER_ARROW_COLORS, arrows == null ? new int[0] : arrows.stream().mapToInt(Integer::intValue).toArray());
             state.setData(QUIVER_SHUT, ease(QUIVER_STATE, id, entity instanceof net.minecraft.world.entity.LivingEntity l && l.isFallFlying(), now, 6f, 6f));
         }
         if (QUIVER_STATE.size() > 256) QUIVER_STATE.clear();

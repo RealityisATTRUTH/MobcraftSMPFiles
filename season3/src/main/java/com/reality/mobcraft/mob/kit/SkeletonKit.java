@@ -2,7 +2,7 @@ package com.reality.mobcraft.mob.kit;
 
 import net.minecraft.world.item.Items;
 
-import com.reality.mobcraft.mob.MobLook;
+import com.reality.mobcraft.mob.MobAttachments;
 
 import com.reality.mobcraft.mob.MobKit;
 import com.reality.mobcraft.mob.MobType;
@@ -107,50 +107,72 @@ public final class SkeletonKit implements MobKit {
 
         steerHomingArrows(player);
 
-        // The quiver on your back: full when you carry arrows, giving off the colors of any
+        // The quiver on your back: an arrow for each kind you carry, giving off the colors of any
         // tipped ones, like tipped arrows do in flight. Shut while flying with an elytra.
-        if (player.tickCount % 10 == 0) MobLook.set(player, MobLook.ARROWS, hasArrows(player));
+        if (player.tickCount % 10 == 0) updateQuiver(player);
         if (player.tickCount % 4 == 0 && !player.isFallFlying() && !player.isInvisible()) quiverSparkle(player);
     }
 
-    private static boolean hasArrows(ServerPlayer player) {
+    /** Spectral arrows' feathers in the quiver, and plain ones. Tipped ones use their potion's color. */
+    private static final int SPECTRAL_FEATHERS = 0xFFD84A;
+    private static final int PLAIN_FEATHERS = 0xFFFFFF;
+
+    /** The feather colors of up to three kinds of arrow you carry, tipped first, for everyone to see. */
+    private static void updateQuiver(ServerPlayer player) {
+        java.util.List<Integer> kinds = new java.util.ArrayList<>(tippedColors(player));
         var inv = player.getInventory();
+        boolean spectral = false, plain = false;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack stack = inv.getItem(i);
-            if (stack.is(Items.ARROW) || stack.is(Items.TIPPED_ARROW) || stack.is(Items.SPECTRAL_ARROW)) return true;
+            if (stack.is(Items.SPECTRAL_ARROW)) spectral = true;
+            if (stack.is(Items.ARROW)) plain = true;
         }
-        return false;
+        if (spectral) kinds.add(SPECTRAL_FEATHERS);
+        if (plain) kinds.add(PLAIN_FEATHERS);
+        if (kinds.size() > 3) kinds = new java.util.ArrayList<>(kinds.subList(0, 3));
+        java.util.List<Integer> now = player.getAttached(MobAttachments.QUIVER);
+        if (kinds.isEmpty()) {
+            if (now != null) player.removeAttached(MobAttachments.QUIVER);
+        } else if (!kinds.equals(now)) {
+            player.setAttached(MobAttachments.QUIVER, java.util.List.copyOf(kinds));
+        }
     }
 
-    /** One spell particle out of the quiver's mouth, taking turns through the tipped arrows' colors. */
-    private static void quiverSparkle(ServerPlayer player) {
+    /** The colors of the different tipped arrows you carry, up to three. */
+    private static java.util.List<Integer> tippedColors(ServerPlayer player) {
         java.util.List<Integer> colors = new java.util.ArrayList<>();
         var inv = player.getInventory();
-        for (int i = 0; i < inv.getContainerSize() && colors.size() < 4; i++) {
+        for (int i = 0; i < inv.getContainerSize() && colors.size() < 3; i++) {
             ItemStack stack = inv.getItem(i);
             if (!stack.is(Items.TIPPED_ARROW)) continue;
             var potion = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
             if (potion == null) continue;
-            int color = potion.getColor();
+            int color = potion.getColor() & 0xFFFFFF;
             if (!colors.contains(color)) colors.add(color);
         }
+        return colors;
+    }
+
+    /** One spell particle out of the quiver's mouth, taking turns through the tipped arrows' colors. */
+    private static void quiverSparkle(ServerPlayer player) {
+        java.util.List<Integer> colors = tippedColors(player);
         if (colors.isEmpty()) return;
         int color = colors.get((player.tickCount / 4) % colors.size());
         // The mouth of the quiver, over your left shoulder, just behind you.
         float s = player.getScale();
         double yaw = Math.toRadians(player.yBodyRot);
         double leftX = Math.cos(yaw), leftZ = Math.sin(yaw), backX = Math.sin(yaw), backZ = -Math.cos(yaw);
-        double x = player.getX() + (leftX * 0.18 + backX * 0.25) * s;
-        double z = player.getZ() + (leftZ * 0.18 + backZ * 0.25) * s;
+        double x = player.getX() + (leftX * 0.22 + backX * 0.28) * s;
+        double z = player.getZ() + (leftZ * 0.22 + backZ * 0.28) * s;
         player.level().sendParticles(net.minecraft.core.particles.ColorParticleOption.create(
-                net.minecraft.core.particles.ParticleTypes.ENTITY_EFFECT, 0xFF000000 | color), x, player.getY() + 1.5 * s, z, 1, 0.04, 0.04, 0.04, 0.0);
+                net.minecraft.core.particles.ParticleTypes.ENTITY_EFFECT, 0xFF000000 | color), x, player.getY() + 1.6 * s, z, 1, 0.04, 0.04, 0.04, 0.0);
     }
 
     @Override
     public void onRemoved(ServerPlayer player) {
         KitUtil.passive(player, MobEffects.SPEED, 0, false);
         KitUtil.passive(player, MobEffects.WEAKNESS, 0, false);
-        MobLook.clear(player);
+        player.removeAttached(MobAttachments.QUIVER);
         forget(player);
     }
 
