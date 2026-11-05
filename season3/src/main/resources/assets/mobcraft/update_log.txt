@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.16
+- Shulker: you can't move while Blocking. You settle into the middle of your block and stay put until the shell opens
+- Shulker: the shell sits square on its block and doesn't turn when you look around
+- Fixed: shulkers in RTS now move and attack. They teleport where you send them, and hop into range to fire at targets
 # Season 3 Alpha 0.2.15
 - Skeleton: a bigger quiver with real arrows in it, one for each kind you carry. Tipped arrows show their potion's color on the feathers
 # Season 3 Alpha 0.2.14

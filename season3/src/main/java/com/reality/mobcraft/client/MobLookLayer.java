@@ -67,7 +67,8 @@ import java.util.Map;
  *   Axolotl         the axolotl's pink gills around the head. They fan out and flutter
  *                   in water or rain, and droop back slowly when dry.
  *   Shulker         the shulker's shell while Blocking: the base appears at the feet and
- *                   the lid above the head, then the lid comes down and shuts them in.
+ *                   the lid above the head, then the lid comes down and shuts them in. It
+ *                   sits square on the block and doesn't turn with the player.
  *   Piglin          the piglin's ears, flapping as it walks and flopping when hit. A
  *                   zombified (cursed) Piglin has zombified ears.
  *   Wither          the wither's two side heads on the shoulders. Each turns to look at
@@ -479,7 +480,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 float appear = Mth.clamp(c / 0.35f, 0f, 1f);
                 float close = Mth.clamp((c - 0.35f) / 0.65f, 0f, 1f);
                 close = close * close;                     // speeds up and snaps shut
-                place(shell, 0f, 24f, 0f, 0f, 0f, 0f);
+                // Lined up with the world, not the player, so it sits square on its block like a real
+                // shulker's and doesn't turn when the player looks around inside it.
+                place(shell, 0f, 24f, 0f, 0f, -state.bodyRot * Mth.DEG_TO_RAD, 0f);
                 scale(shell, SHELL_SIZE);
                 place(base, 0f, 0f, 0f, 0f, 0f, 0f);
                 base.xScale = base.zScale = 1f;

@@ -42,7 +42,9 @@ Improvements are welcome.
   direction you point on screen, scroll zooms. Your mobs glow green, selected ones
   yellow. Click a mob or drag a box to select (shift adds), click a block to
   send selected mobs there, marked with particles only you see. J or Escape
-  goes back.
+  goes back. Endermen and shulkers teleport where you send them instead of
+  walking. Shulkers hop up to 12 blocks a second, and on an attack they hop
+  until they're within 16 blocks and can see the target, then fire bullets.
 - **Divisions and army groups.** In RTS, Ctrl+1-9 makes your selection a
   division, 1-9 selects it, pressing twice jumps the camera to it. The bottom
   bar shows divisions 1-9 with live counts and Army Groups I-III. Select some
@@ -96,7 +98,7 @@ Improvements are welcome.
   | Ghast | wisps of cloud, and a cloud to ride | wisps drift off the body. While flying you stand on a puffy blocky cloud that grows under your feet, bobs and sheds wisps behind you, and shrinks away when you land. In the Nether it's an ash cloud instead: dark smoky gray with glowing embers, shedding smoke, with ash raining from underneath |
   | Skeleton | a leather quiver across the back, with arrows | an arrow for each kind you carry, up to three: feathers in a tipped arrow's potion color, gold for spectral, white for plain. Tipped arrows give off their potion colors from its mouth. The arrows drop in and a lid swings shut while flying with an elytra |
   | Silverfish | the silverfish's body as a tail from the lower back | wiggles like a silverfish, more when you move |
-  | Shulker | the shulker's shell | during Blocking, the base appears at your feet and the lid above your head, then the lid comes down and shuts you in. It opens and goes when Blocking ends |
+  | Shulker | the shulker's shell | during Blocking, the base appears at your feet and the lid above your head, then the lid comes down and shuts you in. It sits square on the block and doesn't turn as you look around, and you can't move while it's shut. It opens and goes when Blocking ends |
 
   Some mobs have particles instead of parts. Everyone nearby sees them.
 
@@ -179,6 +181,8 @@ for its SHA-256 scramble, so the real password isn't left in the file.
     /mobcraftsettings          switch your mob's abilities on or off
     /rtstest claim 10          make mobs within 10 blocks yours, then press J
     /rtstest release           give them back
+    /rtstest move <x> <y> <z>  send your mobs within 64 blocks there, like an RTS click
+    /rtstest attack <target>   send them after a target, like clicking an enemy in RTS
     /scaletest 0.4             shrink yourself, then F3+B for the green box
     /flytest                   lift off and fly, as a mob that can, to see wings flap
 

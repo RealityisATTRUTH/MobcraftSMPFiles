@@ -30,6 +30,8 @@ import java.util.Map;
  *   /scaletest <scale>                     resize yourself to test the dual hitbox
  *   /rtstest claim [radius]                make nearby mobs yours for RTS testing
  *   /rtstest release                       give them back
+ *   /rtstest move <x> <y> <z>              order your mobs within 64 blocks to a spot, like an RTS click
+ *   /rtstest attack <target>               order them to attack, like an RTS click on an enemy
  *   /flytest                               lift off and start flying, if you're allowed to fly, to test wings
  */
 public final class TestCommands {
@@ -46,6 +48,10 @@ public final class TestCommands {
     );
 
     private TestCommands() {}
+
+    private static java.util.List<Mob> ownMobs(ServerPlayer player) {
+        return player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(64), m -> MobOwnership.isOwnedBy(m, player));
+    }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("glowtest")
@@ -91,6 +97,35 @@ public final class TestCommands {
                         .executes(ctx -> claim(ctx, 10))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(1, 64))
                                 .executes(ctx -> claim(ctx, IntegerArgumentType.getInteger(ctx, "radius")))))
+                .then(Commands.literal("move")
+                        .then(Commands.argument("x", DoubleArgumentType.doubleArg())
+                                .then(Commands.argument("y", DoubleArgumentType.doubleArg())
+                                        .then(Commands.argument("z", DoubleArgumentType.doubleArg()).executes(ctx -> {
+                                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                            double x = DoubleArgumentType.getDouble(ctx, "x"), y = DoubleArgumentType.getDouble(ctx, "y"), z = DoubleArgumentType.getDouble(ctx, "z");
+                                            int count = 0;
+                                            for (Mob mob : ownMobs(player)) {
+                                                com.reality.mobcraft.rts.RtsMobOrders.move(mob, player, x, y, z, com.reality.mobcraft.rts.RtsMobOrders.MOVE, false);
+                                                count++;
+                                            }
+                                            int n = count;
+                                            ctx.getSource().sendSuccess(() -> Component.literal("Ordered " + n + " mobs to move."), false);
+                                            return n;
+                                        })))))
+                .then(Commands.literal("attack")
+                        .then(Commands.argument("target", EntityArgument.entity()).executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            Entity target = EntityArgument.getEntity(ctx, "target");
+                            if (!(target instanceof net.minecraft.world.entity.LivingEntity living)) return 0;
+                            int count = 0;
+                            for (Mob mob : ownMobs(player)) {
+                                com.reality.mobcraft.rts.RtsMobOrders.attack(mob, player, living, false);
+                                count++;
+                            }
+                            int n = count;
+                            ctx.getSource().sendSuccess(() -> Component.literal("Ordered " + n + " mobs to attack."), false);
+                            return n;
+                        })))
                 .then(Commands.literal("release").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     int count = 0;
