@@ -166,19 +166,22 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         return new EntityModel<AvatarRenderState>(root) {
             @Override
             public void setupAnim(AvatarRenderState state) {
-                float size = Boolean.TRUE.equals(state.getData(FULL_WINGS)) ? 0.2f : 0.11f;
+                // With the elytra fed to them, the wings spread to full size in flight and fold back
+                // down to the small size on the ground, so the elytra is part of the wings, not a cloak.
+                float o = open(state);
+                float size = lerp(o, 0.11f, Boolean.TRUE.equals(state.getData(FULL_WINGS)) ? 0.2f : 0.11f);
                 float tilt = -Mth.HALF_PI + 0.35f;
                 place(leftMount, 1f, 2.5f, 2.3f, tilt, 0f, 0f);
                 place(rightMount, -1f, 2.5f, 2.3f, tilt, 0f, 0f);
                 scale(leftMount, size);
                 scale(rightMount, size);
-                // The dragon's own flap, from EnderDragonModel.
-                float o = open(state);
+                // The dragon's own flap, from EnderDragonModel. Folded wings still breathe a little.
                 float f = state.ageInTicks * 0.09f * Mth.TWO_PI;
+                float idle = Mth.sin(state.ageInTicks * 0.08f) * 0.06f;
                 float xRot = lerp(o, 0.1f, 0.125f - Mth.cos(f) * 0.2f);
                 // Raised a little so the tips rise above the shoulders, beating up and down as they sweep.
                 float yRot = lerp(o, 0.35f, 0.3f + Mth.sin(f) * 0.3f);
-                float zRot = lerp(o, -1.25f, -(Mth.sin(f) + 0.125f) * 0.8f);
+                float zRot = lerp(o, -1.25f + idle, -(Mth.sin(f) + 0.125f) * 0.8f);
                 float tipZ = lerp(o, -0.9f, (Mth.sin(f + 2f) + 0.5f) * 0.75f);
                 place(left, 0f, 0f, 0f, xRot, yRot, zRot);
                 place(right, 0f, 0f, 0f, xRot, -yRot, -zRot);
@@ -202,8 +205,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 scale(rightMount, 1.3f);
                 float o = open(state);
                 float beat = Mth.cos(state.ageInTicks * 1.3f) * Mth.PI * 0.25f;
-                // Right wing: positive turns it back. Folded wings tuck back and down.
-                float yRot = lerp(o, 1.25f, beat);
+                float idle = Mth.sin(state.ageInTicks * 0.1f) * 0.06f;
+                // Right wing: positive turns it back. Folded wings tuck back and down, and twitch a little.
+                float yRot = lerp(o, 1.25f + idle, beat);
                 float tip = lerp(o, 1.1f, beat * 0.5f);
                 place(right, 0f, 0f, 0f, 0f, yRot, lerp(o, 0.25f, 0f));
                 place(left, 0f, 0f, 0f, 0f, -yRot, -lerp(o, 0.25f, 0f));

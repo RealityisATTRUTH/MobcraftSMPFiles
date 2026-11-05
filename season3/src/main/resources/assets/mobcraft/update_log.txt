@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.4
+- Ender Dragon: the elytra becomes part of the wings. They spread to full size in flight and fold back down small on the ground
+- Folded dragon and bat wings move a little instead of sitting still
 # Season 3 Alpha 0.2.3
 - Mob parts: the Ender Dragon has dragon wings that flap when flying. Feed them an elytra for full-size wings and faster flight
 - Mob parts: the Bat has bat wings and ears, and the Blaze has its spinning rods
