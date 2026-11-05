@@ -57,6 +57,7 @@
 - Ultimate, U: Hellfire. Two volleys of 5 fireballs fanned out where you look, a second apart.
 # BAT
 - Passive: half size, flight at about sprint speed, instant respawn
+- Wings and ears: the bat's own wings on your back, beating while you fly and folded otherwise, and its ears on your head.
 - Lifesteal: hitting a player heals you for a quarter of the damage
 - Confuse: R primes it. Your next hit on a player stops them moving and attacking for 25s and jams their RTS. A mob you hit can't get new RTS orders for 25s but keeps its current one. 35 energy, 1:30 cooldown. Stays primed until a hit lands, cleared when you log out.
 - Echolocation: G, only in caves: every living thing within 24 blocks glows on your screen for 10s. 15 energy, 10s cooldown.
@@ -163,6 +164,7 @@
 # ENDER_DRAGON
 - Energy: 100, 1 per second. Double in the End.
 - Flight: sprinting speed, 1 energy per second while flying (instead of regenerating). Out of energy, she can't fly again until she has 10. Taking damage grounds her for 3s.
+- Wings: the dragon's own wings on your back, flapping while you fly and folded on the ground. Right-click an elytra to feed it to them: full-size wings and faster flight. They stay through death, until you stop being the Ender Dragon.
 - Immunities: Wither and Slow Falling. Fire Resistance and Water Breathing.
 - Crystals: the nearest end crystal within 24 blocks beams at her and heals her: Regeneration II in the End, Regeneration I anywhere else.
 - Dragon Breath, R: a dragon fireball where she looks, leaving a damaging purple cloud that never hurts her. 30 energy, 20s cooldown.
@@ -178,6 +180,7 @@
 - Ultimate, U: Dragon's Fury. 5 dragon fireballs in a wide spread where she looks, and every enemy within 10 blocks is blown far back.
 # BLAZE
 - Energy: 100, 1 per second
+- Rods: the blaze's twelve rods spin around you in three rings, always lit. They spin faster during Fire Shield and the Combat Phase.
 - Passives: Fire Resistance, slow hover flight
 - Weaknesses: water and rain hurt you, half a heart a second. Snowballs do 3 damage, like they do to real blazes. No flying in water.
 - Combat Phase: starts on its own when you hit a player or one hits you. Flames and smoke pour off you, your melee hits set targets on fire, and the Fireballs cooldown is halved. But your energy stops regenerating and water hurts twice as much. Ends after 10s with no hits either way (15s at home).

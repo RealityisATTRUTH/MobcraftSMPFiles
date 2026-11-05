@@ -223,5 +223,14 @@ public final class MobAttachments {
             builder -> builder.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
     );
 
+    /** On an Ender Dragon player: she fed an elytra to her wings, so they're full size and she flies faster. */
+    public static final AttachmentType<Boolean> DRAGON_WINGS = AttachmentRegistry.create(
+            MobCraft.id("dragon_wings"),
+            builder -> builder
+                    .persistent(Codec.BOOL)
+                    .copyOnDeath()
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+    );
+
     public static void init() {}
 }

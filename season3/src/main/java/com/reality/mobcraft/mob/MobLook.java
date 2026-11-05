@@ -10,6 +10,8 @@ import net.minecraft.server.level.ServerPlayer;
  *   CHARGED   Creeper: the charged-creeper energy swirl
  *   SPIKES    Elder Guardian: spikes out, just after being hit
  *   SENSING   Warden: tendrils shaking, while it senses something
+ *   FLYING    Ender Dragon and Bat: wings spread and flapping
+ *   SHIELD    Blaze: Fire Shield on, rods spinning faster
  */
 public final class MobLook {
 
@@ -17,6 +19,8 @@ public final class MobLook {
     public static final int CHARGED = 2;
     public static final int SPIKES = 4;
     public static final int SENSING = 8;
+    public static final int FLYING = 16;
+    public static final int SHIELD = 32;
 
     private MobLook() { }
 

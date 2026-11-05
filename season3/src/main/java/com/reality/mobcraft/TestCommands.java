@@ -30,6 +30,7 @@ import java.util.Map;
  *   /scaletest <scale>                     resize yourself to test the dual hitbox
  *   /rtstest claim [radius]                make nearby mobs yours for RTS testing
  *   /rtstest release                       give them back
+ *   /flytest                               lift off and start flying, if you're allowed to fly, to test wings
  */
 public final class TestCommands {
 
@@ -56,6 +57,20 @@ public final class TestCommands {
                                 .executes(ctx -> glow(ctx, MobGlow.FOREVER))
                                 .then(Commands.argument("seconds", IntegerArgumentType.integer(1, 3600))
                                         .executes(ctx -> glow(ctx, IntegerArgumentType.getInteger(ctx, "seconds") * 20))))));
+
+        dispatcher.register(Commands.literal("flytest").executes(ctx -> {
+            ServerPlayer player = ctx.getSource().getPlayerOrException();
+            if (!player.getAbilities().mayfly) {
+                ctx.getSource().sendFailure(Component.literal("You can't fly right now."));
+                return 0;
+            }
+            // Lifted off the ground first, or the game lands you again straight away.
+            player.connection.teleport(player.getX(), player.getY() + 2, player.getZ(), player.getYRot(), player.getXRot());
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            ctx.getSource().sendSuccess(() -> Component.literal("Flying."), false);
+            return 1;
+        }));
 
         dispatcher.register(Commands.literal("scaletest")
                 .then(Commands.argument("scale", DoubleArgumentType.doubleArg(0.1, 3.0))

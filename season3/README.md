@@ -83,6 +83,11 @@ Improvements are welcome.
   | Warden | the warden's tendrils on the head | shake while it senses something: Echolocation, Sniffing, or an enemy within 16 blocks moving without sneaking |
   | Creeper | the whole body | swells and flashes white during Gunpowder Blast's 1.5s fuse and the Supernova, and the charged-creeper swirl covers you after Self Charge |
   | Elder Guardian | the guardian's spikes on the back and shoulders | shoot out for 1.5s when you're hit up close, and the attacker takes 1 heart of thorns |
+  | Ender Dragon | the dragon's wings on the back | flap while flying, fold on the ground. Right-click an elytra to feed it to them: full-size wings and faster flight, kept until you stop being the Ender Dragon |
+  | Bat | the bat's wings on the back and its ears on the head | the wings beat while flying and fold up otherwise |
+  | Blaze | the blaze's twelve rods spinning around you in three rings | always lit, and spin faster during Fire Shield and the Combat Phase |
+
+  The Ender Dragon, Bat and Blaze parts are the vanilla models' own parts, so they match the real mobs exactly.
 
 - **Armor upgrades.** Mob drops that attach to armor. Hold the helmet or
   chestplate in your main hand and the upgrade in your off hand, then
@@ -153,6 +158,7 @@ for its SHA-256 scramble, so the real password isn't left in the file.
     /rtstest claim 10          make mobs within 10 blocks yours, then press J
     /rtstest release           give them back
     /scaletest 0.4             shrink yourself, then F3+B for the green box
+    /flytest                   lift off and fly, as a mob that can, to see wings flap
 
     /glowtest @e[type=cow,distance=..20] red        cows glow red on your screen only
     /glowtest @e[type=cow,distance=..20] aqua 10    aqua for 10 seconds

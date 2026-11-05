@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.3
+- Mob parts: the Ender Dragon has dragon wings that flap when flying. Feed them an elytra for full-size wings and faster flight
+- Mob parts: the Bat has bat wings and ears, and the Blaze has its spinning rods
 # Season 3 Alpha 0.2.2
 - Mob parts: the Warden has the warden's tendrils, which shake when it senses something
 - Creeper: Gunpowder Blast has a real fuse now, swelling and flashing white, and Self Charge shows the charged-creeper swirl

@@ -47,6 +47,16 @@ import java.util.Map;
  *                   around it while charged.
  *   Elder Guardian  spikes shoot out of the back and shoulders when it's hit up
  *                   close, then go back in.
+ *   Ender Dragon    the dragon's wings on the back, flapping in flight and
+ *                   folded on the ground. Full size once she feeds them an elytra.
+ *   Bat             the bat's wings on the back and its ears on the head. The
+ *                   wings flap in flight and fold up otherwise.
+ *   Blaze           the blaze's twelve rods spinning around the body in three
+ *                   rings, always lit. They spin faster during Fire Shield and
+ *                   the combat phase.
+ *
+ * The dragon, bat and blaze parts are the vanilla models' own parts, baked from
+ * the game's model layers, so they match the real mobs exactly.
  *
  * What each player's mob is doing comes from MobLook, synced from the server.
  * AvatarHelmetMixin copies it into the render state each frame through extract().
@@ -59,10 +69,16 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> SPIKES = RenderStateDataKey.create(() -> "mobcraft elder spikes");
     public static final RenderStateDataKey<Float> SHAKE = RenderStateDataKey.create(() -> "mobcraft tendril shake");
     public static final RenderStateDataKey<Boolean> HELMET = RenderStateDataKey.create(() -> "mobcraft wears helmet");
+    public static final RenderStateDataKey<Float> WINGS_OPEN = RenderStateDataKey.create(() -> "mobcraft wings open");
+    public static final RenderStateDataKey<Boolean> FULL_WINGS = RenderStateDataKey.create(() -> "mobcraft dragon full wings");
+    public static final RenderStateDataKey<Boolean> SHIELD = RenderStateDataKey.create(() -> "mobcraft blaze shield");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
     private static final Identifier SWIRL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/creeper/creeper_armor.png");
     private static final Identifier ELDER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/guardian/guardian_elder.png");
+    private static final Identifier DRAGON_TEXTURE = Identifier.withDefaultNamespace("textures/entity/enderdragon/dragon.png");
+    private static final Identifier BAT_TEXTURE = Identifier.withDefaultNamespace("textures/entity/bat/bat.png");
+    private static final Identifier BLAZE_TEXTURE = Identifier.withDefaultNamespace("textures/entity/blaze/blaze.png");
 
     private static final ModelLayerLocation TENDRIL_LEFT_LAYER = layer("tendril_left");
     private static final ModelLayerLocation TENDRIL_RIGHT_LAYER = layer("tendril_right");
@@ -88,6 +104,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> tendrilRight;
     private final EntityModel<AvatarRenderState> swirl;
     private final EntityModel<AvatarRenderState> spikes;
+    private final EntityModel<AvatarRenderState> dragonWings;
+    private final EntityModel<AvatarRenderState> batWings;
+    private final EntityModel<AvatarRenderState> batEarLeft;
+    private final EntityModel<AvatarRenderState> batEarRight;
+    private final EntityModel<AvatarRenderState> blazeRods;
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
         super(parent);
@@ -95,6 +116,155 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         tendrilRight = tendril(context.bakeLayer(TENDRIL_RIGHT_LAYER), -1);
         swirl = new EntityModel<AvatarRenderState>(context.bakeLayer(SWIRL_LAYER)) {};
         spikes = spikeModel(context.bakeLayer(SPIKES_LAYER));
+        ModelPart dragon = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.ENDER_DRAGON).getChild("body");
+        dragonWings = dragonWingModel(dragon.getChild("left_wing"), dragon.getChild("right_wing"));
+        ModelPart bat = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.BAT);
+        ModelPart batBody = bat.getChild("body"), batHead = bat.getChild("head");
+        batWings = batWingModel(batBody.getChild("left_wing"), batBody.getChild("right_wing"));
+        batEarLeft = batEarModel(batHead.getChild("left_ear"), 1);
+        batEarRight = batEarModel(batHead.getChild("right_ear"), -1);
+        ModelPart blaze = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.BLAZE);
+        ModelPart[] rods = new ModelPart[12];
+        for (int i = 0; i < rods.length; i++) rods[i] = blaze.getChild("part" + i);
+        blazeRods = blazeRodModel(rods);
+    }
+
+    // --- Vanilla parts on the player --------------------------------------------------------------
+
+    /** A part to hang vanilla parts from, named like one of the player's parts so it follows that part. */
+    private static ModelPart under(String playerPart, Map<String, ModelPart> children) {
+        return new ModelPart(java.util.List.of(), Map.of(playerPart, new ModelPart(java.util.List.of(), children)));
+    }
+
+    private static ModelPart mount(ModelPart child) {
+        return new ModelPart(java.util.List.of(), Map.of("part", child));
+    }
+
+    private static void place(ModelPart p, float x, float y, float z, float xRot, float yRot, float zRot) {
+        p.x = x; p.y = y; p.z = z;
+        p.xRot = xRot; p.yRot = yRot; p.zRot = zRot;
+    }
+
+    private static void scale(ModelPart p, float s) {
+        p.xScale = p.yScale = p.zScale = s;
+    }
+
+    private static float open(AvatarRenderState state) {
+        Float f = state.getData(WINGS_OPEN);
+        return f == null ? 0f : f;
+    }
+
+    /**
+     * The dragon's wings, small at first and full size with the elytra. On the dragon they
+     * lie flat with the skin stretching back to the tail. Here they're tipped up so the skin
+     * hangs down the back, and they flap the way the dragon's do.
+     */
+    private static EntityModel<AvatarRenderState> dragonWingModel(ModelPart left, ModelPart right) {
+        ModelPart leftTip = left.getChild("left_wing_tip"), rightTip = right.getChild("right_wing_tip");
+        ModelPart leftMount = mount(left), rightMount = mount(right);
+        ModelPart root = under(PartNames.BODY, Map.of("left", leftMount, "right", rightMount));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float size = Boolean.TRUE.equals(state.getData(FULL_WINGS)) ? 0.2f : 0.11f;
+                float tilt = -Mth.HALF_PI + 0.35f;
+                place(leftMount, 1f, 2.5f, 2.3f, tilt, 0f, 0f);
+                place(rightMount, -1f, 2.5f, 2.3f, tilt, 0f, 0f);
+                scale(leftMount, size);
+                scale(rightMount, size);
+                // The dragon's own flap, from EnderDragonModel.
+                float o = open(state);
+                float f = state.ageInTicks * 0.09f * Mth.TWO_PI;
+                float xRot = lerp(o, 0.1f, 0.125f - Mth.cos(f) * 0.2f);
+                // Raised a little so the tips rise above the shoulders, beating up and down as they sweep.
+                float yRot = lerp(o, 0.35f, 0.3f + Mth.sin(f) * 0.3f);
+                float zRot = lerp(o, -1.25f, -(Mth.sin(f) + 0.125f) * 0.8f);
+                float tipZ = lerp(o, -0.9f, (Mth.sin(f + 2f) + 0.5f) * 0.75f);
+                place(left, 0f, 0f, 0f, xRot, yRot, zRot);
+                place(right, 0f, 0f, 0f, xRot, -yRot, -zRot);
+                leftTip.zRot = tipZ;
+                rightTip.zRot = -tipZ;
+            }
+        };
+    }
+
+    /** The bat's wings on the back: they beat in flight and fold back along the body otherwise. */
+    private static EntityModel<AvatarRenderState> batWingModel(ModelPart left, ModelPart right) {
+        ModelPart leftTip = left.getChild("left_wing_tip"), rightTip = right.getChild("right_wing_tip");
+        ModelPart leftMount = mount(left), rightMount = mount(right);
+        ModelPart root = under(PartNames.BODY, Map.of("left", leftMount, "right", rightMount));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                place(leftMount, 1.5f, 3f, 2.3f, 0f, 0f, 0f);
+                place(rightMount, -1.5f, 3f, 2.3f, 0f, 0f, 0f);
+                scale(leftMount, 1.3f);
+                scale(rightMount, 1.3f);
+                float o = open(state);
+                float beat = Mth.cos(state.ageInTicks * 1.3f) * Mth.PI * 0.25f;
+                // Right wing: positive turns it back. Folded wings tuck back and down.
+                float yRot = lerp(o, 1.25f, beat);
+                float tip = lerp(o, 1.1f, beat * 0.5f);
+                place(right, 0f, 0f, 0f, 0f, yRot, lerp(o, 0.25f, 0f));
+                place(left, 0f, 0f, 0f, 0f, -yRot, -lerp(o, 0.25f, 0f));
+                rightTip.yRot = tip;
+                leftTip.yRot = -tip;
+            }
+        };
+    }
+
+    /** One of the bat's ears, on top of the head. side is 1 for the left one. */
+    private static EntityModel<AvatarRenderState> batEarModel(ModelPart ear, int side) {
+        ModelPart earMount = mount(ear);
+        ModelPart root = under(PartNames.HEAD, Map.of("ear", earMount));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                boolean helmet = Boolean.TRUE.equals(state.getData(HELMET));
+                place(earMount, side * 2.2f, helmet ? -9f : -8f, 0f, 0f, 0f, side * 0.2f);
+                scale(earMount, 1.6f);
+                place(ear, 0f, 0f, 0f, 0f, 0f, 0f);
+            }
+        };
+    }
+
+    /** The blaze's rods, spinning around the body in three rings like BlazeModel, but closer in to fit a player. */
+    private static EntityModel<AvatarRenderState> blazeRodModel(ModelPart[] rods) {
+        Map<String, ModelPart> children = new HashMap<>();
+        for (int i = 0; i < rods.length; i++) children.put("rod" + i, rods[i]);
+        ModelPart body = new ModelPart(java.util.List.of(), children);
+        ModelPart root = new ModelPart(java.util.List.of(), Map.of(PartNames.BODY, body));
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float t = state.ageInTicks * (Boolean.TRUE.equals(state.getData(SHIELD)) ? 2.5f : 1f);
+                float f = t * Mth.PI * -0.1f;
+                for (int i = 0; i < 4; i++) {
+                    ring(rods[i], f, 9f, -1f + Mth.cos((i * 2 + state.ageInTicks) * 0.25f));
+                    f += Mth.HALF_PI;
+                }
+                f = Mth.PI / 4f + t * Mth.PI * 0.03f;
+                for (int i = 4; i < 8; i++) {
+                    ring(rods[i], f, 7.5f, 3.5f + Mth.cos((i * 2 + state.ageInTicks) * 0.25f));
+                    f += Mth.HALF_PI;
+                }
+                f = 0.47123894f + t * Mth.PI * -0.05f;
+                for (int i = 8; i < 12; i++) {
+                    ring(rods[i], f, 6f, 8f + Mth.cos((i * 1.5f + state.ageInTicks) * 0.5f));
+                    f += Mth.HALF_PI;
+                }
+            }
+
+            private void ring(ModelPart rod, float angle, float radius, float y) {
+                // The rod's box starts at its corner, so this centres it on the ring.
+                place(rod, Mth.cos(angle) * radius - 0.75f, y, Mth.sin(angle) * radius - 0.75f, 0f, 0f, 0f);
+                scale(rod, 0.75f);
+            }
+        };
+    }
+
+    private static float lerp(float t, float a, float b) {
+        return a + (b - a) * t;
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
@@ -212,6 +382,18 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                     draw(swirl, false, RenderTypes.energySwirl(SWIRL_TEXTURE, f % 1f, f % 1f), poseStack, collector, light, state);
                 }
             }
+            case "ender_dragon" -> draw(dragonWings, true, RenderTypes.entityCutout(DRAGON_TEXTURE), poseStack, collector, light, state);
+            case "bat" -> {
+                draw(batWings, true, RenderTypes.entityCutout(BAT_TEXTURE), poseStack, collector, light, state);
+                String helmet = state.getData(HelmetUpgradeLayer.UPGRADE);
+                boolean left = ArmorUpgrades.EAR_LEFT.equals(helmet) || ArmorUpgrades.EAR_BOTH.equals(helmet);
+                boolean right = ArmorUpgrades.EAR_RIGHT.equals(helmet) || ArmorUpgrades.EAR_BOTH.equals(helmet);
+                if (!left) draw(batEarLeft, true, RenderTypes.entityCutout(BAT_TEXTURE), poseStack, collector, light, state);
+                if (!right) draw(batEarRight, true, RenderTypes.entityCutout(BAT_TEXTURE), poseStack, collector, light, state);
+            }
+            // Blaze rods are always lit, like the blaze itself.
+            case "blaze" -> draw(blazeRods, true, RenderTypes.entityCutout(BLAZE_TEXTURE), poseStack, collector,
+                    net.minecraft.util.LightCoordsUtil.FULL_BRIGHT, state);
             case "elder_guardian" -> {
                 Float e = state.getData(SPIKES);
                 if (e != null && e > 0.02f) draw(spikes, true, RenderTypes.armorCutoutNoCull(ELDER_TEXTURE), poseStack, collector, light, state);
@@ -233,6 +415,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, Float> FUSE_START = new HashMap<>();
     private static final Map<Integer, float[]> SPIKE_STATE = new HashMap<>();   // {on 0 or 1, changed at, extension then}
     private static final Map<Integer, float[]> SHAKE_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> WING_STATE = new HashMap<>();
 
     /** Called by AvatarHelmetMixin for every player drawn. */
     public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
@@ -257,6 +440,10 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         // Spikes shoot out fast and go back in a little slower. Tendrils settle down slowly, like a warden's.
         state.setData(SPIKES, ease(SPIKE_STATE, id, (look & MobLook.SPIKES) != 0, now, 3f, 5f));
         state.setData(SHAKE, ease(SHAKE_STATE, id, (look & MobLook.SENSING) != 0, now, 4f, 20f));
+        state.setData(WINGS_OPEN, ease(WING_STATE, id, (look & MobLook.FLYING) != 0, now, 6f, 8f));
+        state.setData(FULL_WINGS, Boolean.TRUE.equals(entity.getAttached(MobAttachments.DRAGON_WINGS)));
+        state.setData(SHIELD, (look & MobLook.SHIELD) != 0);
+        if (WING_STATE.size() > 256) WING_STATE.clear();
         if (FUSE_START.size() > 256) FUSE_START.clear();
         if (SPIKE_STATE.size() > 256) SPIKE_STATE.clear();
         if (SHAKE_STATE.size() > 256) SHAKE_STATE.clear();
