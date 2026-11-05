@@ -74,6 +74,8 @@ import java.util.Map;
  *                   someone nearby, like the boss's. Below half health the wither's blue
  *                   armor swirls over the body.
  *   Silverfish      the silverfish's body as a tail, wiggling the way a silverfish does.
+ *   Ghast           wisps of cloud drift off the body. In flight it rides a puffy cloud
+ *                   under its feet, shedding wisps behind it.
  *
  * The dragon, bat, blaze, rabbit, vex, breeze, axolotl, shulker, piglin, wither and silverfish parts are the vanilla models' own parts, baked from
  * the game's model layers, so they match the real mobs exactly.
@@ -109,6 +111,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     /** The wither's side heads: left yaw, left pitch, right yaw, right pitch, in degrees. */
     public static final RenderStateDataKey<float[]> WITHER_LOOK = RenderStateDataKey.create(() -> "mobcraft wither heads");
     public static final RenderStateDataKey<Boolean> WITHER_ARMOR = RenderStateDataKey.create(() -> "mobcraft wither armor");
+    public static final RenderStateDataKey<Float> CLOUD = RenderStateDataKey.create(() -> "mobcraft ghast cloud");
     public static final RenderStateDataKey<Boolean> REALLY_INVISIBLE = RenderStateDataKey.create(() -> "mobcraft really invisible");
 
     private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
@@ -134,6 +137,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier WITHER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/wither/wither.png");
     private static final Identifier WITHER_ARMOR_TEXTURE = Identifier.withDefaultNamespace("textures/entity/wither/wither_armor.png");
     private static final Identifier SILVERFISH_TEXTURE = Identifier.withDefaultNamespace("textures/entity/silverfish/silverfish.png");
+    private static final Identifier GHAST_CLOUD_TEXTURE = MobCraft.id("textures/entity/ghast_cloud.png");
+    private static final ModelLayerLocation GHAST_CLOUD_LAYER = layer("ghast_cloud");
     private static final ModelLayerLocation VEX_EYES_LAYER = layer("vex_eyes");
 
     private static final ModelLayerLocation TENDRIL_LEFT_LAYER = layer("tendril_left");
@@ -159,6 +164,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final float SHELL_SIZE = 2.1f;
     /** How far the silverfish tail tips down from straight back. */
     private static final float TAIL_DROOP = -0.45f;
+    /** How big the Ghast's cloud is next to its mesh. */
+    private static final float CLOUD_SIZE = 1.25f;
 
     private final EntityModel<AvatarRenderState> tendrilLeft;
     private final EntityModel<AvatarRenderState> tendrilRight;
@@ -179,6 +186,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> piglinEars;
     private final EntityModel<AvatarRenderState> witherHeads;
     private final EntityModel<AvatarRenderState> silverfishTail;
+    private final EntityModel<AvatarRenderState> ghastCloud;
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
         super(parent);
@@ -217,6 +225,41 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         ModelPart[] tail = new ModelPart[5];
         for (int i = 0; i < tail.length; i++) tail[i] = silverfish.getChild("segment" + (i + 2));
         silverfishTail = silverfishTailModel(tail, silverfish.getChild("layer1"));
+        ghastCloud = ghastCloudModel(context.bakeLayer(GHAST_CLOUD_LAYER));
+    }
+
+    /** The Ghast's cloud: it puffs up under the feet when flying, bobs and drifts a little, and shrinks away on landing. */
+    private static EntityModel<AvatarRenderState> ghastCloudModel(ModelPart root) {
+        ModelPart cloud = root.getChild("mobcraft_cloud");
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                float c = data(state, CLOUD);
+                float t = state.ageInTicks;
+                place(cloud, 0f, 24f + Mth.sin(t * 0.08f) * 0.6f, 0f, Mth.sin(t * 0.05f) * 0.03f, Mth.sin(t * 0.03f) * 0.15f, Mth.cos(t * 0.06f) * 0.03f);
+                // Grows out from the middle, a little overshoot, then settles.
+                float grow = (c < 1f ? c * (1.15f - 0.15f * c) : 1f) * CLOUD_SIZE;
+                cloud.xScale = cloud.zScale = grow;
+                cloud.yScale = grow * (0.85f + 0.15f * c);
+            }
+        };
+    }
+
+    /** A blocky cloud like the sky's: a wide body with puffs round the sides, its top just above the feet. */
+    private static LayerDefinition ghastCloudMesh() {
+        MeshDefinition mesh = new MeshDefinition();
+        CubeListBuilder cubes = CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-8f, -1f, -7f, 16f, 4f, 14f)       // body
+                .texOffs(0, 0).addBox(-6f, 3f, -5f, 12f, 2f, 10f)        // underside
+                .texOffs(0, 0).addBox(-12f, 0f, -4f, 4f, 3f, 8f)         // puffs round the edge
+                .texOffs(0, 0).addBox(8f, 0f, -5f, 4f, 3f, 9f)
+                .texOffs(0, 0).addBox(-5f, 0f, -10f, 9f, 3f, 3f)
+                .texOffs(0, 0).addBox(-4f, 0f, 7f, 10f, 3f, 3f)
+                .texOffs(0, 0).addBox(-10f, -3f, 1f, 5f, 3f, 5f)         // a few bumps on top, clear of the feet
+                .texOffs(0, 0).addBox(5f, -3f, -7f, 5f, 3f, 4f)
+                .texOffs(0, 0).addBox(-3f, -2f, 4f, 6f, 2f, 4f);
+        mesh.getRoot().addOrReplaceChild("mobcraft_cloud", cubes, PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 32);
     }
 
     /** The piglin's ears on the sides of the head, flapping like PiglinModel's as it walks, and flopping when hit. */
@@ -594,6 +637,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 CubeListBuilder.create().texOffs(26, 16).addBox(-8f, -6.5f, 0f, 8f, 8f, 0f)));
         ModelLayerRegistry.registerModelLayer(SWIRL_LAYER, MobLookLayer::swirlMesh);
         ModelLayerRegistry.registerModelLayer(SPIKES_LAYER, MobLookLayer::spikesMesh);
+        ModelLayerRegistry.registerModelLayer(GHAST_CLOUD_LAYER, MobLookLayer::ghastCloudMesh);
         // Two glowing red eyes, on a sheet just in front of the face and its hat layer, where most skins
         // have their eyes: row 4, columns 1-2 and 5-6. vex_eyes.png is clear apart from those.
         ModelLayerRegistry.registerModelLayer(VEX_EYES_LAYER, () -> headPiece(16, 8,
@@ -764,6 +808,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                             poseStack, collector, light, state, 0xFF808080);
                 }
             }
+            case "ghast" -> {
+                // Lit up a little, like the bright clouds in the sky.
+                if (data(state, CLOUD) > 0.01f) draw(ghastCloud, true, RenderTypes.entityTranslucent(GHAST_CLOUD_TEXTURE), poseStack, collector,
+                        glowing(light, 0.75f), state);
+            }
             case "silverfish" -> draw(silverfishTail, true, RenderTypes.entityCutout(SILVERFISH_TEXTURE), poseStack, collector, light, state);
             case "elder_guardian" -> {
                 Float e = state.getData(SPIKES);
@@ -810,6 +859,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, float[]> GLOW_STATE = new HashMap<>();
     private static final Map<Integer, float[]> SHELL_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WET_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> CLOUD_STATE = new HashMap<>();
 
     /** Called by AvatarHelmetMixin for every player drawn. */
     public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
@@ -869,6 +919,12 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             state.setData(WET, ease(WET_STATE, id, !cursed && entity.isInWaterOrRain(), now, 6f, 30f));
         }
         if (GLOW_STATE.size() > 256) GLOW_STATE.clear();
+        if (mob.equals("ghast")) {
+            boolean flying = (look & MobLook.FLYING) != 0;
+            state.setData(CLOUD, ease(CLOUD_STATE, id, flying, now, 8f, 8f));
+            ghastWisps(entity, id, flying);
+        }
+        if (CLOUD_STATE.size() > 256) CLOUD_STATE.clear();
         if (mob.equals("wither")) {
             witherLook(entity, state, id, now);
             state.setData(WITHER_ARMOR, entity.getHealth() <= entity.getMaxHealth() / 2f);
@@ -878,6 +934,46 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         if (FUSE_START.size() > 256) FUSE_START.clear();
         if (SPIKE_STATE.size() > 256) SPIKE_STATE.clear();
         if (SHAKE_STATE.size() > 256) SHAKE_STATE.clear();
+    }
+
+    /** The game tick each Ghast player last shed wisps, so it happens once a tick, not once a frame. */
+    private static final Map<Integer, Long> WISP_TICK = new HashMap<>();
+
+    /**
+     * Wisps of cloud drifting off a Ghast player, seen by everyone nearby. On the ground they
+     * come off the body now and then and float up. Flying, they puff off the edge of its cloud
+     * and trail behind, more the faster it goes.
+     */
+    private static void ghastWisps(Avatar e, int id, boolean flying) {
+        long tick = e.level().getGameTime();
+        Long last = WISP_TICK.put(id, tick);
+        if (last != null && last == tick) return;
+        if (WISP_TICK.size() > 256) WISP_TICK.clear();
+        var level = e.level();
+        var r = e.getRandom();
+        double vx = e.getX() - e.xo, vy = e.getY() - e.yo, vz = e.getZ() - e.zo;
+        boolean moving = vx * vx + vy * vy + vz * vz > 0.002;
+        int n = flying ? (moving ? 2 : (r.nextFloat() < 0.5f ? 1 : 0)) : (moving ? 2 : 1);
+        float s = e.getScale();
+        for (int i = 0; i < n; i++) {
+            double angle = r.nextDouble() * Math.PI * 2;
+            double ox = Math.cos(angle), oz = Math.sin(angle);
+            double x, y, z;
+            if (flying) {
+                // Round the rim of the cloud, which reaches about 0.7 of a block out from the feet.
+                double radius = (0.6 + r.nextDouble() * 0.35) * s;
+                x = e.getX() + ox * radius;
+                y = e.getY() - (0.15 + r.nextDouble() * 0.15) * s;
+                z = e.getZ() + oz * radius;
+            } else {
+                double radius = e.getBbWidth() * 0.65;
+                x = e.getX() + ox * radius;
+                y = e.getY() + (0.1 + r.nextDouble() * 0.85) * e.getBbHeight();
+                z = e.getZ() + oz * radius;
+            }
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.POOF, x, y, z,
+                    ox * 0.02 - vx * 0.4, (flying ? -0.02 : 0.01) - vy * 0.3, oz * 0.02 - vz * 0.4);
+        }
     }
 
     /** Each Wither player's side heads: {left yaw, left pitch, right yaw, right pitch, last time}. */

@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
  *   CHARGED   Creeper: the charged-creeper energy swirl
  *   SPIKES    Elder Guardian: spikes out, just after being hit
  *   SENSING   Warden: tendrils shaking, while it senses something
- *   FLYING    Ender Dragon and Bat: wings spread and flapping
+ *   FLYING    Ender Dragon, Bat and Vex: wings spread and flapping. Ghast: riding its cloud
  *   SHIELD    Blaze: Fire Shield on, rods spinning faster
  *   PHASING   Vex: see-through while phasing
  *   CHARGING  Vex: eyes glowing red during a Charge

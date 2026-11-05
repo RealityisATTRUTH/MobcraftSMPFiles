@@ -2,6 +2,7 @@ package com.reality.mobcraft.mob.kit;
 
 import com.reality.mobcraft.mob.MobAbilities;
 import com.reality.mobcraft.mob.MobKit;
+import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.MobTicker;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
@@ -75,6 +76,8 @@ public final class GhastKit implements MobKit {
 
         KitUtil.calmAllies(player, 48, ALLIES);
         tickSeats(player);
+        // Riding a cloud while flying.
+        MobLook.set(player, MobLook.FLYING, player.getAbilities().flying);
     }
 
     // --- Ferry ------------------------------------------------------------------------
@@ -168,6 +171,7 @@ public final class GhastKit implements MobKit {
         KitUtil.flight(player, false, FLY_SPEED);
         KitUtil.passive(player, MobEffects.FIRE_RESISTANCE, 0, false);
         KitUtil.passive(player, MobEffects.REGENERATION, 0, false);
+        MobLook.clear(player);
     }
 
     @Override

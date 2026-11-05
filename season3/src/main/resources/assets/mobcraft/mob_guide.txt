@@ -51,6 +51,7 @@
 - Ultimate, U: Bastion Rally. Strength II, Resistance I and Speed II for 20s, and 3 piglin brutes fight for you for 45s. They don't zombify and take RTS orders.
 # GHAST
 - Passive: slow flight, Fire Resistance, Regeneration I only in the Nether
+- Cloud: wisps of cloud drift off you. While flying you ride a puffy cloud under your feet that sheds wisps behind you.
 - Fireball, R: one ghast fireball. 15 energy, 3s cooldown. Can be punched back.
 - Barrage, G: three fireballs in a spread. 45 energy, 30s cooldown.
 - Ferry: up to 4 teammates (same /team) can right-click you to ride along beside you. Sneak to get off.
