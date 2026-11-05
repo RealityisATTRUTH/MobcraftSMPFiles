@@ -217,5 +217,11 @@ public final class MobAttachments {
     private MobAttachments() {}
 
     /** Forces the class to load so the types register during init. */
+    /** What the player's mob parts are doing right now, for everyone's game to draw. See MobLook. Not saved. */
+    public static final AttachmentType<Integer> LOOK = AttachmentRegistry.create(
+            MobCraft.id("look"),
+            builder -> builder.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
+    );
+
     public static void init() {}
 }

@@ -1,0 +1,40 @@
+package com.reality.mobcraft.mob;
+
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * What a player's mob parts are doing right now, for every nearby game to draw.
+ * Each kit switches these on and off. See MobLookLayer for how they're drawn.
+ *
+ *   FUSING    Creeper: swelling and flashing before a blast
+ *   CHARGED   Creeper: the charged-creeper energy swirl
+ *   SPIKES    Elder Guardian: spikes out, just after being hit
+ *   SENSING   Warden: tendrils shaking, while it senses something
+ */
+public final class MobLook {
+
+    public static final int FUSING = 1;
+    public static final int CHARGED = 2;
+    public static final int SPIKES = 4;
+    public static final int SENSING = 8;
+
+    private MobLook() { }
+
+    public static int get(net.minecraft.world.entity.player.Player player) {
+        Integer v = player.getAttached(MobAttachments.LOOK);
+        return v == null ? 0 : v;
+    }
+
+    /** Turns one look on or off. Only sends anything when it changes. */
+    public static void set(ServerPlayer player, int look, boolean on) {
+        int now = get(player);
+        int next = on ? now | look : now & ~look;
+        if (next == now) return;
+        if (next == 0) player.removeAttached(MobAttachments.LOOK);
+        else player.setAttached(MobAttachments.LOOK, next);
+    }
+
+    public static void clear(ServerPlayer player) {
+        if (player.hasAttached(MobAttachments.LOOK)) player.removeAttached(MobAttachments.LOOK);
+    }
+}

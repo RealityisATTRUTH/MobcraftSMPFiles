@@ -3,6 +3,7 @@ package com.reality.mobcraft.mob.kit;
 import com.reality.mobcraft.item.ArmorUpgrades;
 import com.reality.mobcraft.item.ModItems;
 import com.reality.mobcraft.mob.MobKit;
+import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.MobTicker;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.warden.Senses;
@@ -79,6 +80,25 @@ public final class WardenKit implements MobKit {
 
     private static final KitUtil.Timers ECHO_ACTIVE = new KitUtil.Timers();
     private static final KitUtil.Timers SNIFF_ACTIVE = new KitUtil.Timers();
+    private static final KitUtil.Flags HEARS = new KitUtil.Flags();
+    private static final double HEARING = 16;
+
+    /** Where each player near a Warden was the last time it listened, to tell who moved. */
+    private static final java.util.Map<java.util.UUID, net.minecraft.world.phys.Vec3> LAST_HEARD = new java.util.HashMap<>();
+
+    /** An enemy player within 16 blocks who moved and isn't sneaking, the kind of thing a real warden hears. */
+    private static boolean hearsSomeone(ServerPlayer warden) {
+        boolean heard = false;
+        for (ServerPlayer other : warden.level().players()) {
+            if (other == warden || other.isSpectator()) continue;
+            if (other.distanceToSqr(warden) > HEARING * HEARING || !WardenEcholocation.isEnemy.test(warden, other)) continue;
+            net.minecraft.world.phys.Vec3 last = LAST_HEARD.put(other.getUUID(), other.position());
+            boolean moved = last != null && last.distanceToSqr(other.position()) > 0.01;
+            if (moved && !other.isShiftKeyDown()) heard = true;
+        }
+        if (LAST_HEARD.size() > 500) LAST_HEARD.clear();
+        return heard;
+    }
     private static final KitUtil.Timers BURROWED = new KitUtil.Timers();
     private static final Set<UUID> WAS_BURROWED = new HashSet<>();
 
@@ -104,6 +124,10 @@ public final class WardenKit implements MobKit {
 
         tickBurrow(player);
 
+        // Tendrils shake while it senses something: its senses are on, or an enemy nearby is moving without sneaking.
+        if (player.tickCount % 10 == 0) HEARS.set(player, hearsSomeone(player));
+        MobLook.set(player, MobLook.SENSING, ECHO_ACTIVE.active(player) || SNIFF_ACTIVE.active(player) || HEARS.is(player));
+
         // Wardens are always friendly, even after you hit them. Sculk Darkness doesn't affect you.
         KitUtil.calmAllies(player, 48, ALLIES);
         if (player.hasEffect(MobEffects.DARKNESS)) player.removeEffect(MobEffects.DARKNESS);
@@ -121,6 +145,8 @@ public final class WardenKit implements MobKit {
         KitUtil.passive(player, MobEffects.RESISTANCE, 0, false);
         KitUtil.passive(player, MobEffects.FIRE_RESISTANCE, 0, false);
         if (WardenEcholocation.isEnabled(player)) WardenEcholocation.disable(player);
+        MobLook.clear(player);
+        HEARS.forget(player);
         BURROWED.stop(player);
         setBurrowed(player, false);
         forget(player);

@@ -74,9 +74,19 @@ Improvements are welcome.
   | Illusioner | Clones | Arrow Burst | V: Blindness |
   | Blaze | Fireballs | Fire Shield | |
 
+- **Mob parts.** Players get parts of their mob, drawn with the real mob's
+  own textures, so resource packs change them too. Everyone sees them. See
+  client/MobLookLayer.
+
+  | Mob | Part | What it does |
+  |---|---|---|
+  | Warden | the warden's tendrils on the head | shake while it senses something: Echolocation, Sniffing, or an enemy within 16 blocks moving without sneaking |
+  | Creeper | the whole body | swells and flashes white during Gunpowder Blast's 1.5s fuse and the Supernova, and the charged-creeper swirl covers you after Self Charge |
+  | Elder Guardian | the guardian's spikes on the back and shoulders | shoot out for 1.5s when you're hit up close, and the attacker takes 1 heart of thorns |
+
 - **Armor upgrades.** Mob drops that attach to armor. Hold the helmet or
   chestplate in your main hand and the upgrade in your off hand, then
-  right-click. The items have textures. They don't show on the armor yet.
+  right-click. The items have textures, and they show on the armor.
 
   | Upgrade | Comes from | Goes on | Power |
   |---|---|---|---|

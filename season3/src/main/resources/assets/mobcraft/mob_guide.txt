@@ -63,8 +63,8 @@
 - Curse: Blinded: Blindness the whole time, but Echolocation is always on, anywhere, open air or cave. Every living thing within 24 blocks glows on your screen and gets a vibration marker drawn over the blindness. Mods that hide Blindness don't help.
 - Ultimate, U: Night Swarm. 12 bats burst out around you for 10s. Every enemy within 14 blocks glows for 15s, and enemy players are blinded for 6s.
 # CREEPER
-- Gunpowder Blast, R: explode where you stand without dying: power 3, or 6 while charged. Your own blast never hurts you. 40 energy, 20s cooldown.
-- Self Charge, G: become a charged creeper for 30s: your next blast is double power and you glow. 30 energy, 1:00 cooldown.
+- Gunpowder Blast, R: a 1.5s fuse like a real creeper's, swelling and flashing white, then explode where you are without dying: power 3, or 6 while charged. Your own blast never hurts you. 40 energy, 20s cooldown.
+- Self Charge, G: become a charged creeper for 30s: your next blast is double power, you glow, and the charged-creeper energy swirls around you. 30 energy, 1:00 cooldown.
 - Leaf Hide, V: while touching leaves, turn invisible for up to 10s. Ends if you hit something or leave the leaves. 20 energy, 30s cooldown.
 - Cats: within 6 blocks of a cat or ocelot you're slowed and can't blast
 - Allies: creepers
@@ -136,6 +136,7 @@
 - Ultimate, U: Hall of Mirrors. 6 clones appear around you while you turn invisible for 10s, and every enemy player within 20 blocks is blinded for 6s.
 # WARDEN
 - Passive: +9 attack damage, Resistance I, Fire Resistance
+- Tendrils: the warden's tendrils on your head shake while you sense something, like with Echolocation or Sniffing, or when an enemy nearby moves without sneaking.
 - Sonic Shriek, R: a sonic boom 15 blocks ahead, through walls and armor, 10 damage and knockback. 30 energy, 10s cooldown.
 - Rage, Sneak+R: Strength I and Speed I for 15s. 40 energy, 1:00 cooldown.
 - Echolocation, G: for 10s, white ghosts show where everything nearby was 1s ago. Sneaking makes no vibration, so it leaves none. 15 energy, 20s cooldown.
@@ -193,7 +194,7 @@
 - Water: Dolphin's Grace, Water Breathing, Night Vision while under.
 - Land: Slowness I and no sprinting.
 - Size: 1.2 times normal.
-- Spikes: standing still, melee attackers take 1 heart back per hit.
+- Spikes: when someone hits you up close, your spikes shoot out for 1.5s and they take 1 heart of thorns damage.
 - Laser Beam, R: locks onto the player you're looking at (24 blocks), charges 2s while you keep them in sight, then 6 damage through armor. Losing sight cancels it. 30 energy, 15s cooldown.
 - Elder Curse, G: enemy players within 20 blocks (40 in a monument) see the ghost face and get Mining Fatigue III for 30s. 40 energy, 2:00 cooldown.
 - Guardians, V: 2 guardians for RTS, in water only, 6 at most. 35 energy, 45s cooldown.

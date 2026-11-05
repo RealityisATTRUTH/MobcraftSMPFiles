@@ -1,0 +1,302 @@
+package com.reality.mobcraft.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.reality.mobcraft.MobCraft;
+import com.reality.mobcraft.item.ArmorUpgrades;
+import com.reality.mobcraft.mob.MobAttachments;
+import com.reality.mobcraft.mob.MobLook;
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartNames;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.EquipmentSlot;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Mob parts on players, drawn with the real mobs' own textures, so resource
+ * packs change them too. Every player sees them, since everyone has the mod.
+ *
+ *   Warden          the warden's tendrils on the sides of the head. They shake
+ *                   while it senses something, the way a real warden's do.
+ *   Creeper         swells and flashes white during the fuse (see the scale and
+ *                   white-flash mixins), and the charged-creeper energy swirls
+ *                   around it while charged.
+ *   Elder Guardian  spikes shoot out of the back and shoulders when it's hit up
+ *                   close, then go back in.
+ *
+ * What each player's mob is doing comes from MobLook, synced from the server.
+ * AvatarHelmetMixin copies it into the render state each frame through extract().
+ */
+public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+
+    public static final RenderStateDataKey<String> MOB = RenderStateDataKey.create(() -> "mobcraft mob");
+    public static final RenderStateDataKey<Float> FUSE = RenderStateDataKey.create(() -> "mobcraft creeper fuse");
+    public static final RenderStateDataKey<Boolean> CHARGED = RenderStateDataKey.create(() -> "mobcraft creeper charged");
+    public static final RenderStateDataKey<Float> SPIKES = RenderStateDataKey.create(() -> "mobcraft elder spikes");
+    public static final RenderStateDataKey<Float> SHAKE = RenderStateDataKey.create(() -> "mobcraft tendril shake");
+    public static final RenderStateDataKey<Boolean> HELMET = RenderStateDataKey.create(() -> "mobcraft wears helmet");
+
+    private static final Identifier WARDEN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
+    private static final Identifier SWIRL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/creeper/creeper_armor.png");
+    private static final Identifier ELDER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/guardian/guardian_elder.png");
+
+    private static final ModelLayerLocation TENDRIL_LEFT_LAYER = layer("tendril_left");
+    private static final ModelLayerLocation TENDRIL_RIGHT_LAYER = layer("tendril_right");
+    private static final ModelLayerLocation SWIRL_LAYER = layer("creeper_swirl");
+    private static final ModelLayerLocation SPIKES_LAYER = layer("elder_spikes");
+    private static final String PIECE = "mobcraft_look_piece";
+
+    /**
+     * Elder Guardian spikes on the body, in body pixels: x across, y down from the
+     * shoulders, z front (-2) to back (2). Each points out along its tilt.
+     * {x, y, z, x tilt, z tilt}
+     */
+    private static final float[][] SPIKE_SPOTS = {
+            {-2.5f, 2.5f, 2f, -1.15f, -0.35f}, {2.5f, 2.5f, 2f, -1.15f, 0.35f},
+            {0f, 6.5f, 2f, -1.35f, 0f},
+            {-2.5f, 10f, 2f, -1.55f, -0.3f}, {2.5f, 10f, 2f, -1.55f, 0.3f},
+            {-3.5f, 0f, 0f, 0f, -0.55f}, {3.5f, 0f, 0f, 0f, 0.55f},
+    };
+    private static final float SPIKE_SIZE = 0.6f;
+    private static final float TENDRIL_SCALE = 1.25f;
+
+    private final EntityModel<AvatarRenderState> tendrilLeft;
+    private final EntityModel<AvatarRenderState> tendrilRight;
+    private final EntityModel<AvatarRenderState> swirl;
+    private final EntityModel<AvatarRenderState> spikes;
+
+    public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
+        super(parent);
+        tendrilLeft = tendril(context.bakeLayer(TENDRIL_LEFT_LAYER), 1);
+        tendrilRight = tendril(context.bakeLayer(TENDRIL_RIGHT_LAYER), -1);
+        swirl = new EntityModel<AvatarRenderState>(context.bakeLayer(SWIRL_LAYER)) {};
+        spikes = spikeModel(context.bakeLayer(SPIKES_LAYER));
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void register() {
+        // warden.png is 128x128, declared as 64x64 like the helmet tendrils. Left at 58,0, right at 52,32.
+        ModelLayerRegistry.registerModelLayer(TENDRIL_LEFT_LAYER, () -> headPiece(64, 64,
+                CubeListBuilder.create().texOffs(29, 0).addBox(0f, -6.5f, 0f, 8f, 8f, 0f)));
+        ModelLayerRegistry.registerModelLayer(TENDRIL_RIGHT_LAYER, () -> headPiece(64, 64,
+                CubeListBuilder.create().texOffs(26, 16).addBox(-8f, -6.5f, 0f, 8f, 8f, 0f)));
+        ModelLayerRegistry.registerModelLayer(SWIRL_LAYER, MobLookLayer::swirlMesh);
+        ModelLayerRegistry.registerModelLayer(SPIKES_LAYER, MobLookLayer::spikesMesh);
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
+            if (entityRenderer instanceof AvatarRenderer) helper.register(new MobLookLayer((AvatarRenderer) entityRenderer, context));
+        });
+    }
+
+    // --- Meshes -----------------------------------------------------------------------------------
+
+    private static ModelLayerLocation layer(String name) {
+        return new ModelLayerLocation(MobCraft.id("look_" + name), "main");
+    }
+
+    private static LayerDefinition headPiece(int w, int h, CubeListBuilder cubes) {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition head = mesh.getRoot().addOrReplaceChild(PartNames.HEAD, CubeListBuilder.create(), PartPose.ZERO);
+        head.addOrReplaceChild(PIECE, cubes, PartPose.ZERO);
+        return LayerDefinition.create(mesh, w, h);
+    }
+
+    /** The whole player, a little bigger, for the energy swirl to cover. Part names match the player's so it follows. */
+    private static LayerDefinition swirlMesh() {
+        CubeDeformation size = new CubeDeformation(0.75f);
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild(PartNames.HEAD, CubeListBuilder.create().texOffs(0, 0).addBox(-4f, -8f, -4f, 8f, 8f, 8f, size), PartPose.ZERO);
+        root.addOrReplaceChild(PartNames.BODY, CubeListBuilder.create().texOffs(16, 16).addBox(-4f, 0f, -2f, 8f, 12f, 4f, size), PartPose.ZERO);
+        root.addOrReplaceChild(PartNames.RIGHT_ARM, CubeListBuilder.create().texOffs(40, 16).addBox(-3f, -2f, -2f, 4f, 12f, 4f, size),
+                PartPose.offset(-5f, 2f, 0f));
+        root.addOrReplaceChild(PartNames.LEFT_ARM, CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1f, -2f, -2f, 4f, 12f, 4f, size),
+                PartPose.offset(5f, 2f, 0f));
+        root.addOrReplaceChild(PartNames.RIGHT_LEG, CubeListBuilder.create().texOffs(0, 16).addBox(-2f, 0f, -2f, 4f, 12f, 4f, size),
+                PartPose.offset(-1.9f, 12f, 0f));
+        root.addOrReplaceChild(PartNames.LEFT_LEG, CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-2f, 0f, -2f, 4f, 12f, 4f, size),
+                PartPose.offset(1.9f, 12f, 0f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    /** The guardian's own spike, from texture 0,0, growing out from its base. */
+    private static LayerDefinition spikesMesh() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition body = mesh.getRoot().addOrReplaceChild(PartNames.BODY, CubeListBuilder.create(), PartPose.ZERO);
+        for (int i = 0; i < SPIKE_SPOTS.length; i++) {
+            float[] s = SPIKE_SPOTS[i];
+            body.addOrReplaceChild("spike" + i, CubeListBuilder.create().texOffs(0, 0).addBox(-1f, -9f, -1f, 2f, 9f, 2f),
+                    PartPose.offsetAndRotation(s[0], s[1], s[2], s[3], 0f, s[4]));
+        }
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /** A tendril that wiggles like a real warden's: side is 1 for the left one, -1 for the right. */
+    private static EntityModel<AvatarRenderState> tendril(ModelPart root, int side) {
+        ModelPart piece = root.getChild(PartNames.HEAD).getChild(PIECE);
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            // Runs after the head's pose is copied from the player, so it must not reset the pose.
+            public void setupAnim(AvatarRenderState state) {
+                boolean helmet = Boolean.TRUE.equals(state.getData(HELMET));
+                // Positions are in head pixels: up is -y and +x is the player's left.
+                piece.x = side * (helmet ? 5f : 4f);
+                piece.y = helmet ? -7f : -6f;
+                piece.xScale = piece.yScale = piece.zScale = helmet ? TENDRIL_SCALE : 1f;
+                Float shake = state.getData(SHAKE);
+                float f = (shake == null ? 0f : shake) * Mth.cos(state.ageInTicks * 2.25f) * Mth.PI * 0.1f;
+                piece.xRot = side * f;
+            }
+        };
+    }
+
+    private static EntityModel<AvatarRenderState> spikeModel(ModelPart root) {
+        ModelPart body = root.getChild(PartNames.BODY);
+        ModelPart[] parts = new ModelPart[SPIKE_SPOTS.length];
+        for (int i = 0; i < parts.length; i++) parts[i] = body.getChild("spike" + i);
+        return new EntityModel<AvatarRenderState>(root) {
+            @Override
+            public void setupAnim(AvatarRenderState state) {
+                Float e = state.getData(SPIKES);
+                float out = e == null ? 0f : e;
+                for (int i = 0; i < parts.length; i++) {
+                    // Each spike quivers a little, like the guardian's.
+                    float wobble = 1f + Mth.cos(state.ageInTicks * 1.5f + i) * 0.04f;
+                    parts[i].xScale = parts[i].zScale = SPIKE_SIZE;
+                    parts[i].yScale = SPIKE_SIZE * out * wobble;
+                }
+            }
+        };
+    }
+
+    // --- Drawing ------------------------------------------------------------------------------------
+
+    @Override
+    public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
+        String mob = state.getData(MOB);
+        if (mob == null || state.isInvisible) return;
+        switch (mob) {
+            case "warden" -> {
+                String helmet = state.getData(HelmetUpgradeLayer.UPGRADE);
+                boolean left = ArmorUpgrades.TENDRIL_LEFT.equals(helmet) || ArmorUpgrades.TENDRIL_BOTH.equals(helmet);
+                boolean right = ArmorUpgrades.TENDRIL_RIGHT.equals(helmet) || ArmorUpgrades.TENDRIL_BOTH.equals(helmet);
+                if (!left) draw(tendrilLeft, true, RenderTypes.armorCutoutNoCull(WARDEN_TEXTURE), poseStack, collector, light, state);
+                if (!right) draw(tendrilRight, true, RenderTypes.armorCutoutNoCull(WARDEN_TEXTURE), poseStack, collector, light, state);
+            }
+            case "creeper" -> {
+                if (Boolean.TRUE.equals(state.getData(CHARGED))) {
+                    float f = state.ageInTicks * 0.01f;
+                    draw(swirl, false, RenderTypes.energySwirl(SWIRL_TEXTURE, f % 1f, f % 1f), poseStack, collector, light, state);
+                }
+            }
+            case "elder_guardian" -> {
+                Float e = state.getData(SPIKES);
+                if (e != null && e > 0.02f) draw(spikes, true, RenderTypes.armorCutoutNoCull(ELDER_TEXTURE), poseStack, collector, light, state);
+            }
+            default -> { }
+        }
+    }
+
+    /** `animated` runs the piece's own setupAnim after copying the player's pose, for parts that move by themselves. */
+    private void draw(EntityModel<AvatarRenderState> piece, boolean animated, net.minecraft.client.renderer.rendertype.RenderType type,
+                      PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state) {
+        ArmorRenderer.submitTransformCopyingModel(getParentModel(), state, piece, state, animated, collector.order(1),
+                poseStack, type, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
+    }
+
+    // --- From the player to the render state ------------------------------------------------------
+
+    /** When each player's creeper fuse started, and when their spikes or tendrils last changed, by entity id. */
+    private static final Map<Integer, Float> FUSE_START = new HashMap<>();
+    private static final Map<Integer, float[]> SPIKE_STATE = new HashMap<>();   // {on 0 or 1, changed at, extension then}
+    private static final Map<Integer, float[]> SHAKE_STATE = new HashMap<>();
+
+    /** Called by AvatarHelmetMixin for every player drawn. */
+    public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
+        String mob = entity.getAttached(MobAttachments.MOB);
+        state.setData(MOB, mob);
+        state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
+        if (mob == null) return;
+        Integer bits = entity.getAttached(MobAttachments.LOOK);
+        int look = bits == null ? 0 : bits;
+        float now = entity.level().getGameTime() + partialTicks;
+        int id = entity.getId();
+
+        float fuse = 0f;
+        if ((look & MobLook.FUSING) != 0) {
+            float start = FUSE_START.computeIfAbsent(id, k -> now);
+            fuse = Mth.clamp((now - start) / 30f, 0f, 1f);
+        } else {
+            FUSE_START.remove(id);
+        }
+        state.setData(FUSE, mob.equals("creeper") ? fuse : 0f);
+        state.setData(CHARGED, mob.equals("creeper") && (look & MobLook.CHARGED) != 0);
+        // Spikes shoot out fast and go back in a little slower. Tendrils settle down slowly, like a warden's.
+        state.setData(SPIKES, ease(SPIKE_STATE, id, (look & MobLook.SPIKES) != 0, now, 3f, 5f));
+        state.setData(SHAKE, ease(SHAKE_STATE, id, (look & MobLook.SENSING) != 0, now, 4f, 20f));
+        if (FUSE_START.size() > 256) FUSE_START.clear();
+        if (SPIKE_STATE.size() > 256) SPIKE_STATE.clear();
+        if (SHAKE_STATE.size() > 256) SHAKE_STATE.clear();
+    }
+
+    /** Goes from 0 to 1 over `up` ticks after switching on, and back to 0 over `down` ticks after switching off. */
+    private static float ease(Map<Integer, float[]> map, int id, boolean on, float now, float up, float down) {
+        float[] s = map.get(id);
+        if (s == null) {
+            if (!on) return 0f;
+            s = new float[]{1f, now, 0f};
+            map.put(id, s);
+        }
+        boolean was = s[0] > 0.5f;
+        float current = was ? Math.min(1f, s[2] + (now - s[1]) / up) : Math.max(0f, s[2] - (now - s[1]) / down);
+        if (on != was) {
+            s[0] = on ? 1f : 0f;
+            s[1] = now;
+            s[2] = current;
+        }
+        if (!on && current <= 0f) map.remove(id);
+        return current;
+    }
+
+    /** A real creeper's swell: wider and a bit taller as the fuse burns, with a shiver. */
+    public static void swell(AvatarRenderState state, PoseStack poseStack) {
+        Float fuse = state.getData(FUSE);
+        if (fuse == null || fuse <= 0f) return;
+        float f = fuse;
+        float g = 1f + Mth.sin(f * 100f) * f * 0.01f;
+        f = f * f;
+        f = f * f;
+        float xz = (1f + f * 0.4f) * g, y = (1f + f * 0.1f) / g;
+        poseStack.scale(xz, y, xz);
+    }
+
+    /** A real creeper's white flashing, faster as the fuse burns. */
+    public static float whiteFlash(AvatarRenderState state) {
+        Float fuse = state.getData(FUSE);
+        if (fuse == null || fuse <= 0f) return -1f;
+        return (int) (fuse * 10f) % 2 == 0 ? 0f : Mth.clamp(fuse, 0.5f, 1f);
+    }
+}

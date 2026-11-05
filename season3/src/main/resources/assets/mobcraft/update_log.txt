@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.2
+- Mob parts: the Warden has the warden's tendrils, which shake when it senses something
+- Creeper: Gunpowder Blast has a real fuse now, swelling and flashing white, and Self Charge shows the charged-creeper swirl
+- Elder Guardian: spikes shoot out when you're hit up close, and give thorns damage. No more standing still
 # Season 3 Alpha 0.2
 - MobCraft is now CC0: anyone can use, change and share the code
 - /shutdownjeff: no password in the code. Set one in config/mobcraft-jeff.txt

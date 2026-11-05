@@ -8,6 +8,8 @@
     "EntityTeamColorMixin",
     "EntityHitboxDebugRendererMixin",
     "AvatarHelmetMixin",
+    "AvatarSwellMixin",
+    "WhiteFlashMixin",
     "EffectGuardMixin",
     "RtsSelfRenderMixin",
     "UpdateLogScrollMixin"
