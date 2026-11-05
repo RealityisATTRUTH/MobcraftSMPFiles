@@ -10,6 +10,7 @@
     "AvatarHelmetMixin",
     "AvatarSwellMixin",
     "WhiteFlashMixin",
+    "WingsLayerMixin",
     "EffectGuardMixin",
     "RtsSelfRenderMixin",
     "UpdateLogScrollMixin"

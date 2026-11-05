@@ -155,9 +155,12 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     /**
-     * The dragon's wings, small at first and full size with the elytra. On the dragon they
-     * lie flat with the skin stretching back to the tail. Here they're tipped up so the skin
-     * hangs down the back, and they flap the way the dragon's do.
+     * The dragon's wings, small at first. Feeding them an elytra merges it into them: they
+     * grow to an elytra's size, and the elytra itself never shows (WingsLayerMixin).
+     *
+     * Resting, they hang down the back like a folded elytra: the bone runs down from the
+     * shoulder and the skin spreads out to the side, flat against the back, tips splayed a
+     * little. In flight they're tipped up and spread, and flap the way the dragon's do.
      */
     private static EntityModel<AvatarRenderState> dragonWingModel(ModelPart left, ModelPart right) {
         ModelPart leftTip = left.getChild("left_wing_tip"), rightTip = right.getChild("right_wing_tip");
@@ -166,23 +169,26 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         return new EntityModel<AvatarRenderState>(root) {
             @Override
             public void setupAnim(AvatarRenderState state) {
-                // With the elytra fed to them, the wings spread to full size in flight and fold back
-                // down to the small size on the ground, so the elytra is part of the wings, not a cloak.
+                // With the elytra in them, they're an elytra's size: about 20 pixels long and 10 wide.
                 float o = open(state);
-                float size = lerp(o, 0.11f, Boolean.TRUE.equals(state.getData(FULL_WINGS)) ? 0.2f : 0.11f);
+                float size = Boolean.TRUE.equals(state.getData(FULL_WINGS)) ? 0.18f : 0.1f;
+                float idle = Mth.sin(state.ageInTicks * 0.08f) * 0.04f;
+                // Resting: turned so the bone points down and the skin out to the side (zRot a quarter
+                // turn, less a splay like an elytra's). Flying: tipped up so the skin trails behind.
                 float tilt = -Mth.HALF_PI + 0.35f;
-                place(leftMount, 1f, 2.5f, 2.3f, tilt, 0f, 0f);
-                place(rightMount, -1f, 2.5f, 2.3f, tilt, 0f, 0f);
+                float mx = lerp(o, Mth.HALF_PI, tilt);
+                float mz = lerp(o, Mth.HALF_PI - 0.26f + idle, 0f);
+                place(leftMount, lerp(o, 0.8f, 1f), lerp(o, 0.5f, 2.5f), 2.3f, mx, 0f, mz);
+                place(rightMount, lerp(o, -0.8f, -1f), lerp(o, 0.5f, 2.5f), 2.3f, mx, 0f, -mz);
                 scale(leftMount, size);
                 scale(rightMount, size);
-                // The dragon's own flap, from EnderDragonModel. Folded wings still breathe a little.
+                // The dragon's own flap, from EnderDragonModel. Resting, the wing lies straight.
                 float f = state.ageInTicks * 0.09f * Mth.TWO_PI;
-                float idle = Mth.sin(state.ageInTicks * 0.08f) * 0.06f;
-                float xRot = lerp(o, 0.1f, 0.125f - Mth.cos(f) * 0.2f);
+                float xRot = lerp(o, 0f, 0.125f - Mth.cos(f) * 0.2f);
                 // Raised a little so the tips rise above the shoulders, beating up and down as they sweep.
-                float yRot = lerp(o, 0.35f, 0.3f + Mth.sin(f) * 0.3f);
-                float zRot = lerp(o, -1.25f + idle, -(Mth.sin(f) + 0.125f) * 0.8f);
-                float tipZ = lerp(o, -0.9f, (Mth.sin(f + 2f) + 0.5f) * 0.75f);
+                float yRot = lerp(o, 0f, 0.3f + Mth.sin(f) * 0.3f);
+                float zRot = lerp(o, 0f, -(Mth.sin(f) + 0.125f) * 0.8f);
+                float tipZ = lerp(o, 0f, (Mth.sin(f + 2f) + 0.5f) * 0.75f);
                 place(left, 0f, 0f, 0f, xRot, yRot, zRot);
                 place(right, 0f, 0f, 0f, xRot, -yRot, -zRot);
                 leftTip.zRot = tipZ;

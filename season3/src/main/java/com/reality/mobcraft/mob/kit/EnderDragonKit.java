@@ -341,8 +341,11 @@ public final class EnderDragonKit implements MobKit {
             KitUtil.actionBar(player, "Your wings are already full size.");
             return InteractionResult.FAIL;
         }
-        stack.consume(1, player);
+        stack.shrink(1);
         player.setAttached(MobAttachments.DRAGON_WINGS, true);
+        // The game may have already put the elytra on her chest on its own screen. Send it the real inventory.
+        player.containerMenu.sendAllDataToRemote();
+        player.inventoryMenu.sendAllDataToRemote();
         player.level().playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 1.5f, 1.0f);
         KitUtil.actionBar(player, "Your wings grow to full size. You fly faster now.");
         return InteractionResult.SUCCESS;
