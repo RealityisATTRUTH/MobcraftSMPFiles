@@ -77,8 +77,11 @@ public class MobCraftSettingsScreen extends Screen {
         this.addRenderableWidget(Button.builder(Component.literal("Mob Behavior..."),
                 button -> this.minecraft.gui.setScreen(new MobBehaviorScreen(this))
         ).bounds(left, bottom + 24, WIDTH, 20).build());
+        this.addRenderableWidget(Button.builder(Component.literal("Team & Pets..."),
+                button -> this.minecraft.gui.setScreen(new TeamScreen(this))
+        ).bounds(left, bottom + 48, WIDTH, 20).build());
         this.addRenderableWidget(Button.builder(Component.literal("Done"), button -> this.onClose())
-                .bounds(left, bottom + 48, WIDTH, 20).build());
+                .bounds(left, bottom + 72, WIDTH, 20).build());
     }
 
     private boolean isOn(Ability ability) {

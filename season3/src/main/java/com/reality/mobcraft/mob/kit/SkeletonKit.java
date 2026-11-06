@@ -325,6 +325,10 @@ public final class SkeletonKit implements MobKit {
         ServerLevel level = player.level();
         if (level.getSkyDarken() >= 4) return false; // night
         if (level.isRainingAt(player.blockPosition()) || player.isInWaterOrRain()) return false;
+        // Rain and snow both block the sun. isRainingAt is false in snowy biomes, so check the weather itself.
+        // Deserts and other dry biomes get no rain or snow, so they still burn.
+        if (level.isRaining() && level.getBiome(player.blockPosition()).value().hasPrecipitation()) return false;
+        if (player.isInPowderSnow || player.wasInPowderSnow) return false;
         return level.canSeeSky(player.blockPosition().above());
     }
 

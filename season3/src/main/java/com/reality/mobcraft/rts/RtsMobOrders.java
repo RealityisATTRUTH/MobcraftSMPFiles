@@ -7,7 +7,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import com.reality.mobcraft.mob.MobAttachments;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -133,6 +135,7 @@ public final class RtsMobOrders {
     private static Orders open(Mob mob, ServerPlayer commander) {
         Orders orders = ORDERS.computeIfAbsent(mob.getUUID(), id -> new Orders(mob));
         orders.commander = commander.getUUID();
+        if (PetSystem.isSitting(mob)) PetSystem.setSitting(mob, false); // an order stands a sitting pet up
         KitUtil.modifier(mob, Attributes.FOLLOW_RANGE, FOLLOW_MODIFIER, EXTRA_FOLLOW_RANGE,
                 AttributeModifier.Operation.ADD_VALUE, true);
         return orders;
@@ -630,6 +633,55 @@ public final class RtsMobOrders {
     private static void disengage(Mob mob) {
         mob.setTarget(null);
         mob.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
+    }
+
+    /**
+     * The enemy a shulker bullet on your side flies at next, after its target died.
+     * A commanded shulker's bullets go for what that shulker is fighting now, or the
+     * closest enemy of its owner. A Shulker player's bullets go for the closest enemy
+     * of that player near the bullet. Null if there's nobody.
+     */
+    public static LivingEntity nextBulletTarget(Entity owner, Entity bullet) {
+        if (owner instanceof Mob mob) {
+            LivingEntity fighting = mob.getTarget();
+            if (fighting != null && fighting.isAlive()) return fighting;
+            ServerPlayer commander = commanderOf(mob);
+            return commander == null ? null : findEnemy(mob, commander);
+        }
+        if (!(owner instanceof ServerPlayer player)) return null;
+        LivingEntity best = null;
+        double bestDistance = SHULKER_RANGE * SHULKER_RANGE;
+        for (LivingEntity entity : bullet.level().getEntitiesOfClass(LivingEntity.class,
+                bullet.getBoundingBox().inflate(SHULKER_RANGE), e -> e != player && e.isAlive())) {
+            if (!isEnemyOf(entity, player)) continue;
+            double distance = entity.distanceToSqr(bullet);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = entity;
+            }
+        }
+        return best;
+    }
+
+    /** The player who owns this mob, if they're online. */
+    private static ServerPlayer commanderOf(Mob mob) {
+        String owner = mob.getAttached(MobAttachments.OWNER);
+        if (owner == null || !(mob.level() instanceof ServerLevel level)) return null;
+        try {
+            return level.getServer().getPlayerList().getPlayer(UUID.fromString(owner));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /** Other teams' players and hostile mobs, but never your own side. */
+    private static boolean isEnemyOf(LivingEntity entity, ServerPlayer commander) {
+        if (entity == commander || RtsControl.commandsByOwner(entity, commander)
+                || RtsControl.isOwnKind(entity, commander)) return false;
+        if (entity instanceof Player player) {
+            return !(player.isSpectator() || player.isCreative() || player.isAlliedTo(commander));
+        }
+        return entity instanceof Enemy;
     }
 
     /** The closest enemy of the commander this mob can see: other teams' players and hostile mobs. */

@@ -377,7 +377,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             @Override
             public void setupAnim(AvatarRenderState state) {
                 boolean helmet = Boolean.TRUE.equals(state.getData(HELMET));
-                float out = helmet ? 5.2f : 4.6f;
+                // The pivot sits just inside the side of the head, so the top of each ear is tucked
+                // against it and only the lower part flares out, like on a real piglin.
+                float out = helmet ? 4.7f : 3.7f;
                 float t = state.ageInTicks * 0.1f + state.walkAnimationPos * 0.5f;
                 float amount = 0.08f + state.walkAnimationSpeed * 0.4f;
                 // A hit makes them flop out hard for a moment.

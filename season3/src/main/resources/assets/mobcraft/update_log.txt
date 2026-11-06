@@ -1,6 +1,19 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.18
+- Pets: claim mobs of your own kind by sneaking and right-clicking them with an empty hand. A Shulker claims shulkers, a Piglin claims piglins. Variants count: Skeletons also claim strays, bogged and parched, Piglins brutes and zombified piglins, Ghasts happy ghasts, Elder Guardians guardians. Pets follow you like a dog, teleport to you from 20 blocks away, defend you, never despawn and don't burn in sunlight
+- Pets: sneak + right-click your pet to make it sit and stay. /pets lists them, /pets release lets one go
+- Pets: each player has a pet file with how many pets they've claimed, lost and released, and each pet's kills and how it died
+- Piglin Barter Shop: right-click a piglin while holding gold to open a shop of everything piglins barter. Anyone can use it. Items that belong to a mob aren't sold to anyone while a player is that mob, online or not. While someone is the Enderman, only they have ender pearls, so trade with them. Throwing gold to a piglin still gives a random barter
+- Piglin Barter Shop: prices follow how much gold you own, counting boxes, bundles and your ender chest. Low on gold is up to half price, a big gold farm up to triple
+- Evoker: totems you give yourself are bound to you. They save you and your teammates, but anyone else holding one dies as if it weren't there. Totems you drop on death aren't bound
+- My Pets screen: from Team & Pets, every pet with its kills, whether it's sitting, and how far away it is, with Sit or Stand and Release buttons
+- Team & Pets screen: press Y (or the button in /mobcraftsettings) to make, rename, recolor, invite, kick, leave and accept invites with buttons instead of /myteam commands
+- Ghast: fireball jump. Your own fireball going off near you throws you away from the blast, like rocket jumping. Shoot your feet to launch up. It doesn't hurt you and the landing is free
+- Shulker: when a target dies, the bullets still flying at it go after the next enemy instead of dropping
+- Skeleton: no longer burns while it's raining or snowing, or in powder snow
+- Piglin: ears sit closer to the head instead of floating
 # Season 3 Alpha 0.2.17
 - Fixed: shulker bullets in RTS hit other shulkers on your side. Bullets from your shulkers, and a Shulker player's own, now only hit the enemy they're homing on
 # Season 3 Alpha 0.2.16

@@ -33,6 +33,21 @@ Improvements are welcome.
   second page with Follow Me, Defend Me and Attack What I Hit, each ON or OFF.
   They apply to every mob you own. A mob you give an RTS order holds that spot
   for 60 seconds before following again.
+- **Pets.** Sneak and right-click a mob of your own kind with an empty hand to
+  claim it: a Shulker claims shulkers, a Piglin claims piglins. Variants count
+  too: a Skeleton also claims strays, bogged and parched, a Piglin piglin brutes
+  and zombified piglins, a Ghast happy ghasts, an Elder Guardian guardians.
+  Players without
+  a mob can't claim, and bosses and other players' pets can't be claimed.
+  Pets follow (Follow Me), teleport to you from over 20 blocks away in the same
+  world, defend you and attack what you hit, take RTS orders, never despawn and
+  don't burn in sunlight. Sneak + right-click your pet to make it sit and stay;
+  an RTS order stands it up. /pets lists your pets and counts, and /pets release
+  lets go of the one you're looking at. Each player has a file in the world
+  folder, mobcraft_pets/<uuid>.json, with how many pets they've claimed, lost
+  and released, and a line for each pet: type, name, when claimed, kills, and
+  when and how it died or was released. It's updated on every change. Mobs
+  owned through /rtstest claim or summons aren't counted.
 - **Dual hitbox.** Players under 1 block tall keep their small collision box,
   but every attack hits a normal-size box. F3+B shows it in green.
 
@@ -46,6 +61,7 @@ Improvements are welcome.
   walking. Shulkers hop up to 12 blocks a second, and on an attack they hop
   until they're within 16 blocks and can see the target, then fire bullets.
   Their bullets, and a Shulker player's, only hit the enemy they're homing on.
+  If that enemy dies first, the bullets still flying go after the next enemy.
   They fly past your other shulkers, your other mobs and you.
 - **Divisions and army groups.** In RTS, Ctrl+1-9 makes your selection a
   division, 1-9 selects it, pressing twice jumps the camera to it. The bottom
@@ -66,7 +82,7 @@ Improvements are welcome.
   | Axolotl | Play Dead | Call the Pod | |
   | Piglin | Gold Rush | Crossbow | |
   | Bat | Confuse | Echolocation | |
-  | Ghast | Fireball | Barrage | teammates right-click you to ride, up to 4 |
+  | Ghast | Fireball | Barrage | teammates right-click you to ride, up to 4. Your fireball blasting near you launches you, like a rocket jump |
   | Evoker | Fang line, sneak for a ring | Summon Vexes | needs a totem in hand for fangs |
   | Warden | Sonic Shriek, sneak for Rage | Echolocation, sneak for Sniffing | V: Burrow, sneak for Sculk Teleport |
   | Vex | Phase on/off | Charge | |
@@ -145,6 +161,63 @@ Improvements are welcome.
   Players make their own teams with /myteam create, bring others in with
   /myteam invite and accept, and go with /myteam leave. The leader or king
   can /myteam kick.
+- **Piglin Barter Shop.** Anyone holding gold ingots, nuggets or blocks can
+  right-click an adult piglin that isn't angry at them to open a shop of
+  everything piglins barter. Click an item to buy it. Nothing in the menu can
+  be taken or moved. Throwing gold to a piglin still gives a random barter.
+
+  Items that belong to a MobCraft mob aren't sold to anyone while a player is
+  that mob, online or offline. While Merc is the Enderman, only Merc has ender
+  pearls, so everyone trades with him. Once nobody is the Enderman the piglin
+  sells them again. An item belongs to a mob if the mob gives it to itself or
+  drops it on death. Who is which mob is kept in the world folder in
+  mobcraft_roster.json, updated on /setmob and when a player joins, so after
+  updating, each player with a mob needs to join once to be counted. Right now that blocks ender pearls while there's an Enderman, crying
+  obsidian while there's a Piglin, iron nuggets while there's a Silverfish and
+  fire charges while there's a Ghast. Blocked items stay in the menu marked
+  "Not for sale" with who has them.
+
+  Prices follow how much gold you own, so gold farms don't make everything
+  cheap. The shop counts ingots, nuggets, blocks and raw gold in your inventory,
+  in shulker boxes and bundles you carry, and in your ender chest. Gold in a
+  chest at home isn't counted. The base prices below are for 64 gold, and the
+  multiplier is the square root of your gold divided by 64, from 0.5 to 3:
+
+  | Gold you own | Prices |
+  |---|---|
+  | 16 or less | half |
+  | 64 | as listed |
+  | 256 | double |
+  | 576 or more | triple |
+
+  You pay with gold on you: ingots, then nuggets, then blocks, with change.
+  Prices are in shop/PiglinShop.java.
+
+  | Barter item | Base gold |
+  |---|---|
+  | Soul Speed book, level I to III at random | 20 |
+  | Iron boots with Soul Speed I to III at random | 18 |
+  | Ender pearls x4 | 8 |
+  | Splash potion of Fire Resistance | 7 |
+  | Potion of Fire Resistance | 6 |
+  | Spectral arrows x8 | 4 |
+  | Obsidian x1, crying obsidian x2, quartz x8 | 3 each |
+  | Iron nuggets x16, string x8, leather x4 | 2 each |
+  | Fire charge, soul sand x8, nether bricks x8, gravel x16, blackstone x16, water bottle | 1 each |
+
+- **Evoker bound totems.** Totems the Evoker gives himself say "Bound to
+  <name> and their team". They save him and anyone on his team, even while he's
+  offline, but anyone else holding one dies as if it weren't there. The totems he
+  drops on death aren't bound. See item/BoundTotem and mixin/BoundTotemMixin.
+- **Team & Pets screen.** Press Y, or Team & Pets... in /mobcraftsettings.
+  Without a team: a name box with Create, and Accept Invite. On a team: the
+  team's name in its color and its players, Rename, the 16 colors as squares,
+  a player picker with Invite or Kick, Leave Team (click twice) and Accept
+  Invite. Below that, your pet counts and My Pets..., which lists every pet
+  with its kills, whether it's sitting or following and how far away, with Sit
+  or Stand and Release (click twice) buttons. Those only work on pets loaded
+  near you. Each
+  button runs the matching /myteam command, so the same rules apply.
 - **Mob Guide.** A Mob Guide button at the top right of the title screen and
   the pause menu opens a book of every mob: passives, abilities with their
   keys, home, allies, curse and ultimate. It opens on your own mob. The text

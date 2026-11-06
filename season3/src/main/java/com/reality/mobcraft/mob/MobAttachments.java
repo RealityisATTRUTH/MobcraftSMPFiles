@@ -159,6 +159,36 @@ public final class MobAttachments {
                     .syncWith(ByteBufCodecs.STRING_UTF8, AttachmentSyncPredicate.all())
     );
 
+    /** On a pet: true while it's sitting and staying put. Saved with the mob. */
+    public static final AttachmentType<Boolean> PET_SITTING = AttachmentRegistry.create(
+            MobCraft.id("pet_sitting"),
+            builder -> builder
+                    .persistent(Codec.BOOL)
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+    );
+
+    /**
+     * On a player: their pet counts for the Team screen, as [pets now, claimed, lost, released].
+     * Not saved here. PetSystem fills it in from the player's pet file when they join.
+     */
+    public static final AttachmentType<List<Integer>> PET_COUNTS = AttachmentRegistry.create(
+            MobCraft.id("pet_counts"),
+            builder -> builder
+                    .syncWith(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(4)), AttachmentSyncPredicate.targetOnly())
+    );
+
+    /**
+     * On a player: their pets for the My Pets screen, one line each, as
+     * "uuid|name|kills|sitting|distance". sitting is 1, 0, or -1 if the pet isn't loaded;
+     * distance is whole blocks, or -1 if it's not loaded or in another world.
+     * Not saved here. PetSystem keeps it up to date every second.
+     */
+    public static final AttachmentType<List<String>> PET_LIST = AttachmentRegistry.create(
+            MobCraft.id("pet_list"),
+            builder -> builder
+                    .syncWith(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(300)), AttachmentSyncPredicate.targetOnly())
+    );
+
     /** On a player: their RTS divisions and army groups, as lines from RtsGroups. */
     public static final AttachmentType<List<String>> RTS_GROUPS = AttachmentRegistry.create(
             MobCraft.id("rts_groups"),

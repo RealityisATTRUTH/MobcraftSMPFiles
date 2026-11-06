@@ -50,6 +50,7 @@ import java.util.UUID;
  *                 captain gets Bad Omen. Taking the banner off ends it.
  *                 35 energy, 2:30 cooldown after the minute.
  *   Self-give     totems only out of combat (15s since you last hit or were hit),
+ *                 bound to you: they only save you and your team (item/BoundTotem),
  *                 emeralds any time
  *   Allies        evokers and vexes. No vex can ever hurt you.
  *   Bells         within 50 blocks of a bell you glow
@@ -320,6 +321,12 @@ public final class EvokerKit implements MobKit {
         return player.level().getPoiManager()
                 .findClosest(type -> type.is(PoiTypes.MEETING), pos, 50, PoiManager.Occupancy.ANY)
                 .isPresent();
+    }
+
+    /** Self-given totems are bound to the Evoker and his team. See item/BoundTotem. */
+    @Override
+    public void customizeSelfGive(ServerPlayer player, String itemId, net.minecraft.world.item.ItemStack stack) {
+        if (itemId.equals("totem_of_undying")) com.reality.mobcraft.item.BoundTotem.bind(stack, player);
     }
 
     @Override

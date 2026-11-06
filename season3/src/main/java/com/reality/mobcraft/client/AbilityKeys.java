@@ -35,6 +35,9 @@ public final class AbilityKeys {
     /** Fires your mob's ultimate once it's charged. */
     private static KeyMapping ultimate;
 
+    /** Opens Team & Pets. */
+    private static KeyMapping team;
+
     public static KeyMapping rtsKey() {
         return rts;
     }
@@ -56,12 +59,17 @@ public final class AbilityKeys {
                 "key.mobcraft.armor_power", InputConstants.KEY_Z, CATEGORY));
         ultimate = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.mobcraft.ultimate", InputConstants.KEY_U, CATEGORY));
+        team = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.mobcraft.team", InputConstants.KEY_Y, CATEGORY));
     }
 
     /** Called every client tick. Sends one packet per press. */
     public static void tick(Minecraft client) {
         while (moveHud.consumeClick()) {
             if (client.player != null) client.gui.setScreen(new HudEditorScreen());
+        }
+        while (team.consumeClick()) {
+            if (client.player != null) client.gui.setScreen(new TeamScreen(null));
         }
         while (rts.consumeClick()) {
             if (client.player != null) client.gui.setScreen(new RtsScreen());

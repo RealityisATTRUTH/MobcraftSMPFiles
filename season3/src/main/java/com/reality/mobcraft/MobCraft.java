@@ -97,6 +97,9 @@ public class MobCraft implements ModInitializer {
         com.reality.mobcraft.mob.kit.SpellFx.register();
         com.reality.mobcraft.mob.kit.StarDeath.register();
         MobAdvancements.register();
+        com.reality.mobcraft.rts.PetSystem.register();
+        com.reality.mobcraft.mob.MobRoster.register();
+        com.reality.mobcraft.shop.PiglinShop.register();
 
         // Payload types must be registered on both sides, so they live here.
         PayloadTypeRegistry.clientboundPlay().register(GlowPayload.TYPE, GlowPayload.CODEC);
@@ -254,6 +257,7 @@ public class MobCraft implements ModInitializer {
             Jeff.registerCommand(dispatcher);
             AntiCheat.registerCommand(dispatcher);
             com.reality.mobcraft.rts.TeamList.register(dispatcher);
+            com.reality.mobcraft.rts.PetSystem.registerCommands(dispatcher);
         });
 
         LOGGER.info("MobCraft Season 3 alpha loaded.");

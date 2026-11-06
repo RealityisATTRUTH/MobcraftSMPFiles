@@ -27,7 +27,7 @@
 - Biome arrows: where he fires decides the effect: Desert Weakness 30s, snowy biomes Slowness 30s, swamps Poison 4s
 - Lock On, R: your next 3 arrows home in. 25 energy, 20s cooldown.
 - Skeleton Horse, G: a saddled skeleton horse you ride at once. 40 energy, 2:00 cooldown. Calling a new one sends the old one away.
-- Undead: poison immune, Instant Damage heals, Instant Health hurts, Smite does bonus damage, burns in sunlight without a helmet, Weakness I within 8 blocks of a wolf
+- Undead: poison immune, Instant Damage heals, Instant Health hurts, Smite does bonus damage, burns in sunlight without a helmet (not while it rains or snows), Weakness I within 8 blocks of a wolf
 - Allies: skeletons, strays, bogged
 - Home: Soul Sand Valley: Speed I and double energy regen
 - Curse: no Lock On, no self-given arrows
@@ -55,6 +55,7 @@
 - Passive: slow flight, Fire Resistance, Regeneration I only in the Nether
 - Cloud: wisps of cloud drift off you. While flying you ride a puffy cloud under your feet that sheds wisps behind you. In the Nether it's an ash cloud: dark smoke with glowing embers, trailing smoke and raining ash.
 - Fireball, R: one ghast fireball. 15 energy, 3s cooldown. Can be punched back.
+- Fireball Jump: your own fireball going off within 4.5 blocks throws you away from the blast, harder the closer it is. Shoot at your feet to launch high, like rocket jumping. It never hurts you, stops your flying so you sail, and the landing is free. Double-tap jump to fly again.
 - Barrage, G: three fireballs in a spread. 45 energy, 30s cooldown.
 - Ferry: up to 4 teammates (same /team) can right-click you to ride along beside you. Sneak to get off.
 - Allies: ghasts and happy ghasts
@@ -92,7 +93,7 @@
 - Spells: casting Fangs or Summon Vexes swirls spell particles round your hands, like a real evoker. As raid captain you give off raid omen swirls.
 - Summon Vexes, G: 2 second charge, then 3 vexes that attack whoever you hit and can be commanded in RTS. They fade after 60s. 30 energy, 20s cooldown, 9 alive at most.
 - Raid Captain: Put an ominous banner on your head (right-click it, only the Evoker can) and you become a raid captain for 1:00. Pillagers, vindicators, evokers, illusioners, ravagers and witches within 32 blocks won't attack you, go after whatever you hit or whatever hits you, and get Strength I and Speed I within 16 blocks. Whoever kills you while you're captain gets Bad Omen. Taking the banner off ends it. 35 energy, 2:30 cooldown after the minute.
-- Self-give: totems only out of combat (15s since you last hit or were hit), emeralds any time
+- Self-give: totems only out of combat (15s since you last hit or were hit), emeralds any time. Your totems are bound to you: they save you and your teammates, nobody else.
 - Allies: evokers and vexes. No vex can ever hurt you.
 - Bells: within 50 blocks of a bell you glow
 - Home: Woodland Mansion: take 10% less damage

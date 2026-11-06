@@ -16,7 +16,10 @@
     "SculkShriekerMixin",
     "PlayerPhaseMixin",
     "HeldEndermanMixin",
-    "ShulkerBulletAimMixin"
+    "ShulkerBulletAimMixin",
+    "FireballJumpMixin",
+    "PetSunMixin",
+    "BoundTotemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
