@@ -55,7 +55,7 @@ import java.util.UUID;
  * Shulkers can't walk, so they teleport too, like real ones: a hop of up to
  * 12 blocks a second toward the spot. On an attack order a shulker hops until
  * it's within 16 blocks of the target and can see it, then stays put and fires
- * its bullets.
+ * its bullets. Those only hit the target (ShulkerBulletAimMixin).
  *
  * Endermen teleport instead of walking: up to 32 blocks a jump toward the
  * spot you sent them to, or next to their target. They also teleport if

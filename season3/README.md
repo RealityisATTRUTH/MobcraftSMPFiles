@@ -45,6 +45,8 @@ Improvements are welcome.
   goes back. Endermen and shulkers teleport where you send them instead of
   walking. Shulkers hop up to 12 blocks a second, and on an attack they hop
   until they're within 16 blocks and can see the target, then fire bullets.
+  Their bullets, and a Shulker player's, only hit the enemy they're homing on.
+  They fly past your other shulkers, your other mobs and you.
 - **Divisions and army groups.** In RTS, Ctrl+1-9 makes your selection a
   division, 1-9 selects it, pressing twice jumps the camera to it. The bottom
   bar shows divisions 1-9 with live counts and Army Groups I-III. Select some

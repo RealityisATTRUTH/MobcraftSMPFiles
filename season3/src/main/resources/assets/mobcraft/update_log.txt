@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.17
+- Fixed: shulker bullets in RTS hit other shulkers on your side. Bullets from your shulkers, and a Shulker player's own, now only hit the enemy they're homing on
 # Season 3 Alpha 0.2.16
 - Shulker: you can't move while Blocking. You settle into the middle of your block and stay put until the shell opens
 - Shulker: the shell sits square on its block and doesn't turn when you look around

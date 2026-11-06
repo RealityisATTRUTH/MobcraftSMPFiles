@@ -15,7 +15,8 @@
     "UndeadPlayerMixin",
     "SculkShriekerMixin",
     "PlayerPhaseMixin",
-    "HeldEndermanMixin"
+    "HeldEndermanMixin",
+    "ShulkerBulletAimMixin"
   ],
   "injectors": {
     "defaultRequire": 1
