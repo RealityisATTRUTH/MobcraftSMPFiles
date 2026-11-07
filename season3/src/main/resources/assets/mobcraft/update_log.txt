@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.44
+- Illusion Lens: the chain is solid 3D now, every link a loop of gold wire threaded through the next, with a solid gold bar on the end. Held in first person, the lens sits a little higher so you can see the whole chain swing
 # Season 3 Alpha 0.2.43
 - Illusion Lens (Illusioner): now a 3D gold monocle with swirling purple glass, and a little gold chain hanging from it with a bar on the end. The chain has real physics: turn, walk or jump and it swings behind and settles back down. Drag it around in your inventory and it swings there too. Held in third person, others see the lens face-on with the chain dangling
 # Season 3 Alpha 0.2.42

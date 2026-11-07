@@ -46,7 +46,6 @@ public final class LensChain implements SpecialModelRenderer<LensChain.Arg> {
     private static final Vector3fc ANCHOR = new Vector3f(11.664f / 16f, 5.034f / 16f, 0.5f);
     private static final int LINKS = 6;
     private static final float LINK = 1.45f / 16f;        // each link's length, in block units of the model
-    private static final float LINK_WIDTH = 1.0f / 16f;
     private static final float GRAVITY = 260f;            // in link lengths per second squared
     private static final float DRAG = 2.2f;               // how quickly a swing dies down, per second
     private static final float STEP = 1f / 240f;
@@ -227,10 +226,16 @@ public final class LensChain implements SpecialModelRenderer<LensChain.Arg> {
         }
     }
 
-    /** Each link is a flat gold oval, every other one turned a quarter so they look like they loop through each other. */
+    /**
+     * Each link is a solid oval loop of gold wire, built from short square bars around the oval. Every other
+     * link is turned a quarter, so each one threads through the next like a real chain.
+     */
     private static void draw(Matrix4f pose, Matrix3f normal, VertexConsumer buffer, Vector3f[] p, int light, int overlay) {
         Vector3f dir = new Vector3f(), side = new Vector3f(), face = new Vector3f();
         Vector3f lastDir = new Vector3f(0, -1, 0);
+        Vector3f center = new Vector3f(), q0 = new Vector3f(), q1 = new Vector3f();
+        Vector3f u = new Vector3f(), v = new Vector3f(), mid = new Vector3f();
+        float a = LINK * 0.8f, b = LINK * 0.36f;          // the oval's half length and half width
         for (int i = 0; i < LINKS; i++) {
             dir.set(p[i + 1]).sub(p[i]);
             if (dir.lengthSquared() < 1e-10f) dir.set(lastDir); else dir.normalize();
@@ -240,25 +245,54 @@ public final class LensChain implements SpecialModelRenderer<LensChain.Arg> {
             side.normalize();
             if (i % 2 == 1) dir.cross(side, side).normalize();
             side.cross(dir, face).normalize();
-            Vector3f start = new Vector3f(dir).mul(-LINK * 0.3f).add(p[i]);
-            Vector3f end = new Vector3f(dir).mul(LINK * 0.3f).add(p[i + 1]);
-            quad(pose, normal, buffer, start, end, side, face, LINK_WIDTH / 2, 0, 0, 6 / 16f, 12 / 16f, light, overlay);
+            center.set(p[i]).add(p[i + 1]).mul(0.5f);
+            for (int k = 0; k < RING; k++) {
+                ovalPoint(center, dir, side, a, b, k, q0);
+                ovalPoint(center, dir, side, a, b, k + 1, q1);
+                u.set(q1).sub(q0);
+                float half = u.length() / 2 + WIRE * 0.45f;
+                u.normalize();
+                face.cross(u, v).normalize();
+                mid.set(q0).add(q1).mul(0.5f);
+                box(pose, normal, buffer, mid, u, v, face, half, WIRE / 2, WIRE / 2, light, overlay);
+            }
         }
-        // A little bar at the end, the kind that hooks through a buttonhole.
-        Vector3f end = p[LINKS];
-        Vector3f bar = new Vector3f(side).mul(1.4f / 16f);
-        Vector3f a = new Vector3f(end).sub(bar), b = new Vector3f(end).add(bar);
+        // A little bar at the end, the kind that hooks through a buttonhole, hung from the last link.
+        Vector3f bar = new Vector3f(dir).mul(a).add(p[LINKS]);
         Vector3f across = new Vector3f(side).cross(face).normalize();
-        quad(pose, normal, buffer, a, b, across, face, 0.35f / 16f, 8 / 16f, 0, 1f, 1f, light, overlay);
-        quad(pose, normal, buffer, a, b, face, across, 0.35f / 16f, 8 / 16f, 0, 1f, 1f, light, overlay);
+        box(pose, normal, buffer, bar, side, across, face, 1.4f / 16f, 0.32f / 16f, 0.32f / 16f, light, overlay);
     }
 
-    /** A quad from start to end, w wide across "side", facing "face". Drawn without culling, so both sides show. */
+    private static final int RING = 10;               // bars around each link
+    private static final float WIRE = 0.3f / 16f;      // how thick the wire is
+
+    private static void ovalPoint(Vector3f center, Vector3f dir, Vector3f side, float a, float b, int k, Vector3f out) {
+        double t = Math.PI * 2 * k / RING;
+        out.set(dir).mul((float) (a * Math.cos(t))).add(side.x * (float) (b * Math.sin(t)),
+                side.y * (float) (b * Math.sin(t)), side.z * (float) (b * Math.sin(t))).add(center);
+    }
+
+    /** A solid box around c: hu along u, hv along v, hw along w (all three at right angles). */
+    private static void box(Matrix4f pose, Matrix3f normal, VertexConsumer buffer, Vector3f c, Vector3f u, Vector3f v,
+                            Vector3f w, float hu, float hv, float hw, int light, int overlay) {
+        Vector3f du = new Vector3f(u).mul(hu), dv = new Vector3f(v).mul(hv), dw = new Vector3f(w).mul(hw);
+        for (int sgn = -1; sgn <= 1; sgn += 2) {
+            // the two big sides, the two thin sides, and the two ends
+            Vector3f o = new Vector3f(dw).mul(sgn).add(c);
+            quad(pose, normal, buffer, new Vector3f(o).sub(du), new Vector3f(o).add(du), v, new Vector3f(w).mul(sgn), hv, light, overlay);
+            o = new Vector3f(dv).mul(sgn).add(c);
+            quad(pose, normal, buffer, new Vector3f(o).sub(du), new Vector3f(o).add(du), w, new Vector3f(v).mul(sgn), hw, light, overlay);
+            o = new Vector3f(du).mul(sgn).add(c);
+            quad(pose, normal, buffer, new Vector3f(o).sub(dv), new Vector3f(o).add(dv), w, new Vector3f(u).mul(sgn), hw, light, overlay);
+        }
+    }
+
+    /** A quad from start to end, w wide across "side", facing "face": a patch of the solid gold in the chain texture. */
     private static void quad(Matrix4f pose, Matrix3f normal, VertexConsumer buffer, Vector3f start, Vector3f end,
-                             Vector3f side, Vector3f face, float w, float u0, float v0, float u1, float v1,
-                             int light, int overlay) {
+                             Vector3f side, Vector3f face, float w, int light, int overlay) {
         Vector3f s = new Vector3f(side).mul(w);
         Vector3f n = normal.transform(new Vector3f(face)).normalize();
+        float u0 = 9 / 16f, v0 = 6 / 16f, u1 = 15 / 16f, v1 = 10 / 16f;
         vertex(pose, buffer, new Vector3f(start).sub(s), u0, v0, light, overlay, n);
         vertex(pose, buffer, new Vector3f(start).add(s), u1, v0, light, overlay, n);
         vertex(pose, buffer, new Vector3f(end).add(s), u1, v1, light, overlay, n);
