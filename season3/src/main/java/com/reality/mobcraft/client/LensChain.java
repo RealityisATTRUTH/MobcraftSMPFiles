@@ -78,6 +78,10 @@ public final class LensChain implements SpecialModelRenderer<LensChain.Arg> {
         state.setAnimated();
     }
 
+    /** How and by whom the item being updated right now is drawn (GrubRenderer reads these too). */
+    public static ItemDisplayContext updatingContext() { return updatingContext; }
+    public static ItemOwner updatingOwner() { return updatingOwner; }
+
     @Override
     public Arg extractArgument(ItemStack stack) {
         ItemDisplayContext context = updatingContext;

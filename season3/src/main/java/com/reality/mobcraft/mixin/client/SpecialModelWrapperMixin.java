@@ -1,5 +1,6 @@
 package com.reality.mobcraft.mixin.client;
 
+import com.reality.mobcraft.client.GrubRenderer;
 import com.reality.mobcraft.client.LensChain;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -16,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Tells the Illusion Lens's chain how and by whom it's being drawn, which a special renderer isn't told. */
+/** Tells the Illusion Lens's chain and the squirming grub how and by whom they're drawn, which a special renderer isn't told, and keeps them redrawn every frame. */
 @Mixin(SpecialModelWrapper.class)
 public abstract class SpecialModelWrapperMixin {
 
@@ -26,6 +27,6 @@ public abstract class SpecialModelWrapperMixin {
     @Inject(method = "update", at = @At("HEAD"))
     private void mobcraft$lensChain(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver,
                                     ItemDisplayContext context, ClientLevel level, ItemOwner owner, int seed, CallbackInfo ci) {
-        if (specialRenderer instanceof LensChain) LensChain.beginUpdate(state, context, owner);
+        if (specialRenderer instanceof LensChain || specialRenderer instanceof GrubRenderer) LensChain.beginUpdate(state, context, owner);
     }
 }

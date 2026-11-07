@@ -1,6 +1,9 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "mobcraft:item/silverfish_grub"
+    "type": "minecraft:special",
+    "base": "mobcraft:item/silverfish_grub",
+    "model": {
+      "type": "mobcraft:grub"
+    }
   }
 }
