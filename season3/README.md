@@ -222,7 +222,7 @@ Improvements are welcome.
 
   | Mob | Item | Potion |
   |---|---|---|
-  | Ghast | Ghast Wisp | Drifting: Slow Falling and Fire Resistance, 3:00 |
+  | Ghast | Ghast Wisp | Thrown: a small fireball that sets what it hits on fire for 3s and bursts into a weaker wind charge gust. Brewed: Drifting, Slow Falling and Fire Resistance, 3:00 |
   | Blaze | Blaze Ember | Blazing: Strength I and Fire Resistance, 1:30 |
 
 - **Warden tendril textures.** The two tendril items use the exact pixels of the

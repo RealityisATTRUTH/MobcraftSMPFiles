@@ -87,7 +87,8 @@ public final class ModItems {
             new MobEffectInstance(MobEffects.WATER_BREATHING, 6000, 0), new MobEffectInstance(MobEffects.REGENERATION, 600, 0),
             new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 1200, 0));
     // Brewed: Awkward Potion + item. See MobRelics for the potions, data/mobcraft/recipe/brewing for the recipes.
-    public static final Item GHAST_WISP = registerMobItem("ghast_wisp", "Ghast", "Brew it into an Awkward Potion", "Potion of Drifting: Slow Falling, Fire Resistance");
+    /** Thrown like a wind charge, or brewed. See GhastWisp. */
+    public static final Item GHAST_WISP = registerGhastWisp();
     public static final Item BLAZE_EMBER = registerMobItem("blaze_ember", "Blaze", "Brew it into an Awkward Potion", "Potion of Blazing: Strength, Fire Resistance");
     public static final Item VEX_WING = registerMobItem("vex_wing", "Vex", "Put it on a chestplate in a crafting grid. Not with Mending",
             "Fly like the Vex for 3 energy a second. Kill allays to repair it");
@@ -178,6 +179,17 @@ public final class ModItems {
                         .build())
                 .component(DataComponents.LORE, lore);
         return Registry.register(BuiltInRegistries.ITEM, key, new Item(properties));
+    }
+
+    private static Item registerGhastWisp() {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MobCraft.id("ghast_wisp"));
+        ItemLore lore = new ItemLore(List.of(
+                Component.literal("Ghast's mob item").withStyle(ChatFormatting.GOLD),
+                Component.literal("Throw it: a little fireball that bursts into wind").withStyle(ChatFormatting.GRAY),
+                Component.literal("Sets what it hits on fire and pushes everything away").withStyle(ChatFormatting.DARK_AQUA),
+                Component.literal("Or brew it: Potion of Drifting").withStyle(ChatFormatting.GRAY)));
+        return Registry.register(BuiltInRegistries.ITEM, key, new GhastWisp.WispItem(new Item.Properties().setId(key)
+                .stacksTo(16).component(DataComponents.LORE, lore)));
     }
 
     /** A mob item you eat: always edible, gives its effects, stacks to 16. */

@@ -84,6 +84,7 @@ public class MobCraft implements ModInitializer {
     public void onInitialize() {
         MobAttachments.init();
         ModItems.init();
+        com.reality.mobcraft.item.GhastWisp.register();
         ModEffects.init();
         ArmorUpgrades.register();
         com.reality.mobcraft.item.MobRelics.register();

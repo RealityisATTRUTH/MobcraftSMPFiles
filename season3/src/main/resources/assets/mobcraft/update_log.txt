@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.38
+- Ghast Wisp (Ghast): a 3D model, a little glowing ember in the middle with swirls of wind curling round it, like the gusts when a wind charge hits a wall
+- Ghast Wisp: now you can throw it. It flies like a wind charge trailing little flames, does 1 damage and sets whatever it hits on fire for 3 seconds, then bursts into wind and flame that pushes everything nearby away. Weaker than a wind charge: a smaller burst and about 70% of the push. 1 second cooldown, stacks to 16, and it never sets blocks on fire. It still brews into the Potion of Drifting
 # Season 3 Alpha 0.2.37
 - Piglin Truffle texture: a black, warty truffle, cracked in places with gold showing through. Where a real truffle is white inside, this one is marbled with gold. While you eat it, it loses three bites, and each one shows more of the gold inside
 # Season 3 Alpha 0.2.36

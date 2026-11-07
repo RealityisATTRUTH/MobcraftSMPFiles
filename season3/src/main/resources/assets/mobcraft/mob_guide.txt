@@ -67,7 +67,7 @@
 - Home: Nether Wastes and Soul Sand Valley: faster flight, double energy regen
 - Curse: Dried Out: can't fly or shoot. Standing in water ends it early.
 - Ultimate, U: Hellfire. Two volleys of 5 fireballs fanned out where you look, a second apart.
-- Mob item: Ghast Wisp. Brew it into an Awkward Potion: Potion of Drifting, Slow Falling and Fire Resistance for 3:00. Drops when another player kills you.
+- Mob item: Ghast Wisp, a little ember wrapped in swirling wind. Throw it: a small fireball that flies like a wind charge, does 1 damage and sets what it hits on fire for 3 seconds, then bursts into wind that pushes everything away, weaker than a wind charge. 1 second cooldown, never burns blocks. Or brew it into an Awkward Potion: Potion of Drifting, Slow Falling and Fire Resistance for 3:00. Drops when another player kills you.
 # BAT
 - Passive: half size, flight at about sprint speed, instant respawn
 - Wings and ears: the bat's own wings on your back, beating while you fly and folded otherwise, and its ears on your head.
