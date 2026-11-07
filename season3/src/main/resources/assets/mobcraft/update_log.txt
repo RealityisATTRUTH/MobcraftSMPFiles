@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.24
+- Vex Wing texture: the vex's own wing, pixel for pixel, standing upright
 # Season 3 Alpha 0.2.23
 - Vex Wing: flying now costs 3 energy a second, 50% more than the Vex's Phase, instead of making every ability cost 50% more. That's about 50 seconds of flight from full energy. At 0 you drop, and you can take off again at 10 energy. Mobs that already fly get nothing from the wing and pay nothing
 # Season 3 Alpha 0.2.22
