@@ -28,6 +28,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.HashSet;
 import java.util.List;
@@ -62,6 +68,16 @@ import java.util.UUID;
  *                            With an Ender Pearl Shard on the chestplate too,
  *                            sneak+Z uses its safe teleport instead.
  *
+ * Mob items (see MobRelics) also go on armor:
+ *   Boots + Lucky Paw        jump higher, 3 more blocks before fall damage
+ *   Boots + Breeze Core      no fall damage
+ *   Chestplate + Iron Heart  half knockback
+ *   Chestplate + Creeper Fuse    explosions do half damage
+ *   Helmet + Skull Visor     skeletons, strays, bogged and parched ignore you
+ *   Helmet + Illusion Lens   no Blindness or Darkness (except the Bat's curse)
+ *   Helmet + Elder Scale     underwater: Water Breathing and Night Vision
+ * These go anywhere in the crafting grid with the piece, like the shards.
+ *
  * Helmet senses don't apply to the Warden player, who has his own.
  */
 public final class ArmorUpgrades {
@@ -78,6 +94,21 @@ public final class ArmorUpgrades {
     public static final String STALKER_SHARD = "stalker_shard";
     /** Goes on a netherite sword: see StarBlade. */
     public static final String STAR_SHARD = "nether_star_shard";
+
+    // Mob items that go on armor. See MobRelics.
+    public static final String LUCKY_PAW = "lucky_paw";           // boots
+    public static final String BREEZE_CORE = "breeze_core";       // boots
+    public static final String IRON_HEART = "iron_heart";         // chestplate
+    public static final String CREEPER_FUSE = "creeper_fuse";     // chestplate
+    public static final String SKULL_VISOR = "skull_visor";       // helmet
+    public static final String ILLUSION_LENS = "illusion_lens";   // helmet
+    public static final String ELDER_SCALE = "elder_scale";       // helmet
+
+    private static final double PAW_JUMP = 0.1;             // about Jump Boost II
+    private static final double PAW_SAFE_FALL = 3;          // blocks
+    private static final double HEART_KNOCKBACK = 0.5;      // half knockback
+    private static final float FUSE_EXPLOSION = 0.5f;       // explosions do half
+    private static final double VISOR_RANGE = 24;
 
     private static final int WARDEN_COLOR = 0x0FA3A3;
     private static final int BAT_COLOR = 0x20FFFF;
@@ -117,6 +148,9 @@ public final class ArmorUpgrades {
             case ENDER_SHARD -> slot == EquipmentSlot.CHEST;
             case STAR_SHARD -> slot == EquipmentSlot.MAINHAND; // also needs a netherite upgrade template, see ArmorUpgradeRecipe
             case STALKER_SHARD -> slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST;
+            case LUCKY_PAW, BREEZE_CORE -> slot == EquipmentSlot.FEET;
+            case IRON_HEART, CREEPER_FUSE -> slot == EquipmentSlot.CHEST;
+            case SKULL_VISOR, ILLUSION_LENS, ELDER_SCALE -> slot == EquipmentSlot.HEAD;
             default -> false;
         };
     }
@@ -169,6 +203,13 @@ public final class ArmorUpgrades {
                     "who isn't looking at you. Cooldown: 20 seconds",
                     "Sneak + Armor Power: rough random teleport. Hurts you,",
                     "and 1 in 5 times an endermite follows. Cooldown: 10 seconds");
+            case LUCKY_PAW -> List.of("Jump higher", "3 more blocks before fall damage");
+            case BREEZE_CORE -> List.of("No fall damage");
+            case IRON_HEART -> List.of("Half knockback");
+            case CREEPER_FUSE -> List.of("Explosions hurt you half as much");
+            case SKULL_VISOR -> List.of("Skeletons, strays, bogged and parched ignore you");
+            case ILLUSION_LENS -> List.of("Blindness and Darkness can't affect you");
+            case ELDER_SCALE -> List.of("Underwater: Water Breathing and Night Vision");
             case STAR_SHARD -> List.of(
                     "Hold right-click for 10 seconds to charge,",
                     "then let go to fire a beam of star energy.",
@@ -187,16 +228,23 @@ public final class ArmorUpgrades {
         if (stack.is(ModItems.ENDER_PEARL_SHARD)) return ENDER_SHARD;
         if (stack.is(ModItems.STALKER_SHARD)) return STALKER_SHARD;
         if (stack.is(ModItems.NETHER_STAR_SHARD)) return STAR_SHARD;
+        if (stack.is(ModItems.LUCKY_PAW)) return LUCKY_PAW;
+        if (stack.is(ModItems.BREEZE_CORE)) return BREEZE_CORE;
+        if (stack.is(ModItems.IRON_HEART)) return IRON_HEART;
+        if (stack.is(ModItems.CREEPER_FUSE)) return CREEPER_FUSE;
+        if (stack.is(ModItems.SKULL_VISOR)) return SKULL_VISOR;
+        if (stack.is(ModItems.ILLUSION_LENS)) return ILLUSION_LENS;
+        if (stack.is(ModItems.ELDER_SCALE)) return ELDER_SCALE;
         return null;
     }
 
-    /** HEAD or CHEST for helmets and chestplates, MAINHAND for a netherite sword, otherwise null. */
+    /** HEAD, CHEST or FEET for helmets, chestplates and boots, MAINHAND for a netherite sword, otherwise null. */
     public static EquipmentSlot armorSlot(ItemStack stack) {
         if (stack.is(Items.NETHERITE_SWORD)) return EquipmentSlot.MAINHAND;
         Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
         if (equippable == null) return null;
         EquipmentSlot slot = equippable.slot();
-        return slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST ? slot : null;
+        return slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST || slot == EquipmentSlot.FEET ? slot : null;
     }
 
     /** Goes left of the helmet when crafting. The tendrils' names are swapped from their ids. */
@@ -228,6 +276,13 @@ public final class ArmorUpgrades {
             case ENDER_SHARD -> "Ender Pearl Shard";
             case STALKER_SHARD -> "Stalker Shard";
             case STAR_SHARD -> "Fracture Nether Star";
+            case LUCKY_PAW -> "Lucky Paw";
+            case BREEZE_CORE -> "Breeze Core";
+            case IRON_HEART -> "Iron Heart";
+            case CREEPER_FUSE -> "Creeper Fuse";
+            case SKULL_VISOR -> "Skull Visor";
+            case ILLUSION_LENS -> "Illusion Lens";
+            case ELDER_SCALE -> "Elder Scale";
             default -> id;
         };
     }
@@ -236,14 +291,61 @@ public final class ArmorUpgrades {
         return player.getItemBySlot(slot).get(ModItems.ARMOR_UPGRADE);
     }
 
+    // --- Mob items on armor ------------------------------------------------------------------
+
+    /** Every tick: the powers of mob items on the armor a player is wearing. */
+    private static void tickMobItems(ServerPlayer player) {
+        String head = upgradeOn(player, EquipmentSlot.HEAD);
+        String chest = upgradeOn(player, EquipmentSlot.CHEST);
+        String feet = upgradeOn(player, EquipmentSlot.FEET);
+
+        boolean paw = LUCKY_PAW.equals(feet);
+        KitUtil.modifier(player, Attributes.JUMP_STRENGTH, "mob_item_lucky_paw_jump", PAW_JUMP,
+                AttributeModifier.Operation.ADD_VALUE, paw);
+        KitUtil.modifier(player, Attributes.SAFE_FALL_DISTANCE, "mob_item_lucky_paw_fall", PAW_SAFE_FALL,
+                AttributeModifier.Operation.ADD_VALUE, paw);
+        KitUtil.modifier(player, Attributes.KNOCKBACK_RESISTANCE, "mob_item_iron_heart", HEART_KNOCKBACK,
+                AttributeModifier.Operation.ADD_VALUE, IRON_HEART.equals(chest));
+
+        if (SKULL_VISOR.equals(head) && player.tickCount % 10 == 0) {
+            KitUtil.calmAllies(player, VISOR_RANGE, mob -> mob.getType() == EntityTypes.SKELETON
+                    || mob.getType() == EntityTypes.STRAY || mob.getType() == EntityTypes.BOGGED
+                    || mob.getType() == EntityTypes.PARCHED);
+        }
+        // The Bat's own curse blinds him on purpose; a lens doesn't lift a curse.
+        if (ILLUSION_LENS.equals(head) && !(PlayerMob.has(player, MobType.BAT) && PlayerMob.isCursed(player))) {
+            if (player.hasEffect(MobEffects.BLINDNESS)) player.removeEffect(MobEffects.BLINDNESS);
+            if (player.hasEffect(MobEffects.DARKNESS)) player.removeEffect(MobEffects.DARKNESS);
+        }
+        if (ELDER_SCALE.equals(head) && player.isUnderWater() && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 300, 0, true, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, true));
+        }
+    }
+
+    /** Damage a mob item on armor cancels completely: a Breeze Core stops fall damage. Called from KitEvents. */
+    public static boolean blocksDamage(LivingEntity victim, DamageSource source) {
+        return victim instanceof Player player && source.is(DamageTypeTags.IS_FALL)
+                && BREEZE_CORE.equals(upgradeOn(player, EquipmentSlot.FEET));
+    }
+
+    /** Damage changes from mob items on armor. Called from KitEvents.modifyDamage. */
+    public static float modifyIncoming(LivingEntity victim, DamageSource source, float amount) {
+        if (!(victim instanceof Player player)) return amount;
+        String chest = upgradeOn(player, EquipmentSlot.CHEST);
+        if (CREEPER_FUSE.equals(chest) && source.is(DamageTypeTags.IS_EXPLOSION)) return amount * FUSE_EXPLOSION;
+        return amount;
+    }
+
     // --- Helmet senses --------------------------------------------------------------------
 
     public static void tick(MinecraftServer server) {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             StarBlade.tick(player);
+            tickMobItems(player);
             // Advancement: wearing armor with an upgrade on it.
             if (player.tickCount % 40 == 0 && (upgradeOn(player, EquipmentSlot.HEAD) != null
-                    || upgradeOn(player, EquipmentSlot.CHEST) != null)) {
+                    || upgradeOn(player, EquipmentSlot.CHEST) != null || upgradeOn(player, EquipmentSlot.FEET) != null)) {
                 com.reality.mobcraft.MobAdvancements.award(player, "armored_up");
             }
             if (PlayerMob.has(player, MobType.WARDEN)) {

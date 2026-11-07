@@ -43,7 +43,10 @@ Improvements are welcome.
   world, defend you and attack what you hit, take RTS orders, never despawn and
   don't burn in sunlight. Sneak + right-click your pet to make it sit and stay;
   an RTS order stands it up. /pets lists your pets and counts, and /pets release
-  lets go of the one you're looking at. Each player has a file in the world
+  lets go of the one you're looking at. Switching to another mob frees every
+  pet the new mob couldn't claim: a Shulker who becomes a Creeper loses his
+  shulkers. Pets in unloaded chunks go wild when they load. They count as
+  released, and the pet file says why. Each player has a file in the world
   folder, mobcraft_pets/<uuid>.json, with how many pets they've claimed, lost
   and released, and a line for each pet: type, name, when claimed, kills, and
   when and how it died or was released. It's updated on every change. Mobs
@@ -131,9 +134,10 @@ Improvements are welcome.
 
   Apart from the Elder Guardian's spikes, the Vex's eyes and the Enderman's glow, the parts are the vanilla models' own parts, so they match the real mobs exactly.
 
-- **Armor upgrades.** Mob drops that attach to armor. Hold the helmet or
-  chestplate in your main hand and the upgrade in your off hand, then
-  right-click. The items have textures, and they show on the armor.
+- **Armor upgrades.** Mob drops that attach to armor: a helmet, chestplate or
+  boots. Put the piece and the upgrade in a crafting grid, and you get the piece
+  back with the upgrade on it. Ears and tendrils go beside the helmet in a row.
+  The items have textures, and they show on the armor.
 
   | Upgrade | Comes from | Goes on | Power |
   |---|---|---|---|
@@ -141,6 +145,82 @@ Improvements are welcome.
   | Left or Right Warden Tendril | a player killing the Warden, one of them | helmet | one: echolocation. Both: also sniffing, and wardens glow |
   | Ender Pearl Shard | the Enderman dying | chestplate | Z: random teleport, 10s cooldown |
   | Stalker Shard | crafted: Ender Pearl Shard + Creaking Splinter (creakings drop it) | helmet or chestplate | Z: teleport behind an enemy who isn't looking at you, 20s cooldown |
+
+- **Mob items.** Merc's idea: every mob has its own item, and other players use
+  it to make their own mob stronger. Each drops when another player kills that
+  mob, one per death. Dying any other way drops nothing, so nobody farms their
+  own. The Bat, Warden, Enderman and Wither already had theirs: the Bat Ear,
+  Warden Tendril, Ender Pearl Shard and Star Fragment. See item/MobRelics.
+
+  Two have textures so far: the Breeze Core, a snapped breeze rod with wind
+  coming out of the break, and the Blaze Ember, a blaze rod snapped in half and
+  burnt to charcoal, glowing at the break. The rest show the purple and black
+  missing texture. To add them, put 16x16 PNGs in
+  assets/mobcraft/textures/item named after each item: lucky_paw, breeze_core,
+  iron_heart, creeper_fuse, shulker_essence, skull_visor, illusion_lens,
+  elder_scale, piglin_truffle, silverfish_grub, villager_bread, axolotl_roe,
+  dragon_essence, ghast_wisp, blaze_ember, vex_wing and broken_totem. The models
+  already point at those names. Tooltips say whose item each one is.
+
+  Armor items attach like the other upgrades, anywhere in the crafting grid
+  with the piece, one upgrade per piece, and work while worn:
+
+  | Mob | Item | Goes on | Does |
+  |---|---|---|---|
+  | Rabbit | Lucky Paw | boots | jump higher, 3 more blocks before fall damage |
+  | Breeze | Breeze Core | boots | no fall damage |
+  | Iron Golem | Iron Heart | chestplate | half knockback |
+  | Creeper | Creeper Fuse | chestplate | explosions hurt half as much |
+  | Skeleton | Skull Visor | helmet | skeletons, strays, bogged and parched ignore you |
+  | Illusioner | Illusion Lens | helmet | Blindness and Darkness can't affect you, except the Bat's own curse |
+  | Elder Guardian | Elder Scale | helmet | Water Breathing and Night Vision underwater |
+
+  The Shulker's item is an essence instead. Right-click the Shulker Essence to
+  absorb it, then press Essence Power (B) to close a shulker shell around
+  yourself. Nothing hurts you inside and you can't move. Two hits from any
+  pickaxe, sword or axe, at least half a second apart, crack it and then break
+  it, with a crack texture over the shell (textures/entity/shell_cracks.png)
+  and Slowness II for 5 seconds after. It lasts up to 10 seconds, B opens it
+  early, and the cooldown is 30 seconds. The essence stays until you die. The
+  Shulker player can't absorb one. Old Shulker Scales turn into essences.
+
+  The Ender Dragon's item is the Dragon Essence, its egg cracked open with a
+  purple glow coming out. Absorb it the same way, then B gives Absorption IV
+  for 2:00, Regeneration II for 0:30 and Resistance I for 1:00, every 4
+  minutes (DragonEssence). The Ender Dragon player can't absorb one. Old Dragon
+  Hearts turn into Dragon Essences. A player holds one essence at a time, and
+  absorbing a different one replaces it.
+
+  The Evoker's item is the Broken Totem: a totem of undying gone grey and
+  cracked, with red eyes and red fog leaking out. Absorb it for two uses,
+  spent on either power (EvokerEssence). B swaps places with the player you're
+  looking at, up to 32 blocks away, teammate or enemy. Sneak + B readies the
+  chain for 30 seconds: the next melee hit with a sword, axe, spear, trident,
+  or a mace without Density or Wind Burst, throws a red chain onto whoever you
+  hit and pulls them to you. The chain is drawn in the world by
+  client/EvokerChainRenderer: chunky solid 3D links in see-through red
+  (textures/entity/red_chain.png), with the Enderman's teleport glow turned red
+  drifting over them (textures/entity/red_glow.png). When both
+  uses are gone the totem crumbles. Old Evoker Fangs turn into Broken Totems,
+  and the Potion of Fangs can't be brewed any more.
+
+  Eaten items, always edible, wearing off like a potion:
+
+  | Mob | Item | Gives |
+  |---|---|---|
+  | Piglin | Piglin Truffle | Strength I and Absorption II, 2:00 |
+  | Silverfish | Silverfish Grub | Haste II, 3:00 |
+  | Villager | Villager Bread | Hero of the Village, 5:00 |
+  | Axolotl | Axolotl Roe | Water Breathing 5:00, Regeneration I 0:30, Dolphin's Grace 1:00 |
+
+  Brewed items go into an Awkward Potion. Gunpowder and dragon's breath make
+  splash and lingering versions:
+
+  | Mob | Item | Potion |
+  |---|---|---|
+  | Ghast | Ghast Wisp | Drifting: Slow Falling and Fire Resistance, 3:00 |
+  | Blaze | Blaze Ember | Blazing: Strength I and Fire Resistance, 1:30 |
+  | Vex | Vex Wing | the Vex: Speed II and Slow Falling, 1:30 |
 
 - **Warden tendril textures.** The two tendril items use the exact pixels of the
   vanilla warden's tendrils, cut straight out of the game's own warden texture

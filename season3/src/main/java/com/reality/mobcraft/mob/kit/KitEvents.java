@@ -41,6 +41,8 @@ public final class KitEvents {
     public static void register() {
         // Before damage: kits can cancel hits they make or take.
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> {
+            // A Breeze Core on your boots: no fall damage.
+            if (com.reality.mobcraft.item.ArmorUpgrades.blocksDamage(victim, source)) return false;
             // Mobs you own can never hurt you, even for a tick before they're calmed.
             if (victim instanceof ServerPlayer owner && source.getEntity() != null
                     && MobOwnership.isOwnedBy(source.getEntity(), owner)) return false;
@@ -143,7 +145,7 @@ public final class KitEvents {
         if (victimKit != null) {
             amount = victimKit.modifyIncomingDamage((ServerPlayer) victim, source, amount);
         }
-        return amount;
+        return com.reality.mobcraft.item.ArmorUpgrades.modifyIncoming(victim, source, amount);
     }
 
     /** Called from the undead mixin. */

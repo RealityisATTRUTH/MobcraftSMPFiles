@@ -31,6 +31,8 @@ public final class MobLook {
     public static final int WHIRL = 256;
     public static final int TELEPORTING = 512;
     public static final int SHELL = 1024;
+    /** A Shulker Essence shell that has been hit once and is cracked. */
+    public static final int SHELL_CRACKED = 2048;
 
     private MobLook() { }
 

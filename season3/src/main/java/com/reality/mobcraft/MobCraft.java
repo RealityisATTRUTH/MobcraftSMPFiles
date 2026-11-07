@@ -86,6 +86,9 @@ public class MobCraft implements ModInitializer {
         ModItems.init();
         ModEffects.init();
         ArmorUpgrades.register();
+        com.reality.mobcraft.item.MobRelics.register();
+        com.reality.mobcraft.item.ShulkerEssence.register();
+        com.reality.mobcraft.item.EvokerEssence.register();
         ArmorUpgradeRecipe.register();
         MobKits.init();
         KitEvents.register();
@@ -121,6 +124,11 @@ public class MobCraft implements ModInitializer {
         PayloadTypeRegistry.serverboundPlay().register(CityTeleportPayload.TYPE, CityTeleportPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(DoubleJumpPayload.TYPE, DoubleJumpPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ArmorPowerPayload.TYPE, ArmorPowerPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(com.reality.mobcraft.net.EssencePayload.TYPE, com.reality.mobcraft.net.EssencePayload.CODEC);
+
+        // Essence Power key: the Shulker Essence's shell.
+        ServerPlayNetworking.registerGlobalReceiver(com.reality.mobcraft.net.EssencePayload.TYPE, (payload, context) ->
+                com.reality.mobcraft.item.ShulkerEssence.usePower(context.player()));
 
         // Armor Power key: Ender Pearl Shard and Stalker Shard teleports.
         ServerPlayNetworking.registerGlobalReceiver(ArmorPowerPayload.TYPE, (payload, context) ->

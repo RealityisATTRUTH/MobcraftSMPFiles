@@ -1,6 +1,22 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.19
+- Fixed: pets stayed yours after you switched to another mob. Now every pet your new mob couldn't claim leaves you, even ones far away, and counts as released
+- Mob items: every mob has its own item now, dropped when another player kills that mob. Other players use it to make their own mob stronger
+- Mob items on armor, lasting as long as the armor: Lucky Paw (Rabbit), Breeze Core (Breeze), Iron Heart (Iron Golem), Creeper Fuse (Creeper), Skull Visor (Skeleton), Illusion Lens (Illusioner), Elder Scale (Elder Guardian)
+- Shulker Essence (Shulker): right-click to absorb it, then press B to close a shulker shell around yourself. It blocks all damage for up to 10 seconds, but two hits from any pickaxe, sword or axe crack it and break it, leaving you with Slowness II. 30 second cooldown, lost when you die
+- Mob items you eat, wearing off like a potion: Piglin Truffle, Silverfish Grub, Villager Bread, Axolotl Roe
+- Mob items you brew into an Awkward Potion: Ghast Wisp (Drifting), Blaze Ember (Blazing), Vex Wing (the Vex)
+- The Bat Ear, Warden Tendril, Ender Pearl Shard and Star Fragment are those four mobs' items
+- Armor upgrades now go on boots too
+- Every mob item's tooltip says whose it is, how to use it, and what it does
+- Breeze Core texture: a snapped breeze rod with wind coming out of the break
+- Blaze Ember texture: a blaze rod snapped in half and burnt to charcoal, glowing at the break
+- Shulker Essence texture: a purple wisp with the shulker's pale glow inside
+- Dragon Essence (Ender Dragon): the dragon egg cracked open, a purple glow coming out. Right-click to absorb it, then press B for Absorption IV, Regeneration II and Resistance. 4 minute cooldown. Replaces the Dragon Heart
+- Broken Totem (Evoker): a grey, cracked totem with red eyes, leaking red fog. Absorb it for 2 uses. B swaps places with the player you're looking at, teammate or enemy. Sneak + B readies a red chain: your next melee hit pulls them to you. The chain is see-through 3D links with a red teleport glow drifting over them. Maces only count without Density or Wind Burst. Replaces the Evoker Fang and the Potion of Fangs
+- You hold one essence at a time. Absorbing a different one replaces it
 # Season 3 Alpha 0.2.18
 - Pets: claim mobs of your own kind by sneaking and right-clicking them with an empty hand. A Shulker claims shulkers, a Piglin claims piglins. Variants count: Skeletons also claim strays, bogged and parched, Piglins brutes and zombified piglins, Ghasts happy ghasts, Elder Guardians guardians. Pets follow you like a dog, teleport to you from 20 blocks away, defend you, never despawn and don't burn in sunlight
 - Pets: sneak + right-click your pet to make it sit and stay. /pets lists them, /pets release lets one go

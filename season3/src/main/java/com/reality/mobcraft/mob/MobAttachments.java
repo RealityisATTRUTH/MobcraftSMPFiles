@@ -159,6 +159,30 @@ public final class MobAttachments {
                     .syncWith(ByteBufCodecs.STRING_UTF8, AttachmentSyncPredicate.all())
     );
 
+    /**
+     * On a player: the mob essence they've absorbed, like "shulker". Saved, but gone on
+     * death, since it isn't copied to the respawned player. See item/ShulkerEssence.
+     */
+    public static final AttachmentType<String> ESSENCE = AttachmentRegistry.create(
+            MobCraft.id("essence"),
+            builder -> builder.persistent(Codec.STRING)
+    );
+
+    /** On a player with an essence that runs out, like the Evoker's Broken Totem: uses left. */
+    public static final AttachmentType<Integer> ESSENCE_USES = AttachmentRegistry.create(
+            MobCraft.id("essence_uses"),
+            builder -> builder.persistent(Codec.INT)
+    );
+
+    /**
+     * On a player who just chained someone with the Broken Totem: that entity's id, while the
+     * red chain shows between them (client/EvokerChainRenderer). Not saved.
+     */
+    public static final AttachmentType<Integer> CHAIN_TARGET = AttachmentRegistry.create(
+            MobCraft.id("chain_target"),
+            builder -> builder.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
+    );
+
     /** On a pet: true while it's sitting and staying put. Saved with the mob. */
     public static final AttachmentType<Boolean> PET_SITTING = AttachmentRegistry.create(
             MobCraft.id("pet_sitting"),

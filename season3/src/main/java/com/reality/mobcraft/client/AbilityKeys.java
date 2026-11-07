@@ -38,6 +38,9 @@ public final class AbilityKeys {
     /** Opens Team & Pets. */
     private static KeyMapping team;
 
+    /** Uses an absorbed mob essence, like the Shulker Essence's shell. */
+    private static KeyMapping essence;
+
     public static KeyMapping rtsKey() {
         return rts;
     }
@@ -61,6 +64,8 @@ public final class AbilityKeys {
                 "key.mobcraft.ultimate", InputConstants.KEY_U, CATEGORY));
         team = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.mobcraft.team", InputConstants.KEY_Y, CATEGORY));
+        essence = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.mobcraft.essence", InputConstants.KEY_B, CATEGORY));
     }
 
     /** Called every client tick. Sends one packet per press. */
@@ -76,6 +81,9 @@ public final class AbilityKeys {
         }
 
         // Armor powers work for everyone, with or without a mob.
+        while (essence.consumeClick()) {
+            if (client.player != null) ClientPlayNetworking.send(new com.reality.mobcraft.net.EssencePayload());
+        }
         while (armorPower.consumeClick()) {
             if (client.player != null) ClientPlayNetworking.send(new ArmorPowerPayload(client.player.isShiftKeyDown()));
         }

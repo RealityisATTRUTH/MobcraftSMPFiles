@@ -10,6 +10,7 @@ import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.mob.MobAttachments;
 import com.reality.mobcraft.mob.kit.KitUtil;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -74,6 +75,8 @@ import java.util.UUID;
  *   Fights      pets defend you and attack what you hit (Defend Me, Attack What
  *               I Hit), never hurt you, and can be commanded in RTS.
  *   Release     /pets release lets go of the pet you're looking at.
+ *   Switching   changing to another mob frees every pet the new mob couldn't
+ *               claim (onMobSwitch). They count as released.
  *   My Pets     the Team & Pets screen's My Pets button lists every pet with Sit or
  *               Stand and Release buttons (/pets sit <uuid>, /pets release <uuid>).
  *   /pets       your counts and every pet you have now.
@@ -147,6 +150,15 @@ public final class PetSystem {
         UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
             if (level.isClientSide() || !(player instanceof ServerPlayer owner)) return InteractionResult.PASS;
             return interact(owner, hand, target);
+        });
+
+        // A pet that left (mob switch, release) while its chunk wasn't loaded goes wild when it loads.
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (!(entity instanceof Mob mob)) return;
+            UUID owner = ownerOf(mob);
+            if (owner == null) return;
+            PetRecord record = find(book(owner), mob.getUUID());
+            if (record != null && !ALIVE.equals(record.status)) free(mob);
         });
 
         // A pet dying, and a pet getting a kill.
@@ -234,7 +246,7 @@ public final class PetSystem {
             KitUtil.actionBar(player, "You need a mob to claim pets.");
             return InteractionResult.FAIL;
         }
-        if (mob.getType() != kind && !VARIANTS.getOrDefault(type, List.of()).contains(typeId(mob))) {
+        if (!canClaim(type, mob)) {
             KitUtil.actionBar(player, "As a " + type.displayName + " you can only claim "
                     + kind.getDescription().getString().toLowerCase(java.util.Locale.ROOT) + "s"
                     + (VARIANTS.containsKey(type) ? " and their variants." : "."));
@@ -286,6 +298,67 @@ public final class PetSystem {
             save(player.getUUID(), book);
             syncCounts(player, book);
         }
+    }
+
+    /** Whether a player who is this mob can have this mob as a pet: their own kind or one of its variants. */
+    public static boolean canClaim(MobType type, Entity mob) {
+        if (type == null) return false;
+        EntityType<?> kind = RtsControl.kindOf(type);
+        return (kind != null && mob.getType() == kind) || VARIANTS.getOrDefault(type, List.of()).contains(typeId(mob));
+    }
+
+    private static boolean canClaim(MobType type, String typeId) {
+        if (type == null || typeId == null) return false;
+        EntityType<?> kind = RtsControl.kindOf(type);
+        return (kind != null && typeId.equals(typeId(kind))) || VARIANTS.getOrDefault(type, List.of()).contains(typeId);
+    }
+
+    /**
+     * Called when a player's mob changes. Every pet the new mob couldn't claim leaves:
+     * a Shulker's shulkers stop being pets when he becomes a Creeper. They count as
+     * released, and the file says why. Pets of a variant the new mob shares stay.
+     * Pets loaded anywhere are freed now; ones in unloaded chunks are freed when they
+     * load (see register, ENTITY_LOAD).
+     */
+    public static void onMobSwitch(ServerPlayer player, MobType old, MobType next) {
+        if (old == next) return;
+        PetBook book = book(player.getUUID());
+        int left = 0;
+        for (PetRecord record : book.pets) {
+            if (!ALIVE.equals(record.status) || canClaim(next, record.type)) continue;
+            record.status = RELEASED;
+            record.endedAt = now();
+            record.cause = "left when you stopped being " + (old == null ? "its kind" : "the " + old.displayName);
+            book.released++;
+            left++;
+            Entity pet = findLoaded(player.level().getServer(), UUID.fromString(record.uuid));
+            if (pet instanceof Mob mob) free(mob);
+        }
+        if (left == 0) return;
+        save(player.getUUID(), book);
+        syncCounts(player, book);
+        player.sendSystemMessage(Component.literal(left == 1
+                ? "Your pet left you when you changed mobs."
+                : "Your " + left + " pets left you when you changed mobs.").withStyle(ChatFormatting.YELLOW));
+    }
+
+    /** Takes a mob back to the wild: no owner, not sitting. */
+    private static void free(Mob mob) {
+        setSitting(mob, false);
+        MobOwnership.clearOwner(mob);
+    }
+
+    private static Entity findLoaded(MinecraftServer server, UUID id) {
+        if (server == null) return null;
+        for (ServerLevel level : server.getAllLevels()) {
+            Entity entity = level.getEntity(id);
+            if (entity != null) return entity;
+        }
+        return null;
+    }
+
+    private static String typeId(EntityType<?> type) {
+        return BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
     }
 
     public static boolean isSitting(Entity mob) {

@@ -114,6 +114,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> WHIRL = RenderStateDataKey.create(() -> "mobcraft breeze whirl");
     public static final RenderStateDataKey<Float> GLOW = RenderStateDataKey.create(() -> "mobcraft ender glow");
     public static final RenderStateDataKey<Float> SHELL = RenderStateDataKey.create(() -> "mobcraft shulker shell");
+    /** A Shulker Essence shell that has been hit once: cracks show over it. */
+    public static final RenderStateDataKey<Boolean> CRACKED = RenderStateDataKey.create(() -> "mobcraft shell cracked");
     public static final RenderStateDataKey<Float> WET = RenderStateDataKey.create(() -> "mobcraft axolotl wet");
     /** The wither's side heads: left yaw, left pitch, right yaw, right pitch, in degrees. */
     public static final RenderStateDataKey<float[]> WITHER_LOOK = RenderStateDataKey.create(() -> "mobcraft wither heads");
@@ -143,6 +145,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier ENDER_GLOW_TEXTURE = MobCraft.id("textures/entity/ender_glow.png");
     private static final Identifier AXOLOTL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/axolotl/axolotl_lucy.png");
     private static final Identifier SHULKER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/shulker/shulker.png");
+    /** Cracks laid over the shulker shell, in the same layout as the shulker texture. */
+    private static final Identifier SHELL_CRACKS_TEXTURE = MobCraft.id("textures/entity/shell_cracks.png");
     private static final Identifier PIGLIN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/piglin/piglin.png");
     private static final Identifier ZOMBIFIED_PIGLIN_TEXTURE = Identifier.withDefaultNamespace("textures/entity/piglin/zombified_piglin.png");
     private static final Identifier WITHER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/wither/wither.png");
@@ -198,6 +202,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private final EntityModel<AvatarRenderState> breezeWind;
     private final EntityModel<AvatarRenderState> axolotlGills;
     private final EntityModel<AvatarRenderState> shulkerShell;
+    /** A copy of the shell a hair bigger, for the cracks to sit on without flickering. */
+    private final EntityModel<AvatarRenderState> shellCracks;
     private final EntityModel<AvatarRenderState> piglinEars;
     private final EntityModel<AvatarRenderState> witherHeads;
     private final EntityModel<AvatarRenderState> silverfishTail;
@@ -235,7 +241,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         ModelPart axolotlHead = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.AXOLOTL).getChild("body").getChild("head");
         axolotlGills = axolotlGillModel(axolotlHead.getChild("top_gills"), axolotlHead.getChild("left_gills"), axolotlHead.getChild("right_gills"));
         ModelPart shulker = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SHULKER);
-        shulkerShell = shulkerShellModel(shulker.getChild("base"), shulker.getChild("lid"));
+        shulkerShell = shulkerShellModel(shulker.getChild("base"), shulker.getChild("lid"), 1f);
+        ModelPart shulkerAgain = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SHULKER);
+        shellCracks = shulkerShellModel(shulkerAgain.getChild("base"), shulkerAgain.getChild("lid"), 1.015f);
         ModelPart piglinHead = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.PIGLIN).getChild("head");
         piglinEars = piglinEarModel(piglinHead.getChild("left_ear"), piglinHead.getChild("right_ear"));
         ModelPart wither = context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.WITHER);
@@ -466,13 +474,22 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         };
     }
 
+    /** The shulker shell while it's showing, with cracks over it once a Shulker Essence shell is hit. */
+    private void drawShell(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state) {
+        if (data(state, SHELL) <= 0.01f) return;
+        draw(shulkerShell, true, RenderTypes.entityCutout(SHULKER_TEXTURE), poseStack, collector, light, state);
+        if (Boolean.TRUE.equals(state.getData(CRACKED))) {
+            draw(shellCracks, true, RenderTypes.entityCutout(SHELL_CRACKS_TEXTURE), poseStack, collector, light, state);
+        }
+    }
+
     /**
      * The shulker's shell, at a real shulker's size: one block, which is the whole Shulker player.
      * It stays put at the feet (the root isn't named like any player part). Opening the ability:
      * the base grows up from the feet while the lid appears above the head, then the lid comes
      * down, turning a little like a real shulker's, and shuts the player in. Ending runs it backward.
      */
-    private static EntityModel<AvatarRenderState> shulkerShellModel(ModelPart base, ModelPart lid) {
+    private static EntityModel<AvatarRenderState> shulkerShellModel(ModelPart base, ModelPart lid, float grow) {
         ModelPart shell = new ModelPart(java.util.List.of(), Map.of("base", base, "lid", lid));
         ModelPart root = new ModelPart(java.util.List.of(), Map.of("mobcraft_shell", shell));
         return new EntityModel<AvatarRenderState>(root) {
@@ -485,7 +502,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 // Lined up with the world, not the player, so it sits square on its block like a real
                 // shulker's and doesn't turn when the player looks around inside it.
                 place(shell, 0f, 24f, 0f, 0f, -state.bodyRot * Mth.DEG_TO_RAD, 0f);
-                scale(shell, SHELL_SIZE);
+                scale(shell, SHELL_SIZE * grow);
                 place(base, 0f, 0f, 0f, 0f, 0f, 0f);
                 base.xScale = base.zScale = 1f;
                 base.yScale = appear;
@@ -850,7 +867,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         // Invisible players show none of their mob parts. A phasing Vex is drawn see-through on
         // purpose (extract() marks it invisible), so its wings stay, unless it's really invisible too.
         boolean phasing = Boolean.TRUE.equals(state.getData(PHASING));
-        if (mob == null || Boolean.TRUE.equals(state.getData(REALLY_INVISIBLE)) || (state.isInvisible && !phasing)) return;
+        boolean hidden = Boolean.TRUE.equals(state.getData(REALLY_INVISIBLE)) || (state.isInvisible && !phasing);
+        if (!hidden && !"shulker".equals(mob)) drawShell(poseStack, collector, light, state);
+        if (mob == null || hidden) return;
         switch (mob) {
             case "warden" -> {
                 String helmet = state.getData(HelmetUpgradeLayer.UPGRADE);
@@ -909,7 +928,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             // Each gill is a flat sheet with its picture on one face only, so both sides show that face.
             case "axolotl" -> draw(axolotlGills, true, RenderTypes.entityCutout(AXOLOTL_TEXTURE), poseStack, collector, light, state);
             case "shulker" -> {
-                if (data(state, SHELL) > 0.01f) draw(shulkerShell, true, RenderTypes.entityCutout(SHULKER_TEXTURE), poseStack, collector, light, state);
+                drawShell(poseStack, collector, light, state);
             }
             case "piglin" -> draw(piglinEars, true, RenderTypes.entityCutout(
                     Boolean.TRUE.equals(state.getData(CURSED)) ? ZOMBIFIED_PIGLIN_TEXTURE : PIGLIN_TEXTURE), poseStack, collector, light, state);
@@ -996,6 +1015,12 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         state.setData(MOB, mob);
         state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
         state.setData(REALLY_INVISIBLE, entity.isInvisible());
+        // The shulker shell is for anyone: the Shulker's Blocking, or a Shulker Essence on any player.
+        Integer shellBits = entity.getAttached(MobAttachments.LOOK);
+        int shellLook = shellBits == null ? 0 : shellBits;
+        state.setData(SHELL, ease(SHELL_STATE, entity.getId(), (shellLook & MobLook.SHELL) != 0,
+                entity.level().getGameTime() + partialTicks, 12f, 10f));
+        state.setData(CRACKED, (shellLook & MobLook.SHELL_CRACKED) != 0);
         if (mob == null) return;
         Integer bits = entity.getAttached(MobAttachments.LOOK);
         int look = bits == null ? 0 : bits;
@@ -1042,7 +1067,6 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         if (WHIRL_STATE.size() > 256) WHIRL_STATE.clear();
         // The glow builds over the half-second wind-up and fades quickly after landing.
         state.setData(GLOW, ease(GLOW_STATE, id, (look & MobLook.TELEPORTING) != 0, now, 8f, 6f));
-        state.setData(SHELL, ease(SHELL_STATE, id, (look & MobLook.SHELL) != 0, now, 12f, 10f));
         if (mob.equals("axolotl")) {
             boolean cursed = curse != null && curse > 0;
             state.setData(WET, ease(WET_STATE, id, !cursed && entity.isInWaterOrRain(), now, 6f, 30f));
