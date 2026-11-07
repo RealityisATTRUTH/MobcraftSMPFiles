@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.27
+- Elder Spike (Elder Guardian), replacing the Elder Scale's look and name: a 3D spike torn off the Elder Guardian, navy blue at the jagged base, getting thinner and paler up to a white tip. You hold it like a sword. Still goes on a helmet for Water Breathing and Night Vision underwater
 # Season 3 Alpha 0.2.26
 - Dragon Essence: now a 3D dragon egg in your inventory and in your hand, like the real one. The shell is broken open on one side with glowing purple cracks down it, pieces of the top float above it, and purple glow pours out of the hole
 # Season 3 Alpha 0.2.25

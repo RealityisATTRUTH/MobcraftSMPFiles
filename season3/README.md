@@ -174,7 +174,7 @@ Improvements are welcome.
   | Vex | Vex Wing | chestplate | fly like the Vex for 3 energy a second (50% more than the Vex's Phase), and at 0 energy you drop until you're back to 10; the wing has 216 durability (half an elytra), loses 1 a second while flying, breaks at 0, and is repaired only by killing allays (54 each); can't go on a chestplate with Mending (VexWing) |
   | Skeleton | Skull Visor | helmet | skeletons, strays, bogged and parched ignore you |
   | Illusioner | Illusion Lens | helmet | Blindness and Darkness can't affect you, except the Bat's own curse |
-  | Elder Guardian | Elder Scale | helmet | Water Breathing and Night Vision underwater |
+  | Elder Guardian | Elder Spike | helmet | Water Breathing and Night Vision underwater |
 
   The Shulker's item is an essence instead. Right-click the Shulker Essence to
   absorb it, then press Essence Power (B) to close a shulker shell around

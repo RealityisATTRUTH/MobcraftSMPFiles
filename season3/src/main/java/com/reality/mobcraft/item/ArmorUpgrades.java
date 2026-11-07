@@ -77,7 +77,7 @@ import java.util.UUID;
  *                            the wing wears down and is repaired by killing allays
  *   Helmet + Skull Visor     skeletons, strays, bogged and parched ignore you
  *   Helmet + Illusion Lens   no Blindness or Darkness (except the Bat's curse)
- *   Helmet + Elder Scale     underwater: Water Breathing and Night Vision
+ *   Helmet + Elder Spike     underwater: Water Breathing and Night Vision
  * These go anywhere in the crafting grid with the piece, like the shards.
  *
  * Helmet senses don't apply to the Warden player, who has his own.
@@ -293,7 +293,7 @@ public final class ArmorUpgrades {
             case VEX_WING -> "Vex Wing";
             case SKULL_VISOR -> "Skull Visor";
             case ILLUSION_LENS -> "Illusion Lens";
-            case ELDER_SCALE -> "Elder Scale";
+            case ELDER_SCALE -> "Elder Spike";
             default -> id;
         };
     }
