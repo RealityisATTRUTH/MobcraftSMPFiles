@@ -90,6 +90,7 @@ public class MobCraft implements ModInitializer {
         ArmorUpgrades.register();
         com.reality.mobcraft.item.MobRelics.register();
         com.reality.mobcraft.item.ShulkerEssence.register();
+        com.reality.mobcraft.item.CreeperEssence.register();
         com.reality.mobcraft.item.EvokerEssence.register();
         ArmorUpgradeRecipe.register();
         MobKits.init();

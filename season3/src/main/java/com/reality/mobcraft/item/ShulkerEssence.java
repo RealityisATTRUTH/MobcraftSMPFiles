@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Mob essences (Shulker Essence, Dragon Essence, the Evoker's Broken Totem), and the Shulker Essence: the Shulker's mob item. It drops when another player kills the
+ * Mob essences (Shulker Essence, Dragon Essence, the Evoker's Broken Totem, Creeper Essence), and the Shulker Essence: the Shulker's mob item. It drops when another player kills the
  * Shulker (see MobRelics).
  *
  * Right-click it to absorb it. Then the Essence Power key (B) closes a shulker shell
@@ -104,6 +104,10 @@ public final class ShulkerEssence {
                 KitUtil.actionBar(sp, "You're the Ender Dragon. This came out of your own egg.");
                 return InteractionResult.FAIL;
             }
+            if (CreeperEssence.CREEPER.equals(essence) && PlayerMob.has(sp, MobType.CREEPER)) {
+                KitUtil.actionBar(sp, "You're the Creeper. You've got your own blast.");
+                return InteractionResult.FAIL;
+            }
             if (EvokerEssence.EVOKER.equals(essence) && PlayerMob.has(sp, MobType.EVOKER)) {
                 KitUtil.actionBar(sp, "You're the Evoker. Your own totems are whole.");
                 return InteractionResult.FAIL;
@@ -121,6 +125,7 @@ public final class ShulkerEssence {
             ServerLevel server = sp.level();
             server.playSound(null, sp.blockPosition(), DragonEssence.DRAGON.equals(essence) ? SoundEvents.ENDER_DRAGON_AMBIENT
                     : EvokerEssence.EVOKER.equals(essence) ? SoundEvents.EVOKER_PREPARE_WOLOLO
+                    : CreeperEssence.CREEPER.equals(essence) ? SoundEvents.CREEPER_PRIMED
                     : SoundEvents.SHULKER_AMBIENT, SoundSource.PLAYERS, 0.8f, 1.2f);
             server.sendParticles(ParticleTypes.PORTAL, sp.getX(), sp.getY() + 1, sp.getZ(), 30, 0.4, 0.6, 0.4, 0.3);
             KitUtil.actionBar(sp, name(essence) + " absorbed" + (had == null ? "" : ", replacing your " + name(had))
@@ -132,6 +137,7 @@ public final class ShulkerEssence {
     public static String name(String essence) {
         if (DragonEssence.DRAGON.equals(essence)) return "Dragon Essence";
         if (EvokerEssence.EVOKER.equals(essence)) return "Broken Totem";
+        if (CreeperEssence.CREEPER.equals(essence)) return "Creeper Essence";
         return "Shulker Essence";
     }
 
@@ -152,6 +158,10 @@ public final class ShulkerEssence {
         }
         if (EvokerEssence.EVOKER.equals(essence)) {
             EvokerEssence.use(player);
+            return;
+        }
+        if (CreeperEssence.CREEPER.equals(essence)) {
+            CreeperEssence.use(player);
             return;
         }
         if (!has(player)) {
@@ -255,6 +265,7 @@ public final class ShulkerEssence {
 
     private static void forget(ServerPlayer player) {
         EvokerEssence.forget(player);
+        CreeperEssence.forget(player);
         if (SHELLS.containsKey(player.getUUID())) open(player, false);
         SHELLS.remove(player.getUUID());
         CRACKS_UNTIL.remove(player.getUUID());

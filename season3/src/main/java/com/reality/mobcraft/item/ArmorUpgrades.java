@@ -242,7 +242,6 @@ public final class ArmorUpgrades {
         if (stack.is(ModItems.LUCKY_PAW)) return LUCKY_PAW;
         if (stack.is(ModItems.BREEZE_CORE)) return BREEZE_CORE;
         if (stack.is(ModItems.IRON_HEART)) return IRON_HEART;
-        if (stack.is(ModItems.CREEPER_FUSE)) return CREEPER_FUSE;
         if (stack.is(ModItems.VEX_WING)) return VEX_WING;
         if (stack.is(ModItems.ILLUSION_LENS)) return ILLUSION_LENS;
         if (stack.is(ModItems.ELDER_SCALE)) return ELDER_SCALE;

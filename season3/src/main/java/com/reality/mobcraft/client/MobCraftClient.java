@@ -33,6 +33,9 @@ public class MobCraftClient implements ClientModInitializer {
         SkullVisorLayer.register();
         RabbitDisguise.register();
         // The thrown Ghast Wisp: its 3D model spinning and tumbling through the air.
+        // Creeper Essence: the charged item you threw, drawn full bright.
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.reality.mobcraft.item.CreeperEssence.ENTITY,
+                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.0f, true));
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.reality.mobcraft.item.GhastWisp.ENTITY,
                 GhastWispRenderer::new);
         MobLookLayer.register();
@@ -66,6 +69,14 @@ public class MobCraftClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ClientGlow.tick();
+            // Charged items in flight glow orange.
+            if (client.level != null) {
+                for (net.minecraft.world.entity.Entity e : client.level.entitiesForRendering()) {
+                    if (e instanceof com.reality.mobcraft.item.CreeperEssence.Thrown) {
+                        ClientGlow.apply(new GlowPayload(e.getId(), 0xFF8A1E, 3));
+                    }
+                }
+            }
             AbilityKeys.tick(client);
             RtsMarkers.tick(client);
             TeamPings.tick(client);
