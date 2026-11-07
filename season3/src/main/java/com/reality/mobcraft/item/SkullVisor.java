@@ -79,6 +79,11 @@ public final class SkullVisor {
         }
     }
 
+    /** A skeleton that must leave this target alone: they never aim at the wearer (SkullVisorTargetMixin). */
+    public static boolean ignores(net.minecraft.world.entity.Mob mob, LivingEntity target) {
+        return target != null && SKELETONS.contains(mob.getType()) && wearing(target);
+    }
+
     /** Skeletons can't hurt you, not even with their arrows. */
     public static boolean blocksDamage(LivingEntity victim, DamageSource source) {
         Entity attacker = source.getEntity();

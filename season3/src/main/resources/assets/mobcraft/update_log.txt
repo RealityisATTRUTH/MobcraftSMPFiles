@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.36
+- Fixed: skeletons kept aiming and drawing their bows at you while you wore the Skull Visor. Now skeletons, strays, bogged, parched and wither skeletons never target you at all
 # Season 3 Alpha 0.2.35
 - Skull Visor: the blue energy now stretches across every crack like putty between two blocks pulled apart, wide where it holds on to each piece and pinched thin in the middle. The crown and jaw float a little farther off so you can see it stretch
 # Season 3 Alpha 0.2.34
