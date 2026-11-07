@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.47
+- Silverfish Grub (Silverfish): now a 3D beetle grub curled into a C. Fat, creamy yellow segments with a crease between each and a black dot down the side of every one, a blue-grey tail end, a little orange-brown head, and three pairs of tiny legs tucked into the curl
 # Season 3 Alpha 0.2.46
 - Villager Bread: reshaped to look like real bread. It's the normal bread made solid and thick, held the same way, with emeralds set into its score marks standing out from the crust. Bites still come off one end and show the green inside
 # Season 3 Alpha 0.2.45
