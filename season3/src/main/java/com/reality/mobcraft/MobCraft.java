@@ -272,6 +272,6 @@ public class MobCraft implements ModInitializer {
             com.reality.mobcraft.rts.PetSystem.registerCommands(dispatcher);
         });
 
-        LOGGER.info("MobCraft Season 3 alpha loaded.");
+        LOGGER.info("MobCraft Season 3 beta loaded.");
     }
 }

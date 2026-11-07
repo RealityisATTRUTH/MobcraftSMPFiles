@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.0
+- The first beta, ready for the season. Tested on a dedicated server with two players: every mob item, its 3D model and its powers look and work the same for everyone watching
 # Season 3 Alpha 0.2.56
 - Creeper Essence: blasts are twice as big, and the charge is concentrated: blocks only stand up to it with a quarter of their blast resistance, so stone breaks about like dirt. Obsidian and bedrock still hold. Thrown, packed ice is now a charged creeper's blast (power 6), a water bucket 4.6, bigger than TNT, and the densest things reach 12. The last stand is three creepers for packed ice, from 2 up to 16
 # Season 3 Alpha 0.2.55
