@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.51
+- Creeper Essence: the charged item gets the orange glow too, swirling over it and shrink-wrapped to its exact shape, instead of the purple enchant shimmer. It shows in your hand, in your inventory and while the item flies through the air
 # Season 3 Alpha 0.2.50
 - Creeper Essence: while you hold a charge, an orange glow swirls over your whole body, like the Enderman's purple teleport glow. It flickers faster and faster the longer you hold the charge, like a creeper about to blow, and fades out after you throw
 # Season 3 Alpha 0.2.49

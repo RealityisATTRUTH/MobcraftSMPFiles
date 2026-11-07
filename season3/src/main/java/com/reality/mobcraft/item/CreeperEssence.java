@@ -46,10 +46,10 @@ import java.util.UUID;
  * when another player kills the Creeper (see MobRelics).
  *
  * Right-click it to absorb it, like the other essences (ShulkerEssence.EssenceItem). Then, like Rex Splode:
- *   Press B      whatever you're holding is charged with explosive energy. It glints, orange sparks crackle
- *                round your hand, and it hisses like a creeper. You glow orange all over, like the Enderman's
+ *   Press B      whatever you're holding is charged with explosive energy. An orange glow swirls over the item,
+ *                hugging its shape (client/ExplosiveItemGlow), orange sparks crackle round your hand, and it hisses like a creeper. You glow orange all over, like the Enderman's
  *                purple teleport glow, flickering faster the longer you hold it (MobLookLayer).
- *   Right-click  throw it. It glows orange as it flies and blows up where it lands with a creeper's full blast,
+ *   Right-click  throw it. It glows orange as it flies, still wrapped in the swirl, and blows up where it lands with a creeper's full blast,
  *                power 3. It never breaks blocks. The thrown item is used up: one from the stack.
  *   Press B      again before throwing to let the charge go.
  *   Charge       lasts 10 seconds, then fizzles out with no cooldown.
@@ -77,8 +77,8 @@ public final class CreeperEssence {
             EntityType.Builder.<Thrown>of(Thrown::new, MobCategory.MISC).noLootTable()
                     .sized(0.3f, 0.3f).clientTrackingRange(6).updateInterval(5).build(KEY));
 
-    /** Who has a charge going, and whether we turned on its glint (so we only take off our own). */
-    private record Charging(long until, boolean addedGlint) {}
+    /** Who has a charge going, and until when. */
+    private record Charging(long until) {}
 
     private static final Map<UUID, Charging> CHARGING = new HashMap<>();
     private static final Map<UUID, Integer> READY_AT = new HashMap<>();
@@ -110,11 +110,9 @@ public final class CreeperEssence {
             KitUtil.actionBar(player, "Hold something to charge it.");
             return;
         }
-        boolean addGlint = !held.has(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
         long until = player.level().getGameTime() + CHARGE_TICKS;
         held.set(CHARGE, until);
-        if (addGlint) held.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        CHARGING.put(player.getUUID(), new Charging(until, addGlint));
+        CHARGING.put(player.getUUID(), new Charging(until));
         MobLook.set(player, MobLook.EXPLOSIVE, true);     // glowing orange all over (MobLookLayer)
         ServerLevel level = player.level();
         level.playSound(null, player.blockPosition(), SoundEvents.CREEPER_PRIMED, SoundSource.PLAYERS, 1f, 1.1f);
@@ -130,12 +128,11 @@ public final class CreeperEssence {
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;   // the client swings; the server throws
         Charging charging = CHARGING.get(sp.getUUID());
         if (charging == null || sp.level().getGameTime() > charging.until()) {
-            clean(stack, true);
+            stack.remove(CHARGE);
             return InteractionResult.PASS;
         }
         ServerLevel level = sp.level();
         ItemStack one = stack.copyWithCount(1);
-        one.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         Thrown thrown = new Thrown(sp, level, one);
         thrown.shootFromRotation(sp, sp.getXRot(), sp.getYRot(), 0f, SPEED, 1f);
         level.addFreshEntity(thrown);
@@ -148,20 +145,14 @@ public final class CreeperEssence {
 
     /** Takes the charge off whatever's charged, and forgets it. */
     private static void discharge(ServerPlayer player) {
-        Charging charging = CHARGING.remove(player.getUUID());
+        CHARGING.remove(player.getUUID());
         MobLook.set(player, MobLook.EXPLOSIVE, false);
-        boolean ourGlint = charging == null || charging.addedGlint();
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.has(CHARGE)) clean(stack, ourGlint);
+            if (stack.has(CHARGE)) stack.remove(CHARGE);
         }
         ItemStack carried = player.containerMenu.getCarried();
-        if (carried.has(CHARGE)) clean(carried, ourGlint);
-    }
-
-    private static void clean(ItemStack stack, boolean glint) {
-        stack.remove(CHARGE);
-        if (glint) stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+        if (carried.has(CHARGE)) carried.remove(CHARGE);
     }
 
     /** From ShulkerEssence when the essence goes: death, logging out, or absorbing another one. */

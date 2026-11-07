@@ -17,7 +17,10 @@
     "RangeSelectPropertiesMixin",
     "RabbitAccessor",
     "SpecialModelRenderersMixin",
-    "SpecialModelWrapperMixin"
+    "SpecialModelWrapperMixin",
+    "ItemModelResolverGlowMixin",
+    "ItemStackRenderStateGlowMixin",
+    "ItemLayerGlowMixin"
   ],
   "injectors": {
     "defaultRequire": 1
