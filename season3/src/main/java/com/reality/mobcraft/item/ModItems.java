@@ -168,7 +168,7 @@ public final class ModItems {
                 Component.literal("Wear it as a helmet").withStyle(ChatFormatting.GRAY),
                 Component.literal("Skeletons, strays, bogged and wither skeletons can't hurt you").withStyle(ChatFormatting.DARK_AQUA),
                 Component.literal("Projectiles hurt 40% less. Bows draw 25% faster").withStyle(ChatFormatting.DARK_AQUA),
-                Component.literal("You burn in sunlight and see through the eye holes").withStyle(ChatFormatting.RED)));
+                Component.literal("You burn in sunlight and see only through the slits").withStyle(ChatFormatting.RED)));
         Item.Properties properties = new Item.Properties().setId(key)
                 .humanoidArmor(SkullVisor.MATERIAL, net.minecraft.world.item.equipment.ArmorType.HELMET)
                 .component(DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD)

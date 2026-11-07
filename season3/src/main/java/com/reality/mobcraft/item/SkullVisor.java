@@ -37,7 +37,7 @@ import java.util.Set;
  *   Projectiles  40% less damage from arrows, tridents, fireballs and every other projectile
  *   Bows         draw 25% faster
  *   Sunlight     you burn in the sun like a skeleton, unless it's raining or you're in water
- *   View         you look out through the skull's two eye holes (textures/misc/skull_visor_overlay)
+ *   View         black, seen out through the snow goggles' two slits (textures/misc/skull_visor_overlay)
  *
  * Worn, it's a skeleton's head over yours (equipment/skull_visor.json). Before 0.2.29 it went on
  * a helmet in a crafting grid; helmets that already have one keep the old effect.
