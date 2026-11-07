@@ -31,9 +31,9 @@ public class MobCraftClient implements ClientModInitializer {
         BlindOverlay.register();
         HelmetUpgradeLayer.register();
         SkullVisorLayer.register();
-        // The thrown Ghast Wisp is drawn as its own 3D item model, full bright: it's an ember.
+        // The thrown Ghast Wisp: its 3D model spinning and tumbling through the air.
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.reality.mobcraft.item.GhastWisp.ENTITY,
-                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.0f, true));
+                GhastWispRenderer::new);
         MobLookLayer.register();
         EvokerChainRenderer.register();
         EssenceOrbs.register();
