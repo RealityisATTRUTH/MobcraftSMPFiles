@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
  *   WHIRL     Breeze: the wind swirl grows during Whirlwind
  *   TELEPORTING  Enderman: glowing purple just before and after a teleport
  *   SHELL     Shulker: the shell closed around it while Blocking
+ *   EXPLOSIVE Creeper Essence, on anyone: glowing orange while holding a charge
  */
 public final class MobLook {
 
@@ -33,6 +34,8 @@ public final class MobLook {
     public static final int SHELL = 1024;
     /** A Shulker Essence shell that has been hit once and is cracked. */
     public static final int SHELL_CRACKED = 2048;
+    /** Creeper Essence: holding a charged item, glowing orange all over. Any player, any mob. */
+    public static final int EXPLOSIVE = 4096;
 
     private MobLook() { }
 

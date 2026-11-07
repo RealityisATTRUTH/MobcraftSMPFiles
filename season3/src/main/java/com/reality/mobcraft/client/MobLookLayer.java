@@ -62,6 +62,7 @@ import java.util.Map;
  *   Vex             the vex's wings, fluttering, and beating hard in flight. See-through
  *                   while phasing, and red glowing eyes during a Charge.
  *   Breeze          the breeze's wind swirl around the legs, growing during Whirlwind.
+ *   Anyone          an orange glow swirling over the whole body while holding a Creeper Essence charge.
  *   Enderman        a purple glow swirling over the whole body just before a teleport,
  *                   fading out where it lands. The server adds the portal particles.
  *   Axolotl         the axolotl's pink gills around the head. They fan out and flutter
@@ -113,6 +114,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Boolean> CHARGING = RenderStateDataKey.create(() -> "mobcraft vex charging");
     public static final RenderStateDataKey<Float> WHIRL = RenderStateDataKey.create(() -> "mobcraft breeze whirl");
     public static final RenderStateDataKey<Float> GLOW = RenderStateDataKey.create(() -> "mobcraft ender glow");
+    public static final RenderStateDataKey<Float> EXPLOSIVE = RenderStateDataKey.create(() -> "mobcraft explosive glow");
+    public static final RenderStateDataKey<Float> EXPLOSIVE_HELD = RenderStateDataKey.create(() -> "mobcraft explosive held");
     public static final RenderStateDataKey<Float> SHELL = RenderStateDataKey.create(() -> "mobcraft shulker shell");
     /** A Shulker Essence shell that has been hit once: cracks show over it. */
     public static final RenderStateDataKey<Boolean> CRACKED = RenderStateDataKey.create(() -> "mobcraft shell cracked");
@@ -143,6 +146,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier VEX_EYES_TEXTURE = MobCraft.id("textures/entity/vex_eyes.png");
     private static final Identifier BREEZE_WIND_TEXTURE = Identifier.withDefaultNamespace("textures/entity/breeze/breeze_wind.png");
     private static final Identifier ENDER_GLOW_TEXTURE = MobCraft.id("textures/entity/ender_glow.png");
+    private static final Identifier EXPLOSIVE_GLOW_TEXTURE = MobCraft.id("textures/entity/explosive_glow.png");
     private static final Identifier AXOLOTL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/axolotl/axolotl_lucy.png");
     private static final Identifier SHULKER_TEXTURE = Identifier.withDefaultNamespace("textures/entity/shulker/shulker.png");
     /** Cracks laid over the shulker shell, in the same layout as the shulker texture. */
@@ -869,6 +873,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         boolean phasing = Boolean.TRUE.equals(state.getData(PHASING));
         boolean hidden = Boolean.TRUE.equals(state.getData(REALLY_INVISIBLE)) || (state.isInvisible && !phasing);
         if (!hidden && !"shulker".equals(mob)) drawShell(poseStack, collector, light, state);
+        if (!hidden) drawExplosive(poseStack, collector, light, state);
         if (mob == null || hidden) return;
         switch (mob) {
             case "warden" -> {
@@ -984,6 +989,24 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         return sky << 20 | block << 4;
     }
 
+    /**
+     * Creeper Essence, on anyone holding a charge: the Enderman's teleport glow, but orange, swirling over the whole
+     * body. It flickers faster and faster the longer the charge is held, like a creeper about to blow, and fades out
+     * after the throw.
+     */
+    private void drawExplosive(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state) {
+        float g = data(state, EXPLOSIVE);
+        if (g <= 0.02f) return;
+        float f = state.ageInTicks * 0.04f;
+        Float since = state.getData(EXPLOSIVE_HELD);
+        float t = since == null ? 0f : since;
+        // a flicker that speeds up over the 10 second charge
+        float flicker = 0.75f + 0.25f * Mth.sin(t * (0.25f + t * 0.004f));
+        int v = Math.round(Mth.clamp(g, 0f, 1f) * flicker * 255f);
+        drawTinted(swirl, false, RenderTypes.energySwirl(EXPLOSIVE_GLOW_TEXTURE, f % 1f, (f * 0.7f) % 1f), poseStack, collector, light, state,
+                0xFF000000 | v << 16 | v << 8 | v);
+    }
+
     /** Like draw(), but colored: `color` is ARGB, for fading a glow in and out. */
     private void drawTinted(EntityModel<AvatarRenderState> piece, boolean animated, net.minecraft.client.renderer.rendertype.RenderType type,
                             PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, int color) {
@@ -1004,6 +1027,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, float[]> WING_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WHIRL_STATE = new HashMap<>();
     private static final Map<Integer, float[]> GLOW_STATE = new HashMap<>();
+    private static final Map<Integer, float[]> EXPLOSIVE_STATE = new HashMap<>();
+    private static final Map<Integer, Float> EXPLOSIVE_START = new HashMap<>();
     private static final Map<Integer, float[]> SHELL_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WET_STATE = new HashMap<>();
     private static final Map<Integer, float[]> CLOUD_STATE = new HashMap<>();
@@ -1021,6 +1046,13 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         state.setData(SHELL, ease(SHELL_STATE, entity.getId(), (shellLook & MobLook.SHELL) != 0,
                 entity.level().getGameTime() + partialTicks, 12f, 10f));
         state.setData(CRACKED, (shellLook & MobLook.SHELL_CRACKED) != 0);
+        // The Creeper Essence's orange glow is for anyone too.
+        float tick = entity.level().getGameTime() + partialTicks;
+        boolean charged = (shellLook & MobLook.EXPLOSIVE) != 0;
+        state.setData(EXPLOSIVE, ease(EXPLOSIVE_STATE, entity.getId(), charged, tick, 6f, 12f));
+        if (charged) state.setData(EXPLOSIVE_HELD, tick - EXPLOSIVE_START.computeIfAbsent(entity.getId(), k -> tick));
+        else EXPLOSIVE_START.remove(entity.getId());
+        if (EXPLOSIVE_STATE.size() > 256) EXPLOSIVE_STATE.clear();
         if (mob == null) return;
         Integer bits = entity.getAttached(MobAttachments.LOOK);
         int look = bits == null ? 0 : bits;

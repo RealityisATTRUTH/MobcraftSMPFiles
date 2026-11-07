@@ -84,7 +84,7 @@
 - Allies: creepers
 - Curse: no Gunpowder Blast
 - Ultimate, U: Supernova. You glow and hiss for 1.5s, then blow up at power 7.5, over twice a charged Gunpowder Blast. It never hurts you. A cat nearby stops it.
-- Mob item: Creeper Essence, a jagged red crystal with orange cracks that pulse brighter and brighter. Right-click to absorb it, then press B: whatever you're holding is charged with explosive energy, like Rex Splode. Right-click to throw it: it glows orange as it flies and blows up where it lands with a full creeper blast that never breaks blocks. The thrown item is used up. The charge lasts 10s; press B again to let it go. 45s cooldown from each throw. One essence at a time, lost when you die. Drops when another player kills you.
+- Mob item: Creeper Essence, a jagged red crystal with orange cracks that pulse brighter and brighter. Right-click to absorb it, then press B: whatever you're holding is charged with explosive energy, like Rex Splode, and an orange glow swirls over you until you throw it. Right-click to throw it: it glows orange as it flies and blows up where it lands with a full creeper blast that never breaks blocks. The thrown item is used up. The charge lasts 10s; press B again to let it go. 45s cooldown from each throw. One essence at a time, lost when you die. Drops when another player kills you.
 # SILVERFISH
 - Passive: tiny, Haste II
 - Tail: the silverfish's body trails from your back as a tail, wiggling like a silverfish, more when you move.

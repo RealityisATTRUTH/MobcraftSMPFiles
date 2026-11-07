@@ -3,6 +3,7 @@ package com.reality.mobcraft.item;
 import com.mojang.serialization.Codec;
 import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.mob.MobAttachments;
+import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.kit.KitUtil;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -46,7 +47,8 @@ import java.util.UUID;
  *
  * Right-click it to absorb it, like the other essences (ShulkerEssence.EssenceItem). Then, like Rex Splode:
  *   Press B      whatever you're holding is charged with explosive energy. It glints, orange sparks crackle
- *                round your hand, and it hisses like a creeper.
+ *                round your hand, and it hisses like a creeper. You glow orange all over, like the Enderman's
+ *                purple teleport glow, flickering faster the longer you hold it (MobLookLayer).
  *   Right-click  throw it. It glows orange as it flies and blows up where it lands with a creeper's full blast,
  *                power 3. It never breaks blocks. The thrown item is used up: one from the stack.
  *   Press B      again before throwing to let the charge go.
@@ -113,6 +115,7 @@ public final class CreeperEssence {
         held.set(CHARGE, until);
         if (addGlint) held.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         CHARGING.put(player.getUUID(), new Charging(until, addGlint));
+        MobLook.set(player, MobLook.EXPLOSIVE, true);     // glowing orange all over (MobLookLayer)
         ServerLevel level = player.level();
         level.playSound(null, player.blockPosition(), SoundEvents.CREEPER_PRIMED, SoundSource.PLAYERS, 1f, 1.1f);
         sparks(player, 18);
@@ -146,6 +149,7 @@ public final class CreeperEssence {
     /** Takes the charge off whatever's charged, and forgets it. */
     private static void discharge(ServerPlayer player) {
         Charging charging = CHARGING.remove(player.getUUID());
+        MobLook.set(player, MobLook.EXPLOSIVE, false);
         boolean ourGlint = charging == null || charging.addedGlint();
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);

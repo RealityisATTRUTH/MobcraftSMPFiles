@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.50
+- Creeper Essence: while you hold a charge, an orange glow swirls over your whole body, like the Enderman's purple teleport glow. It flickers faster and faster the longer you hold the charge, like a creeper about to blow, and fades out after you throw
 # Season 3 Alpha 0.2.49
 - Creeper Essence (Creeper), replacing the Creeper Fuse: a jagged red crystal with orange cracks that pulse brighter and brighter, like it's about to blow. Right-click to absorb it, then press B to charge whatever you're holding with explosive energy, like Rex Splode. It glints, orange sparks crackle round your hand and it hisses like a creeper. Right-click to throw it: it glows orange as it flies and blows up where it lands with a full creeper blast. It never breaks blocks, and the thrown item is used up. The charge lasts 10 seconds, or press B again to let it go. 45 second cooldown from each throw. Chestplates that already have a Creeper Fuse keep it
 # Season 3 Alpha 0.2.48
