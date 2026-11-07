@@ -170,7 +170,7 @@ Improvements are welcome.
   | Rabbit | Rabbit Ears | helmet | Armor Power key (Z): turn into a rabbit. Everyone sees a plain rabbit, you shrink and hop, and mobs ignore you. Hitting or getting hurt turns you back, 10s cooldown |
   | Breeze | Breeze Core | boots | no fall damage |
   | Iron Golem | Iron Golem Head | chestplate | half knockback |
-  | Creeper | Creeper Essence | absorbed | B charges what you hold; throw it for a full creeper blast that doesn't break blocks; 45s cooldown. Sneak+B: blow yourself up, twice a creeper, and die |
+  | Creeper | Creeper Essence | absorbed | B charges what you hold; throw it to blow up, harder the denser it is, breaking blocks if denser than packed ice; 45s cooldown. Sneak+B: blow yourself up, sized by your inventory's density, and die |
   | Vex | Vex Wing | chestplate | fly like the Vex for 3 energy a second (50% more than the Vex's Phase), and at 0 energy you drop until you're back to 10; the wing has 216 durability (half an elytra), loses 1 a second while flying, breaks at 0, and is repaired only by killing allays (54 each); can't go on a chestplate with Mending (VexWing) |
   | Skeleton | Skull Visor | worn as a helmet itself | skeletons, strays, bogged, parched and wither skeletons can't hurt you, 40% less projectile damage, bows draw 25% faster. But you burn in sunlight and see out only through the two goggle slits of its eye sockets. Leather-strength armor, repaired with bones |
   | Illusioner | Illusion Lens | helmet | Blindness and Darkness can't affect you, except the Bat's own curse |

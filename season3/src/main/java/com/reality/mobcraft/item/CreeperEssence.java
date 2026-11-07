@@ -49,11 +49,13 @@ import java.util.UUID;
  *   Press B      whatever you're holding is charged with explosive energy. An orange glow swirls over the item,
  *                hugging its shape (client/ExplosiveItemGlow), orange sparks crackle round your hand, and it hisses like a creeper. You glow orange all over, like the Enderman's
  *                purple teleport glow, flickering faster the longer you hold it (MobLookLayer).
- *   Right-click  throw it. It glows orange as it flies, still wrapped in the swirl, and blows up where it lands with a creeper's full blast,
- *                power 3. It never breaks blocks. The thrown item is used up: one from the stack.
+ *   Right-click  throw it. It glows orange as it flies, still wrapped in the swirl, and blows up where it lands.
+ *                How hard depends on its density (Density): packed ice is a creeper's blast, power 3, growing with the
+ *                cube root of density, from 0.5 up to 8. Denser than packed ice, it breaks blocks too. The thrown item is used up: one from the stack.
  *   Press B      again before throwing to let the charge go.
  *   Sneak+B      Rex's last stand: you swell and flash for 1.5 seconds, glowing orange, then blow yourself up
- *                with twice a creeper's blast. You die and the essence is gone. It never breaks blocks either.
+ *                with twice a creeper's blast for an inventory as dense as packed ice on average, from 1 up to 12.
+ *                Carry denser than packed ice and it breaks blocks. You die and the essence is gone.
  *   Charge       lasts 10 seconds, then fizzles out with no cooldown.
  *   Cooldown     45 seconds from each throw.
  *   Keeps        until you die, or until you absorb a different essence.
@@ -65,7 +67,8 @@ public final class CreeperEssence {
     public static final String CREEPER = "creeper";
     private static final int CHARGE_TICKS = 200;
     private static final int COOLDOWN_TICKS = 900;
-    private static final float POWER = 3f;          // a creeper's own blast
+    private static final float POWER = 3f;          // a creeper's own blast, for something as dense as packed ice
+    private static final float MIN_POWER = 0.5f, MAX_POWER = 8f;
     private static final float SPEED = 1.5f;        // like a snowball
     private static final DustParticleOptions SPARK = new DustParticleOptions(0xFF8A1E, 1.0f);
 
@@ -87,7 +90,8 @@ public final class CreeperEssence {
     /** Sneak+B: who's about to go off, and the server tick they do. */
     private static final Map<UUID, Integer> FUSING = new HashMap<>();
     private static final int SELF_FUSE = 30;           // 1.5 seconds, like a creeper
-    private static final float SELF_POWER = 6f;        // twice a creeper
+    private static final float SELF_POWER = 6f;        // twice a creeper, carrying packed ice on average
+    private static final float SELF_MIN = 1f, SELF_MAX = 12f;
 
     private CreeperEssence() {}
 
@@ -128,7 +132,8 @@ public final class CreeperEssence {
         ServerLevel level = player.level();
         level.playSound(null, player.blockPosition(), SoundEvents.CREEPER_PRIMED, SoundSource.PLAYERS, 1f, 1.1f);
         sparks(player, 18);
-        KitUtil.actionBar(player, "Charged! Right-click to throw it.");
+        double density = Density.of(held);
+        KitUtil.actionBar(player, "Charged! " + Density.describe(density) + (Density.breaksBlocks(density) ? ": breaks blocks." : "."));
     }
 
     /** Right-click with a charged item: throw it instead of using it. */
@@ -180,7 +185,8 @@ public final class CreeperEssence {
         ServerLevel level = player.level();
         level.playSound(null, player.blockPosition(), SoundEvents.CREEPER_PRIMED, SoundSource.PLAYERS, 2f, 0.8f);
         level.sendParticles(SPARK, player.getX(), player.getY() + 1, player.getZ(), 30, 0.4, 0.7, 0.4, 0.05);
-        KitUtil.actionBar(player, "No turning back now.");
+        double density = Density.average(player.getInventory());
+        KitUtil.actionBar(player, "No turning back now. " + Density.describe(density) + (Density.breaksBlocks(density) ? ": breaks blocks." : "."));
     }
 
     private static void goOff(ServerPlayer player) {
@@ -191,7 +197,11 @@ public final class CreeperEssence {
         ServerLevel level = player.level();
         player.removeAttached(MobAttachments.ESSENCE);      // used up
         // The blast hits everyone round you, not you: then you go too.
-        level.explode(player, player.getX(), player.getY() + 1, player.getZ(), SELF_POWER, false, Level.ExplosionInteraction.NONE);
+        // How hard: the average density of everything you carry (Density). Denser than packed ice breaks blocks.
+        double density = Density.average(player.getInventory());
+        level.explode(player, player.getX(), player.getY() + 1, player.getZ(),
+                Density.power(density, SELF_POWER, SELF_MIN, SELF_MAX), false,
+                Density.breaksBlocks(density) ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE);
         level.sendParticles(SPARK, player.getX(), player.getY() + 1, player.getZ(), 80, 1.2, 1.2, 1.2, 0.2);
         level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1, player.getZ(), 40, 0.8, 0.8, 0.8, 0.15);
         player.hurtServer(level, level.damageSources().explosion(player, player), Float.MAX_VALUE);
@@ -276,8 +286,11 @@ public final class CreeperEssence {
         protected void onHit(HitResult hit) {
             super.onHit(hit);
             if (level() instanceof ServerLevel && !isRemoved()) {
-                // A creeper's blast, but it never breaks blocks.
-                level().explode(this, getX(), getY(), getZ(), POWER, false, Level.ExplosionInteraction.NONE);
+                // How hard depends on how dense the thrown item is (Density): packed ice is a creeper's blast,
+                // and anything denser than packed ice breaks blocks too.
+                double density = Density.of(getItem());
+                level().explode(this, getX(), getY(), getZ(), Density.power(density, POWER, MIN_POWER, MAX_POWER), false,
+                        Density.breaksBlocks(density) ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE);
                 discard();
             }
         }

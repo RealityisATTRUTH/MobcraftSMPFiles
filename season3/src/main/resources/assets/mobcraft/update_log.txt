@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.53
+- Creeper Essence: density now decides how big the blast is. Every item has a density worked out with Minecraft logic: a block is its real material (wood 600, stone 2,500 kg/m³), ice is 875, and crafting packs 9 into one, so packed ice is 7,875, blue ice 70,875, an iron block 70,866 and a gold block 173,700. Packed ice is the line: anything denser breaks blocks, anything at or under it doesn't. Packed ice throws a creeper's blast, and denser hits harder, from a little pop up to almost three creepers. Charging tells you the density and whether it breaks blocks
+- Creeper Essence last stand: the average density of everything you're carrying decides the blast, from 1 up to 12 power, twice a creeper for packed ice. Carry denser than packed ice on average and it breaks blocks too
 # Season 3 Alpha 0.2.52
 - Creeper Essence: a second power, Sneak+B, Rex's last stand. You swell and flash like a creeper for 1.5 seconds, glowing orange, and there's no stopping it. Then you blow yourself up with twice a creeper's blast, taking everyone near you with you. You die and the essence is used up. It never breaks blocks, and you can do it even while the throw is on cooldown
 # Season 3 Alpha 0.2.51
