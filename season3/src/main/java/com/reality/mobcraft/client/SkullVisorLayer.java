@@ -30,8 +30,9 @@ import net.minecraft.resources.Identifier;
  * The Skull Visor on a player's head: the shattered skull from the inventory model. Its two
  * goggle pieces sit fitted to the face, over the eyes. The crown, the jaw and two chips float
  * off it. The wearer's head glows with blue energy, the Enderman's teleport glow in blue,
- * showing through the cracks and gaps, and reaching out from the head in strands toward each
- * floating piece. The pieces themselves don't glow.
+ * showing through the cracks and gaps. Across every crack it stretches from piece to piece like
+ * putty between two blocks pulled apart: wide where it holds on, pinched thin in the middle.
+ * The pieces themselves don't glow.
  *
  * The pieces come from SkullVisorShape, generated with the texture sheet by art/visor/worn.py.
  * The item's own model is empty when worn (items/skull_visor.json), so only this is drawn.
@@ -46,7 +47,6 @@ public final class SkullVisorLayer extends RenderLayer<AvatarRenderState, Player
     private static final ModelLayerLocation SKULL_LAYER = new ModelLayerLocation(MobCraft.id("skull_visor"), "main");
     private static final ModelLayerLocation GLOW_LAYER = new ModelLayerLocation(MobCraft.id("skull_visor"), "glow");
     private static final int FULL_BRIGHT = 0xF000F0;
-    private static final float STRAND = 1.2f;       // strand thickness, head pixels
 
     private final EntityModel<AvatarRenderState> skull;
     private final EntityModel<AvatarRenderState> glow;
@@ -68,7 +68,7 @@ public final class SkullVisorLayer extends RenderLayer<AvatarRenderState, Player
         });
     }
 
-    /** The pieces under a part named "head", so they follow the head. The glow adds the strands and a core. */
+    /** The pieces under a part named "head", so they follow the head. The glow is the head's core and the stretched bands. */
     private static LayerDefinition mesh(boolean glow) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition head = mesh.getRoot().addOrReplaceChild(PartNames.HEAD, CubeListBuilder.create(), PartPose.ZERO);
@@ -89,10 +89,11 @@ public final class SkullVisorLayer extends RenderLayer<AvatarRenderState, Player
             // The head itself glows, a hair bigger than it, showing through the cracks and the gaps.
             head.addOrReplaceChild("core", CubeListBuilder.create().texOffs(0, 0).addBox(-4.4f, -8.6f, -4.4f, 8.8f, 8.8f, 8.8f),
                     PartPose.ZERO);
+            // Stretched across every crack like putty between two blocks pulled apart.
             int i = 0;
-            for (SkullVisorShape.Strand s : SkullVisorShape.STRANDS) {
-                head.addOrReplaceChild("strand_" + i++, CubeListBuilder.create().texOffs(0, 0)
-                                .addBox(-STRAND / 2, 0f, -STRAND / 2, STRAND, s.length(), STRAND),
+            for (SkullVisorShape.Stretch s : SkullVisorShape.STRETCH) {
+                head.addOrReplaceChild("stretch_" + i++, CubeListBuilder.create().texOffs(0, 0)
+                                .addBox(-s.width() / 2, 0f, -s.width() / 2, s.width(), s.length(), s.width()),
                         PartPose.offsetAndRotation(s.x(), s.y(), s.z(), s.rx(), 0f, s.rz()));
             }
         }
