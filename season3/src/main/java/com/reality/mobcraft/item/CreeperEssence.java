@@ -52,6 +52,8 @@ import java.util.UUID;
  *   Right-click  throw it. It glows orange as it flies, still wrapped in the swirl, and blows up where it lands with a creeper's full blast,
  *                power 3. It never breaks blocks. The thrown item is used up: one from the stack.
  *   Press B      again before throwing to let the charge go.
+ *   Sneak+B      Rex's last stand: you swell and flash for 1.5 seconds, glowing orange, then blow yourself up
+ *                with twice a creeper's blast. You die and the essence is gone. It never breaks blocks either.
  *   Charge       lasts 10 seconds, then fizzles out with no cooldown.
  *   Cooldown     45 seconds from each throw.
  *   Keeps        until you die, or until you absorb a different essence.
@@ -82,6 +84,10 @@ public final class CreeperEssence {
 
     private static final Map<UUID, Charging> CHARGING = new HashMap<>();
     private static final Map<UUID, Integer> READY_AT = new HashMap<>();
+    /** Sneak+B: who's about to go off, and the server tick they do. */
+    private static final Map<UUID, Integer> FUSING = new HashMap<>();
+    private static final int SELF_FUSE = 30;           // 1.5 seconds, like a creeper
+    private static final float SELF_POWER = 6f;        // twice a creeper
 
     private CreeperEssence() {}
 
@@ -93,6 +99,11 @@ public final class CreeperEssence {
 
     /** The Essence Power key with Creeper Essence. */
     public static void use(ServerPlayer player) {
+        if (player.isShiftKeyDown()) {
+            lastStand(player);
+            return;
+        }
+        if (FUSING.containsKey(player.getUUID())) return;
         if (CHARGING.containsKey(player.getUUID())) {
             discharge(player);
             KitUtil.actionBar(player, "You let the charge go.");
@@ -155,12 +166,55 @@ public final class CreeperEssence {
         if (carried.has(CHARGE)) carried.remove(CHARGE);
     }
 
+    /**
+     * Sneak+B: Rex's last stand. You swell and flash like a creeper for 1.5 seconds, glowing orange, and there's no
+     * stopping it. Then you go off: a blast twice a creeper's that never breaks blocks, and you die. The essence is
+     * gone. Ready any time, cooldown or not.
+     */
+    private static void lastStand(ServerPlayer player) {
+        if (FUSING.containsKey(player.getUUID())) return;
+        if (CHARGING.containsKey(player.getUUID())) discharge(player);
+        FUSING.put(player.getUUID(), player.level().getServer().getTickCount() + SELF_FUSE);
+        MobLook.set(player, MobLook.EXPLOSIVE, true);
+        MobLook.set(player, MobLook.SELF_FUSE, true);       // swelling and flashing, on anyone (MobLookLayer)
+        ServerLevel level = player.level();
+        level.playSound(null, player.blockPosition(), SoundEvents.CREEPER_PRIMED, SoundSource.PLAYERS, 2f, 0.8f);
+        level.sendParticles(SPARK, player.getX(), player.getY() + 1, player.getZ(), 30, 0.4, 0.7, 0.4, 0.05);
+        KitUtil.actionBar(player, "No turning back now.");
+    }
+
+    private static void goOff(ServerPlayer player) {
+        FUSING.remove(player.getUUID());
+        MobLook.set(player, MobLook.SELF_FUSE, false);
+        MobLook.set(player, MobLook.EXPLOSIVE, false);
+        if (!player.isAlive()) return;
+        ServerLevel level = player.level();
+        player.removeAttached(MobAttachments.ESSENCE);      // used up
+        // The blast hits everyone round you, not you: then you go too.
+        level.explode(player, player.getX(), player.getY() + 1, player.getZ(), SELF_POWER, false, Level.ExplosionInteraction.NONE);
+        level.sendParticles(SPARK, player.getX(), player.getY() + 1, player.getZ(), 80, 1.2, 1.2, 1.2, 0.2);
+        level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1, player.getZ(), 40, 0.8, 0.8, 0.8, 0.15);
+        player.hurtServer(level, level.damageSources().explosion(player, player), Float.MAX_VALUE);
+    }
+
     /** From ShulkerEssence when the essence goes: death, logging out, or absorbing another one. */
     public static void forget(ServerPlayer player) {
         if (CHARGING.containsKey(player.getUUID())) discharge(player);
+        if (FUSING.remove(player.getUUID()) != null) {
+            MobLook.set(player, MobLook.SELF_FUSE, false);
+            MobLook.set(player, MobLook.EXPLOSIVE, false);
+        }
     }
 
     private static void tick(MinecraftServer server) {
+        if (!FUSING.isEmpty()) {
+            int now = server.getTickCount();
+            for (Map.Entry<UUID, Integer> entry : Map.copyOf(FUSING).entrySet()) {
+                ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+                if (player == null) FUSING.remove(entry.getKey());
+                else if (now >= entry.getValue()) goOff(player);
+            }
+        }
         if (CHARGING.isEmpty()) return;
         for (Map.Entry<UUID, Charging> entry : Map.copyOf(CHARGING).entrySet()) {
             ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());

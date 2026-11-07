@@ -1029,6 +1029,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, float[]> GLOW_STATE = new HashMap<>();
     private static final Map<Integer, float[]> EXPLOSIVE_STATE = new HashMap<>();
     private static final Map<Integer, Float> EXPLOSIVE_START = new HashMap<>();
+    private static final Map<Integer, Float> SELF_FUSE_START = new HashMap<>();
     private static final Map<Integer, float[]> SHELL_STATE = new HashMap<>();
     private static final Map<Integer, float[]> WET_STATE = new HashMap<>();
     private static final Map<Integer, float[]> CLOUD_STATE = new HashMap<>();
@@ -1053,6 +1054,15 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         if (charged) state.setData(EXPLOSIVE_HELD, tick - EXPLOSIVE_START.computeIfAbsent(entity.getId(), k -> tick));
         else EXPLOSIVE_START.remove(entity.getId());
         if (EXPLOSIVE_STATE.size() > 256) EXPLOSIVE_STATE.clear();
+        // The Creeper Essence's last stand swells and flashes anyone, like a creeper's fuse.
+        float selfFuse = 0f;
+        if ((shellLook & MobLook.SELF_FUSE) != 0) {
+            float start = SELF_FUSE_START.computeIfAbsent(entity.getId(), k -> tick);
+            selfFuse = Mth.clamp((tick - start) / 30f, 0f, 1f);
+        } else {
+            SELF_FUSE_START.remove(entity.getId());
+        }
+        state.setData(FUSE, selfFuse);
         if (mob == null) return;
         Integer bits = entity.getAttached(MobAttachments.LOOK);
         int look = bits == null ? 0 : bits;
@@ -1066,7 +1076,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         } else {
             FUSE_START.remove(id);
         }
-        state.setData(FUSE, mob.equals("creeper") ? fuse : 0f);
+        state.setData(FUSE, Math.max(mob.equals("creeper") ? fuse : 0f, selfFuse));
         state.setData(CHARGED, mob.equals("creeper") && (look & MobLook.CHARGED) != 0);
         // Spikes shoot out fast and go back in a little slower. Tendrils settle down slowly, like a warden's.
         state.setData(SPIKES, ease(SPIKE_STATE, id, (look & MobLook.SPIKES) != 0, now, 3f, 5f));

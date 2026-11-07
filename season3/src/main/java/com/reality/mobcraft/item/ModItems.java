@@ -73,7 +73,7 @@ public final class ModItems {
     public static final Item BREEZE_CORE = registerMobItem("breeze_core", "Breeze", "Put it on boots in a crafting grid", "No fall damage");       // Breeze, boots
     public static final Item IRON_HEART = registerMobItem("iron_heart", "Iron Golem", "Put it on a chestplate in a crafting grid", "Half knockback");         // Iron Golem Head (id kept as iron_heart), chestplate
     public static final Item CREEPER_FUSE = registerEssence("creeper_fuse", "Creeper", CreeperEssence.CREEPER,
-            "Right-click to absorb it", "Then press B: charge what you hold, throw it, boom");     // Creeper Essence
+            "Right-click to absorb it", "B: charge what you hold and throw it. Sneak+B: blow yourself up");     // Creeper Essence
     public static final Item SKULL_VISOR = registerSkullVisor();   // Skeleton: a helmet of its own. See SkullVisor.
     public static final Item ILLUSION_LENS = registerMobItem("illusion_lens", "Illusioner", "Put it on a helmet in a crafting grid", "Blindness and Darkness can't affect you");   // Illusioner, helmet
     public static final Item ELDER_SCALE = registerMobItem("elder_scale", "Elder Guardian", "Put it on a helmet in a crafting grid", "Water Breathing and Night Vision underwater");       // Elder Guardian, helmet

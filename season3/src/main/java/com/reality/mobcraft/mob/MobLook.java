@@ -36,6 +36,8 @@ public final class MobLook {
     public static final int SHELL_CRACKED = 2048;
     /** Creeper Essence: holding a charged item, glowing orange all over. Any player, any mob. */
     public static final int EXPLOSIVE = 4096;
+    /** Creeper Essence's last stand: swelling and flashing like a creeper's fuse. Any player, any mob. */
+    public static final int SELF_FUSE = 8192;
 
     private MobLook() { }
 
