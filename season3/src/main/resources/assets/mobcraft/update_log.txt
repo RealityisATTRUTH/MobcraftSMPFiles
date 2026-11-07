@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.32
+- Skull Visor: worn, it's now the same shattered 3D skull you see in your inventory, its pieces floating apart around your head, instead of a flat skull painted on
 # Season 3 Alpha 0.2.31
 - Skull Visor: the skull is shattered now, as broken up as the Iron Golem Head, in pieces pulled apart with chips knocked loose. Its eye sockets are carved like old snow goggles: long narrow slits with a ridge of bone above and below. No more ivory band or strap. Worn, the skull shows the same breaks and goggle sockets
 # Season 3 Alpha 0.2.30

@@ -39,7 +39,8 @@ import java.util.Set;
  *   Sunlight     you burn in the sun like a skeleton, unless it's raining or you're in water
  *   View         black, seen out through the snow goggles' two slits (textures/misc/skull_visor_overlay)
  *
- * Worn, it's a skeleton's head over yours (equipment/skull_visor.json). Before 0.2.29 it went on
+ * Worn, the game draws its shattered 3D item model on your head, like a carved pumpkin (its
+ * equippable has no armor layer), using the model's "head" display. Before 0.2.29 it went on
  * a helmet in a crafting grid; helmets that already have one keep the old effect.
  */
 public final class SkullVisor {
@@ -55,7 +56,7 @@ public final class SkullVisor {
 
     public static final ResourceKey<EquipmentAsset> ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, MobCraft.id("skull_visor"));
     private static final TagKey<Item> REPAIRS = TagKey.create(Registries.ITEM, MobCraft.id("repairs_skull_visor"));
-    /** Leather's numbers, its own look. */
+    /** Leather's numbers. The asset isn't drawn: the equippable on the item has none. */
     public static final ArmorMaterial MATERIAL = new ArmorMaterial(5,
             Map.of(ArmorType.HELMET, 1, ArmorType.CHESTPLATE, 3, ArmorType.LEGGINGS, 2, ArmorType.BOOTS, 1, ArmorType.BODY, 3),
             15, SoundEvents.ARMOR_EQUIP_GENERIC, 0f, 0f, REPAIRS, ASSET);

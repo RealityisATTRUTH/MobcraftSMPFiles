@@ -173,7 +173,7 @@ public final class ModItems {
                 .humanoidArmor(SkullVisor.MATERIAL, net.minecraft.world.item.equipment.ArmorType.HELMET)
                 .component(DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD)
                         .setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC)
-                        .setAsset(SkullVisor.ASSET)
+                        // No armor layer: worn, the game draws the item's own 3D model on the head, like a carved pumpkin.
                         .setCameraOverlay(MobCraft.id("misc/skull_visor_overlay"))
                         .build())
                 .component(DataComponents.LORE, lore);
