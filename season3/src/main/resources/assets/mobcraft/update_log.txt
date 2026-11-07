@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.46
+- Villager Bread: reshaped to look like real bread. It's the normal bread made solid and thick, held the same way, with emeralds set into its score marks standing out from the crust. Bites still come off one end and show the green inside
 # Season 3 Alpha 0.2.45
 - Villager Bread (Villager): now a 3D loaf with a golden crust, three baker's cuts across the top with an emerald set in each, and little emerald chips in the sides. Eat it slowly and bites come out of one end, showing the inside is green, flecked with emerald. Its crumbs fly brown and green as you eat
 # Season 3 Alpha 0.2.44
