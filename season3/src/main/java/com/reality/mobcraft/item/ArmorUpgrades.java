@@ -71,7 +71,7 @@ import java.util.UUID;
  * Mob items (see MobRelics) also go on armor:
  *   Boots + Lucky Paw        jump higher, 3 more blocks before fall damage
  *   Boots + Breeze Core      no fall damage
- *   Chestplate + Iron Heart  half knockback
+ *   Chestplate + Iron Golem Head  half knockback
  *   Chestplate + Creeper Fuse    explosions do half damage
  *   Chestplate + Vex Wing    fly like the Vex for 3 energy a second,
  *                            the wing wears down and is repaired by killing allays
@@ -288,7 +288,7 @@ public final class ArmorUpgrades {
             case STAR_SHARD -> "Fracture Nether Star";
             case LUCKY_PAW -> "Lucky Paw";
             case BREEZE_CORE -> "Breeze Core";
-            case IRON_HEART -> "Iron Heart";
+            case IRON_HEART -> "Iron Golem Head";
             case CREEPER_FUSE -> "Creeper Fuse";
             case VEX_WING -> "Vex Wing";
             case SKULL_VISOR -> "Skull Visor";

@@ -8,7 +8,7 @@
 - Ears and tail: the rabbit's ears on your head and its puffy tail. The ears twitch now and then, flop back when you run and lie flat while you're cursed. Your fur turns white in the snow and gold in the desert.
 - Escorts: R, or left-click while holding a rabbit's foot: up to 5 killer rabbits, 15.5s cooldown, 25 alive at once. They follow, defend and attack per the Mob Behavior settings, and take RTS orders.
 - Home: Desert, Snowy Plains, Snowy Taiga: escorts get Speed I and half of Strength I ("The Rabbit King Must Protect"). Killer rabbits never flee ("Keep Fighting for the King").
-- Double jump: press jump in midair to jump again, 3 energy each. As many as your energy allows before you land.
+- Double jump: press jump in midair to jump again, 3 energy each. Up to 3 midair jumps before you land.
 - No fall damage
 - Curse: only one midair jump before you land, and can't self-give raw rabbit. Raw rabbit already held stays.
 - Ultimate, U: Killer Stampede. Up to 10 killer rabbits at once, no rabbit's foot needed, still 25 at most. Every escort within 32 blocks gets Strength I and Speed II for 20s.
@@ -22,7 +22,7 @@
 - Home: Villages: Resistance II and Regeneration I
 - Curse, Rusted: loses Resistance and knockback immunity, Slowness II
 - Ultimate, U: Earthquake. You slam the ground. Enemies within 7 blocks take 4 hearts and are thrown up. Players are stunned for 3s, mobs slowed to a crawl.
-- Mob item: Iron Heart. Goes on a chestplate: half knockback. Drops when another player kills you.
+- Mob item: Iron Golem Head, the golem's head broken into pieces, one eye red and one green, with green essence flowing out. Goes on a chestplate: half knockback. Drops when another player kills you.
 # SKELETON
 - Self-give: bow with Power III and Curse of Vanishing, arrows, bones
 - Quiver: a leather quiver across your back with an arrow for each kind you carry, up to three. Tipped arrows have feathers in their potion's color, spectral arrows gold, plain arrows white. Tipped arrows give off their colors from it too. It shuts while you fly with an elytra.

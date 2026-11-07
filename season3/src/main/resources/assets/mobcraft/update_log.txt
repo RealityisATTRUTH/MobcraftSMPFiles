@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.25
+- Iron Golem Head (Iron Golem), replacing the Iron Heart: a 3D iron golem head in your inventory, broken into pieces with chips knocked loose, the right eye red and the left eye green, and green essence glowing in the cracks and drifting out. Still goes on a chestplate for half knockback. Iron Hearts you already have turn into it
+- Rabbit: at most 3 midair jumps before you land, instead of as many as your energy allowed
 # Season 3 Alpha 0.2.24
 - Vex Wing texture: the vex's own wing, pixel for pixel, standing upright
 # Season 3 Alpha 0.2.23

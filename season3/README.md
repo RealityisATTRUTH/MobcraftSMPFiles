@@ -79,7 +79,7 @@ Improvements are welcome.
 
   | Mob | R | G | Other |
   |---|---|---|---|
-  | Rabbit | Escorts, holding a rabbit's foot | | left-click with the foot also calls escorts. Jump in midair to double jump, 3 energy. No fall damage |
+  | Rabbit | Escorts, holding a rabbit's foot | | left-click with the foot also calls escorts. Jump in midair to double jump, 3 energy, up to 3 times before you land. No fall damage |
   | Iron Golem | Golem Toss | | right-click an iron ingot for Iron Repair |
   | Skeleton | Lock On | Skeleton Horse | |
   | Axolotl | Play Dead | Call the Pod | |
@@ -169,7 +169,7 @@ Improvements are welcome.
   |---|---|---|---|
   | Rabbit | Lucky Paw | boots | jump higher, 3 more blocks before fall damage |
   | Breeze | Breeze Core | boots | no fall damage |
-  | Iron Golem | Iron Heart | chestplate | half knockback |
+  | Iron Golem | Iron Golem Head | chestplate | half knockback |
   | Creeper | Creeper Fuse | chestplate | explosions hurt half as much |
   | Vex | Vex Wing | chestplate | fly like the Vex for 3 energy a second (50% more than the Vex's Phase), and at 0 energy you drop until you're back to 10; the wing has 216 durability (half an elytra), loses 1 a second while flying, breaks at 0, and is repaired only by killing allays (54 each); can't go on a chestplate with Mending (VexWing) |
   | Skeleton | Skull Visor | helmet | skeletons, strays, bogged and parched ignore you |

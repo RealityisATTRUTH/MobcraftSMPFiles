@@ -71,7 +71,7 @@ public final class ModItems {
     // Armor: attach like the other armor upgrades. See ArmorUpgrades.
     public static final Item LUCKY_PAW = registerMobItem("lucky_paw", "Rabbit", "Put it on boots in a crafting grid", "Jump higher, 3 more blocks before fall damage");           // Rabbit, boots
     public static final Item BREEZE_CORE = registerMobItem("breeze_core", "Breeze", "Put it on boots in a crafting grid", "No fall damage");       // Breeze, boots
-    public static final Item IRON_HEART = registerMobItem("iron_heart", "Iron Golem", "Put it on a chestplate in a crafting grid", "Half knockback");         // Iron Golem, chestplate
+    public static final Item IRON_HEART = registerMobItem("iron_heart", "Iron Golem", "Put it on a chestplate in a crafting grid", "Half knockback");         // Iron Golem Head (id kept as iron_heart), chestplate
     public static final Item CREEPER_FUSE = registerMobItem("creeper_fuse", "Creeper", "Put it on a chestplate in a crafting grid", "Explosions hurt you half as much");     // Creeper, chestplate
     public static final Item SKULL_VISOR = registerMobItem("skull_visor", "Skeleton", "Put it on a helmet in a crafting grid", "Skeletons, strays and bogged ignore you");       // Skeleton, helmet
     public static final Item ILLUSION_LENS = registerMobItem("illusion_lens", "Illusioner", "Put it on a helmet in a crafting grid", "Blindness and Darkness can't affect you");   // Illusioner, helmet

@@ -39,7 +39,7 @@ import java.util.UUID;
  *
  * Three kinds:
  *   Armor   attach to armor like the other upgrades and work while worn
- *           (ArmorUpgrades): Lucky Paw, Breeze Core, Iron Heart, Creeper Fuse, Vex Wing,
+ *           (ArmorUpgrades): Lucky Paw, Breeze Core, Iron Golem Head, Creeper Fuse, Vex Wing,
  *           Skull Visor, Illusion Lens, Elder Scale
  *   Essence absorbed by right-clicking, used with the Essence Power key:
  *           Shulker Essence (ShulkerEssence), Dragon Essence (DragonEssence),
