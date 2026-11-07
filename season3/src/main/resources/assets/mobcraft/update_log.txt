@@ -1,14 +1,17 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.21
+- Broken Totem: when both uses are gone it crumbles, and a red essence orb shaped like a thrown wind charge floats up out of you and fades away
+- Broken Totem: the red chain stays on screen a little longer
+- Fixed: absorbing an essence in creative left the item in your inventory. It's always used up now
 # Season 3 Alpha 0.2.20
 - Mob essences: some mob items are now essences you right-click to absorb, then use with the new Essence Power key (B)
 - Shulker Essence (Shulker), replacing the Shulker Scale: right-click to absorb it, then press B to close a shulker shell around yourself. It blocks all damage for up to 10 seconds, but two hits from any pickaxe, sword or axe crack it and break it, leaving you with Slowness II. 30 second cooldown, lost when you die
 - Shulker Essence texture: a purple wisp with the shulker's pale glow inside
 - Dragon Essence (Ender Dragon): the dragon egg cracked open, a purple glow coming out. Right-click to absorb it, then press B for Absorption IV, Regeneration II and Resistance. 4 minute cooldown. Replaces the Dragon Heart
-- Broken Totem (Evoker): a grey, cracked totem with red eyes, leaking red fog. Absorb it for 2 uses. B swaps places with the player you're looking at, teammate or enemy. Sneak + B readies a red chain: your next melee hit pulls them to you. The chain is see-through 3D links with a red teleport glow drifting over them. Maces only count without Density or Wind Burst. When both uses are gone it crumbles, and a red essence orb shaped like a thrown wind charge floats up out of you and fades away. Replaces the Evoker Fang and the Potion of Fangs
+- Broken Totem (Evoker): a grey, cracked totem with red eyes, leaking red fog. Absorb it for 2 uses. B swaps places with the player you're looking at, teammate or enemy. Sneak + B readies a red chain: your next melee hit pulls them to you. The chain is see-through 3D links with a red teleport glow drifting over them. Maces only count without Density or Wind Burst. Replaces the Evoker Fang and the Potion of Fangs
 - You hold one essence at a time. Absorbing a different one replaces it
-- Absorbing an essence always uses up the item, in creative too
 # Season 3 Alpha 0.2.19
 - Fixed: pets stayed yours after you switched to another mob. Now every pet your new mob couldn't claim leaves you, even ones far away, and counts as released
 - Mob items: every mob has its own item now, dropped when another player kills that mob. Other players use it to make their own mob stronger
