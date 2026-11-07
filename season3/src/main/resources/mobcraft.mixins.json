@@ -19,7 +19,8 @@
     "ShulkerBulletAimMixin",
     "FireballJumpMixin",
     "PetSunMixin",
-    "BoundTotemMixin"
+    "BoundTotemMixin",
+    "SkullVisorBowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

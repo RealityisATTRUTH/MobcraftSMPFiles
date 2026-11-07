@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.29
+- Skull Visor (Skeleton): now a helmet you wear, a skeleton's skull over your head. Skeletons, strays, bogged, parched and wither skeletons leave you alone and can't hurt you, projectiles do 40% less damage, and bows draw 25% faster. But you burn in sunlight like a skeleton, and you can only see out through the skull's two eye holes. As strong as a leather helmet, repaired with bones. 3D skull in your inventory. Helmets that already had a Skull Visor crafted on keep it
 # Season 3 Alpha 0.2.28
 - Elder Spike: now exactly one of the spikes from the Elder Guardian's back, the same shape and pixels as on the mob, pale at the tip and dark navy at the base
 # Season 3 Alpha 0.2.27

@@ -172,7 +172,7 @@ Improvements are welcome.
   | Iron Golem | Iron Golem Head | chestplate | half knockback |
   | Creeper | Creeper Fuse | chestplate | explosions hurt half as much |
   | Vex | Vex Wing | chestplate | fly like the Vex for 3 energy a second (50% more than the Vex's Phase), and at 0 energy you drop until you're back to 10; the wing has 216 durability (half an elytra), loses 1 a second while flying, breaks at 0, and is repaired only by killing allays (54 each); can't go on a chestplate with Mending (VexWing) |
-  | Skeleton | Skull Visor | helmet | skeletons, strays, bogged and parched ignore you |
+  | Skeleton | Skull Visor | worn as a helmet itself | skeletons, strays, bogged, parched and wither skeletons can't hurt you, 40% less projectile damage, bows draw 25% faster. But you burn in sunlight and see out through the skull's eye holes. Leather-strength armor, repaired with bones |
   | Illusioner | Illusion Lens | helmet | Blindness and Darkness can't affect you, except the Bat's own curse |
   | Elder Guardian | Elder Spike | helmet | Water Breathing and Night Vision underwater |
 

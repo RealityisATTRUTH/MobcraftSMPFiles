@@ -73,7 +73,7 @@ public final class ModItems {
     public static final Item BREEZE_CORE = registerMobItem("breeze_core", "Breeze", "Put it on boots in a crafting grid", "No fall damage");       // Breeze, boots
     public static final Item IRON_HEART = registerMobItem("iron_heart", "Iron Golem", "Put it on a chestplate in a crafting grid", "Half knockback");         // Iron Golem Head (id kept as iron_heart), chestplate
     public static final Item CREEPER_FUSE = registerMobItem("creeper_fuse", "Creeper", "Put it on a chestplate in a crafting grid", "Explosions hurt you half as much");     // Creeper, chestplate
-    public static final Item SKULL_VISOR = registerMobItem("skull_visor", "Skeleton", "Put it on a helmet in a crafting grid", "Skeletons, strays and bogged ignore you");       // Skeleton, helmet
+    public static final Item SKULL_VISOR = registerSkullVisor();   // Skeleton: a helmet of its own. See SkullVisor.
     public static final Item ILLUSION_LENS = registerMobItem("illusion_lens", "Illusioner", "Put it on a helmet in a crafting grid", "Blindness and Darkness can't affect you");   // Illusioner, helmet
     public static final Item ELDER_SCALE = registerMobItem("elder_scale", "Elder Guardian", "Put it on a helmet in a crafting grid", "Water Breathing and Night Vision underwater");       // Elder Guardian, helmet
     // Eaten.
@@ -158,6 +158,26 @@ public final class ModItems {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MobCraft.id(name));
         return Registry.register(BuiltInRegistries.ITEM, key, new Item(new Item.Properties().setId(key)
                 .component(DataComponents.LORE, mobItemLore(mob, how, does))));
+    }
+
+    /** The Skull Visor: a helmet you wear, with its own look and a view through the skull's eye holes. */
+    private static Item registerSkullVisor() {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MobCraft.id("skull_visor"));
+        ItemLore lore = new ItemLore(List.of(
+                Component.literal("Skeleton's mob item").withStyle(ChatFormatting.GOLD),
+                Component.literal("Wear it as a helmet").withStyle(ChatFormatting.GRAY),
+                Component.literal("Skeletons, strays, bogged and wither skeletons can't hurt you").withStyle(ChatFormatting.DARK_AQUA),
+                Component.literal("Projectiles hurt 40% less. Bows draw 25% faster").withStyle(ChatFormatting.DARK_AQUA),
+                Component.literal("You burn in sunlight and see through the eye holes").withStyle(ChatFormatting.RED)));
+        Item.Properties properties = new Item.Properties().setId(key)
+                .humanoidArmor(SkullVisor.MATERIAL, net.minecraft.world.item.equipment.ArmorType.HELMET)
+                .component(DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD)
+                        .setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC)
+                        .setAsset(SkullVisor.ASSET)
+                        .setCameraOverlay(MobCraft.id("misc/skull_visor_overlay"))
+                        .build())
+                .component(DataComponents.LORE, lore);
+        return Registry.register(BuiltInRegistries.ITEM, key, new Item(properties));
     }
 
     /** A mob item you eat: always edible, gives its effects, stacks to 16. */

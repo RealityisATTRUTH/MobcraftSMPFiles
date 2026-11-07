@@ -34,7 +34,7 @@
 - Home: Soul Sand Valley: Speed I and double energy regen
 - Curse: no Lock On, no self-given arrows
 - Ultimate, U: Arrow Rain. Arrows rain down where you look, up to 48 blocks away: 48 arrows over 3 seconds across 5 blocks. They can't be picked up.
-- Mob item: Skull Visor. Goes on a helmet: skeletons, strays, bogged and parched ignore you. Drops when another player kills you.
+- Mob item: Skull Visor, a skeleton's skull you wear as a helmet. Skeletons, strays, bogged, parched and wither skeletons can't hurt you, projectiles do 40% less damage, and bows draw 25% faster. But you burn in sunlight like a skeleton and see out through the skull's eye holes. As strong as a leather helmet, repaired with bones. Drops when another player kills you.
 # AXOLOTL
 - Passive: Water Breathing, Dolphin's Grace, instant respawn. Regeneration II only in water or rain.
 - Drying out: after 5 minutes dry, takes half a heart every 2 seconds until wet

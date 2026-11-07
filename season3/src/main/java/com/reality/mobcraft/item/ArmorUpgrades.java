@@ -75,7 +75,7 @@ import java.util.UUID;
  *   Chestplate + Creeper Fuse    explosions do half damage
  *   Chestplate + Vex Wing    fly like the Vex for 3 energy a second,
  *                            the wing wears down and is repaired by killing allays
- *   Helmet + Skull Visor     skeletons, strays, bogged and parched ignore you
+ *   Helmet + Skull Visor     (before 0.2.29, now a helmet of its own: SkullVisor) skeletons ignore you
  *   Helmet + Illusion Lens   no Blindness or Darkness (except the Bat's curse)
  *   Helmet + Elder Spike     underwater: Water Breathing and Night Vision
  * These go anywhere in the crafting grid with the piece, like the shards.
@@ -242,7 +242,6 @@ public final class ArmorUpgrades {
         if (stack.is(ModItems.IRON_HEART)) return IRON_HEART;
         if (stack.is(ModItems.CREEPER_FUSE)) return CREEPER_FUSE;
         if (stack.is(ModItems.VEX_WING)) return VEX_WING;
-        if (stack.is(ModItems.SKULL_VISOR)) return SKULL_VISOR;
         if (stack.is(ModItems.ILLUSION_LENS)) return ILLUSION_LENS;
         if (stack.is(ModItems.ELDER_SCALE)) return ELDER_SCALE;
         return null;
@@ -318,6 +317,7 @@ public final class ArmorUpgrades {
         KitUtil.modifier(player, Attributes.KNOCKBACK_RESISTANCE, "mob_item_iron_heart", HEART_KNOCKBACK,
                 AttributeModifier.Operation.ADD_VALUE, IRON_HEART.equals(chest));
 
+        SkullVisor.tick(player);
         if (SKULL_VISOR.equals(head) && player.tickCount % 10 == 0) {
             KitUtil.calmAllies(player, VISOR_RANGE, mob -> mob.getType() == EntityTypes.SKELETON
                     || mob.getType() == EntityTypes.STRAY || mob.getType() == EntityTypes.BOGGED
@@ -336,12 +336,14 @@ public final class ArmorUpgrades {
 
     /** Damage a mob item on armor cancels completely: a Breeze Core stops fall damage. Called from KitEvents. */
     public static boolean blocksDamage(LivingEntity victim, DamageSource source) {
+        if (SkullVisor.blocksDamage(victim, source)) return true;
         return victim instanceof Player player && source.is(DamageTypeTags.IS_FALL)
                 && BREEZE_CORE.equals(upgradeOn(player, EquipmentSlot.FEET));
     }
 
     /** Damage changes from mob items on armor. Called from KitEvents.modifyDamage. */
     public static float modifyIncoming(LivingEntity victim, DamageSource source, float amount) {
+        amount = SkullVisor.modifyIncoming(victim, source, amount);
         if (!(victim instanceof Player player)) return amount;
         String chest = upgradeOn(player, EquipmentSlot.CHEST);
         if (CREEPER_FUSE.equals(chest) && source.is(DamageTypeTags.IS_EXPLOSION)) return amount * FUSE_EXPLOSION;

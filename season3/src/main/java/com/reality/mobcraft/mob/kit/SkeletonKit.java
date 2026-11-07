@@ -321,7 +321,8 @@ public final class SkeletonKit implements MobKit {
         return amount;
     }
 
-    private static boolean inSunlight(ServerPlayer player) {
+    /** Out in the sun: daytime, open sky, no rain or water. Also used by the Skull Visor. */
+    public static boolean inSunlight(ServerPlayer player) {
         ServerLevel level = player.level();
         if (level.getSkyDarken() >= 4) return false; // night
         if (level.isRainingAt(player.blockPosition()) || player.isInWaterOrRain()) return false;
