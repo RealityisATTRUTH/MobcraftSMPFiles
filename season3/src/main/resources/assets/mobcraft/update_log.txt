@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.54
+- Creeper Essence density reworked with bucket logic: anything you hold takes up 1 m³, so its density is its mass, and its mass is what went into it. A storage block is its real material (iron block 7,874, gold block 19,300), an ingot is a ninth of that (iron 874.9), and crafted things weigh their ingredients: a bucket is 3 ingots, 2,624.7, and a water bucket adds 875 of water, 3,499.7. Ice is still 875, packed ice 7,875 and blue ice 70,875
+- Creeper Essence last stand: carry two or more water buckets and they make an infinite water source, infinite mass: a singularity. Your last stand goes off at full power and breaks blocks
 # Season 3 Alpha 0.2.53
 - Creeper Essence: density now decides how big the blast is. Every item has a density worked out with Minecraft logic: a block is its real material (wood 600, stone 2,500 kg/m³), ice is 875, and crafting packs 9 into one, so packed ice is 7,875, blue ice 70,875, an iron block 70,866 and a gold block 173,700. Packed ice is the line: anything denser breaks blocks, anything at or under it doesn't. Packed ice throws a creeper's blast, and denser hits harder, from a little pop up to almost three creepers. Charging tells you the density and whether it breaks blocks
 - Creeper Essence last stand: the average density of everything you're carrying decides the blast, from 1 up to 12 power, twice a creeper for packed ice. Carry denser than packed ice on average and it breaks blocks too
