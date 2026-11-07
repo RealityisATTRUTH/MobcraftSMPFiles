@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.37
+- Piglin Truffle texture: a black, warty truffle, cracked in places with gold showing through. Where a real truffle is white inside, this one is marbled with gold. While you eat it, it loses three bites, and each one shows more of the gold inside
 # Season 3 Alpha 0.2.36
 - Fixed: skeletons kept aiming and drawing their bows at you while you wore the Skull Visor. Now skeletons, strays, bogged, parched and wither skeletons never target you at all
 # Season 3 Alpha 0.2.35

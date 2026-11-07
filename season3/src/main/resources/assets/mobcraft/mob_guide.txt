@@ -55,7 +55,7 @@
 - Crossbow, G: a crossbow for 1:00 with Piercing V, Multishot I and Curse of Vanishing. It vanishes if you die. 2:00 cooldown after it's gone.
 - Curse: Zombification: no Strength, can't self-give gold or crying obsidian
 - Ultimate, U: Bastion Rally. Strength II, Resistance I and Speed II for 20s, and 3 piglin brutes fight for you for 45s. They don't zombify and take RTS orders.
-- Mob item: Piglin Truffle. Eat it: Strength I and Absorption II for 2:00. Drops when another player kills you.
+- Mob item: Piglin Truffle, a black warty truffle with gold marbling inside, cracked so the gold shows through. As you eat it, bites come out of it and show the gold inside. Eat it: Strength I and Absorption II for 2:00. Drops when another player kills you.
 # GHAST
 - Passive: slow flight, Fire Resistance, Regeneration I only in the Nether
 - Cloud: wisps of cloud drift off you. While flying you ride a puffy cloud under your feet that sheds wisps behind you. In the Nether it's an ash cloud: dark smoke with glowing embers, trailing smoke and raining ash.
