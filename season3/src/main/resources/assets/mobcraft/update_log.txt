@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.28
+- Elder Spike: now exactly one of the spikes from the Elder Guardian's back, the same shape and pixels as on the mob, pale at the tip and dark navy at the base
 # Season 3 Alpha 0.2.27
 - Elder Spike (Elder Guardian), replacing the Elder Scale's look and name: a 3D spike torn off the Elder Guardian, navy blue at the jagged base, getting thinner and paler up to a white tip. You hold it like a sword. Still goes on a helmet for Water Breathing and Night Vision underwater
 # Season 3 Alpha 0.2.26

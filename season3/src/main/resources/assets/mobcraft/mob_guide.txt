@@ -236,7 +236,7 @@
 - Curse, Beached: no swim speed, no Laser Beam, spikes off.
 - Drops: prismarine shards and wet sponges.
 - Ultimate, U: Abyssal Gaze. Every enemy within 32 blocks (48 in a monument) sees the ghost face, takes 4 hearts of magic damage, and gets Mining Fatigue III for 1:00 and Slowness II for 6s.
-- Mob item: Elder Spike, one of the Elder Guardian's spikes torn off, navy at the base fading to a white tip. Goes on a helmet: Water Breathing and Night Vision underwater. Drops when another player kills you.
+- Mob item: Elder Spike, one of the spikes from the Elder Guardian's back, exactly as it looks on the mob. Goes on a helmet: Water Breathing and Night Vision underwater. Drops when another player kills you.
 # BREEZE
 - Passives: no fall damage, Jump Boost II. Arrows and tridents bounce off, except in water. Takes 1.5 times the knockback.
 - Wind: the breeze's own wind swirls around your legs, and grows during Whirlwind.
