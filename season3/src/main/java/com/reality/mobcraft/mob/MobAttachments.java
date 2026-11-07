@@ -183,6 +183,12 @@ public final class MobAttachments {
             builder -> builder.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
     );
 
+    /** On a player: true while Rabbit Ears have them disguised as a rabbit. Everyone sees it. Not saved. */
+    public static final AttachmentType<Boolean> RABBIT_DISGUISE = AttachmentRegistry.create(
+            MobCraft.id("rabbit_disguise"),
+            builder -> builder.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+    );
+
     /** On a pet: true while it's sitting and staying put. Saved with the mob. */
     public static final AttachmentType<Boolean> PET_SITTING = AttachmentRegistry.create(
             MobCraft.id("pet_sitting"),

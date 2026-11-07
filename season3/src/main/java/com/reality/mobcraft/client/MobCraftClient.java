@@ -31,6 +31,7 @@ public class MobCraftClient implements ClientModInitializer {
         BlindOverlay.register();
         HelmetUpgradeLayer.register();
         SkullVisorLayer.register();
+        RabbitDisguise.register();
         // The thrown Ghast Wisp: its 3D model spinning and tumbling through the air.
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.reality.mobcraft.item.GhastWisp.ENTITY,
                 GhastWispRenderer::new);

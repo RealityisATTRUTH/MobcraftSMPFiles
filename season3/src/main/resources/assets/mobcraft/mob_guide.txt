@@ -12,7 +12,7 @@
 - No fall damage
 - Curse: only one midair jump before you land, and can't self-give raw rabbit. Raw rabbit already held stays.
 - Ultimate, U: Killer Stampede. Up to 10 killer rabbits at once, no rabbit's foot needed, still 25 at most. Every escort within 32 blocks gets Strength I and Speed II for 20s.
-- Mob item: Lucky Paw. Goes on boots: jump higher and 3 more blocks before fall damage. Drops when another player kills you.
+- Mob item: Rabbit Ears. Goes on a helmet, the ears sticking up out of it. Press the Armor Power key (Z) to turn into a rabbit: everyone sees a plain rabbit, you shrink to rabbit size and hop as you move, and mobs ignore you. Hitting anything or getting hurt turns you back, and you can't hide again for 10 seconds. Drops when another player kills you.
 # IRON_GOLEM
 - Passive: Resistance I, +3 hearts attack damage, 1.4 size, knockback immunity, no fall damage, Slowness I. Mace smash does half damage.
 - Breaking down: every hit knocks gray-white chips of iron off you, more for harder hits and more again the more worn down you are.

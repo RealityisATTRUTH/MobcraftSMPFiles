@@ -167,7 +167,7 @@ Improvements are welcome.
 
   | Mob | Item | Goes on | Does |
   |---|---|---|---|
-  | Rabbit | Lucky Paw | boots | jump higher, 3 more blocks before fall damage |
+  | Rabbit | Rabbit Ears | helmet | Armor Power key (Z): turn into a rabbit. Everyone sees a plain rabbit, you shrink and hop, and mobs ignore you. Hitting or getting hurt turns you back, 10s cooldown |
   | Breeze | Breeze Core | boots | no fall damage |
   | Iron Golem | Iron Golem Head | chestplate | half knockback |
   | Creeper | Creeper Fuse | chestplate | explosions hurt half as much |

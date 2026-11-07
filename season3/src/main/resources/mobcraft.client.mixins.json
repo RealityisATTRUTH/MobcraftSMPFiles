@@ -14,7 +14,8 @@
     "EffectGuardMixin",
     "RtsSelfRenderMixin",
     "UpdateLogScrollMixin",
-    "RangeSelectPropertiesMixin"
+    "RangeSelectPropertiesMixin",
+    "RabbitAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

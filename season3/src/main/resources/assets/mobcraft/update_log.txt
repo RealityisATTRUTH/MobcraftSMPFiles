@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.41
+- Rabbit Ears (Rabbit), replacing the Lucky Paw: they go on a helmet now, a rabbit's ears sticking up out of it and twitching. Press the Armor Power key (Z) to turn into a rabbit and blend in. Everyone sees a plain rabbit, with no name tag or armor, its fur matching the biome. You shrink to a rabbit's size and hop as you move, and mobs ignore you. Hitting anything or getting hurt turns you back, and then you can't hide again for 10 seconds. Press Z again to turn back yourself. Boots that already have a Lucky Paw keep it
 # Season 3 Alpha 0.2.40
 - Axolotl Roe: now a 3D caviar tin, silver with a gold rim, a pink label and a little axolotl on the lid, full of see-through pink eggs with dark specks. Pull it out and the lid swings open on its hinge. While you eat, the eggs go down a third at a time until the tin's nearly empty
 # Season 3 Alpha 0.2.39

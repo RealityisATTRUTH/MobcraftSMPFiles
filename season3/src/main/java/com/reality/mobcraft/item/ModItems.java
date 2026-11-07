@@ -69,7 +69,7 @@ public final class ModItems {
 
     // --- Mob items: one per mob, dropped when another player kills that mob. See MobRelics. ---
     // Armor: attach like the other armor upgrades. See ArmorUpgrades.
-    public static final Item LUCKY_PAW = registerMobItem("lucky_paw", "Rabbit", "Put it on boots in a crafting grid", "Jump higher, 3 more blocks before fall damage");           // Rabbit, boots
+    public static final Item LUCKY_PAW = registerMobItem("lucky_paw", "Rabbit", "Put it on a helmet in a crafting grid", "Armor Power: turn into a rabbit. Mobs ignore you");           // Rabbit Ears (id from the old Lucky Paw), helmet. See RabbitEars.
     public static final Item BREEZE_CORE = registerMobItem("breeze_core", "Breeze", "Put it on boots in a crafting grid", "No fall damage");       // Breeze, boots
     public static final Item IRON_HEART = registerMobItem("iron_heart", "Iron Golem", "Put it on a chestplate in a crafting grid", "Half knockback");         // Iron Golem Head (id kept as iron_heart), chestplate
     public static final Item CREEPER_FUSE = registerMobItem("creeper_fuse", "Creeper", "Put it on a chestplate in a crafting grid", "Explosions hurt you half as much");     // Creeper, chestplate

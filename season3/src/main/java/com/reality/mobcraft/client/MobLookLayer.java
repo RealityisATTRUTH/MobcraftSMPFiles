@@ -514,7 +514,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     /** The rabbit's two ears on top of the head. */
-    private static EntityModel<AvatarRenderState> rabbitEarModel(ModelPart left, ModelPart right) {
+    static EntityModel<AvatarRenderState> rabbitEarModel(ModelPart left, ModelPart right) {
         ModelPart leftMount = mount(left), rightMount = mount(right);
         ModelPart root = under(PartNames.HEAD, Map.of("left", leftMount, "right", rightMount));
         return new EntityModel<AvatarRenderState>(root) {

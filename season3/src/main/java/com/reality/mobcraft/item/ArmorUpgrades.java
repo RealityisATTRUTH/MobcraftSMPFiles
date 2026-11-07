@@ -69,7 +69,8 @@ import java.util.UUID;
  *                            sneak+Z uses its safe teleport instead.
  *
  * Mob items (see MobRelics) also go on armor:
- *   Boots + Lucky Paw        jump higher, 3 more blocks before fall damage
+ *   Helmet + Rabbit Ears     Armor Power key: turn into a rabbit (RabbitEars)
+ *   Boots + Lucky Paw        (before 0.2.41) jump higher, 3 more blocks before fall damage
  *   Boots + Breeze Core      no fall damage
  *   Chestplate + Iron Golem Head  half knockback
  *   Chestplate + Creeper Fuse    explosions do half damage
@@ -98,7 +99,7 @@ public final class ArmorUpgrades {
     public static final String STAR_SHARD = "nether_star_shard";
 
     // Mob items that go on armor. See MobRelics.
-    public static final String LUCKY_PAW = "lucky_paw";           // boots
+    public static final String LUCKY_PAW = "lucky_paw";           // Rabbit Ears, helmet (was the Lucky Paw on boots)
     public static final String BREEZE_CORE = "breeze_core";       // boots
     public static final String IRON_HEART = "iron_heart";         // chestplate
     public static final String CREEPER_FUSE = "creeper_fuse";     // chestplate
@@ -152,9 +153,9 @@ public final class ArmorUpgrades {
             case ENDER_SHARD -> slot == EquipmentSlot.CHEST;
             case STAR_SHARD -> slot == EquipmentSlot.MAINHAND; // also needs a netherite upgrade template, see ArmorUpgradeRecipe
             case STALKER_SHARD -> slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST;
-            case LUCKY_PAW, BREEZE_CORE -> slot == EquipmentSlot.FEET;
+            case BREEZE_CORE -> slot == EquipmentSlot.FEET;
             case IRON_HEART, CREEPER_FUSE, VEX_WING -> slot == EquipmentSlot.CHEST;
-            case SKULL_VISOR, ILLUSION_LENS, ELDER_SCALE -> slot == EquipmentSlot.HEAD;
+            case LUCKY_PAW, SKULL_VISOR, ILLUSION_LENS, ELDER_SCALE -> slot == EquipmentSlot.HEAD;
             default -> false;
         };
     }
@@ -210,7 +211,8 @@ public final class ArmorUpgrades {
                     "who isn't looking at you. Cooldown: 20 seconds",
                     "Sneak + Armor Power: rough random teleport. Hurts you,",
                     "and 1 in 5 times an endermite follows. Cooldown: 10 seconds");
-            case LUCKY_PAW -> List.of("Jump higher", "3 more blocks before fall damage");
+            case LUCKY_PAW -> List.of("Armor Power key: turn into a rabbit, and back",
+                    "Mobs ignore you. Hitting or getting hurt turns you back");
             case BREEZE_CORE -> List.of("No fall damage");
             case IRON_HEART -> List.of("Half knockback");
             case CREEPER_FUSE -> List.of("Explosions hurt you half as much");
@@ -285,7 +287,7 @@ public final class ArmorUpgrades {
             case ENDER_SHARD -> "Ender Pearl Shard";
             case STALKER_SHARD -> "Stalker Shard";
             case STAR_SHARD -> "Fracture Nether Star";
-            case LUCKY_PAW -> "Lucky Paw";
+            case LUCKY_PAW -> "Rabbit Ears";
             case BREEZE_CORE -> "Breeze Core";
             case IRON_HEART -> "Iron Golem Head";
             case CREEPER_FUSE -> "Creeper Fuse";
@@ -318,6 +320,7 @@ public final class ArmorUpgrades {
                 AttributeModifier.Operation.ADD_VALUE, IRON_HEART.equals(chest));
 
         SkullVisor.tick(player);
+        RabbitEars.tick(player);
         if (SKULL_VISOR.equals(head) && player.tickCount % 10 == 0) {
             KitUtil.calmAllies(player, VISOR_RANGE, mob -> mob.getType() == EntityTypes.SKELETON
                     || mob.getType() == EntityTypes.STRAY || mob.getType() == EntityTypes.BOGGED
@@ -421,7 +424,9 @@ public final class ArmorUpgrades {
         boolean stalker = STALKER_SHARD.equals(helmet) || STALKER_SHARD.equals(chest);
         boolean ender = ENDER_SHARD.equals(chest);
 
-        if (stalker && !sneaking) {
+        if (LUCKY_PAW.equals(helmet)) {
+            RabbitEars.toggle(player);
+        } else if (stalker && !sneaking) {
             stalk(player);
         } else if (ender) {
             randomTeleport(player);
