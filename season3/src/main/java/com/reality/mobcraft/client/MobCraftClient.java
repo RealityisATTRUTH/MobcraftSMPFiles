@@ -30,6 +30,7 @@ public class MobCraftClient implements ClientModInitializer {
         SenseMarkers.register();
         BlindOverlay.register();
         HelmetUpgradeLayer.register();
+        SkullVisorLayer.register();
         MobLookLayer.register();
         EvokerChainRenderer.register();
         EssenceOrbs.register();

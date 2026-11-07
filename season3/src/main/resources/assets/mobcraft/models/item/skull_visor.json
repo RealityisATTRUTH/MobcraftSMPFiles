@@ -57,23 +57,6 @@
     0.8
    ]
   },
-  "head": {
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "translation": [
-    0,
-    0.6,
-    0
-   ],
-   "scale": [
-    1.45,
-    1.45,
-    1.45
-   ]
-  },
   "thirdperson_righthand": {
    "rotation": [
     75,

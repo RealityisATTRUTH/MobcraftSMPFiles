@@ -39,8 +39,8 @@ import java.util.Set;
  *   Sunlight     you burn in the sun like a skeleton, unless it's raining or you're in water
  *   View         black, seen out through the snow goggles' two slits (textures/misc/skull_visor_overlay)
  *
- * Worn, the game draws its shattered 3D item model on your head, like a carved pumpkin (its
- * equippable has no armor layer), using the model's "head" display. Before 0.2.29 it went on
+ * Worn, it's the same shattered skull with its goggle pieces fitted to your face and blue
+ * energy holding the rest on (client/SkullVisorLayer). Its equippable has no armor layer. Before 0.2.29 it went on
  * a helmet in a crafting grid; helmets that already have one keep the old effect.
  */
 public final class SkullVisor {

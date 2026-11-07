@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.33
+- Skull Visor: worn, the two pieces with the goggle sockets now sit fitted to your face, over your eyes. The crown, the jaw and the loose chips still float off, and blue energy holds them to your head, the Enderman's teleport glow in blue, drifting over the floating pieces, shining through the cracks and stretching out from your head to each piece
 # Season 3 Alpha 0.2.32
 - Skull Visor: worn, it's now the same shattered 3D skull you see in your inventory, its pieces floating apart around your head, instead of a flat skull painted on
 # Season 3 Alpha 0.2.31
