@@ -89,7 +89,8 @@ public final class ModItems {
     // Brewed: Awkward Potion + item. See MobRelics for the potions, data/mobcraft/recipe/brewing for the recipes.
     public static final Item GHAST_WISP = registerMobItem("ghast_wisp", "Ghast", "Brew it into an Awkward Potion", "Potion of Drifting: Slow Falling, Fire Resistance");
     public static final Item BLAZE_EMBER = registerMobItem("blaze_ember", "Blaze", "Brew it into an Awkward Potion", "Potion of Blazing: Strength, Fire Resistance");
-    public static final Item VEX_WING = registerMobItem("vex_wing", "Vex", "Brew it into an Awkward Potion", "Potion of the Vex: Speed II, Slow Falling");
+    public static final Item VEX_WING = registerMobItem("vex_wing", "Vex", "Put it on a chestplate in a crafting grid. Not with Mending",
+            "Fly like the Vex. Abilities cost 50% more energy. Kill allays to repair it");
     // Absorbed: right-click it, then use it with the Essence Power key. See ShulkerEssence.
     public static final Item SHULKER_ESSENCE = registerEssence("shulker_essence", "Shulker", ShulkerEssence.SHULKER,
             "Right-click to absorb it", "Then press B: a shell that blocks all damage");
@@ -109,6 +110,14 @@ public final class ModItems {
     /** The Evoker's old mob item, brewed before. Kept so worlds that have one still load; now a Broken Totem. */
     public static final Item LEGACY_EVOKER_FANG = registerEssence("evoker_fang", "Evoker", EvokerEssence.EVOKER,
             "Right-click to absorb it. 2 uses", "B: swap places. Sneak + B: chain your next hit");
+
+    /** On a chestplate with a Vex Wing: the wing's own durability, 0 when broken. See VexWing. */
+    public static final DataComponentType<Integer> VEX_WING_DURABILITY = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE, MobCraft.id("vex_wing_durability"),
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
 
     /** On a helmet or chestplate: which upgrade is attached, like "bat_ear_left". */
     public static final DataComponentType<String> ARMOR_UPGRADE = Registry.register(

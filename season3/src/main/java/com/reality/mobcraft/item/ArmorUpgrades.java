@@ -73,6 +73,8 @@ import java.util.UUID;
  *   Boots + Breeze Core      no fall damage
  *   Chestplate + Iron Heart  half knockback
  *   Chestplate + Creeper Fuse    explosions do half damage
+ *   Chestplate + Vex Wing    fly like the Vex, abilities cost 50% more energy,
+ *                            the wing wears down and is repaired by killing allays
  *   Helmet + Skull Visor     skeletons, strays, bogged and parched ignore you
  *   Helmet + Illusion Lens   no Blindness or Darkness (except the Bat's curse)
  *   Helmet + Elder Scale     underwater: Water Breathing and Night Vision
@@ -100,6 +102,7 @@ public final class ArmorUpgrades {
     public static final String BREEZE_CORE = "breeze_core";       // boots
     public static final String IRON_HEART = "iron_heart";         // chestplate
     public static final String CREEPER_FUSE = "creeper_fuse";     // chestplate
+    public static final String VEX_WING = "vex_wing";             // chestplate, see VexWing
     public static final String SKULL_VISOR = "skull_visor";       // helmet
     public static final String ILLUSION_LENS = "illusion_lens";   // helmet
     public static final String ELDER_SCALE = "elder_scale";       // helmet
@@ -127,6 +130,7 @@ public final class ArmorUpgrades {
 
     public static void register() {
         StarBlade.register();
+        VexWing.register();
         // Creakings drop a splinter.
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity.getType() == EntityTypes.CREAKING) dropAt(entity, ModItems.CREAKING_SPLINTER);
@@ -149,7 +153,7 @@ public final class ArmorUpgrades {
             case STAR_SHARD -> slot == EquipmentSlot.MAINHAND; // also needs a netherite upgrade template, see ArmorUpgradeRecipe
             case STALKER_SHARD -> slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST;
             case LUCKY_PAW, BREEZE_CORE -> slot == EquipmentSlot.FEET;
-            case IRON_HEART, CREEPER_FUSE -> slot == EquipmentSlot.CHEST;
+            case IRON_HEART, CREEPER_FUSE, VEX_WING -> slot == EquipmentSlot.CHEST;
             case SKULL_VISOR, ILLUSION_LENS, ELDER_SCALE -> slot == EquipmentSlot.HEAD;
             default -> false;
         };
@@ -179,6 +183,9 @@ public final class ArmorUpgrades {
         }
         armor.set(DataComponents.LORE, new ItemLore(lines));
         if (STAR_SHARD.equals(id)) StarBlade.makeChargeable(armor);
+        // A new Vex Wing starts whole; anything else on the piece has no wing durability.
+        if (VEX_WING.equals(id)) VexWing.setDurability(armor, VexWing.MAX_DURABILITY);
+        else armor.remove(ModItems.VEX_WING_DURABILITY);
     }
 
     /** What each upgrade does, for the tooltip. Keep in step with tick() and usePower(). */
@@ -207,6 +214,8 @@ public final class ArmorUpgrades {
             case BREEZE_CORE -> List.of("No fall damage");
             case IRON_HEART -> List.of("Half knockback");
             case CREEPER_FUSE -> List.of("Explosions hurt you half as much");
+            case VEX_WING -> List.of("Fly like the Vex (double-tap jump)", "Abilities cost 50% more energy",
+                    "Flying wears the wing down. Kill allays to repair it");
             case SKULL_VISOR -> List.of("Skeletons, strays, bogged and parched ignore you");
             case ILLUSION_LENS -> List.of("Blindness and Darkness can't affect you");
             case ELDER_SCALE -> List.of("Underwater: Water Breathing and Night Vision");
@@ -232,6 +241,7 @@ public final class ArmorUpgrades {
         if (stack.is(ModItems.BREEZE_CORE)) return BREEZE_CORE;
         if (stack.is(ModItems.IRON_HEART)) return IRON_HEART;
         if (stack.is(ModItems.CREEPER_FUSE)) return CREEPER_FUSE;
+        if (stack.is(ModItems.VEX_WING)) return VEX_WING;
         if (stack.is(ModItems.SKULL_VISOR)) return SKULL_VISOR;
         if (stack.is(ModItems.ILLUSION_LENS)) return ILLUSION_LENS;
         if (stack.is(ModItems.ELDER_SCALE)) return ELDER_SCALE;
@@ -280,6 +290,7 @@ public final class ArmorUpgrades {
             case BREEZE_CORE -> "Breeze Core";
             case IRON_HEART -> "Iron Heart";
             case CREEPER_FUSE -> "Creeper Fuse";
+            case VEX_WING -> "Vex Wing";
             case SKULL_VISOR -> "Skull Visor";
             case ILLUSION_LENS -> "Illusion Lens";
             case ELDER_SCALE -> "Elder Scale";
@@ -343,6 +354,7 @@ public final class ArmorUpgrades {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             StarBlade.tick(player);
             tickMobItems(player);
+            VexWing.tick(player);
             // Advancement: wearing armor with an upgrade on it.
             if (player.tickCount % 40 == 0 && (upgradeOn(player, EquipmentSlot.HEAD) != null
                     || upgradeOn(player, EquipmentSlot.CHEST) != null || upgradeOn(player, EquipmentSlot.FEET) != null)) {
@@ -527,6 +539,7 @@ public final class ArmorUpgrades {
     }
 
     public static void forget(ServerPlayer player) {
+        VexWing.forget(player);
         SENSING.remove(player.getUUID());
         StarBlade.forget(player);
     }

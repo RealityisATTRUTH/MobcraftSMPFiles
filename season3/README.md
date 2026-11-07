@@ -171,6 +171,7 @@ Improvements are welcome.
   | Breeze | Breeze Core | boots | no fall damage |
   | Iron Golem | Iron Heart | chestplate | half knockback |
   | Creeper | Creeper Fuse | chestplate | explosions hurt half as much |
+  | Vex | Vex Wing | chestplate | fly like the Vex; abilities cost 50% more energy; the wing has 216 durability (half an elytra), loses 1 a second while flying, breaks at 0, and is repaired only by killing allays (54 each); can't go on a chestplate with Mending (VexWing) |
   | Skeleton | Skull Visor | helmet | skeletons, strays, bogged and parched ignore you |
   | Illusioner | Illusion Lens | helmet | Blindness and Darkness can't affect you, except the Bat's own curse |
   | Elder Guardian | Elder Scale | helmet | Water Breathing and Night Vision underwater |
@@ -223,7 +224,6 @@ Improvements are welcome.
   |---|---|---|
   | Ghast | Ghast Wisp | Drifting: Slow Falling and Fire Resistance, 3:00 |
   | Blaze | Blaze Ember | Blazing: Strength I and Fire Resistance, 1:30 |
-  | Vex | Vex Wing | the Vex: Speed II and Slow Falling, 1:30 |
 
 - **Warden tendril textures.** The two tendril items use the exact pixels of the
   vanilla warden's tendrils, cut straight out of the game's own warden texture

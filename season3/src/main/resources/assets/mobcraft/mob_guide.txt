@@ -126,7 +126,7 @@
 - Home: Woodland Mansion: double energy regen
 - Curse: can't phase or fly
 - Ultimate, U: Spectral Legion. 5 vexes fight for you for 30s and take RTS orders, and you get Strength I and Speed I for 10s.
-- Mob item: Vex Wing. Brew it into an Awkward Potion: Potion of the Vex, Speed II and Slow Falling for 1:30. Drops when another player kills you.
+- Mob item: Vex Wing. Put it on a chestplate (not one with Mending) to fly like you do, but every ability costs 50% more energy. The wing wears down while flying, 216 seconds in all, and breaks at 0. Only killing allays repairs it. Drops when another player kills you.
 # SHULKER
 - Shell defense: stand still for 2s: Resistance I (II in the End) and projectiles bounce off you back at whoever shot them
 - Blocking, R: your shell appears and snaps shut around you for 5s. You settle into the middle of your block and can't move, jump or be knocked back until it opens. Resistance II and Blindness (no Blindness in the End), then Slowness I for 3s. 10 energy, 15s cooldown.

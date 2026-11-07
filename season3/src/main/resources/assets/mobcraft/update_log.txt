@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.22
+- Vex Wing (Vex): now goes on a chestplate and lets you fly like the Vex, but every ability costs 50% more energy. The wing has half an elytra's durability and wears down while you fly. At 0 it breaks and you can't fly until it's repaired, and the only way to repair it is killing allays. It can't go on a chestplate with Mending. Replaces the Potion of the Vex
 # Season 3 Alpha 0.2.21
 - Broken Totem: when both uses are gone it crumbles, and a red essence orb shaped like a thrown wind charge floats up out of you and fades away
 - Broken Totem: the red chain stays on screen a little longer

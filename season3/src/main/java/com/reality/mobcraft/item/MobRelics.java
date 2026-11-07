@@ -39,7 +39,7 @@ import java.util.UUID;
  *
  * Three kinds:
  *   Armor   attach to armor like the other upgrades and work while worn
- *           (ArmorUpgrades): Lucky Paw, Breeze Core, Iron Heart, Creeper Fuse,
+ *           (ArmorUpgrades): Lucky Paw, Breeze Core, Iron Heart, Creeper Fuse, Vex Wing,
  *           Skull Visor, Illusion Lens, Elder Scale
  *   Essence absorbed by right-clicking, used with the Essence Power key:
  *           Shulker Essence (ShulkerEssence), Dragon Essence (DragonEssence),
@@ -48,7 +48,7 @@ import java.util.UUID;
  *           Silverfish Grub, Villager Bread, Axolotl Roe
  *   Brewed  Awkward Potion + item makes a potion, and gunpowder and dragon's
  *           breath make splash and lingering ones like any potion. Ghast Wisp,
- *           Blaze Ember, Vex Wing. Recipes are JSON in
+ *           Blaze Ember. Recipes are JSON in
  *           data/mobcraft/recipe/brewing.
  *
  * The Potion of Fangs and its Fang Guard came from the Evoker Fang, which the Broken Totem
@@ -99,7 +99,7 @@ public final class MobRelics {
             new MobEffectInstance(MobEffects.SPEED, 1800, 1), new MobEffectInstance(MobEffects.SLOW_FALLING, 1800, 0));
     public static final Holder<Potion> FANGS = potion("fangs", new MobEffectInstance(FANG_GUARD, 1800, 0));
 
-    public static final List<Holder<Potion>> POTIONS = List.of(DRIFTING, BLAZING, VEX);
+    public static final List<Holder<Potion>> POTIONS = List.of(DRIFTING, BLAZING);
 
     private MobRelics() {}
 
