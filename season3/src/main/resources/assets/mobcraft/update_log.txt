@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.56
+- Creeper Essence: blasts are twice as big, and the charge is concentrated: blocks only stand up to it with a quarter of their blast resistance, so stone breaks about like dirt. Obsidian and bedrock still hold. Thrown, packed ice is now a charged creeper's blast (power 6), a water bucket 4.6, bigger than TNT, and the densest things reach 12. The last stand is three creepers for packed ice, from 2 up to 16
 # Season 3 Alpha 0.2.55
 - Creeper Essence: every blast breaks blocks now, thrown or last stand, like TNT. Density sets the power and each block's own blast resistance decides what goes: light things crack dirt and sand, denser ones chew through stone. Charging tells you the density and the power
 # Season 3 Alpha 0.2.54
