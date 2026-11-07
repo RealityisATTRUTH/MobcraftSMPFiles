@@ -201,7 +201,10 @@ Improvements are welcome.
   client/EvokerChainRenderer: chunky solid 3D links in see-through red
   (textures/entity/red_chain.png), with the Enderman's teleport glow turned red
   drifting over them (textures/entity/red_glow.png). When both
-  uses are gone the totem crumbles. Old Evoker Fangs turn into Broken Totems,
+  uses are gone the totem crumbles, and a red essence orb floats up out of
+  you and fades (client/EssenceOrbs): the game's wind charge model in red
+  (textures/entity/red_orb.png), with a glowing core and a second wind ring
+  spinning the other way, trailing red dust. Old Evoker Fangs turn into Broken Totems,
   and the Potion of Fangs can't be brewed any more.
 
   Eaten items, always edible, wearing off like a potion:

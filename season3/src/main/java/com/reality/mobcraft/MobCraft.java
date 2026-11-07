@@ -107,6 +107,7 @@ public class MobCraft implements ModInitializer {
         // Payload types must be registered on both sides, so they live here.
         PayloadTypeRegistry.clientboundPlay().register(GlowPayload.TYPE, GlowPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(GhostSyncPayload.TYPE, GhostSyncPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(com.reality.mobcraft.net.EssenceOrbPayload.TYPE, com.reality.mobcraft.net.EssenceOrbPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenSettingsPayload.TYPE, OpenSettingsPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenJeffMenuPayload.TYPE, OpenJeffMenuPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(JeffGivePayload.TYPE, JeffGivePayload.CODEC);

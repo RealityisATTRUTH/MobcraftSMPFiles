@@ -32,6 +32,7 @@ public class MobCraftClient implements ClientModInitializer {
         HelmetUpgradeLayer.register();
         MobLookLayer.register();
         EvokerChainRenderer.register();
+        EssenceOrbs.register();
         ArmorIconOverlay.register();
         UpdateLogPanel.register();
         MobGuideScreen.register();
@@ -41,6 +42,9 @@ public class MobCraftClient implements ClientModInitializer {
                 TeamPings.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(GlowPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> ClientGlow.apply(payload)));
+
+        ClientPlayNetworking.registerGlobalReceiver(com.reality.mobcraft.net.EssenceOrbPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> EssenceOrbs.add(payload)));
 
         ClientPlayNetworking.registerGlobalReceiver(GhostSyncPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> ClientGhosts.sync(context.client(), payload)));

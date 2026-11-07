@@ -99,7 +99,7 @@ public final class ModItems {
     public static final Item LEGACY_DRAGON_HEART = registerEssence("dragon_heart", "Ender Dragon", DragonEssence.DRAGON,
             "Right-click to absorb it", "Then press B: Absorption IV, Regeneration II, Resistance");
     /**
-     * The Shulker's old mob item, from early 0.2.19 builds. Kept so worlds that have one still
+     * The Shulker's old mob item, from 0.2.19. Kept so worlds that have one still
      * load. It works exactly like a Shulker Essence and isn't in the creative tab.
      */
     public static final Item LEGACY_SHULKER_SCALE = registerEssence("shulker_scale", "Shulker", ShulkerEssence.SHULKER,

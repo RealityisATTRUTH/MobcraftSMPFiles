@@ -115,7 +115,7 @@ public final class ShulkerEssence {
             }
             if (had != null) forget(sp);      // close out the old one, like an open shell
             ItemStack stack = sp.getItemInHand(hand);
-            if (!sp.isCreative()) stack.shrink(1);
+            stack.shrink(1);                  // gone from your inventory, even in creative
             sp.setAttached(MobAttachments.ESSENCE, essence);
             if (EvokerEssence.EVOKER.equals(essence)) sp.setAttached(MobAttachments.ESSENCE_USES, EvokerEssence.USES);
             ServerLevel server = sp.level();

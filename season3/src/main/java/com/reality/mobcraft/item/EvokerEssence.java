@@ -2,6 +2,9 @@ package com.reality.mobcraft.item;
 
 import com.reality.mobcraft.mob.MobAttachments;
 import com.reality.mobcraft.mob.kit.KitUtil;
+import com.reality.mobcraft.net.EssenceOrbPayload;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Holder;
@@ -34,7 +37,8 @@ import java.util.UUID;
  * MobRelics).
  *
  * Right-click it to absorb it, like the other essences (ShulkerEssence.EssenceItem). It has
- * two uses, spent on either power. When both are used it crumbles away.
+ * two uses, spent on either power. When both are used it crumbles away, and a red essence
+ * orb shaped like a thrown wind charge floats up out of you and fades (client/EssenceOrbs).
  *
  *   B             swap places with the player you're looking at, up to 32 blocks away.
  *                 Anyone: enemies or teammates.
@@ -53,7 +57,7 @@ public final class EvokerEssence {
     public static final int USES = 2;
     private static final double SWAP_RANGE = 32;
     private static final int READY_TICKS = 600;
-    private static final int CHAIN_SHOWS = 20;
+    private static final int CHAIN_SHOWS = 35;
     private static final int RED = 0xB0161C;
 
     /** Players whose chain is ready, until this server tick. */
@@ -101,6 +105,13 @@ public final class EvokerEssence {
         ServerLevel level = player.level();
         level.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.5f, 0.5f);
         level.sendParticles(new DustParticleOptions(RED, 1.4f), player.getX(), player.getY() + 1, player.getZ(), 30, 0.5, 0.7, 0.5, 0.02);
+        level.playSound(null, player.blockPosition(), SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 0.4f, 0.6f);
+        // Its red essence floats up out of you and fades away (client/EssenceOrbs).
+        EssenceOrbPayload orb = new EssenceOrbPayload(player.getX(), player.getY() + 1.1, player.getZ());
+        ServerPlayNetworking.send(player, orb);
+        for (ServerPlayer watcher : PlayerLookup.tracking(player)) {
+            if (watcher != player) ServerPlayNetworking.send(watcher, orb);
+        }
         KitUtil.actionBar(player, "The Broken Totem crumbles away.");
     }
 
