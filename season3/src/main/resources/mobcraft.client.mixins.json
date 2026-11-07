@@ -13,7 +13,8 @@
     "WingsLayerMixin",
     "EffectGuardMixin",
     "RtsSelfRenderMixin",
-    "UpdateLogScrollMixin"
+    "UpdateLogScrollMixin",
+    "RangeSelectPropertiesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -46,7 +46,7 @@
 - Home: Lush Caves: double energy regen
 - Curse: dry everywhere, no Regeneration, drying runs underwater, no pod
 - Ultimate, U: Tidal Surge. You and teammates within 10 blocks get Regeneration III and Resistance I for 10s. Enemies within 10 blocks are washed back and slowed for 8s.
-- Mob item: Axolotl Roe. Eat it: Water Breathing 5:00, Regeneration I 0:30, Dolphin's Grace 1:00. Drops when another player kills you.
+- Mob item: Axolotl Roe, a round caviar tin full of pink axolotl eggs. The lid swings open when you pull it out, and the eggs go down as you eat. Eat it: Water Breathing 5:00, Regeneration I 0:30, Dolphin's Grace 1:00. Drops when another player kills you.
 # PIGLIN
 - Passive: Strength I. Inside a Bastion Remnant: Strength II and Resistance I.
 - Ears: the piglin's ears on your head, flapping as you walk and flopping out when you're hit. Zombified ears while you're cursed.
