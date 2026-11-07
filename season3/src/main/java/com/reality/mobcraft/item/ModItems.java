@@ -90,7 +90,7 @@ public final class ModItems {
     public static final Item GHAST_WISP = registerMobItem("ghast_wisp", "Ghast", "Brew it into an Awkward Potion", "Potion of Drifting: Slow Falling, Fire Resistance");
     public static final Item BLAZE_EMBER = registerMobItem("blaze_ember", "Blaze", "Brew it into an Awkward Potion", "Potion of Blazing: Strength, Fire Resistance");
     public static final Item VEX_WING = registerMobItem("vex_wing", "Vex", "Put it on a chestplate in a crafting grid. Not with Mending",
-            "Fly like the Vex. Abilities cost 50% more energy. Kill allays to repair it");
+            "Fly like the Vex for 3 energy a second. Kill allays to repair it");
     // Absorbed: right-click it, then use it with the Essence Power key. See ShulkerEssence.
     public static final Item SHULKER_ESSENCE = registerEssence("shulker_essence", "Shulker", ShulkerEssence.SHULKER,
             "Right-click to absorb it", "Then press B: a shell that blocks all damage");

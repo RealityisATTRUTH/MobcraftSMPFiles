@@ -32,7 +32,10 @@ import java.util.UUID;
  * armor upgrades (ArmorUpgrades). Wearing it, you can fly like the Vex.
  *
  *   Flight      like the Vex: double-tap jump, about walking speed
- *   Energy      every ability costs 50% more energy while you wear it
+ *   Energy      flying costs 3 energy a second, 50% more than the Vex's Phase (2 a
+ *               second). With energy coming back at 1 a second that's about 50
+ *               seconds of flight from full. At 0 you drop and can't take off again
+ *               until you're back to 10. Players without a mob have no energy and fly free.
  *   Durability  216, half an elytra's. Flying uses 1 a second, like an elytra gliding.
  *               At 0 the wing is broken: it stays on the chestplate but you can't fly
  *               until it's repaired. Kept on the chestplate as its own number
@@ -43,15 +46,15 @@ import java.util.UUID;
  *   No Mending  a chestplate with Mending can't take a Vex Wing
  *
  * Mobs that fly on their own (Bat, Blaze, Vex, Wither, Ghast, Ender Dragon) already fly,
- * so for them the wing gives nothing and doesn't wear down. They still pay the extra
- * energy while wearing it.
+ * so for them the wing does nothing: no flight from it, no energy cost, no wear.
  */
 public final class VexWing {
 
     public static final int MAX_DURABILITY = 216;     // half an elytra's 432
     private static final int ALLAY_REPAIR = 54;
     private static final float FLY_SPEED = 0.02f;     // the Vex's own
-    public static final float ENERGY_COST = 1.5f;     // abilities cost 50% more
+    private static final float FLY_DRAIN = 3f;        // energy a second while flying
+    private static final float TAKE_OFF = 10f;        // energy needed to fly again after running out
     private static final int LOW_WARNING = 30;
 
     private static final Set<MobType> NATURAL_FLYERS = EnumSet.of(MobType.BAT, MobType.BLAZE, MobType.VEX,
@@ -59,6 +62,8 @@ public final class VexWing {
 
     /** Players the wing is currently letting fly. */
     private static final Set<UUID> FLYING = new HashSet<>();
+    /** Players who ran out of energy, until they're back to TAKE_OFF. */
+    private static final Set<UUID> GROUNDED = new HashSet<>();
 
     private VexWing() {}
 
@@ -83,11 +88,6 @@ public final class VexWing {
     /** Wearing a chestplate with a Vex Wing, broken or not. */
     public static boolean wearing(Player player) {
         return ArmorUpgrades.VEX_WING.equals(player.getItemBySlot(EquipmentSlot.CHEST).get(ModItems.ARMOR_UPGRADE));
-    }
-
-    /** How much more energy abilities cost: 1.5 while wearing the wing, otherwise 1. */
-    public static float energyFactor(Player player) {
-        return wearing(player) ? ENERGY_COST : 1f;
     }
 
     public static int durability(ItemStack chest) {
@@ -123,8 +123,26 @@ public final class VexWing {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean wing = wearing(player) && !flyer;
         boolean working = wing && durability(chest) > 0;
+        boolean usesEnergy = mob != null && !player.isCreative();
+
+        // Out of energy: grounded until there's enough to take off again.
+        if (working && usesEnergy) {
+            float energy = PlayerMob.energy(player);
+            // Regen tops it up a little each tick, so "empty" is under one tick of drain.
+            if (energy < FLY_DRAIN / 20f && GROUNDED.add(player.getUUID())) {
+                KitUtil.actionBar(player, "Out of energy. Your Vex Wing can't hold you.");
+            } else if (energy >= TAKE_OFF) {
+                GROUNDED.remove(player.getUUID());
+            }
+            if (GROUNDED.contains(player.getUUID())) working = false;
+        } else {
+            GROUNDED.remove(player.getUUID());
+        }
 
         if (working) {
+            if (usesEnergy && player.getAbilities().flying) {
+                PlayerMob.setEnergy(player, PlayerMob.energy(player) - FLY_DRAIN / 20f);
+            }
             FLYING.add(player.getUUID());
             KitUtil.flight(player, true, FLY_SPEED);
             // Flying wears it down, one a second, like an elytra.
@@ -140,12 +158,13 @@ public final class VexWing {
                 }
             }
         } else if (FLYING.remove(player.getUUID()) && !flyer) {
-            // Took it off, or it broke: no more flying. A flying mob's own kit handles its flight.
+            // Took it off, it broke, or out of energy: no more flying. A flying mob's own kit handles its flight.
             KitUtil.flight(player, false, FLY_SPEED);
         }
     }
 
     public static void forget(ServerPlayer player) {
         FLYING.remove(player.getUUID());
+        GROUNDED.remove(player.getUUID());
     }
 }

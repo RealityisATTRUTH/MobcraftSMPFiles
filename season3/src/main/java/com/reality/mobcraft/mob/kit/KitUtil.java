@@ -153,7 +153,7 @@ public final class KitUtil {
             return false;
         }
         if (!PlayerMob.spend(player, energy)) {
-            actionBar(player, name + " needs " + (int) Math.ceil(energy * com.reality.mobcraft.item.VexWing.energyFactor(player)) + " energy.");
+            actionBar(player, name + " needs " + (int) energy + " energy.");
             return false;
         }
         Cooldowns.start(player, abilityId, cooldownTicks);

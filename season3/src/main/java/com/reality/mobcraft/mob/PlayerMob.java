@@ -58,12 +58,8 @@ public final class PlayerMob {
         }
     }
 
-    /**
-     * Server only. Spends energy if the player has enough. Returns false and spends nothing if not.
-     * Wearing a Vex Wing makes everything cost 50% more (item/VexWing).
-     */
+    /** Server only. Spends energy if the player has enough. Returns false and spends nothing if not. */
     public static boolean spend(Player player, float amount) {
-        amount *= com.reality.mobcraft.item.VexWing.energyFactor(player);
         float current = energy(player);
         if (current < amount) return false;
         setEnergy(player, current - amount);

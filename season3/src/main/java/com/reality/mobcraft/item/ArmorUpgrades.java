@@ -73,7 +73,7 @@ import java.util.UUID;
  *   Boots + Breeze Core      no fall damage
  *   Chestplate + Iron Heart  half knockback
  *   Chestplate + Creeper Fuse    explosions do half damage
- *   Chestplate + Vex Wing    fly like the Vex, abilities cost 50% more energy,
+ *   Chestplate + Vex Wing    fly like the Vex for 3 energy a second,
  *                            the wing wears down and is repaired by killing allays
  *   Helmet + Skull Visor     skeletons, strays, bogged and parched ignore you
  *   Helmet + Illusion Lens   no Blindness or Darkness (except the Bat's curse)
@@ -214,7 +214,7 @@ public final class ArmorUpgrades {
             case BREEZE_CORE -> List.of("No fall damage");
             case IRON_HEART -> List.of("Half knockback");
             case CREEPER_FUSE -> List.of("Explosions hurt you half as much");
-            case VEX_WING -> List.of("Fly like the Vex (double-tap jump)", "Abilities cost 50% more energy",
+            case VEX_WING -> List.of("Fly like the Vex (double-tap jump)", "Flying costs 3 energy a second",
                     "Flying wears the wing down. Kill allays to repair it");
             case SKULL_VISOR -> List.of("Skeletons, strays, bogged and parched ignore you");
             case ILLUSION_LENS -> List.of("Blindness and Darkness can't affect you");
