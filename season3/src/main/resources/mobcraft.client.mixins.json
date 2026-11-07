@@ -15,7 +15,9 @@
     "RtsSelfRenderMixin",
     "UpdateLogScrollMixin",
     "RangeSelectPropertiesMixin",
-    "RabbitAccessor"
+    "RabbitAccessor",
+    "SpecialModelRenderersMixin",
+    "SpecialModelWrapperMixin"
   ],
   "injectors": {
     "defaultRequire": 1
