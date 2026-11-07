@@ -29,9 +29,9 @@ import net.minecraft.resources.Identifier;
 /**
  * The Skull Visor on a player's head: the shattered skull from the inventory model. Its two
  * goggle pieces sit fitted to the face, over the eyes. The crown, the jaw and two chips float
- * off it, and blue energy holds it all to the head: the Enderman's teleport glow in blue,
- * drifting over each floating piece, glowing in the cracks, and stretching out in strands from the
- * head to each floating piece.
+ * off it. The wearer's head glows with blue energy, the Enderman's teleport glow in blue,
+ * showing through the cracks and gaps, and reaching out from the head in strands toward each
+ * floating piece. The pieces themselves don't glow.
  *
  * The pieces come from SkullVisorShape, generated with the texture sheet by art/visor/worn.py.
  * The item's own model is empty when worn (items/skull_visor.json), so only this is drawn.
@@ -46,8 +46,7 @@ public final class SkullVisorLayer extends RenderLayer<AvatarRenderState, Player
     private static final ModelLayerLocation SKULL_LAYER = new ModelLayerLocation(MobCraft.id("skull_visor"), "main");
     private static final ModelLayerLocation GLOW_LAYER = new ModelLayerLocation(MobCraft.id("skull_visor"), "glow");
     private static final int FULL_BRIGHT = 0xF000F0;
-    private static final float GLOW_GROW = 0.22f;   // skull texels the glow sits out from each piece
-    private static final float STRAND = 0.8f;       // strand thickness, head pixels
+    private static final float STRAND = 1.2f;       // strand thickness, head pixels
 
     private final EntityModel<AvatarRenderState> skull;
     private final EntityModel<AvatarRenderState> glow;
@@ -75,11 +74,11 @@ public final class SkullVisorLayer extends RenderLayer<AvatarRenderState, Player
         PartDefinition head = mesh.getRoot().addOrReplaceChild(PartNames.HEAD, CubeListBuilder.create(), PartPose.ZERO);
         float deg = (float) (Math.PI / 180);
         for (SkullVisorShape.Piece piece : SkullVisorShape.PIECES) {
-            // The goggle pieces fitted to the face get no glow, so the face stays clear.
-            if (glow && piece.name().endsWith("_goggle")) continue;
+            // The pieces themselves never glow: the energy is on the head.
+            if (glow) continue;
             CubeListBuilder cubes = CubeListBuilder.create();
             for (SkullVisorShape.Cube c : piece.cubes()) {
-                float grow = c.grow() + (glow ? GLOW_GROW : 0f);
+                float grow = c.grow();
                 cubes.texOffs(c.u(), c.v()).addBox(c.x(), c.y(), c.z(), c.w(), c.h(), c.d(), new CubeDeformation(grow));
             }
             head.addOrReplaceChild(piece.name(), cubes,
@@ -87,7 +86,7 @@ public final class SkullVisorLayer extends RenderLayer<AvatarRenderState, Player
                             SkullVisorShape.TEXEL, SkullVisorShape.TEXEL, SkullVisorShape.TEXEL));
         }
         if (glow) {
-            // The energy inside the skull, showing through every crack.
+            // The head itself glows, a hair bigger than it, showing through the cracks and the gaps.
             head.addOrReplaceChild("core", CubeListBuilder.create().texOffs(0, 0).addBox(-4.4f, -8.6f, -4.4f, 8.8f, 8.8f, 8.8f),
                     PartPose.ZERO);
             int i = 0;
