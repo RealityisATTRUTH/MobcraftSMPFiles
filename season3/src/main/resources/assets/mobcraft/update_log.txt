@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.55
+- Creeper Essence: every blast breaks blocks now, thrown or last stand, like TNT. Density sets the power and each block's own blast resistance decides what goes: light things crack dirt and sand, denser ones chew through stone. Charging tells you the density and the power
 # Season 3 Alpha 0.2.54
 - Creeper Essence density reworked with bucket logic: anything you hold takes up 1 m³, so its density is its mass, and its mass is what went into it. A storage block is its real material (iron block 7,874, gold block 19,300), an ingot is a ninth of that (iron 874.9), and crafted things weigh their ingredients: a bucket is 3 ingots, 2,624.7, and a water bucket adds 875 of water, 3,499.7. Ice is still 875, packed ice 7,875 and blue ice 70,875
 - Creeper Essence last stand: carry two or more water buckets and they make an infinite water source, infinite mass: a singularity. Your last stand goes off at full power and breaks blocks

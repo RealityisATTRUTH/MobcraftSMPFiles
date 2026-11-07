@@ -11,8 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * How dense an item is, for the Creeper Essence: denser things blow up harder, and anything denser than packed ice
- * breaks blocks.
+ * How dense an item is, for the Creeper Essence: denser things blow up harder.
  *
  * Minecraft logic: density = mass / volume, and anything you hold takes up one block, 1 m³. So an item's density is
  * its mass in kg, and its mass is what went into making it:
@@ -25,7 +24,8 @@ import java.util.Map;
  *   stand and you're a singularity.
  * Anything not worked out is 1,000, like water.
  *
- * Packed ice, 7,875, is the line: at or under it nothing breaks; over it, blocks go.
+ * Packed ice, 7,875, is a creeper's blast. Lighter is weaker, denser is stronger. Every blast breaks blocks as far
+ * as its power reaches, against each block's own blast resistance, like TNT.
  */
 public final class Density {
 
