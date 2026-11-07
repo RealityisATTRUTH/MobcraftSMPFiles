@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Alpha 0.2.42
+- Rabbit Ears: now a 3D model in your inventory and hand, two wide brown ears side by side with big pink insides, cupped a little forward, on a band of fur
 # Season 3 Alpha 0.2.41
 - Rabbit Ears (Rabbit), replacing the Lucky Paw: they go on a helmet now, a rabbit's ears sticking up out of it and twitching. Press the Armor Power key (Z) to turn into a rabbit and blend in. Everyone sees a plain rabbit, with no name tag or armor, its fur matching the biome. You shrink to a rabbit's size and hop as you move, and mobs ignore you. Hitting anything or getting hurt turns you back, and then you can't hide again for 10 seconds. Press Z again to turn back yourself. Boots that already have a Lucky Paw keep it
 # Season 3 Alpha 0.2.40
