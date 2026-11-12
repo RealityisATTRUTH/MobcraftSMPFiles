@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 3.7
+- Gloamite now looks like the Duskvein crystal it came from, but pale twilight purple with rose glints, since it reacted with the air
 # Season 3 Beta 3.6
 - New look for the Dusk Binding: a rose gold band with a Duskvein gem fused into the front, with purple veins running into the gold
 # Season 3 Beta 3.5
