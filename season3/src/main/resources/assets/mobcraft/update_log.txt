@@ -1,6 +1,16 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 3.0
+- New: Gloamite. Mining Duskvein Ore has a 1 in 20 chance that the Duskvein reacts with the air and turns into Gloamite instead, with a hiss and smoke. Silk Touch keeps the ore
+- New: Gloamite armor, the tier above netherite. Gloamite can't go on armor by itself:
+  Rose Gold Ingot = gold ingot + copper ingot
+  Dusk Binding = Duskvein + 2 Rose Gold Ingots
+  Bound Gloamite = Gloamite + Dusk Binding
+  Smithing table: Gloamite Upgrade + a netherite armor piece + Bound Gloamite
+- The Gloamite Upgrade template is found in Ancient City chests, about 1 in 6, and copied with 7 Duskvein and cobbled deepslate
+- Gloamite armor: 1 more armor than netherite on every piece, 4 toughness per piece instead of 3, more knockback resistance, and a twilight purple look with glowing cracks. It keeps your enchants and durability
+- Credit: the Rose Gold Ingot texture is from the Rose Gold Equipment mod by igobyjake, used under the MIT License
 # Season 3 Beta 2.9
 - Duskvein Ore is now very hard to mine, hardness 200 (ancient debris is 30). A netherite pickaxe with Efficiency V takes about 8.5 seconds, and over 5 seconds even with Haste III. Duskvein-boosted Efficiency VI and VII cut that down. It's also blast proof like obsidian, so TNT, creepers and Creeper Essence blasts can't break it out
 # Season 3 Beta 2.8

@@ -29,5 +29,8 @@
     "minecraft": ">=26.3",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "contributors": [
+    "igobyjake (Rose Gold Ingot texture, from Rose Gold Equipment, MIT)"
+  ]
 }

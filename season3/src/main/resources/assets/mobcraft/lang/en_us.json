@@ -66,5 +66,14 @@
   "entity.mobcraft.ghast_wisp": "Ghast Wisp",
   "item.mobcraft.stronghold_tome": "Stronghold Tome",
   "item.mobcraft.duskvein": "Duskvein",
-  "block.mobcraft.duskvein_ore": "Duskvein Ore"
+  "block.mobcraft.duskvein_ore": "Duskvein Ore",
+  "item.mobcraft.gloamite": "Gloamite",
+  "item.mobcraft.rose_gold_ingot": "Rose Gold Ingot",
+  "item.mobcraft.dusk_binding": "Dusk Binding",
+  "item.mobcraft.bound_gloamite": "Bound Gloamite",
+  "item.mobcraft.gloamite_upgrade_smithing_template": "Gloamite Upgrade",
+  "item.mobcraft.gloamite_helmet": "Gloamite Helmet",
+  "item.mobcraft.gloamite_chestplate": "Gloamite Chestplate",
+  "item.mobcraft.gloamite_leggings": "Gloamite Leggings",
+  "item.mobcraft.gloamite_boots": "Gloamite Boots"
 }
