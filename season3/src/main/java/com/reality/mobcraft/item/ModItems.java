@@ -238,6 +238,7 @@ public final class ModItems {
                     output.accept(DUSKVEIN);
                     output.accept(Duskvein.ORE_ITEM);
                     Gloamite.addToTab(output);
+                    output.accept(DuskveinAnvil.ITEM);
                     output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, ModEffects.CURSE_POTION));
                     output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ModEffects.CURSE_POTION));
                     for (Item item : List.of(LUCKY_PAW, BREEZE_CORE, IRON_HEART, CREEPER_FUSE, SHULKER_ESSENCE, SKULL_VISOR,

@@ -25,7 +25,12 @@ public interface PurpleTemplateMixin {
     @ModifyExpressionValue(method = "lambda$create$0", at = @At(value = "INVOKE",
             target = "Lcom/mojang/blaze3d/platform/NativeImage;read(Ljava/io/InputStream;)Lcom/mojang/blaze3d/platform/NativeImage;"))
     private static NativeImage mobcraft$purpleTemplate(NativeImage image, @Local(argsOnly = true) Identifier id) {
-        if (!"mobcraft".equals(id.getNamespace()) || !id.getPath().contains("gloamite_upgrade_smithing_template")) return image;
+        if (!"mobcraft".equals(id.getNamespace())) return image;
+        if (id.getPath().contains("duskvein_anvil")) {
+            String src = id.getPath().contains("duskvein_anvil_top") ? "anvil_top" : "anvil";
+            return mobcraft$tinted(image, "textures/block/" + src + ".png");
+        }
+        if (!id.getPath().contains("gloamite_upgrade_smithing_template")) return image;
         Optional<Resource> vanilla = Minecraft.getInstance().getResourceManager()
                 .getResource(Identifier.withDefaultNamespace("textures/item/netherite_upgrade_smithing_template.png"));
         if (vanilla.isEmpty()) return image;
@@ -47,6 +52,26 @@ public interface PurpleTemplateMixin {
             return purple;
         } catch (Exception e) {
             return image;
+        }
+    }
+
+    /** The Duskvein Anvil: the game's own anvil texture, tinted twilight purple. */
+    private static NativeImage mobcraft$tinted(NativeImage fallback, String vanillaPath) {
+        Optional<Resource> vanilla = Minecraft.getInstance().getResourceManager().getResource(Identifier.withDefaultNamespace(vanillaPath));
+        if (vanilla.isEmpty()) return fallback;
+        try (InputStream in = vanilla.get().open()) {
+            NativeImage img = NativeImage.read(in);
+            for (int y = 0; y < img.getHeight(); y++) {
+                for (int x = 0; x < img.getWidth(); x++) {
+                    int argb = img.getPixel(x, y);
+                    int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
+                    img.setPixel(x, y, (argb & 0xFF000000) | ((r * 178 / 255) << 16) | ((g * 140 / 255) << 8) | Math.min(255, b * 236 / 255 + 14));
+                }
+            }
+            fallback.close();
+            return img;
+        } catch (Exception e) {
+            return fallback;
         }
     }
 }

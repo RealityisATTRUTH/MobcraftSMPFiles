@@ -24,6 +24,7 @@ public class MobCraftClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        SkybreakerClient.register();
         HudConfig.load();
         AbilityKeys.register();
         EnergyHud.register();

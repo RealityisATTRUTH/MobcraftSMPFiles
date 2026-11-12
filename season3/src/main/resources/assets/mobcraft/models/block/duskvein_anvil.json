@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "top": "mobcraft:block/duskvein_anvil_top",
+    "body": "mobcraft:block/duskvein_anvil",
+    "particle": "mobcraft:block/duskvein_anvil"
+  }
+}

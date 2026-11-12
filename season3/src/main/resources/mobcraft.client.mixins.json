@@ -6,6 +6,9 @@
   "client": [
     "MinecraftGlowMixin",
     "PurpleTemplateMixin",
+    "SkybreakerPoseMixin",
+    "SkybreakerRotationMixin",
+    "CameraShakeMixin",
     "EntityTeamColorMixin",
     "EntityHitboxDebugRendererMixin",
     "AvatarHelmetMixin",

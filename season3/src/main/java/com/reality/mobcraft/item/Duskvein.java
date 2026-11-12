@@ -88,13 +88,14 @@ public final class Duskvein {
         EnchantmentHelper.updateEnchantments(result, enchants -> {
             for (Holder<Enchantment> e : List.copyOf(enchants.keySet())) {
                 int level = enchants.getLevel(e), max = e.value().getMaxLevel();
-                if (max <= 1 || level < max || e.is(EnchantmentTags.CURSE)) continue;
+                if (max <= 1 || level < max || e.is(EnchantmentTags.CURSE) || e.is(net.minecraft.world.item.enchantment.Enchantments.BREACH)) continue;
                 if (random.nextFloat() >= (gloamite ? GLOAMITE_PLUS_ONE : PLUS_ONE)) continue;
                 int extra = random.nextFloat() < (gloamite ? GLOAMITE_PLUS_TWO : PLUS_TWO) ? 2 : 1;
                 enchants.set(e, max + extra);
                 raised[0]++;
             }
         });
+        MaceEnchants.awaken(result, player, random);
         if (raised[0] > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.SCULK_CATALYST_BLOOM, SoundSource.BLOCKS, 1.0f, 1.2f);
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);
@@ -104,6 +105,26 @@ public final class Duskvein {
     }
 
     /** After an anvil combine: any enchant that was already past its max on an input keeps that level. */
+    /** True when any enchant on the item is past its normal max. */
+    public static boolean hasGreater(ItemStack stack) {
+        ItemEnchantments e = stack.getOrDefault(EnchantmentHelper.getComponentType(stack), ItemEnchantments.EMPTY);
+        for (var entry : e.entrySet()) if (entry.getIntValue() > entry.getKey().value().getMaxLevel()) return true;
+        return false;
+    }
+
+    /** At the Duskvein Anvil: two equal Wind Burst levels from III up merge one level higher, up to the cap. */
+    public static void mergeWindBurst(ItemStack left, ItemStack right, ItemStack result, int cap) {
+        ItemEnchantments a = left.getOrDefault(EnchantmentHelper.getComponentType(left), ItemEnchantments.EMPTY);
+        ItemEnchantments b = right.getOrDefault(EnchantmentHelper.getComponentType(right), ItemEnchantments.EMPTY);
+        EnchantmentHelper.updateEnchantments(result, enchants -> {
+            for (Holder<Enchantment> e : List.copyOf(enchants.keySet())) {
+                if (!e.is(net.minecraft.world.item.enchantment.Enchantments.WIND_BURST)) continue;
+                int la = a.getLevel(e), lb = b.getLevel(e);
+                if (la == lb && la >= e.value().getMaxLevel() && la < cap) enchants.set(e, la + 1);
+            }
+        });
+    }
+
     public static void keepLevels(ItemStack left, ItemStack right, ItemStack result) {
         if (result.isEmpty()) return;
         ItemEnchantments a = left.getOrDefault(EnchantmentHelper.getComponentType(left), ItemEnchantments.EMPTY);

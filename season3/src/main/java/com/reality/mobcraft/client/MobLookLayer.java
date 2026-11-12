@@ -1089,6 +1089,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
         String mob = entity.getAttached(MobAttachments.MOB);
         state.setData(MOB, mob);
+        SkybreakerClient.extract(entity, state, partialTicks);
         state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
         state.setData(REALLY_INVISIBLE, entity.isInvisible());
         // The shulker shell is for anyone: the Shulker's Blocking, or a Shulker Essence on any player.
