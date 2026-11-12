@@ -78,8 +78,27 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
     }
 
     public static boolean reading(LivingEntity living) {
-        return living != null && living.isUsingItem() && living.getUseItem().is(ModItems.STRONGHOLD_TOME);
+        if (living == null) return false;
+        return (living.isUsingItem() && living.getUseItem().is(ModItems.STRONGHOLD_TOME)) || peeking(living);
     }
+
+    /** Turning the page (sneak + right-click): the book comes up, opens partway and a page flips over. */
+    private static final Map<Object, float[]> PAGE = new WeakHashMap<>();   // last power seen, peek until (ticks)
+    private static boolean peeking(LivingEntity living) {
+        ItemStack tome = living.getMainHandItem().is(ModItems.STRONGHOLD_TOME) ? living.getMainHandItem()
+                : living.getOffhandItem().is(ModItems.STRONGHOLD_TOME) ? living.getOffhandItem() : ItemStack.EMPTY;
+        if (tome.isEmpty()) return false;
+        int power = com.reality.mobcraft.item.TomePowers.power(tome);
+        float[] p = PAGE.computeIfAbsent(living, k -> new float[]{power, 0f});
+        if (p[0] != power) {
+            p[0] = power;
+            p[1] = now() + 34f;
+            float[] s = OPEN.get(living);
+            FLIPS.put(living, 1f);
+        }
+        return now() < p[1];
+    }
+    private static final Map<Object, Float> FLIPS = new WeakHashMap<>();
 
     /**
      * Steps this holder's book: how far through opening it is (0 to 1) and how far the pages have flipped. Opening
@@ -96,6 +115,12 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
             s[2] = time;
             s[0] = Mth.clamp(s[0] + (reading ? dt / 30f : -dt / 20f), 0f, 1f);
             if (cover(s[0]) > 0.8f) s[1] += dt / 40f;
+            Float pending = FLIPS.get(holder);
+            if (pending != null && cover(s[0]) > 0.3f) {   // the turned page flips over quickly once it's open
+                float step = Math.min(pending, dt / 8f);
+                s[1] += step;
+                if (pending - step <= 0f) FLIPS.remove(holder); else FLIPS.put(holder, pending - step);
+            }
         }
         return s;
     }

@@ -143,6 +143,10 @@ public final class KitUtil {
      * Tells the player on their action bar why it didn't fire.
      */
     public static boolean tryUse(ServerPlayer player, String abilityId, String name, float energy, int cooldownTicks) {
+        if (com.reality.mobcraft.item.TomePowers.silenced(player)) {
+            actionBar(player, "You've been silenced by the Word of Silence.");
+            return false;
+        }
         if (!MobAbilities.isEnabled(player, abilityId)) {
             actionBar(player, name + " is switched off in /mobcraftsettings.");
             return false;

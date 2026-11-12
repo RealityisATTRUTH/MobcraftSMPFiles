@@ -100,7 +100,7 @@ public final class StrongholdTome extends Item {
                         .withStyle(ChatFormatting.DARK_RED));
             } else {
                 tome.set(BURNS, burns);
-                tome.set(net.minecraft.core.component.DataComponents.LORE, lore(burns));
+                tome.set(net.minecraft.core.component.DataComponents.LORE, lore(burns, TomePowers.power(tome)));
                 level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.8, player.getZ(), 12, 0.3, 0.3, 0.3, 0.02);
                 level.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX(), player.getY() + 0.8, player.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
                 level.playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.6f, 1.3f);
@@ -125,11 +125,13 @@ public final class StrongholdTome extends Item {
         level.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.5f);
     }
 
-    static ItemLore lore(int burns) {
+    static ItemLore lore(int burns) { return lore(burns, 0); }
+
+    static ItemLore lore(int burns, int power) {
         java.util.List<Component> lines = new java.util.ArrayList<>(List.of(
                 Component.literal("Found in stronghold libraries").withStyle(ChatFormatting.GRAY),
-                Component.literal("Hold right-click to open it").withStyle(ChatFormatting.DARK_PURPLE),
-                Component.literal("Binding Word: read it at someone to chain their legs down").withStyle(ChatFormatting.LIGHT_PURPLE)));
+                Component.literal("Hold right-click to open it, sneak + right-click to turn the page").withStyle(ChatFormatting.DARK_PURPLE),
+                Component.literal(TomePowers.NAMES[power] + ": " + TomePowers.HOW[power]).withStyle(ChatFormatting.LIGHT_PURPLE)));
         if (burns > 0) {
             String[] words = {"", "Singed", "Scorched", "Charred", "Barely holding together"};
             int left = MAX_BURNS - burns;
@@ -141,6 +143,11 @@ public final class StrongholdTome extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (player.isShiftKeyDown()) {
+            // Turn to the next page: the next power.
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) TomePowers.nextPage(sp, player.getItemInHand(hand));
+            return InteractionResult.SUCCESS;
+        }
         player.startUsingItem(hand);
         if (!level.isClientSide()) {
             level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
@@ -191,8 +198,8 @@ public final class StrongholdTome extends Item {
             return;
         }
         ServerLevel server = (ServerLevel) level;
-        // Binding Word: once the book is fully open, whatever you're looking at gets chained down (TomeBinding).
-        if (used >= 30 && user instanceof net.minecraft.server.level.ServerPlayer reader) TomeBinding.tryBind(reader);
+        // Once the book is fully open, the page it's turned to goes off (TomePowers).
+        if (used >= 30 && user instanceof net.minecraft.server.level.ServerPlayer reader) TomePowers.read(reader, stack);
         Vec3 book = user.getEyePosition().add(look.x * 0.5, -0.55, look.z * 0.5);
         for (net.minecraft.server.level.ServerPlayer watcher : server.players()) {
             if (watcher == user || watcher.distanceToSqr(user) > 48 * 48) continue;

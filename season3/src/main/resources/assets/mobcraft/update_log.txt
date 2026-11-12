@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.5
+- The Stronghold Tome has more powers. Sneak + right-click turns the page to the next power: the book comes up, opens and a page flips, and the power's name shows above your hotbar. Hold right-click to read the page you're on
+- New power: Word of Silence. Runes circle the target's head and their mob abilities stop working for 10 seconds. A mob is left weak and slow instead. 30 second cooldown
+- New power: Unwriting. The target's worn and held enchantments go dark and stop working for 15 seconds, then write themselves back. 40 second cooldown
+- New power: Page Storm. Burning pages spray out of the book in three bursts, hurting and setting fire to what's in front of you. 10 second cooldown
 # Season 3 Beta 4.4
 - The Duskvein Anvil is animated now: light drifts through the purple glow and it pulses, and the veins breathe brighter and dimmer
 # Season 3 Beta 4.3
