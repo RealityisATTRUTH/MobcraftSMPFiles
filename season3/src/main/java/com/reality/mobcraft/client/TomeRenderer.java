@@ -74,9 +74,11 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
     }
 
     /**
-     * Steps this holder's book: how open it is (0 to 1) and how far the pages have flipped. Opens over about a
-     * third of a second and shuts a bit faster. Pages flip while it's open, one turn about every two seconds.
-     * The arms (TomeArms) and the book share this, so they always move together.
+     * Steps this holder's book: how far through opening it is (0 to 1) and how far the pages have flipped. Opening
+     * takes about a second and a half, like a person would: first the hands come up and take the book (lift), then
+     * the covers part and fall open (cover). Shutting runs it backwards a little quicker: the covers close, then the
+     * hands come down. Pages flip once it's open, one turn about every two seconds. The arms (TomeArmsMixin), the
+     * first-person hands (TomeHandsMixin) and the book all share this, so they always move together.
      */
     public static float[] step(Object holder, boolean reading) {
         float time = now();
@@ -84,16 +86,30 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
         float dt = Mth.clamp(time - s[2], 0f, 5f);
         if (dt > 0f) {
             s[2] = time;
-            s[0] = Mth.clamp(s[0] + (reading ? dt / 7f : -dt / 5f), 0f, 1f);
-            if (s[0] > 0.5f) s[1] += dt / 40f;
+            s[0] = Mth.clamp(s[0] + (reading ? dt / 30f : -dt / 20f), 0f, 1f);
+            if (cover(s[0]) > 0.8f) s[1] += dt / 40f;
         }
         return s;
     }
 
-    /** How open a holder's book is right now, eased, for posing arms. */
+    private static float smooth(float x) {
+        x = Mth.clamp(x, 0f, 1f);
+        return x * x * (3 - 2 * x);
+    }
+
+    /** The first part of opening: hands rising to take the book, eased. */
+    public static float lift(float progress) {
+        return smooth(progress / 0.45f);
+    }
+
+    /** The second part: the covers parting, 0 to 1 (eased again where it's drawn). */
+    public static float cover(float progress) {
+        return Mth.clamp((progress - 0.4f) / 0.6f, 0f, 1f);
+    }
+
+    /** How far this holder's hands have come up for the book, for posing arms. */
     public static float openness(LivingEntity living) {
-        float o = step(living, reading(living))[0];
-        return o * o * (3 - 2 * o);
+        return lift(step(living, reading(living))[0]);
     }
 
     @Override
@@ -104,14 +120,16 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
         if (owner == null || context == ItemDisplayContext.GUI) return new Arg(0f, 0f, time, context);
         LivingEntity living = owner.asLivingEntity();
         float[] s = step(living != null ? living : owner, reading(living));
-        return new Arg(s[0], s[1], time, context);
+        // Held by someone, the hand-held book only shows while it's shut and down; otherwise the two-handed
+        // versions take over (submitHeld, submitInArms). Anywhere else, open is how far the covers have parted.
+        return new Arg(owner != null && s[0] > 0f && context != ItemDisplayContext.NONE ? s[0] : cover(s[0]), s[1], time, context);
     }
 
     /** First person while reading: the book held open in both hands (TomeHandsMixin), facing the reader. */
     public static void submitHeld(LivingEntity reader, PoseStack poseStack, SubmitNodeCollector collector, int light) {
         if (instance == null) return;
         float[] s = step(reader, reading(reader));
-        instance.draw(new Arg(s[0], s[1], now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
+        instance.draw(new Arg(cover(s[0]), s[1], now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
     }
 
     @Override
@@ -140,18 +158,23 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
      * Seen by others: the open book held out in both hands in front of the chest, the pages tipped up toward the
      * reader's face. Drawn from the player's own model space (MobLookLayer), where the arms (TomeArmsMixin) meet.
      */
-    public static void submitInArms(float open, float flip, PoseStack poseStack, SubmitNodeCollector collector, int light) {
-        if (instance == null || open <= 0f) return;
+    public static void submitInArms(float lift, float cover, float flip, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+        if (instance == null || lift <= 0f) return;
         poseStack.pushPose();
-        // Model space: y runs down from the neck, the front is -z. Between the hands: 8.5 px down, 10.5 px out,
-        // the pages tipped up toward the face and the covers toward anyone in front.
-        poseStack.translate(0f, 8.5f / 16f, -10.5f / 16f);
+        // Model space: y runs down from the neck, the front is -z. The book starts in the right hand, where the
+        // arm hangs (shoulder 5 px right of center, 2 px down, hand about 10 px down the arm), and rides up with
+        // the arms (TomeArmsMixin) to the middle between both hands: 8.5 px down, 10.5 px out, pages tipped up.
+        float armX = Mth.lerp(lift, 0f, -1.05f);
+        float handX = -5f, handY = 2f + 10f * Mth.cos(armX), handZ = 10f * Mth.sin(armX);
+        poseStack.translate(Mth.lerp(lift, handX, 0f) / 16f, Mth.lerp(lift, handY, 8.5f) / 16f,
+                Mth.lerp(lift, handZ, -10.5f) / 16f);
         poseStack.rotateDegrees(Axis.ZP, 180f);
         poseStack.rotateDegrees(Axis.YP, 180f);
-        poseStack.rotateDegrees(Axis.XP, 62f);
-        poseStack.scale(0.75f, 0.75f, 0.75f);
+        poseStack.rotateDegrees(Axis.XP, Mth.lerp(lift, -10f, 62f));
+        float scale = Mth.lerp(lift, 0.55f, 0.75f);
+        poseStack.scale(scale, scale, scale);
         poseStack.translate(-0.5f, -0.5f, -0.5f);
-        instance.draw(new Arg(open, flip, now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
+        instance.draw(new Arg(cover, flip, now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
         poseStack.popPose();
     }
 

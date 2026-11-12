@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.0
+- Stronghold Tome: opens at a human pace now, about a second and a half instead of a snap. First your hands come up and bring the book in front of you, still shut, then the covers part and fall open, then the pages start turning. Letting go runs it backwards: the covers close, then your hands come down. Same in first person and for everyone watching
 # Season 3 Beta 1.9
 - Stronghold Tome: what other players see is fixed. Before, the arms crossed over the chest and squashed a tiny book against it, upside down. Now both arms reach out in front, hands at the covers, holding the book open below the chin with the pages turned up toward your face, so people in front see the covers and people above see the pages
 # Season 3 Beta 1.8
