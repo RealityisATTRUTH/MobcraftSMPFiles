@@ -25,11 +25,13 @@ public abstract class TomeArmsMixin {
         if (r == null || r <= 0f) return;
         HumanoidModel<?> model = (HumanoidModel<?>) (Object) this;
         float breathe = Mth.sin(state.ageInTicks * 0.08f) * 0.03f;
-        model.rightArm.xRot = Mth.lerp(r, model.rightArm.xRot, -1.0f + breathe);
-        model.rightArm.yRot = Mth.lerp(r, model.rightArm.yRot, -0.42f);
+        // Arms out in front, a little below level, hands a book's width apart at its covers.
+        float ax = -1.05f, ay = 0.05f;
+        model.rightArm.xRot = Mth.lerp(r, model.rightArm.xRot, ax + breathe);
+        model.rightArm.yRot = Mth.lerp(r, model.rightArm.yRot, -ay);
         model.rightArm.zRot = Mth.lerp(r, model.rightArm.zRot, 0.0f);
-        model.leftArm.xRot = Mth.lerp(r, model.leftArm.xRot, -1.0f + breathe);
-        model.leftArm.yRot = Mth.lerp(r, model.leftArm.yRot, 0.42f);
+        model.leftArm.xRot = Mth.lerp(r, model.leftArm.xRot, ax + breathe);
+        model.leftArm.yRot = Mth.lerp(r, model.leftArm.yRot, ay);
         model.leftArm.zRot = Mth.lerp(r, model.leftArm.zRot, 0.0f);
         // Looking down into the book.
         model.head.xRot = Mth.lerp(r, model.head.xRot, Math.max(model.head.xRot, 0.35f));

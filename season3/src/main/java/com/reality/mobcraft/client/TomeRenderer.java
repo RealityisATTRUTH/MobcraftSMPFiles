@@ -143,12 +143,13 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
     public static void submitInArms(float open, float flip, PoseStack poseStack, SubmitNodeCollector collector, int light) {
         if (instance == null || open <= 0f) return;
         poseStack.pushPose();
-        // Model space: y runs down from the neck, the front is -z. Where the hands meet: 7 px down, 9 px out.
-        poseStack.translate(0f, 6.4f / 16f, -9.4f / 16f);
+        // Model space: y runs down from the neck, the front is -z. Between the hands: 8.5 px down, 10.5 px out,
+        // the pages tipped up toward the face and the covers toward anyone in front.
+        poseStack.translate(0f, 8.5f / 16f, -10.5f / 16f);
         poseStack.rotateDegrees(Axis.ZP, 180f);
         poseStack.rotateDegrees(Axis.YP, 180f);
-        poseStack.rotateDegrees(Axis.XP, -50f);
-        poseStack.scale(0.8f, 0.8f, 0.8f);
+        poseStack.rotateDegrees(Axis.XP, 62f);
+        poseStack.scale(0.75f, 0.75f, 0.75f);
         poseStack.translate(-0.5f, -0.5f, -0.5f);
         instance.draw(new Arg(open, flip, now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
         poseStack.popPose();

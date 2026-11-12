@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.9
+- Stronghold Tome: what other players see is fixed. Before, the arms crossed over the chest and squashed a tiny book against it, upside down. Now both arms reach out in front, hands at the covers, holding the book open below the chin with the pages turned up toward your face, so people in front see the covers and people above see the pages
 # Season 3 Beta 1.8
 - Stronghold Tome: you hold it like a person now. In first person both your hands come up and hold the open book in front of you, the way you hold a map, with the pages facing you. Everyone else sees both your arms come up and forward, holding the book open in front of your chest while you look down into it. The arms rise as it opens and drop as it shuts
 # Season 3 Beta 1.7
