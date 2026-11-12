@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.8
+- New: the Strongholder's Mantle. While you read the Stronghold Tome you're wrapped in a grey trench-coat robe with a deep hood, a popped gold-rimmed collar, lapels, a belt with a gold buckle, a long rune-marked cloak flaring behind and its own sleeves, with a halo of runes turning over your head. Everyone sees it
+- Opening the book writes the mantle on with a purple shimmer sweeping up from your feet. Closing it wipes it off from the top down
 # Season 3 Beta 4.7
 - New enchant: The Unbinding Severance, for swords and axes, up to III. It cuts the Binding Word's chains faster: every hit counts as 2 at I, 3 at II and 4 at III. Found in the enchanting table, loot and villager trades
 # Season 3 Beta 4.6

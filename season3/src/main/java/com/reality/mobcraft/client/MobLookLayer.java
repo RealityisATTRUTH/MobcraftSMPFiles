@@ -896,6 +896,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             TomeRenderer.submitInArms(reading, covers == null ? 0f : covers, pages == null ? 0f : pages,
                     state.getData(READING_BURNS) == null ? 0 : state.getData(READING_BURNS), poseStack, collector, light);
         }
+        // The Strongholder's Mantle, written on while the Tome is open.
+        if (!hidden) MantleRenderer.submit(poseStack, collector, light, state, getParentModel());
         // Elder Spike on a chestplate: the spikes shoot out of anyone's back, the same as the Elder Guardian's.
         if (!hidden && !"elder_guardian".equals(mob)) {
             Float e = state.getData(SPIKES);
@@ -1090,6 +1092,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         String mob = entity.getAttached(MobAttachments.MOB);
         state.setData(MOB, mob);
         SkybreakerClient.extract(entity, state, partialTicks);
+        MantleRenderer.extract(entity, state, partialTicks);
         state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
         state.setData(REALLY_INVISIBLE, entity.isInvisible());
         // The shulker shell is for anyone: the Shulker's Blocking, or a Shulker Essence on any player.
