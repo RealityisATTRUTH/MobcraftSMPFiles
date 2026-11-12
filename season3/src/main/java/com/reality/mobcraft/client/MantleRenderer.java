@@ -46,6 +46,7 @@ public final class MantleRenderer {
     public static final RenderStateDataKey<Float> SHOWN = RenderStateDataKey.create(() -> "mobcraft mantle shown");
     public static final RenderStateDataKey<Boolean> WRITING = RenderStateDataKey.create(() -> "mobcraft mantle writing on");
     public static final RenderStateDataKey<Float> TIME = RenderStateDataKey.create(() -> "mobcraft mantle time");
+    public static final RenderStateDataKey<Boolean> HELMET = RenderStateDataKey.create(() -> "mobcraft mantle helmet");
 
     private static final Identifier TEXTURE = MobCraft.id("textures/entity/strongholder_mantle.png");
     private static final Identifier RUNES = MobCraft.id("textures/entity/tome_runes.png");
@@ -113,6 +114,8 @@ public final class MantleRenderer {
         state.setData(SHOWN, shown);
         state.setData(WRITING, on);
         state.setData(TIME, now);
+        // A helmet or pumpkin takes the hood's place, so the hood doesn't poke out around it.
+        state.setData(HELMET, entity instanceof LivingEntity l2 && !l2.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty());
         if (FADE.size() > 256) FADE.clear();
     }
 
@@ -128,7 +131,8 @@ public final class MantleRenderer {
         RenderType cloth = RenderTypes.entityTranslucent(TEXTURE);
         float drift = time * 0.02f;
         RenderType shimmer = RenderTypes.energySwirl(GLOW, drift % 1f, (drift * 0.7f) % 1f);
-        group(pose, collector, model.head, m.get("head"), cloth, shimmer, light, edge, writing);
+        if (!Boolean.TRUE.equals(state.getData(HELMET)))
+            group(pose, collector, model.head, m.get("head"), cloth, shimmer, light, edge, writing);
         group(pose, collector, model.body, m.get("body"), cloth, shimmer, light, edge, writing);
         group(pose, collector, model.rightArm, m.get("right_arm"), cloth, shimmer, light, edge, writing);
         group(pose, collector, model.leftArm, m.get("left_arm"), cloth, shimmer, light, edge, writing);

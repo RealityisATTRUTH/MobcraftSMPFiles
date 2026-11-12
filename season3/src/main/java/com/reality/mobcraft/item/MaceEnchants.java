@@ -153,7 +153,8 @@ public final class MaceEnchants {
         int well = level(mace, GRAVITY_WELL, level);
         if (well > 0) later(level, 1, () -> gravityWell(level, impact, attacker, target, well));
         int shock = level(mace, AFTERSHOCK, level);
-        if (shock > 0) later(level, 1, () -> aftershock(level, impact, attacker, target, shock, fall));
+        // Right away, while the mobs around are still standing: the mace's own knockback lifts them a moment later.
+        if (shock > 0) aftershock(level, impact, attacker, target, shock, fall);
         int echo = level(mace, ECHO_SLAM, level);
         if (echo > 0) echoSlam(level, attacker, target, echo, fall);
     }
@@ -164,7 +165,9 @@ public final class MaceEnchants {
                 e -> affects(e, attacker, target) && e.position().distanceTo(impact) <= radius)) {
             Vec3 pull = impact.subtract(e.position()).multiply(1, 0, 1);
             if (pull.lengthSqr() < 0.01) continue;
-            double strength = 0.45 + 0.15 * lv;
+            // Scaled to the distance so they land in a ring around the impact instead of flying past it.
+            double strength = Math.min(0.45 + 0.15 * lv, Math.max(0, pull.length() - 1.2) * 0.17);
+            if (strength < 0.05) continue;
             e.setDeltaMovement(pull.normalize().scale(strength).add(0, 0.25, 0));
             KitUtil.syncMotion(e);
         }
@@ -242,8 +245,8 @@ public final class MaceEnchants {
                 double r = 1.8 - s * 0.4;
                 for (int ring = 0; ring < 2; ring++) {
                     double y = target.getY() + 0.3 + ring * target.getBbHeight() * 0.55;
-                    for (int i = 0; i < 20; i++) {
-                        double a = Math.PI * 2 * i / 20 + s * 0.3;
+                    for (int i = 0; i < 32; i++) {
+                        double a = Math.PI * 2 * i / 32 + s * 0.3;
                         level.sendParticles(SCULK_BLUE, target.getX() + Math.cos(a) * r, y, target.getZ() + Math.sin(a) * r, 1, 0, 0, 0, 0);
                     }
                 }

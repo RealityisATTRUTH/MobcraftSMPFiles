@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.9
+- Fixed: Gravity Well threw mobs right past the impact to the other side. The pull now matches how far away they are, so they land in a ring around where you hit
+- Fixed: Aftershock never hurt the mobs around you, because the mace's own knockback lifted them off the ground first. It now lands while they're still standing
+- Echo Slam's blue rings are denser so they read as rings
+- The Strongholder's Mantle hides its hood when you wear a helmet or pumpkin, so nothing pokes out around it
 # Season 3 Beta 4.8
 - New: the Strongholder's Mantle. While you read the Stronghold Tome you're wrapped in a grey trench-coat robe with a deep hood, a popped gold-rimmed collar, lapels, a belt with a gold buckle, a long rune-marked cloak flaring behind and its own sleeves, with a halo of runes turning over your head. Everyone sees it
 - Opening the book writes the mantle on with a purple shimmer sweeping up from your feet. Closing it wipes it off from the top down
