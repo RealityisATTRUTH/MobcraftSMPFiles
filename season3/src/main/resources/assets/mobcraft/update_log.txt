@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 3.9
+- New look for the Dusk Binding: Duskvein crystals fused into a rose gold ingot, with purple veins running through the gold. No more band
 # Season 3 Beta 3.8
 - Gloamite now looks broken from reacting with the air: the tip snapped off and floats above, the left crystal is broken short, cracks run through it and chips lie on the stone
 # Season 3 Beta 3.7

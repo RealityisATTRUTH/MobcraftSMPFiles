@@ -1,6 +1,7 @@
 The Rose Gold Ingot texture (assets/mobcraft/textures/item/rose_gold_ingot.png) comes from
 Rose Gold Equipment by igobyjake: https://modrinth.com/mod/rose-gold-equipment
-It is used under the MIT License:
+The Dusk Binding texture (assets/mobcraft/textures/item/dusk_binding.png) is built on that same texture.
+Both are used under the MIT License:
 
 MIT License
 

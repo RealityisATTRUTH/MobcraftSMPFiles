@@ -34,7 +34,7 @@ import java.util.List;
  *   Dusk Binding      = Duskvein + 2 Rose Gold Ingots
  *   Bound Gloamite    = Gloamite + Dusk Binding
  *   Smithing table    = Gloamite Upgrade template + a netherite armor piece + Bound Gloamite
- * Credit: the Rose Gold Ingot texture is from Rose Gold Equipment by igobyjake
+ * Credit: the Rose Gold Ingot texture, and the Dusk Binding texture built on it, are from Rose Gold Equipment by igobyjake
  * (https://modrinth.com/mod/rose-gold-equipment), used under the MIT License. See CREDITS-rose-gold-equipment.txt.
  *
  * The template is found in Ancient City chests (about 1 in 6) and copied with 7 Duskvein and cobbled deepslate.
