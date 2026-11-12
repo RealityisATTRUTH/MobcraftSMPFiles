@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.8
+- Duskvein Ore: bedrock now creeps in from all four corners of every side, not just one, biggest at the bottom where the ore sits on bedrock, and each side is different
 # Season 3 Beta 2.7
 - Duskvein Ore: new look, built like Mojang's own ores. It's the game's deepslate with real bedrock creeping in at the corners, since it forms right on top of bedrock, and veins of purple crystal running through it with a warm glint. The crystal glows faintly, so it shines in the dark
 # Season 3 Beta 2.6
