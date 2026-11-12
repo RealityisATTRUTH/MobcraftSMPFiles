@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 3.1
+- The Gloamite Upgrade template got a new look in the same style as the netherite upgrade template: a purple slab with a lit top edge and a glowing Gloamite gem in the middle
 # Season 3 Beta 3.0
 - New: Gloamite. Mining Duskvein Ore has a 1 in 20 chance that the Duskvein reacts with the air and turns into Gloamite instead, with a hiss and smoke. Silk Touch keeps the ore
 - New: Gloamite armor, the tier above netherite. Gloamite can't go on armor by itself:
