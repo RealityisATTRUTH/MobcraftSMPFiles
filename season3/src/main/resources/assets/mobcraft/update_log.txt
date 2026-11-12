@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 3.4
+- Toned down the arrow on the Gloamite Upgrade template so it isn't as bright
 # Season 3 Beta 3.3
 - Removed the dark outline around the arrow on the Gloamite Upgrade template
 # Season 3 Beta 3.2
