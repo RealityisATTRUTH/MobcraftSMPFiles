@@ -87,9 +87,37 @@ public final class RabbitDisguise {
         return rabbit;
     }
 
+    /** When each disguised player's rabbit next tilts its head while standing still, in that player's ticks. */
+    private static final Map<UUID, Integer> NEXT_TILT = new HashMap<>();
+
+    /**
+     * Plays the rabbit's own animations. A rabbit in this version moves its model with keyframe animations,
+     * the hop and the idle head tilt, that a real rabbit starts in its own tick. This rabbit is never ticked,
+     * so they're started here: the hop for every jump, whether that's hopping along or a real jump, and now
+     * and then a curious head tilt while it sits still. Timed off the player's ticks, which the rabbit copies.
+     */
+    private static void animate(Rabbit rabbit, Player player, boolean hopping) {
+        int now = player.tickCount;
+        if (hopping) {
+            rabbit.hopAnimationState.startIfStopped(now);
+            rabbit.idleHeadTiltAnimationState.stop();
+            NEXT_TILT.put(player.getUUID(), now + 40 + player.getRandom().nextInt(60));
+            return;
+        }
+        rabbit.hopAnimationState.stop();
+        double dx = player.getX() - player.xo, dz = player.getZ() - player.zo;
+        boolean still = player.onGround() && dx * dx + dz * dz < 1.0E-4;
+        int next = NEXT_TILT.computeIfAbsent(player.getUUID(), k -> now + 40 + player.getRandom().nextInt(60));
+        if (still && now >= next) {
+            rabbit.idleHeadTiltAnimationState.start(now);
+            NEXT_TILT.put(player.getUUID(), now + 80 + player.getRandom().nextInt(120));
+        }
+    }
+
     private static void tick(Minecraft client) {
         if (client.level == null) {
             RABBITS.clear();
+            NEXT_TILT.clear();
             return;
         }
         // Your own disguise hops as you move, like a rabbit.
@@ -101,20 +129,25 @@ public final class RabbitDisguise {
         // Each rabbit hops when its player leaves the ground.
         RABBITS.entrySet().removeIf(entry -> {
             Player player = client.level.getPlayerByUUID(entry.getKey());
-            if (player == null || !RabbitEars.hidden(player)) return true;
-            RabbitAccessor rabbit = (RabbitAccessor) entry.getValue();
+            if (player == null || !RabbitEars.hidden(player)) {
+                NEXT_TILT.remove(entry.getKey());
+                return true;
+            }
+            Rabbit body = entry.getValue();
+            RabbitAccessor rabbit = (RabbitAccessor) body;
             int duration = rabbit.mobcraft$jumpDuration();
             if (duration == 0) {
                 if (player.getY() - player.yo > 0.05) {
                     rabbit.mobcraft$setJumpDuration(10);
                     rabbit.mobcraft$setJumpTicks(0);
                 }
-            } else if (rabbit.mobcraft$jumpTicks() + 1 >= duration) {
+            } else if (rabbit.mobcraft$jumpTicks() + 1 >= duration && player.onGround()) {
                 rabbit.mobcraft$setJumpDuration(0);
                 rabbit.mobcraft$setJumpTicks(0);
             } else {
                 rabbit.mobcraft$setJumpTicks(rabbit.mobcraft$jumpTicks() + 1);
             }
+            animate(body, player, rabbit.mobcraft$jumpDuration() > 0);
             return false;
         });
     }

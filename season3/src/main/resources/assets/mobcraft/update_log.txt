@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.4
+- Rabbit Ears disguise: the rabbit you turn into is animated now. Every hop and every jump plays a real rabbit's hop, its legs kicking and body stretching, and when you sit still it tilts its head now and then like a curious rabbit. Everyone watching sees it too
 # Season 3 Beta 1.3
 - Rabbit Ears: the ears on your helmet move with you now. They bob with every step and swing a little side to side as you walk, and flop back further the faster you run. Jump and they trail back as you rise, flick up and out as you fall, and bounce when you land. A Rabbit player's own ears do the same
 # Season 3 Beta 1.2
