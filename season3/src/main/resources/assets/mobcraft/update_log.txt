@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.1
+- Stronghold Tome: dying with it burns it. It drops as usual, but every death leaves it more burnt: singed edges, then scorched, then charred, then barely holding together, with glowing embers along the burn. A badly burnt Tome smokes in your hands. Its tooltip says how burnt it is. The fifth time someone dies holding it, it catches fire, burns to ash and blows away on the wind, gone for good
 # Season 3 Beta 2.0
 - Stronghold Tome: opens at a human pace now, about a second and a half instead of a snap. First your hands come up and bring the book in front of you, still shut, then the covers part and fall open, then the pages start turning. Letting go runs it backwards: the covers close, then your hands come down. Same in first person and for everyone watching
 # Season 3 Beta 1.9

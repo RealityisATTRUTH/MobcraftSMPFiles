@@ -112,6 +112,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     /** How open this player's Stronghold Tome is, 0 to 1: raises both arms to hold it (TomeArmsMixin). */
     public static final RenderStateDataKey<Float> READING = RenderStateDataKey.create(() -> "mobcraft reading tome");
     public static final RenderStateDataKey<Float> READING_COVER = RenderStateDataKey.create(() -> "mobcraft tome covers");
+    public static final RenderStateDataKey<Integer> READING_BURNS = RenderStateDataKey.create(() -> "mobcraft tome burns");
     public static final RenderStateDataKey<Float> READING_FLIP = RenderStateDataKey.create(() -> "mobcraft tome pages");
     public static final RenderStateDataKey<Float> EAR_JUMP = RenderStateDataKey.create(() -> "mobcraft ear jump");
     public static final RenderStateDataKey<Boolean> CURSED = RenderStateDataKey.create(() -> "mobcraft cursed");
@@ -892,7 +893,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         Float reading = state.getData(READING);
         if (!hidden && reading != null && reading > 0f) {
             Float pages = state.getData(READING_FLIP), covers = state.getData(READING_COVER);
-            TomeRenderer.submitInArms(reading, covers == null ? 0f : covers, pages == null ? 0f : pages, poseStack, collector, light);
+            TomeRenderer.submitInArms(reading, covers == null ? 0f : covers, pages == null ? 0f : pages,
+                    state.getData(READING_BURNS) == null ? 0 : state.getData(READING_BURNS), poseStack, collector, light);
         }
         // Elder Spike on a chestplate: the spikes shoot out of anyone's back, the same as the Elder Guardian's.
         if (!hidden && !"elder_guardian".equals(mob)) {
@@ -1124,6 +1126,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             reading = TomeRenderer.lift(tome[0]);
             covers = TomeRenderer.cover(tome[0]);
             pages = tome[1];
+            net.minecraft.world.item.ItemStack held = living.getMainHandItem().is(com.reality.mobcraft.item.ModItems.STRONGHOLD_TOME)
+                    ? living.getMainHandItem() : living.getOffhandItem();
+            state.setData(READING_BURNS, com.reality.mobcraft.item.StrongholdTome.burns(held));
         }
         state.setData(READING, reading);
         state.setData(READING_COVER, covers);

@@ -35,7 +35,15 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
     public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(new Unbaked());
 
     /** open 0 to 1, page flip in turns, time in ticks, and where it's drawn. */
-    public record Arg(float open, float flip, float time, ItemDisplayContext context) {}
+    public record Arg(float open, float flip, float time, ItemDisplayContext context, int burns) {
+        public Arg(float open, float flip, float time, ItemDisplayContext context) { this(open, flip, time, context, 0); }
+        Arg withBurns(int b) { return new Arg(open, flip, time, context, b); }
+    }
+
+    /** Char drawn over a burnt Tome (textures/entity/tome_burn_1..4.png). */
+    private static final net.minecraft.resources.Identifier[] BURN = {
+            com.reality.mobcraft.MobCraft.id("textures/entity/tome_burn_1.png"), com.reality.mobcraft.MobCraft.id("textures/entity/tome_burn_2.png"),
+            com.reality.mobcraft.MobCraft.id("textures/entity/tome_burn_3.png"), com.reality.mobcraft.MobCraft.id("textures/entity/tome_burn_4.png")};
 
     public record Unbaked() implements SpecialModelRenderer.Unbaked<Arg> {
         @Override
@@ -117,19 +125,22 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
         ItemDisplayContext context = LensChain.updatingContext();
         ItemOwner owner = LensChain.updatingOwner();
         float time = now();
-        if (owner == null || context == ItemDisplayContext.GUI) return new Arg(0f, 0f, time, context);
+        int burns = com.reality.mobcraft.item.StrongholdTome.burns(stack);
+        if (owner == null || context == ItemDisplayContext.GUI) return new Arg(0f, 0f, time, context, burns);
         LivingEntity living = owner.asLivingEntity();
         float[] s = step(living != null ? living : owner, reading(living));
         // Held by someone, the hand-held book only shows while it's shut and down; otherwise the two-handed
         // versions take over (submitHeld, submitInArms). Anywhere else, open is how far the covers have parted.
-        return new Arg(owner != null && s[0] > 0f && context != ItemDisplayContext.NONE ? s[0] : cover(s[0]), s[1], time, context);
+        return new Arg(owner != null && s[0] > 0f && context != ItemDisplayContext.NONE ? s[0] : cover(s[0]), s[1], time, context, burns);
     }
 
     /** First person while reading: the book held open in both hands (TomeHandsMixin), facing the reader. */
     public static void submitHeld(LivingEntity reader, PoseStack poseStack, SubmitNodeCollector collector, int light) {
         if (instance == null) return;
         float[] s = step(reader, reading(reader));
-        instance.draw(new Arg(cover(s[0]), s[1], now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
+        ItemStack held = reader.getUseItem().is(ModItems.STRONGHOLD_TOME) ? reader.getUseItem()
+                : reader.getMainHandItem().is(ModItems.STRONGHOLD_TOME) ? reader.getMainHandItem() : reader.getOffhandItem();
+        instance.draw(new Arg(cover(s[0]), s[1], now(), ItemDisplayContext.NONE, com.reality.mobcraft.item.StrongholdTome.burns(held)), poseStack, collector, light, 0);
     }
 
     @Override
@@ -158,7 +169,7 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
      * Seen by others: the open book held out in both hands in front of the chest, the pages tipped up toward the
      * reader's face. Drawn from the player's own model space (MobLookLayer), where the arms (TomeArmsMixin) meet.
      */
-    public static void submitInArms(float lift, float cover, float flip, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+    public static void submitInArms(float lift, float cover, float flip, int burns, PoseStack poseStack, SubmitNodeCollector collector, int light) {
         if (instance == null || lift <= 0f) return;
         poseStack.pushPose();
         // Model space: y runs down from the neck, the front is -z. The book starts in the right hand, where the
@@ -174,7 +185,7 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
         float scale = Mth.lerp(lift, 0.55f, 0.75f);
         poseStack.scale(scale, scale, scale);
         poseStack.translate(-0.5f, -0.5f, -0.5f);
-        instance.draw(new Arg(cover, flip, now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
+        instance.draw(new Arg(cover, flip, now(), ItemDisplayContext.NONE, burns), poseStack, collector, light, 0);
         poseStack.popPose();
     }
 
@@ -194,6 +205,13 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
         BookModel.State state = BookModel.State.forAnimation(arg.time(), flip1, flip2, ease);
         collector.submitModel(model, state, poseStack, light, OverlayTexture.NO_OVERLAY, -1,
                 EnchantTableRenderer.BOOK_TEXTURE, sprites, outlineColor);
+        if (arg.burns() > 0) {
+            // The char, drawn over the same book a hair bigger so it sits on top.
+            poseStack.scale(1.006f, 1.006f, 1.006f);
+            collector.order(1).submitModel(model, state, poseStack,
+                    net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(BURN[Math.min(arg.burns(), 4) - 1]),
+                    light, OverlayTexture.NO_OVERLAY, outlineColor);
+        }
         poseStack.popPose();
     }
 }
