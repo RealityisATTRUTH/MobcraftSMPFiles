@@ -40,6 +40,14 @@ public class MobCraftClient implements ClientModInitializer {
                 GhastWispRenderer::new);
         MobLookLayer.register();
         EvokerChainRenderer.register();
+        TomeChainRenderer.register();
+        // Binding Word: looking down and attacking while chained hits the chains, not the block.
+        net.fabricmc.fabric.api.event.player.AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
+            if (!level.isClientSide() || !com.reality.mobcraft.item.TomeBinding.isBound(player)
+                    || player.getXRot() < com.reality.mobcraft.item.TomeBinding.LOOK_DOWN_ANGLE) return net.minecraft.world.InteractionResult.PASS;
+            net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new com.reality.mobcraft.net.TomeChainHitPayload());
+            return net.minecraft.world.InteractionResult.FAIL;
+        });
         EssenceOrbs.register();
         ArmorIconOverlay.register();
         UpdateLogPanel.register();

@@ -128,7 +128,8 @@ public final class StrongholdTome extends Item {
     static ItemLore lore(int burns) {
         java.util.List<Component> lines = new java.util.ArrayList<>(List.of(
                 Component.literal("Found in stronghold libraries").withStyle(ChatFormatting.GRAY),
-                Component.literal("Hold right-click to open it").withStyle(ChatFormatting.DARK_PURPLE)));
+                Component.literal("Hold right-click to open it").withStyle(ChatFormatting.DARK_PURPLE),
+                Component.literal("Binding Word: read it at someone to chain their legs down").withStyle(ChatFormatting.LIGHT_PURPLE)));
         if (burns > 0) {
             String[] words = {"", "Singed", "Scorched", "Charred", "Barely holding together"};
             int left = MAX_BURNS - burns;
@@ -190,6 +191,8 @@ public final class StrongholdTome extends Item {
             return;
         }
         ServerLevel server = (ServerLevel) level;
+        // Binding Word: once the book is fully open, whatever you're looking at gets chained down (TomeBinding).
+        if (used >= 30 && user instanceof net.minecraft.server.level.ServerPlayer reader) TomeBinding.tryBind(reader);
         Vec3 book = user.getEyePosition().add(look.x * 0.5, -0.55, look.z * 0.5);
         for (net.minecraft.server.level.ServerPlayer watcher : server.players()) {
             if (watcher == user || watcher.distanceToSqr(user) > 48 * 48) continue;

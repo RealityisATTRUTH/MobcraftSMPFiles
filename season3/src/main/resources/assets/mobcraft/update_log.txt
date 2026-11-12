@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.2
+- Stronghold Tome power, Binding Word: read the open book at a player or mob within 16 blocks and the enchanting letters pour onto them and become lavender chains round their legs, with four chains pinning them to the ground. They can't walk or jump. To break free, look down at your feet and hit the chains 3 to 7 times, different every time; each hit snaps one of the ground chains. Mobs break out on their own after 7 seconds, and nobody stays chained longer than 20. 30 second cooldown
 # Season 3 Beta 2.1
 - Stronghold Tome: dying with it burns it. It drops as usual, but every death leaves it more burnt: singed edges, then scorched, then charred, then barely holding together, with glowing embers along the burn. A badly burnt Tome smokes in your hands. Its tooltip says how burnt it is. The fifth time someone dies holding it, it catches fire, burns to ash and blows away on the wind, gone for good
 # Season 3 Beta 2.0

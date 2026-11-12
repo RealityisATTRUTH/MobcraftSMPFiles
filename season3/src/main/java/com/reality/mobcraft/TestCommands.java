@@ -64,6 +64,18 @@ public final class TestCommands {
                                 .then(Commands.argument("seconds", IntegerArgumentType.integer(1, 3600))
                                         .executes(ctx -> glow(ctx, IntegerArgumentType.getInteger(ctx, "seconds") * 20))))));
 
+        // /tomebind <targets>: chain them down with the Stronghold Tome's Binding Word, no book or cooldown. For testing.
+        dispatcher.register(Commands.literal("tomebind")
+                .requires(source -> source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_MODERATOR))
+                .then(Commands.argument("targets", EntityArgument.entities()).executes(ctx -> {
+                    int n = 0;
+                    for (var e : EntityArgument.getEntities(ctx, "targets")) {
+                        if (e instanceof net.minecraft.world.entity.LivingEntity l && com.reality.mobcraft.item.TomeBinding.bindForTest(l)) n++;
+                    }
+                    int count = n;
+                    ctx.getSource().sendSuccess(() -> Component.literal("Chained " + count + "."), true);
+                    return n;
+                })));
         dispatcher.register(Commands.literal("flytest").executes(ctx -> {
             ServerPlayer player = ctx.getSource().getPlayerOrException();
             if (!player.getAbilities().mayfly) {

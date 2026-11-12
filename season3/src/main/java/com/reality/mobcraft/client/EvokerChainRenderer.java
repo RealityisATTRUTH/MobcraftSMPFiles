@@ -50,6 +50,11 @@ public final class EvokerChainRenderer {
      * 1.5 thick, the first across X at the bottom, the second across Z halfway up so it hooks
      * through the first and the next piece's first link.
      */
+    /** The two hooked links, shared with the Tome's binding chains. */
+    static ModelPart linkModel() {
+        return link();
+    }
+
     private static ModelPart link() {
         if (link == null) {
             MeshDefinition mesh = new MeshDefinition();
