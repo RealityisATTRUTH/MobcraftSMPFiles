@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.9
+- Duskvein Ore is now very hard to mine, hardness 200 (ancient debris is 30). A netherite pickaxe with Efficiency V takes about 8.5 seconds, and over 5 seconds even with Haste III. Duskvein-boosted Efficiency VI and VII cut that down. It's also blast proof like obsidian, so TNT, creepers and Creeper Essence blasts can't break it out
 # Season 3 Beta 2.8
 - Duskvein Ore: bedrock now creeps in from all four corners of every side, not just one, biggest at the bottom where the ore sits on bedrock, and each side is different
 # Season 3 Beta 2.7

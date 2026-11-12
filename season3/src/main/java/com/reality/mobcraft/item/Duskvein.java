@@ -51,14 +51,14 @@ public final class Duskvein {
                 .rarity(Rarity.RARE).component(net.minecraft.core.component.DataComponents.LORE, lore)));
     }
 
-    /** The ore. Like deepslate diamond ore: tough, needs an iron pickaxe, drops a little experience. */
+    /** The ore. Hardness 200, so even Efficiency V netherite with Haste III takes over 5 seconds; blast proof like obsidian, so TNT and explosions can't cheat it out. Needs an iron pickaxe. */
     public static final ResourceKey<Block> ORE_KEY = ResourceKey.create(Registries.BLOCK, MobCraft.id("duskvein_ore"));
     public static final Block ORE = Registry.register(BuiltInRegistries.BLOCK, ORE_KEY,
             new net.minecraft.world.level.block.DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(4, 8),
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(ORE_KEY)
                             .mapColor(net.minecraft.world.level.material.MapColor.DEEPSLATE)
                             .instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops().strength(5.0f, 3.0f)
+                            .requiresCorrectToolForDrops().strength(200.0f, 1200.0f)
                             .sound(net.minecraft.world.level.block.SoundType.DEEPSLATE)));
     private static final ResourceKey<Item> ORE_ITEM_KEY = ResourceKey.create(Registries.ITEM, MobCraft.id("duskvein_ore"));
     public static final Item ORE_ITEM = Registry.register(BuiltInRegistries.ITEM, ORE_ITEM_KEY,
