@@ -15,6 +15,7 @@
     "UndeadPlayerMixin",
     "SculkShriekerMixin",
     "PlayerPhaseMixin",
+    "StoneSwimMixin",
     "HeldEndermanMixin",
     "ShulkerBulletAimMixin",
     "FireballJumpMixin",

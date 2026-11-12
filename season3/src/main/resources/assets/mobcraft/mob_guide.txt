@@ -148,7 +148,7 @@
 - Black Skull, R: a wither skull where you look. 10 energy, 1s cooldown.
 - Blue Skull, Sneak+R: a dangerous blue skull that breaks blocks it hits. 25 energy, 8s cooldown.
 - Charge, G: dash forward. Anything you ram takes 6 damage and Wither II for 5s. 25 energy, 15s cooldown.
-- Block Destruction, V: breaks the blocks around you, like the Wither breaking out. Bedrock and other wither-proof blocks stay. 30 energy, 20s cooldown.
+- Block Destruction, V: for 10 seconds every block you touch breaks, like the Wither breaking out. Walk, fly or charge through walls at any speed, or stand still and it keeps clearing round you. Sneak to dig down too. Bedrock and other wither-proof blocks stay. 30 energy, 30s cooldown.
 - Allies: wither skeletons
 - Curse: no skulls
 - Ultimate, U: Skull Storm. 16 black skulls fly out in a ring and 3 blue skulls go where you look. Enemies within 10 blocks get Wither II for 10s.

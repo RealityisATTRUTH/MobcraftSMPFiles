@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.6
+- Wither: Block Destruction lasts 10 seconds now instead of one burst. Every block you touch breaks, whatever your speed: walk, fly or charge straight through walls, or stand still and it keeps clearing round you. Sneak to dig down. A countdown shows how long is left and how many blocks you've broken. 30 second cooldown
+- Fixed: the Silverfish flickering in Stone Swim when standing on a block that isn't stone, like stone over sandstone. Only stone opens up for you now, and everything else is solid, so you stand on it instead of sinking in and getting snapped back every tick
 # Season 3 Beta 1.5
 - Elder Spike: now goes on a chestplate in a crafting grid, and gives you the Elder Guardian's spikes. When someone hits you up close, spikes shoot out of your back and shoulders for 1.5 seconds and they take 1 heart of thorns damage. Arrows don't set it off. Helmets that already have an Elder Spike keep Water Breathing and Night Vision underwater
 # Season 3 Beta 1.4
