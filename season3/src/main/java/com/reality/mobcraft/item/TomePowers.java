@@ -43,10 +43,10 @@ import java.util.UUID;
  * read it, and once the book is open the power goes off at whatever you're looking at.
  *
  *  0 Binding Word     lavender chains lock the target's legs (TomeBinding)
- *  1 Word of Silence  runes circle the target's head and their mob abilities stop working for 10 seconds;
- *                     a mob is left weak and slow instead
- *  2 Unwriting        the target's worn and held enchantments go dark and stop working for 15 seconds, then
- *                     write themselves back
+ *  1 Word of Silence  a band of glowing runes wraps the target's mouth, crossed with chains, under a turning rune
+ *                     halo, and their mob abilities stop working for 10 seconds; a mob is left weak and slow instead
+ *  2 Unwriting        the words peel off the target's gear and dissolve: their worn and held enchantments stop
+ *                     working for 15 seconds, then the words fly back and write themselves in again
  *  3 Page Storm       burning pages spray out of the book, hurting and setting fire to what's in front of you
  */
 public final class TomePowers {
@@ -59,7 +59,6 @@ public final class TomePowers {
             "Read it to spray burning pages in front of you"};
     private static final int[] COOLDOWN = {0, 600, 800, 200};   // Binding Word keeps its own
     private static final double RANGE = 16;
-    private static final int SILENCE_TICKS = 200, UNWRITE_TICKS = 300;
 
     /** Which page the Tome is turned to. */
     public static final DataComponentType<Integer> POWER = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
@@ -75,8 +74,13 @@ public final class TomePowers {
     public static final DataComponentType<Unwritten> UNWRITTEN = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
             MobCraft.id("unwritten"), DataComponentType.<Unwritten>builder().persistent(Unwritten.CODEC).build());
 
-    /** Game time a silenced player's abilities come back. */
-    public static final AttachmentType<Long> SILENCED = AttachmentRegistry.create(MobCraft.id("tome_silenced"));
+    /** On a silenced player or mob: the game time it ends. Everyone sees it, so the seal shows (TomeWordRenderer). */
+    public static final AttachmentType<Long> SILENCED = AttachmentRegistry.create(MobCraft.id("tome_silenced"),
+            b -> b.syncWith(net.minecraft.network.codec.ByteBufCodecs.VAR_LONG, net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.all()));
+    /** On someone whose enchantments were unwritten: the game time they come back. Everyone sees it. */
+    public static final AttachmentType<Long> UNWRITING = AttachmentRegistry.create(MobCraft.id("tome_unwriting"),
+            b -> b.syncWith(net.minecraft.network.codec.ByteBufCodecs.VAR_LONG, net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.all()));
+    public static final int SILENCE_TICKS = 200, UNWRITE_TICKS = 300;
 
     private static final Map<UUID, int[]> READY_AT = new HashMap<>();
 
@@ -99,7 +103,7 @@ public final class TomePowers {
                     if (!silenced(p)) {
                         p.removeAttached(SILENCED);
                         KitUtil.actionBar(p, "Your voice comes back. Your abilities work again.");
-                    } else if (tick % 2 == 0) silenceRunes((ServerLevel) p.level(), p, tick);
+                    }
                 }
                 if (tick % 20 == 0) restoreAll(p);
             }
@@ -145,32 +149,25 @@ public final class TomePowers {
     private static boolean silence(ServerPlayer reader) {
         LivingEntity target = aimed(reader);
         if (target == null) return false;
-        ServerLevel level = (ServerLevel) reader.level();
-        if (target instanceof ServerPlayer p) {
-            p.setAttached(SILENCED, level.getGameTime() + SILENCE_TICKS);
-            KitUtil.actionBar(p, "Word of Silence: your mob abilities won't work for 10 seconds.");
-        } else {
-            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SILENCE_TICKS, 2), reader);
-            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, SILENCE_TICKS, 1), reader);
-            for (int t = 0; t < SILENCE_TICKS; t += 2) {
-                int tt = t;
-                MaceEnchants.later(level, t, () -> { if (target.isAlive()) silenceRunes(level, target, tt); });
-            }
-        }
-        level.playSound(null, target.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.2f, 0.5f);
-        level.playSound(null, target.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 0.4f, 1.8f);
+        applySilence(target, reader);
         KitUtil.actionBar(reader, "Word of Silence: " + target.getName().getString() + " is silenced.");
         return true;
     }
 
-    /** A ring of enchanting letters circling the head. */
-    private static void silenceRunes(ServerLevel level, LivingEntity e, int tick) {
-        double y = e.getY() + e.getBbHeight() + 0.15;
-        for (int i = 0; i < 6; i++) {
-            double a = tick * 0.15 + Math.PI * 2 * i / 6;
-            level.sendParticles(ParticleTypes.ENCHANT, e.getX() + Math.cos(a) * 0.6, y, e.getZ() + Math.sin(a) * 0.6, 1, 0, 0, 0, 0);
+    /** Seals the target's mouth with runes. A player's mob abilities stop; a mob is left weak and slow. */
+    public static void applySilence(LivingEntity target, LivingEntity reader) {
+        ServerLevel level = (ServerLevel) target.level();
+        target.setAttached(SILENCED, level.getGameTime() + SILENCE_TICKS);
+        if (target instanceof ServerPlayer p) {
+            KitUtil.actionBar(p, "Word of Silence: your mob abilities won't work for 10 seconds.");
+        } else {
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SILENCE_TICKS, 2), reader);
+            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, SILENCE_TICKS, 1), reader);
+            MaceEnchants.later(level, SILENCE_TICKS, () -> target.removeAttached(SILENCED));
         }
-        if (tick % 10 == 0) level.sendParticles(ParticleTypes.WITCH, e.getX(), y, e.getZ(), 2, 0.2, 0.05, 0.2, 0);
+        level.playSound(null, target.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.2f, 0.5f);
+        level.playSound(null, target.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1.2f, 0.7f);
+        level.playSound(null, target.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 0.4f, 1.8f);
     }
 
     // ---- Unwriting ----
@@ -181,7 +178,15 @@ public final class TomePowers {
     private static boolean unwrite(ServerPlayer reader) {
         LivingEntity target = aimed(reader);
         if (target == null) return false;
-        ServerLevel level = (ServerLevel) reader.level();
+        int erased = applyUnwrite(target);
+        KitUtil.actionBar(reader, erased == 0 ? "Unwriting: " + target.getName().getString() + " had nothing to erase."
+                : "Unwriting: erased the enchantments on " + erased + " of " + target.getName().getString() + "'s items.");
+        return true;
+    }
+
+    /** Erases the enchantments on what the target wears and holds for a while. Returns how many items it erased. */
+    public static int applyUnwrite(LivingEntity target) {
+        ServerLevel level = (ServerLevel) target.level();
         long until = level.getGameTime() + UNWRITE_TICKS;
         int erased = 0;
         for (EquipmentSlot slot : SLOTS) {
@@ -193,19 +198,17 @@ public final class TomePowers {
             stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
             erased++;
         }
-        Vec3 at = target.position().add(0, target.getBbHeight() / 2, 0);
-        level.sendParticles(ParticleTypes.ENCHANT, at.x, at.y, at.z, 80, 0.5, 0.8, 0.5, 1.5);
-        level.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y, at.z, 20, 0.4, 0.6, 0.4, 0.02);
         level.playSound(null, target.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 1.0f, 0.6f);
         level.playSound(null, target.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.4f);
-        KitUtil.actionBar(reader, erased == 0 ? "Unwriting: " + target.getName().getString() + " had nothing to erase."
-                : "Unwriting: erased the enchantments on " + erased + " of " + target.getName().getString() + "'s items.");
-        if (target instanceof ServerPlayer p && erased > 0)
-            KitUtil.actionBar(p, "Unwriting: your enchantments are gone for 15 seconds.");
-        if (target instanceof net.minecraft.world.entity.Mob mob && erased > 0) {
-            MaceEnchants.later(level, UNWRITE_TICKS, () -> { for (EquipmentSlot s : SLOTS) restore(mob.getItemBySlot(s), level.getGameTime()); });
-        }
-        return true;
+        if (erased == 0) return 0;
+        // The words peel off their gear and dissolve, and fly back when the time is up (TomeWordRenderer).
+        target.setAttached(UNWRITING, until);
+        MaceEnchants.later(level, UNWRITE_TICKS + 2, () -> {
+            target.removeAttached(UNWRITING);
+            if (target instanceof net.minecraft.world.entity.Mob mob) for (EquipmentSlot s : SLOTS) restore(mob.getItemBySlot(s), level.getGameTime());
+        });
+        if (target instanceof ServerPlayer p) KitUtil.actionBar(p, "Unwriting: your enchantments are gone for 15 seconds.");
+        return erased;
     }
 
     /** Puts unwritten enchantments back once their time is up. Checks every item a player carries each second. */

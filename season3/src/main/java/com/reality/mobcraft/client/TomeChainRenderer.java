@@ -139,7 +139,7 @@ public final class TomeChainRenderer {
     }
 
     /** A run of small links from start along a vector. */
-    private static void segment(LevelRenderContext context, RenderType type, RenderType glow, Vec3 start, Vec3 along) {
+    static void segment(LevelRenderContext context, RenderType type, RenderType glow, Vec3 start, Vec3 along) {
         double length = along.length();
         if (length < 0.02) return;
         int pieces = Math.max(1, (int) Math.round(length / LINK));

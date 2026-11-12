@@ -76,6 +76,27 @@ public final class TestCommands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Chained " + count + "."), true);
                     return n;
                 })));
+        // /tomeword silence|unwrite <targets>: the Tome's Word of Silence or Unwriting, no book or cooldown. For testing.
+        dispatcher.register(Commands.literal("tomeword")
+                .requires(source -> source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_MODERATOR))
+                .then(Commands.literal("silence").then(Commands.argument("targets", EntityArgument.entities()).executes(ctx -> {
+                    int n = 0;
+                    for (var e : EntityArgument.getEntities(ctx, "targets")) {
+                        if (e instanceof net.minecraft.world.entity.LivingEntity l) { com.reality.mobcraft.item.TomePowers.applySilence(l, l); n++; }
+                    }
+                    int count = n;
+                    ctx.getSource().sendSuccess(() -> Component.literal("Silenced " + count + "."), true);
+                    return n;
+                })))
+                .then(Commands.literal("unwrite").then(Commands.argument("targets", EntityArgument.entities()).executes(ctx -> {
+                    int n = 0;
+                    for (var e : EntityArgument.getEntities(ctx, "targets")) {
+                        if (e instanceof net.minecraft.world.entity.LivingEntity l && com.reality.mobcraft.item.TomePowers.applyUnwrite(l) > 0) n++;
+                    }
+                    int count = n;
+                    ctx.getSource().sendSuccess(() -> Component.literal("Unwrote " + count + "."), true);
+                    return n;
+                }))));
         dispatcher.register(Commands.literal("flytest").executes(ctx -> {
             ServerPlayer player = ctx.getSource().getPlayerOrException();
             if (!player.getAbilities().mayfly) {

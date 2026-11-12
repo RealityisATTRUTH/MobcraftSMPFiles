@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.6
+- Word of Silence has its own model now: a band of glowing runes is written round the target's mouth, two small lavender chains cross over it to lock it, and a halo of runes turns above their head. Everyone sees it
+- Unwriting has its own model now: rune words lying on the target's body peel off, tumble away and dissolve, and fly back in and settle when the enchantments return. Everyone sees it
 # Season 3 Beta 4.5
 - The Stronghold Tome has more powers. Sneak + right-click turns the page to the next power: the book comes up, opens and a page flips, and the power's name shows above your hotbar. Hold right-click to read the page you're on
 - New power: Word of Silence. Runes circle the target's head and their mob abilities stop working for 10 seconds. A mob is left weak and slow instead. 30 second cooldown
