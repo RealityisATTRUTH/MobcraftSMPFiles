@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.4
+- The Duskvein Anvil is animated now: light drifts through the purple glow and it pulses, and the veins breathe brighter and dimmer
 # Season 3 Beta 4.3
 - New look for the Duskvein Anvil: it's broken into chunks, and where pieces are missing a see-through purple glow fills the shape back in. Thin glowing veins spread across it, and it glows in the dark
 - Skybreaker's sky cracks are a little thinner so you can see yourself standing on the sky
