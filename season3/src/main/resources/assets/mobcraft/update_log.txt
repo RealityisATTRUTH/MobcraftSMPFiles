@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.7
+- Duskvein Ore: new look, built like Mojang's own ores. It's the game's deepslate with real bedrock creeping in at the corners, since it forms right on top of bedrock, and veins of purple crystal running through it with a warm glint. The crystal glows faintly, so it shines in the dark
 # Season 3 Beta 2.6
 - New: Duskvein, a rare gem from the very bottom of the world. Its ore only forms in the last few layers above bedrock, in tiny veins of 1 or 2, about 5 veins in every 5 by 5 chunks; you need an iron pickaxe or better. Put a Duskvein in an enchanting table instead of lapis: every enchant that comes out at its normal max has a chance to go one level past it, like Unbreaking IV, and sometimes two, like Unbreaking V. It's never guaranteed. Villagers never sell anything past the max, and anvils keep these levels when you repair or combine but never raise anything past the max themselves
 # Season 3 Beta 2.5
