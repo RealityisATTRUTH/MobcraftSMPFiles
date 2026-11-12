@@ -211,8 +211,8 @@ public final class ModItems {
 
     /** A rare book from stronghold libraries that opens with an animation. See StrongholdTome. */
     public static final Item STRONGHOLD_TOME = StrongholdTome.create();
-    /** Lapis from the Deep Dark: pushes enchants past their max in an enchanting table. See SculkLapis. */
-    public static final Item SCULK_LAPIS = SculkLapis.create();
+    /** Lapis from the Deep Dark: pushes enchants past their max in an enchanting table. See Duskvein. */
+    public static final Item DUSKVEIN = Duskvein.create();
 
     /** The MobCraft tab in the creative inventory. */
     public static final ResourceKey<CreativeModeTab> TAB_KEY =
@@ -235,7 +235,8 @@ public final class ModItems {
                     output.accept(NETHER_STAR_SHARD);
                     output.accept(CURSE_ANTIDOTE);
                     output.accept(STRONGHOLD_TOME);
-                    output.accept(SCULK_LAPIS);
+                    output.accept(DUSKVEIN);
+                    output.accept(Duskvein.ORE_ITEM);
                     output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, ModEffects.CURSE_POTION));
                     output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ModEffects.CURSE_POTION));
                     for (Item item : List.of(LUCKY_PAW, BREEZE_CORE, IRON_HEART, CREEPER_FUSE, SHULKER_ESSENCE, SKULL_VISOR,

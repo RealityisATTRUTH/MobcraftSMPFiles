@@ -1,8 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.6
+- New: Duskvein, a rare gem from the very bottom of the world. Its ore only forms in the last few layers above bedrock, in tiny veins of 1 or 2, about 5 veins in every 5 by 5 chunks; you need an iron pickaxe or better. Put a Duskvein in an enchanting table instead of lapis: every enchant that comes out at its normal max has a chance to go one level past it, like Unbreaking IV, and sometimes two, like Unbreaking V. It's never guaranteed. Villagers never sell anything past the max, and anvils keep these levels when you repair or combine but never raise anything past the max themselves
 # Season 3 Beta 2.5
-- New: Sculk Lapis, lapis grown in the Deep Dark. Breaking sculk blocks in the Deep Dark sometimes drops it, and Ancient City chests sometimes hold it. Put it in an enchanting table instead of lapis: every enchant that comes out at its normal max has a chance to go one level past it, like Unbreaking IV, and sometimes two, like Unbreaking V. It's never guaranteed. Villagers never sell anything past the max, and anvils keep these levels when you repair or combine but never raise anything past the max themselves
+- New: an enchant-boosting gem from the Deep Dark that pushes enchants past their max in an enchanting table. Renamed and reworked into Duskvein in Beta 2.6
 # Season 3 Beta 2.4
 - Binding Word: the chains are wound square round each leg now, flat against its four sides like they were pulled tight, with a rune in the middle of each side and the ground chains running from the corners
 # Season 3 Beta 2.3

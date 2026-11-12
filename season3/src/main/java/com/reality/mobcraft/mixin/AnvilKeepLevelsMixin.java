@@ -1,6 +1,6 @@
 package com.reality.mobcraft.mixin;
 
-import com.reality.mobcraft.item.SculkLapis;
+import com.reality.mobcraft.item.Duskvein;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ItemCombinerMenu;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,6 +18,6 @@ public abstract class AnvilKeepLevelsMixin {
     @Inject(method = "createResult", at = @At("TAIL"))
     private void mobcraft$keepLevels(CallbackInfo ci) {
         ItemCombinerMenu menu = (ItemCombinerMenu) (Object) this;
-        SculkLapis.keepLevels(menu.getSlot(0).getItem(), menu.getSlot(1).getItem(), menu.getSlot(2).getItem());
+        Duskvein.keepLevels(menu.getSlot(0).getItem(), menu.getSlot(1).getItem(), menu.getSlot(2).getItem());
     }
 }

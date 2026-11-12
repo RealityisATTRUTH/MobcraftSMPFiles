@@ -17,7 +17,7 @@
     "PlayerPhaseMixin",
     "StoneSwimMixin",
     "EnchantLapisSlotMixin",
-    "EnchantSculkLapisMixin",
+    "EnchantDuskveinMixin",
     "AnvilKeepLevelsMixin",
     "HeldEndermanMixin",
     "ShulkerBulletAimMixin",

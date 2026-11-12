@@ -1,6 +1,6 @@
 package com.reality.mobcraft.mixin;
 
-import com.reality.mobcraft.item.SculkLapis;
+import com.reality.mobcraft.item.Duskvein;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -15,11 +15,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Enchanting with Sculk Lapis: right after the table puts the enchants on, and before it uses up the lapis, enchants
- * at their max may be pushed past it (SculkLapis.empower).
+ * Enchanting with Duskvein: right after the table puts the enchants on, and before it uses up the lapis, enchants
+ * at their max may be pushed past it (Duskvein.empower).
  */
 @Mixin(EnchantmentMenu.class)
-public abstract class EnchantSculkLapisMixin {
+public abstract class EnchantDuskveinMixin {
 
     @Shadow @Final private Container enchantSlots;
 
@@ -27,6 +27,6 @@ public abstract class EnchantSculkLapisMixin {
             target = "Lnet/minecraft/world/item/ItemStack;consume(ILnet/minecraft/world/entity/LivingEntity;)V"))
     private void mobcraft$empower(ItemStack input, int button, Player player, int cost, ItemStack lapis, Level level,
                                   BlockPos pos, CallbackInfo ci) {
-        if (SculkLapis.is(lapis)) SculkLapis.empower(enchantSlots.getItem(0), player, level.getRandom());
+        if (Duskvein.is(lapis)) Duskvein.empower(enchantSlots.getItem(0), player, level.getRandom());
     }
 }
