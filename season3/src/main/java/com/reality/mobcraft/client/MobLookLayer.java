@@ -109,6 +109,9 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> FLAP_TWIST = RenderStateDataKey.create(() -> "mobcraft wing twist");
     public static final RenderStateDataKey<Float> SPEED = RenderStateDataKey.create(() -> "mobcraft speed");
     /** Rabbit ears: how far a jump has thrown them, back while rising, up and out while falling, bouncing on landing. */
+    /** How open this player's Stronghold Tome is, 0 to 1: raises both arms to hold it (TomeArmsMixin). */
+    public static final RenderStateDataKey<Float> READING = RenderStateDataKey.create(() -> "mobcraft reading tome");
+    public static final RenderStateDataKey<Float> READING_FLIP = RenderStateDataKey.create(() -> "mobcraft tome pages");
     public static final RenderStateDataKey<Float> EAR_JUMP = RenderStateDataKey.create(() -> "mobcraft ear jump");
     public static final RenderStateDataKey<Boolean> CURSED = RenderStateDataKey.create(() -> "mobcraft cursed");
     public static final RenderStateDataKey<Integer> FUR = RenderStateDataKey.create(() -> "mobcraft rabbit fur");
@@ -885,6 +888,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         boolean hidden = Boolean.TRUE.equals(state.getData(REALLY_INVISIBLE)) || (state.isInvisible && !phasing);
         if (!hidden && !"shulker".equals(mob)) drawShell(poseStack, collector, light, state);
         if (!hidden) drawExplosive(poseStack, collector, light, state);
+        Float reading = state.getData(READING);
+        if (!hidden && reading != null && reading > 0f) {
+            Float pages = state.getData(READING_FLIP);
+            TomeRenderer.submitInArms(reading, pages == null ? 0f : pages, poseStack, collector, light);
+        }
         // Elder Spike on a chestplate: the spikes shoot out of anyone's back, the same as the Elder Guardian's.
         if (!hidden && !"elder_guardian".equals(mob)) {
             Float e = state.getData(SPIKES);
@@ -1106,6 +1114,17 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         double sx = entity.getX() - entity.xo, sz = entity.getZ() - entity.zo;
         state.setData(SPEED, (float) Math.sqrt(sx * sx + sz * sz));
         state.setData(EAR_JUMP, earSpring(entity, tick));
+        // The Stronghold Tome: how open it is raises the arms (TomeArmsMixin) and shows it held in both hands.
+        float reading = 0f, pages = 0f;
+        if (entity instanceof net.minecraft.world.entity.LivingEntity living
+                && (TomeRenderer.reading(living) || entity.getMainHandItem().is(com.reality.mobcraft.item.ModItems.STRONGHOLD_TOME)
+                || entity.getOffhandItem().is(com.reality.mobcraft.item.ModItems.STRONGHOLD_TOME))) {
+            float[] tome = TomeRenderer.step(living, TomeRenderer.reading(living));
+            reading = tome[0] * tome[0] * (3 - 2 * tome[0]);
+            pages = tome[1];
+        }
+        state.setData(READING, reading);
+        state.setData(READING_FLIP, pages);
         // Spikes are for anyone: the Elder Guardian's own, or an Elder Spike on a chestplate.
         state.setData(SPIKES, ease(SPIKE_STATE, entity.getId(), (shellLook & MobLook.SPIKES) != 0, tick, 3f, 5f));
         if (mob == null) return;

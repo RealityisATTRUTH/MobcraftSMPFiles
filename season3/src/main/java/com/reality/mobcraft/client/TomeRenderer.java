@@ -55,28 +55,63 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
     private TomeRenderer(BookModel model, SpriteGetter sprites) {
         this.model = model;
         this.sprites = sprites;
+        instance = this;
     }
 
     /** Per holder: how open the book is, the page flip, and when it was last stepped (nanoseconds). */
     private static final Map<Object, float[]> OPEN = new WeakHashMap<>();
     private static final long START = System.nanoTime();
 
+    /** The renderer, once the game has built it, so the first-person hands can draw the book too. */
+    private static TomeRenderer instance;
+
+    public static float now() {
+        return (System.nanoTime() - START) / 5e7f;   // ticks
+    }
+
+    public static boolean reading(LivingEntity living) {
+        return living != null && living.isUsingItem() && living.getUseItem().is(ModItems.STRONGHOLD_TOME);
+    }
+
+    /**
+     * Steps this holder's book: how open it is (0 to 1) and how far the pages have flipped. Opens over about a
+     * third of a second and shuts a bit faster. Pages flip while it's open, one turn about every two seconds.
+     * The arms (TomeArms) and the book share this, so they always move together.
+     */
+    public static float[] step(Object holder, boolean reading) {
+        float time = now();
+        float[] s = OPEN.computeIfAbsent(holder, k -> new float[]{0f, 0f, time});
+        float dt = Mth.clamp(time - s[2], 0f, 5f);
+        if (dt > 0f) {
+            s[2] = time;
+            s[0] = Mth.clamp(s[0] + (reading ? dt / 7f : -dt / 5f), 0f, 1f);
+            if (s[0] > 0.5f) s[1] += dt / 40f;
+        }
+        return s;
+    }
+
+    /** How open a holder's book is right now, eased, for posing arms. */
+    public static float openness(LivingEntity living) {
+        float o = step(living, reading(living))[0];
+        return o * o * (3 - 2 * o);
+    }
+
     @Override
     public Arg extractArgument(ItemStack stack) {
         ItemDisplayContext context = LensChain.updatingContext();
         ItemOwner owner = LensChain.updatingOwner();
-        float time = (System.nanoTime() - START) / 5e7f;   // ticks
+        float time = now();
         if (owner == null || context == ItemDisplayContext.GUI) return new Arg(0f, 0f, time, context);
         LivingEntity living = owner.asLivingEntity();
-        boolean reading = living != null && living.isUsingItem() && living.getUseItem().is(ModItems.STRONGHOLD_TOME);
-        float[] s = OPEN.computeIfAbsent(living != null ? living : owner, k -> new float[]{0f, 0f, time});
-        float dt = Mth.clamp(time - s[2], 0f, 5f);
-        s[2] = time;
-        // Opens over about a third of a second, shuts a bit faster.
-        s[0] = Mth.clamp(s[0] + (reading ? dt / 7f : -dt / 5f), 0f, 1f);
-        // Pages flip while it's open: one turn about every two seconds.
-        if (s[0] > 0.5f) s[1] += dt / 40f;
+        float[] s = step(living != null ? living : owner, reading(living));
         return new Arg(s[0], s[1], time, context);
+    }
+
+    /** First person while reading: the book held open in both hands (TomeHandsMixin), facing the reader. */
+    public static void submitHeld(LivingEntity reader, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+        if (instance == null) return;
+        float[] s = step(reader, reading(reader));
+        instance.draw(new Arg(s[0], s[1], now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
     }
 
     @Override
@@ -89,6 +124,37 @@ public final class TomeRenderer implements SpecialModelRenderer<TomeRenderer.Arg
     public void submit(Arg arg, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean foil,
                        int outlineColor) {
         if (arg == null) return;
+        ItemDisplayContext c = arg.context();
+        boolean thirdPerson = c == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || c == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        boolean firstPerson = c == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || c == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
+        // In first person an open book is drawn between both hands instead (TomeHandsMixin).
+        if (firstPerson && arg.open() > 0f) return;
+        // Seen by others while it's open, it's held in both hands in front of the chest instead (submitInArms).
+        if (thirdPerson && arg.open() > 0f) return;
+        poseStack.pushPose();
+        draw(arg, poseStack, collector, light, outlineColor);
+        poseStack.popPose();
+    }
+
+    /**
+     * Seen by others: the open book held out in both hands in front of the chest, the pages tipped up toward the
+     * reader's face. Drawn from the player's own model space (MobLookLayer), where the arms (TomeArmsMixin) meet.
+     */
+    public static void submitInArms(float open, float flip, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+        if (instance == null || open <= 0f) return;
+        poseStack.pushPose();
+        // Model space: y runs down from the neck, the front is -z. Where the hands meet: 7 px down, 9 px out.
+        poseStack.translate(0f, 6.4f / 16f, -9.4f / 16f);
+        poseStack.rotateDegrees(Axis.ZP, 180f);
+        poseStack.rotateDegrees(Axis.YP, 180f);
+        poseStack.rotateDegrees(Axis.XP, -50f);
+        poseStack.scale(0.8f, 0.8f, 0.8f);
+        poseStack.translate(-0.5f, -0.5f, -0.5f);
+        instance.draw(new Arg(open, flip, now(), ItemDisplayContext.NONE), poseStack, collector, light, 0);
+        poseStack.popPose();
+    }
+
+    private void draw(Arg arg, PoseStack poseStack, SubmitNodeCollector collector, int light, int outlineColor) {
         float open = arg.open();
         float ease = open * open * (3 - 2 * open);
         poseStack.pushPose();

@@ -20,7 +20,9 @@
     "SpecialModelWrapperMixin",
     "ItemModelResolverGlowMixin",
     "ItemStackRenderStateGlowMixin",
-    "ItemLayerGlowMixin"
+    "ItemLayerGlowMixin",
+    "TomeArmsMixin",
+    "TomeHandsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
