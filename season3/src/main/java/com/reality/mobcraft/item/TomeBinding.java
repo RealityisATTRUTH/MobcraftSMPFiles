@@ -41,8 +41,7 @@ import java.util.UUID;
  * 3 to 7 hits, different every time. Mobs can't do that, so theirs crumble on their own after a few seconds.
  * The book needs 30 seconds before it can bind again.
  *
- * A future enchant for swords and axes will cut the chains faster (hitsPerSwing). Until it's named, every hit
- * counts once, whatever you hold.
+ * The Unbinding Severance, on a sword or axe, cuts them faster: each hit counts as 2 at I, 3 at II and 4 at III.
  */
 public final class TomeBinding {
 
@@ -129,8 +128,15 @@ public final class TomeBinding {
 
     /** How many hits one swing counts for. Later, a new sword and axe enchant will raise this. */
     static int hitsPerSwing(Player player) {
-        return 1;
+        int level = player.level().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .get(SEVERANCE).map(h -> net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(h, player.getMainHandItem()))
+                .orElse(0);
+        return 1 + level;
     }
+
+    /** The Unbinding Severance: a sword and axe enchant that cuts Binding Word chains faster. */
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> SEVERANCE =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT, MobCraft.id("unbinding_severance"));
 
     private static void hit(ServerPlayer player) {
         Integer packed = player.getAttached(BOUND);

@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.7
+- New enchant: The Unbinding Severance, for swords and axes, up to III. It cuts the Binding Word's chains faster: every hit counts as 2 at I, 3 at II and 4 at III. Found in the enchanting table, loot and villager trades
 # Season 3 Beta 4.6
 - Word of Silence has its own model now: a band of glowing runes is written round the target's mouth, two small lavender chains cross over it to lock it, and a halo of runes turns above their head. Everyone sees it
 - Unwriting has its own model now: rune words lying on the target's body peel off, tumble away and dissolve, and fly back in and settle when the enchantments return. Everyone sees it
