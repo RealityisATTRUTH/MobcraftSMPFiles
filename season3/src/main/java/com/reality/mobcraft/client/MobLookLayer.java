@@ -108,6 +108,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     public static final RenderStateDataKey<Float> FLAP_SWEEP = RenderStateDataKey.create(() -> "mobcraft wing sweep");
     public static final RenderStateDataKey<Float> FLAP_TWIST = RenderStateDataKey.create(() -> "mobcraft wing twist");
     public static final RenderStateDataKey<Float> SPEED = RenderStateDataKey.create(() -> "mobcraft speed");
+    /** Rabbit ears: how far a jump has thrown them, back while rising, up and out while falling, bouncing on landing. */
+    public static final RenderStateDataKey<Float> EAR_JUMP = RenderStateDataKey.create(() -> "mobcraft ear jump");
     public static final RenderStateDataKey<Boolean> CURSED = RenderStateDataKey.create(() -> "mobcraft cursed");
     public static final RenderStateDataKey<Integer> FUR = RenderStateDataKey.create(() -> "mobcraft rabbit fur");
     public static final RenderStateDataKey<Boolean> PHASING = RenderStateDataKey.create(() -> "mobcraft vex phasing");
@@ -536,10 +538,19 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 float t = state.ageInTicks;
                 float twitchL = Math.max(0f, Mth.sin(t * 0.07f) - 0.93f) * 6f * Mth.sin(t * 1.7f);
                 float twitchR = Math.max(0f, Mth.sin(t * 0.07f - 0.6f) - 0.93f) * 6f * Mth.sin(t * 1.9f);
+                // Walking: the ears bob with each step and swing a little side to side, out of step with each other.
+                float stride = state.walkAnimationPos * 0.6662f;
+                float walk = Mth.clamp(state.walkAnimationSpeed, 0f, 1f);
+                float bob = Mth.cos(stride * 2f) * 0.14f * walk;
+                float swingL = Mth.sin(stride) * 0.1f * walk, swingR = Mth.sin(stride + 1.2f) * 0.1f * walk;
+                // Jumping: back as you rise, up and out as you fall, a bounce on landing (MobLookLayer.earSpring).
+                float jump = data(state, EAR_JUMP);
+                float flare = Math.max(0f, -jump) * 0.45f;
                 // Up and a little back, flopping back when running, flat back when cursed.
-                float back = cursed ? 1.35f : 0.15f + run * 0.6f;
-                place(left, 0f, 0f, 0f, back, 0f, (cursed ? 0.5f : 0.12f) + twitchL);
-                place(right, 0f, 0f, 0f, back, 0f, -(cursed ? 0.5f : 0.12f) - twitchR);
+                float back = cursed ? 1.35f : 0.15f + run * 0.6f + bob + jump;
+                float spread = (cursed ? 0.5f : 0.12f) + flare;
+                place(left, 0f, 0f, 0f, back, 0f, spread + twitchL + swingL);
+                place(right, 0f, 0f, 0f, back + bob * 0.5f, 0f, -spread - twitchR - swingR);
             }
         };
     }
@@ -1035,6 +1046,29 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Map<Integer, float[]> CLOUD_STATE = new HashMap<>();
     private static final Map<Integer, float[]> QUIVER_STATE = new HashMap<>();
 
+    /** Per player: ear angle, ear swing speed, and the game time it was last stepped. */
+    private static final Map<Integer, float[]> EAR_STATE = new HashMap<>();
+
+    /**
+     * A floppy spring for rabbit ears. Rising pulls them back and down, falling throws them up and forward,
+     * and the sudden stop on landing makes them bounce a couple of times before they settle.
+     */
+    private static float earSpring(Avatar entity, float now) {
+        float vy = (float) (entity.getY() - entity.yo);
+        float[] s = EAR_STATE.computeIfAbsent(entity.getId(), k -> new float[]{0f, 0f, now});
+        float steps = Mth.clamp(now - s[2], 0f, 4f);
+        s[2] = now;
+        float target = Mth.clamp(vy * 3.2f, -0.7f, 0.9f);
+        // Stepped in quarter ticks so it's smooth whatever the frame rate.
+        for (int i = 0, n = Math.round(steps * 4); i < n; i++) {
+            s[1] += (target - s[0]) * 0.09f;
+            s[1] *= 0.86f;
+            s[0] += s[1];
+        }
+        if (EAR_STATE.size() > 256) EAR_STATE.clear();
+        return s[0];
+    }
+
     /** Called by AvatarHelmetMixin for every player drawn. */
     public static void extract(Avatar entity, AvatarRenderState state, float partialTicks) {
         String mob = entity.getAttached(MobAttachments.MOB);
@@ -1063,6 +1097,10 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             SELF_FUSE_START.remove(entity.getId());
         }
         state.setData(FUSE, selfFuse);
+        // Speed and the ears' jump spring are for anyone: Rabbit Ears on a helmet move the same as a Rabbit's own.
+        double sx = entity.getX() - entity.xo, sz = entity.getZ() - entity.zo;
+        state.setData(SPEED, (float) Math.sqrt(sx * sx + sz * sz));
+        state.setData(EAR_JUMP, earSpring(entity, tick));
         if (mob == null) return;
         Integer bits = entity.getAttached(MobAttachments.LOOK);
         int look = bits == null ? 0 : bits;
@@ -1086,8 +1124,6 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         state.setData(SHIELD, (look & MobLook.SHIELD) != 0);
         if (WING_STATE.size() > 256) WING_STATE.clear();
         if (mob.equals("ender_dragon") || mob.equals("bat") || mob.equals("vex")) flap(entity, state, id, now, !mob.equals("ender_dragon"));
-        double sx = entity.getX() - entity.xo, sz = entity.getZ() - entity.zo;
-        state.setData(SPEED, (float) Math.sqrt(sx * sx + sz * sz));
         Integer curse = entity.getAttached(MobAttachments.CURSE_TICKS);
         state.setData(CURSED, curse != null && curse > 0);
         if (mob.equals("rabbit")) {

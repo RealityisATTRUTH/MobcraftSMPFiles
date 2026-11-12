@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.3
+- Rabbit Ears: the ears on your helmet move with you now. They bob with every step and swing a little side to side as you walk, and flop back further the faster you run. Jump and they trail back as you rise, flick up and out as you fall, and bounce when you land. A Rabbit player's own ears do the same
 # Season 3 Beta 1.2
 - Skeleton: choose what G calls in /mobcraftsettings, "G Calls: Skeleton Horse" or "G Calls: Four Horsemen". The Four Horsemen are like the vanilla skeleton trap: lightning strikes, and four skeletons on skeleton horses ride out for you, with iron helmets and Power II bows. They're yours to command in RTS and crumble into dust after 60 seconds, or when you call new ones. Same 40 energy and 2:00 cooldown as the horse
 # Season 3 Beta 1.1
