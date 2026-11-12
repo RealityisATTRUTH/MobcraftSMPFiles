@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.3
+- Binding Word: the chains now coil tight round each leg, ankle to knee, shrink-wrapped to it, with chains from each ankle into the ground. Glowing runes ride the links and flicker from letter to letter
 # Season 3 Beta 2.2
 - Stronghold Tome power, Binding Word: read the open book at a player or mob within 16 blocks and the enchanting letters pour onto them and become lavender chains round their legs, with four chains pinning them to the ground. They can't walk or jump. To break free, look down at your feet and hit the chains 3 to 7 times, different every time; each hit snaps one of the ground chains. Mobs break out on their own after 7 seconds, and nobody stays chained longer than 20. 30 second cooldown
 # Season 3 Beta 2.1
