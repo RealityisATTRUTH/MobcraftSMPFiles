@@ -286,6 +286,8 @@ public final class KitUtil {
         for (Mob mob : found) {
             mob.removeTag(NEW_TAG);
             MobOwnership.setOwner(mob, owner);
+            MobType as = PlayerMob.get(owner);
+            if (as != null) mob.setAttached(com.reality.mobcraft.mob.MobAttachments.SUMMONED_AS, as.id());
             result = mob;
         }
         return result;

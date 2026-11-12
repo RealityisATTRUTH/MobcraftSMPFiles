@@ -159,6 +159,7 @@ public final class PetSystem {
             if (owner == null) return;
             PetRecord record = find(book(owner), mob.getUUID());
             if (record != null && !ALIVE.equals(record.status)) free(mob);
+            else if (record == null && summonerChanged(mob, owner)) free(mob);
         });
 
         // A pet dying, and a pet getting a kill.
@@ -334,6 +335,7 @@ public final class PetSystem {
             Entity pet = findLoaded(player.level().getServer(), UUID.fromString(record.uuid));
             if (pet instanceof Mob mob) free(mob);
         }
+        freeSummons(player, book);
         if (left == 0) return;
         save(player.getUUID(), book);
         syncCounts(player, book);
@@ -342,10 +344,41 @@ public final class PetSystem {
                 : "Your " + left + " pets left you when you changed mobs.").withStyle(ChatFormatting.YELLOW));
     }
 
-    /** Takes a mob back to the wild: no owner, not sitting. */
+    /**
+     * Mobs an ability summoned (an Axolotl's pod, an Evoker's vexes) belong to the mob that summoned them,
+     * not to the player. When the player changes mobs, every loaded one stops being theirs, so the new mob
+     * can't select or command them. Ones in unloaded chunks go when they load (see register, ENTITY_LOAD).
+     */
+    private static void freeSummons(ServerPlayer player, PetBook book) {
+        MinecraftServer server = player.level().getServer();
+        if (server == null) return;
+        for (ServerLevel level : server.getAllLevels()) {
+            List<Mob> summons = new ArrayList<>();
+            for (Entity entity : level.getAllEntities()) {
+                if (entity instanceof Mob mob && MobOwnership.isOwnedBy(mob, player) && find(book, mob.getUUID()) == null) {
+                    summons.add(mob);
+                }
+            }
+            for (Mob mob : summons) free(mob);
+        }
+    }
+
+    /** A summoned mob whose summoner is online and is no longer the mob that summoned it. */
+    private static boolean summonerChanged(Mob mob, UUID owner) {
+        String as = mob.getAttached(MobAttachments.SUMMONED_AS);
+        if (as == null || mob.level().getServer() == null) return false;
+        ServerPlayer player = mob.level().getServer().getPlayerList().getPlayer(owner);
+        if (player == null) return false;
+        MobType now = PlayerMob.get(player);
+        return now == null || !as.equals(now.id());
+    }
+
+    /** Takes a mob back to the wild: no owner, not sitting, no RTS orders. */
     private static void free(Mob mob) {
         setSitting(mob, false);
         MobOwnership.clearOwner(mob);
+        mob.removeAttached(MobAttachments.SUMMONED_AS);
+        RtsMobOrders.stop(mob);
     }
 
     private static Entity findLoaded(MinecraftServer server, UUID id) {

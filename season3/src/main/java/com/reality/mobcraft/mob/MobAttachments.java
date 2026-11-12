@@ -148,6 +148,15 @@ public final class MobAttachments {
     );
 
     /**
+     * On a mob an ability summoned: the id of the mob the summoner was at the time, like "evoker"
+     * for a vex. When the summoner becomes another mob, it stops being theirs (PetSystem.onMobSwitch).
+     */
+    public static final AttachmentType<String> SUMMONED_AS = AttachmentRegistry.create(
+            MobCraft.id("summoned_as"),
+            builder -> builder.persistent(Codec.STRING)
+    );
+
+    /**
      * On a mob: the UUID of the player who owns it and can command it in RTS.
      * Synced to everyone so each client knows which mobs are its own.
      * Saved with the mob, so ownership survives restarts.

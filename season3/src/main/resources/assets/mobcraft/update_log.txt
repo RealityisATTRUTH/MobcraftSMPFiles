@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.1
+- Fix: mobs an ability summoned, like an Axolotl's pod or an Evoker's vexes, stop being yours when you change mobs. Before, a new mob could still select and command them in RTS. They go wild like released pets, and ones far away in unloaded chunks go wild when they load
 # Season 3 Beta 1.0
 - The first beta, ready for the season. Tested on a dedicated server with two players: every mob item, its 3D model and its powers look and work the same for everyone watching
 # Season 3 Alpha 0.2.56
