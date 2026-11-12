@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Binding Word (item/TomeBinding): lavender chains coiled tight round each leg of a bound entity, shrink-wrapped
+ * Binding Word (item/TomeBinding): lavender chains wound square and tight round each leg of a bound entity, shrink-wrapped
  * to the leg from ankle to knee, with a chain from each ankle down into the ground. Glowing runes ride the links,
  * flickering from one letter to the next. The coils are written link by link over half a second when it lands.
  * Every hit that cracks them breaks one of the ground chains away, so you can see how close they are to breaking.
@@ -67,25 +67,30 @@ public final class TomeChainRenderer {
             Vec3 right = new Vec3(-Mth.cos(yaw), 0, -Mth.sin(yaw));     // the body's right, from its yaw
             // Two legs, sized from the body: a player's are 4 px square, 2 px either side of the middle, 12 px tall.
             float w = entity.getBbWidth(), legHalf = w * 0.21f, gap = w * 0.21f, legTop = entity.getBbHeight() * 0.36f;
-            float r = legHalf * 1.32f + 0.02f;                           // just round the corners of the leg
+            float h = legHalf + 0.025f;                                  // the chain sits flat on the leg's four sides
+            Vec3 fwd = new Vec3(-right.z, 0, right.x);
             int seed = entity.getId();
             for (int side = -1; side <= 1; side += 2) {
                 Vec3 leg = feet.add(right.scale(side * gap));
-                // A coil from the ankle up to the knee, two and a half turns, links following each other round.
-                int n = 22;
-                float turns = 2.5f;
+                // A square coil hugging the leg from ankle to knee: two links along each side, corner to corner,
+                // two and a half times round, climbing as it goes.
+                int perTurn = 8;
+                int n = perTurn * 5 / 2;
                 Vec3 prev = null;
                 int drawn = (int) (n * grow);
                 for (int i = 0; i <= drawn; i++) {
                     float t = i / (float) n;
-                    double a = side * (Math.PI * 2 * turns * t) + yaw;
-                    Vec3 p = leg.add(Math.cos(a) * r, 0.06 + t * (legTop - 0.1), Math.sin(a) * r);
+                    int k = Math.floorMod(side > 0 ? i : -i, perTurn);
+                    // corners at even steps, middles of the sides at odd steps, going round the square
+                    float[][] sq = {{-1, -1}, {0, -1}, {1, -1}, {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}};
+                    float cx = sq[k][0] * h, cz = sq[k][1] * h;
+                    Vec3 p = leg.add(right.scale(cx)).add(fwd.scale(cz)).add(0, 0.06 + t * (legTop - 0.1), 0);
                     if (prev != null) {
                         segment(context, type, glow, prev.subtract(camera), p.subtract(prev));
-                        if (i % 2 == 0) {
-                            // a rune on every other link, facing out from the leg, flickering through the letters
-                            Vec3 out = new Vec3(Math.cos(a), 0, Math.sin(a));
-                            Vec3 at = p.add(out.scale(0.045)).subtract(camera);
+                        if (k % 2 == 1) {
+                            // a rune in the middle of each side, flat on it, flickering through the letters
+                            Vec3 out = right.scale(sq[k][0]).add(fwd.scale(sq[k][1])).normalize();
+                            Vec3 at = p.add(out.scale(0.03)).subtract(camera);
                             int glyph = Math.floorMod((int) (now / 6f) + i * 3 + side + seed, 8);
                             float pulse = 0.55f + 0.45f * Mth.sin(now * 0.25f + i);
                             runes.add(new float[]{(float) at.x, (float) at.y, (float) at.z, (float) out.x, (float) out.z, glyph, pulse});
@@ -97,9 +102,10 @@ public final class TomeChainRenderer {
                 for (int k = 0; k < 2; k++) {
                     int index = (side < 0 ? 0 : 2) + k;
                     if (index >= anchors) continue;
-                    double a = yaw + (k == 0 ? Math.PI / 2 : -Math.PI / 2) + side * 0.5;
-                    Vec3 from = leg.add(Math.cos(a) * r, 0.06, Math.sin(a) * r);
-                    Vec3 to = leg.add(Math.cos(a) * (r + 0.55), -0.04, Math.sin(a) * (r + 0.55));
+                    Vec3 corner = right.scale(side * h).add(fwd.scale(k == 0 ? h : -h));
+                    Vec3 dir = corner.normalize();
+                    Vec3 from = leg.add(corner).add(0, 0.06, 0);
+                    Vec3 to = leg.add(corner).add(dir.scale(0.5)).add(0, -0.1, 0);
                     segment(context, type, glow, from.subtract(camera), to.subtract(from).scale(grow));
                 }
             }

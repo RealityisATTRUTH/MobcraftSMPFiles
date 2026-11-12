@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 2.4
+- Binding Word: the chains are wound square round each leg now, flat against its four sides like they were pulled tight, with a rune in the middle of each side and the ground chains running from the corners
 # Season 3 Beta 2.3
 - Binding Word: the chains now coil tight round each leg, ankle to knee, shrink-wrapped to it, with chains from each ankle into the ground. Glowing runes ride the links and flicker from letter to letter
 # Season 3 Beta 2.2
