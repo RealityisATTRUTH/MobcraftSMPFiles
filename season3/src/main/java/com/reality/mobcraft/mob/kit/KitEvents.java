@@ -84,6 +84,7 @@ public final class KitEvents {
 
         // Timers that run for everyone, not just players with a mob.
         ServerTickEvents.END_SERVER_TICK.register(Confusion::tick);
+        ServerTickEvents.END_SERVER_TICK.register(SkeletonKit::tickHorsemen);
 
         // Projectiles: the Skeleton's biome arrows and Lock On.
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {

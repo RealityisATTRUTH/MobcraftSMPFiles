@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.2
+- Skeleton: choose what G calls in /mobcraftsettings, "G Calls: Skeleton Horse" or "G Calls: Four Horsemen". The Four Horsemen are like the vanilla skeleton trap: lightning strikes, and four skeletons on skeleton horses ride out for you, with iron helmets and Power II bows. They're yours to command in RTS and crumble into dust after 60 seconds, or when you call new ones. Same 40 energy and 2:00 cooldown as the horse
 # Season 3 Beta 1.1
 - Fix: mobs an ability summoned, like an Axolotl's pod or an Evoker's vexes, stop being yours when you change mobs. Before, a new mob could still select and command them in RTS. They go wild like released pets, and ones far away in unloaded chunks go wild when they load
 # Season 3 Beta 1.0

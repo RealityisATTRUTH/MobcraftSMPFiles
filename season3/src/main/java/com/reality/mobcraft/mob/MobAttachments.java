@@ -84,6 +84,15 @@ public final class MobAttachments {
     );
 
     /** On a player: true if they switched off Echolocation Markers in /mobcraftsettings. */
+    /** On a player: the Skeleton's G calls the Four Horsemen instead of their own skeleton horse. */
+    public static final AttachmentType<Boolean> SKELETON_HORSEMEN = AttachmentRegistry.create(
+            MobCraft.id("skeleton_horsemen"),
+            builder -> builder
+                    .persistent(Codec.BOOL)
+                    .copyOnDeath()
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly())
+    );
+
     /** On a player: the Blaze shoots Fireballs by right-clicking a blaze rod, not only with the key. */
     public static final AttachmentType<Boolean> BLAZE_ROD_FIRE = AttachmentRegistry.create(
             MobCraft.id("blaze_rod_fire"),

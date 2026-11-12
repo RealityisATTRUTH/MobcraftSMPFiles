@@ -29,6 +29,7 @@
 - Biome arrows: where he fires decides the effect: Desert Weakness 30s, snowy biomes Slowness 30s, swamps Poison 4s
 - Lock On, R: your next 3 arrows home in. 25 energy, 20s cooldown.
 - Skeleton Horse, G: a saddled skeleton horse you ride at once. 40 energy, 2:00 cooldown. Calling a new one sends the old one away.
+- Four Horsemen, G instead of the horse if you pick it in /mobcraftsettings: lightning strikes and four skeleton horsemen with iron helmets and Power II bows ride out for you. Command them in RTS. They crumble after 60 seconds. Same cost and cooldown.
 - Undead: poison immune, Instant Damage heals, Instant Health hurts, Smite does bonus damage, burns in sunlight without a helmet (not while it rains or snows), Weakness I within 8 blocks of a wolf
 - Allies: skeletons, strays, bogged
 - Home: Soul Sand Valley: Speed I and double energy regen

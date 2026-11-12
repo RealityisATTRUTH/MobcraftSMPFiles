@@ -151,6 +151,8 @@ public class MobCraft implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(ToggleBehaviorPayload.TYPE, (payload, context) -> {
             if (Senses.SETTING.equals(payload.behavior())) {
                 Senses.set(context.player(), payload.enabled());
+            } else if (com.reality.mobcraft.mob.kit.SkeletonKit.HORSEMEN_SETTING.equals(payload.behavior())) {
+                com.reality.mobcraft.mob.kit.SkeletonKit.setHorsemen(context.player(), payload.enabled());
             } else if (BlazeKit.ROD_SETTING.equals(payload.behavior())) {
                 BlazeKit.setRodFiring(context.player(), payload.enabled());
             } else {

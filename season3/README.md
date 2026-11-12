@@ -81,7 +81,7 @@ Improvements are welcome.
   |---|---|---|---|
   | Rabbit | Escorts, holding a rabbit's foot | | left-click with the foot also calls escorts. Jump in midair to double jump, 3 energy, up to 3 times before you land. No fall damage |
   | Iron Golem | Golem Toss | | right-click an iron ingot for Iron Repair |
-  | Skeleton | Lock On | Skeleton Horse | |
+  | Skeleton | Lock On | Skeleton Horse or Four Horsemen | |
   | Axolotl | Play Dead | Call the Pod | |
   | Piglin | Gold Rush | Crossbow | |
   | Bat | Confuse | Echolocation | |
