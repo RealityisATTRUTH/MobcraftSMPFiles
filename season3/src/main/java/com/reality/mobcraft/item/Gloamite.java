@@ -69,19 +69,36 @@ public final class Gloamite {
                     .add(LootItem.lootTableItem(TEMPLATE)));
         });
         // The reaction: when mined Duskvein Ore turned to Gloamite, it hisses and smokes where it broke.
+        // The drop can appear just before or just after the break event, so both orders are handled.
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
             if (!(level instanceof ServerLevel server) || !state.is(Duskvein.ORE)) return;
-            List<ItemEntity> drops = server.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1),
-                    e -> e.getAge() <= 1 && e.getItem().is(GLOAMITE));
-            if (drops.isEmpty()) return;
-            double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
-            server.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 14, 0.3, 0.3, 0.3, 0.02);
-            server.sendParticles(ParticleTypes.END_ROD, x, y, z, 12, 0.3, 0.3, 0.3, 0.05);
-            server.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8f, 1.6f);
-            server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 1.4f);
-            player.sendSystemMessage(Component.literal("The Duskvein reacted with the air and turned to Gloamite!")
-                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+            boolean already = !server.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1.5),
+                    e -> e.getAge() <= 2 && e.getItem().is(GLOAMITE)).isEmpty();
+            if (already) react(server, pos, player);
+            else PENDING.put(pos.immutable(), new Pending(server.getGameTime(), player));
         });
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (PENDING.isEmpty() || !(entity instanceof ItemEntity item) || !item.getItem().is(GLOAMITE)) return;
+            PENDING.entrySet().removeIf(e -> level.getGameTime() - e.getValue().tick() > 2);
+            net.minecraft.core.BlockPos hit = null;
+            for (net.minecraft.core.BlockPos p : PENDING.keySet()) {
+                if (p.closerToCenterThan(item.position(), 1.5)) { hit = p; break; }
+            }
+            if (hit != null) react(level, hit, PENDING.remove(hit).player());
+        });
+    }
+
+    private record Pending(long tick, net.minecraft.world.entity.player.Player player) {}
+    private static final java.util.Map<net.minecraft.core.BlockPos, Pending> PENDING = new java.util.HashMap<>();
+
+    private static void react(ServerLevel server, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player) {
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
+        server.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 14, 0.3, 0.3, 0.3, 0.02);
+        server.sendParticles(ParticleTypes.END_ROD, x, y, z, 12, 0.3, 0.3, 0.3, 0.05);
+        server.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8f, 1.6f);
+        server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 1.4f);
+        player.sendSystemMessage(Component.literal("The Duskvein reacted with the air and turned to Gloamite!")
+                .withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
     static void addToTab(net.minecraft.world.item.CreativeModeTab.Output output) {

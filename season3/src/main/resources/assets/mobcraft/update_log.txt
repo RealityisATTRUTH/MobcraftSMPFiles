@@ -1,6 +1,12 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.0
+- Fixed: Duskvein Ore was turning into Gloamite every time. Now it really is a 1 in 20 chance
+- Fixed: Fortune didn't give extra Duskvein. It works now
+- Fixed: the hiss, smoke and message when Duskvein turns into Gloamite didn't show up. They do now
+- Fixed: shift-clicking Duskvein in the enchanting table now moves it into the lapis slot
+- New look for Bound Gloamite: the broken Gloamite crystal put back together, with its cracks sealed in rose gold from the Dusk Binding
 # Season 3 Beta 3.9
 - New look for the Dusk Binding: Duskvein crystals fused into a rose gold ingot, with purple veins running through the gold. No more band
 # Season 3 Beta 3.8
