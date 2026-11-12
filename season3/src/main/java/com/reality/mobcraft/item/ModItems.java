@@ -209,6 +209,9 @@ public final class ModItems {
         return Registry.register(BuiltInRegistries.ITEM, key, new Item(new Item.Properties().setId(key)));
     }
 
+    /** A rare book from stronghold libraries that opens with an animation. See StrongholdTome. */
+    public static final Item STRONGHOLD_TOME = StrongholdTome.create();
+
     /** The MobCraft tab in the creative inventory. */
     public static final ResourceKey<CreativeModeTab> TAB_KEY =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, MobCraft.id("items"));
@@ -229,6 +232,7 @@ public final class ModItems {
                     output.accept(STAR_FRAGMENT);
                     output.accept(NETHER_STAR_SHARD);
                     output.accept(CURSE_ANTIDOTE);
+                    output.accept(STRONGHOLD_TOME);
                     output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, ModEffects.CURSE_POTION));
                     output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ModEffects.CURSE_POTION));
                     for (Item item : List.of(LUCKY_PAW, BREEZE_CORE, IRON_HEART, CREEPER_FUSE, SHULKER_ESSENCE, SKULL_VISOR,

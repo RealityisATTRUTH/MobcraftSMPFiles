@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.7
+- New: the Stronghold Tome, a rare book found only in stronghold library chests, about 1 chest in 10. Hold right-click to open it: the covers swing open, it tips up toward you and the pages keep flipping, while glowing enchanting letters pour into it like an enchanting table. Let go and it snaps shut. Other players see it open in your hand and see the letters too. What it does is coming later
 # Season 3 Beta 1.6
 - Wither: Block Destruction lasts 10 seconds now instead of one burst. Every block you touch breaks, whatever your speed: walk, fly or charge straight through walls, or stand still and it keeps clearing round you. Sneak to dig down. A countdown shows how long is left and how many blocks you've broken. 30 second cooldown
 - Fixed: the Silverfish flickering in Stone Swim when standing on a block that isn't stone, like stone over sandstone. Only stone opens up for you now, and everything else is solid, so you stand on it instead of sinking in and getting snapped back every tick

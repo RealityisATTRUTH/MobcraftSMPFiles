@@ -27,6 +27,7 @@ public abstract class SpecialModelWrapperMixin {
     @Inject(method = "update", at = @At("HEAD"))
     private void mobcraft$lensChain(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver,
                                     ItemDisplayContext context, ClientLevel level, ItemOwner owner, int seed, CallbackInfo ci) {
-        if (specialRenderer instanceof LensChain || specialRenderer instanceof GrubRenderer) LensChain.beginUpdate(state, context, owner);
+        if (specialRenderer instanceof LensChain || specialRenderer instanceof GrubRenderer
+                || specialRenderer instanceof com.reality.mobcraft.client.TomeRenderer) LensChain.beginUpdate(state, context, owner);
     }
 }

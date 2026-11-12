@@ -26,5 +26,6 @@ public abstract class SpecialModelRenderersMixin {
     private static void mobcraft$renderers(CallbackInfo ci) {
         ID_MAPPER.put(MobCraft.id("lens_chain"), LensChain.MAP_CODEC);
         ID_MAPPER.put(MobCraft.id("grub"), GrubRenderer.MAP_CODEC);
+        ID_MAPPER.put(MobCraft.id("tome"), com.reality.mobcraft.client.TomeRenderer.MAP_CODEC);
     }
 }
