@@ -1,6 +1,7 @@
 package com.reality.mobcraft.item;
 
 import com.reality.mobcraft.glow.MobGlow;
+import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.Cooldowns;
@@ -106,7 +107,7 @@ public final class ArmorUpgrades {
     public static final String VEX_WING = "vex_wing";             // chestplate, see VexWing
     public static final String SKULL_VISOR = "skull_visor";       // helmet
     public static final String ILLUSION_LENS = "illusion_lens";   // helmet
-    public static final String ELDER_SCALE = "elder_scale";       // helmet
+    public static final String ELDER_SCALE = "elder_scale";       // Elder Spike, chestplate (helmets made before keep their old power)
 
     private static final double PAW_JUMP = 0.1;             // about Jump Boost II
     private static final double PAW_SAFE_FALL = 3;          // blocks
@@ -130,6 +131,10 @@ public final class ArmorUpgrades {
     private ArmorUpgrades() {}
 
     public static void register() {
+        // Elder Spike on a chestplate: the Elder Guardian's thorns.
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> {
+            if (entity instanceof ServerPlayer player) elderSpikes(player, source);
+        });
         StarBlade.register();
         VexWing.register();
         // Creakings drop a splinter.
@@ -154,8 +159,8 @@ public final class ArmorUpgrades {
             case STAR_SHARD -> slot == EquipmentSlot.MAINHAND; // also needs a netherite upgrade template, see ArmorUpgradeRecipe
             case STALKER_SHARD -> slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST;
             case BREEZE_CORE -> slot == EquipmentSlot.FEET;
-            case IRON_HEART, CREEPER_FUSE, VEX_WING -> slot == EquipmentSlot.CHEST;
-            case LUCKY_PAW, SKULL_VISOR, ILLUSION_LENS, ELDER_SCALE -> slot == EquipmentSlot.HEAD;
+            case IRON_HEART, CREEPER_FUSE, VEX_WING, ELDER_SCALE -> slot == EquipmentSlot.CHEST;
+            case LUCKY_PAW, SKULL_VISOR, ILLUSION_LENS -> slot == EquipmentSlot.HEAD;
             default -> false;
         };
     }
@@ -220,7 +225,8 @@ public final class ArmorUpgrades {
                     "Flying wears the wing down. Kill allays to repair it");
             case SKULL_VISOR -> List.of("Skeletons, strays, bogged and parched ignore you");
             case ILLUSION_LENS -> List.of("Blindness and Darkness can't affect you");
-            case ELDER_SCALE -> List.of("Underwater: Water Breathing and Night Vision");
+            case ELDER_SCALE -> List.of("Spikes: when someone hits you up close,",
+                    "spikes shoot out and they take 1 heart back");
             case STAR_SHARD -> List.of(
                     "Hold right-click for 10 seconds to charge,",
                     "then let go to fire a beam of star energy.",
@@ -330,10 +336,37 @@ public final class ArmorUpgrades {
             if (player.hasEffect(MobEffects.BLINDNESS)) player.removeEffect(MobEffects.BLINDNESS);
             if (player.hasEffect(MobEffects.DARKNESS)) player.removeEffect(MobEffects.DARKNESS);
         }
+        // Spikes go back in after 1.5 seconds. The Elder Guardian's kit runs his own.
+        if (!PlayerMob.has(player, MobType.ELDER_GUARDIAN) && (MobLook.get(player) & MobLook.SPIKES) != 0
+                && !SPIKES_OUT.active(player)) {
+            MobLook.set(player, MobLook.SPIKES, false);
+        }
+        // Helmets that got an Elder Spike before it moved to the chestplate keep their old power.
         if (ELDER_SCALE.equals(head) && player.isUnderWater() && player.tickCount % 40 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 300, 0, true, false, true));
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, true));
         }
+    }
+
+    private static final int SPIKE_TICKS = 30;          // 1.5 seconds, like the Elder Guardian
+    private static final float SPIKE_DAMAGE = 2.0f;     // 1 heart
+    private static final KitUtil.Timers SPIKES_OUT = new KitUtil.Timers();
+
+    /**
+     * Elder Spike on a chestplate works like the Elder Guardian's own spikes: someone hitting you up close
+     * makes spikes shoot out of your back and shoulders for 1.5 seconds, and they take 1 heart of thorns
+     * damage. Arrows and other thorns don't set it off. An Elder Guardian already has spikes of his own,
+     * so his don't fire twice.
+     */
+    private static void elderSpikes(ServerPlayer player, DamageSource source) {
+        if (!ELDER_SCALE.equals(upgradeOn(player, EquipmentSlot.CHEST))) return;
+        if (PlayerMob.has(player, MobType.ELDER_GUARDIAN)) return;
+        if (source.is(net.minecraft.world.damagesource.DamageTypes.THORNS) || source.is(DamageTypeTags.IS_PROJECTILE)) return;
+        if (!(source.getDirectEntity() instanceof LivingEntity attacker) || attacker != source.getEntity() || attacker == player) return;
+        SPIKES_OUT.start(player, SPIKE_TICKS);
+        MobLook.set(player, MobLook.SPIKES, true);
+        attacker.hurtServer(player.level(), player.damageSources().thorns(player), SPIKE_DAMAGE);
+        player.level().playSound(null, attacker.blockPosition(), SoundEvents.THORNS_HIT, SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 
     /** Damage a mob item on armor cancels completely: a Breeze Core stops fall damage. Called from KitEvents. */

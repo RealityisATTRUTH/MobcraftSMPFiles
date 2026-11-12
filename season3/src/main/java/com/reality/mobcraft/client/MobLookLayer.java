@@ -885,6 +885,11 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         boolean hidden = Boolean.TRUE.equals(state.getData(REALLY_INVISIBLE)) || (state.isInvisible && !phasing);
         if (!hidden && !"shulker".equals(mob)) drawShell(poseStack, collector, light, state);
         if (!hidden) drawExplosive(poseStack, collector, light, state);
+        // Elder Spike on a chestplate: the spikes shoot out of anyone's back, the same as the Elder Guardian's.
+        if (!hidden && !"elder_guardian".equals(mob)) {
+            Float e = state.getData(SPIKES);
+            if (e != null && e > 0.02f) draw(spikes, true, RenderTypes.armorCutoutNoCull(ELDER_TEXTURE), poseStack, collector, light, state);
+        }
         if (mob == null || hidden) return;
         switch (mob) {
             case "warden" -> {
@@ -1101,6 +1106,8 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         double sx = entity.getX() - entity.xo, sz = entity.getZ() - entity.zo;
         state.setData(SPEED, (float) Math.sqrt(sx * sx + sz * sz));
         state.setData(EAR_JUMP, earSpring(entity, tick));
+        // Spikes are for anyone: the Elder Guardian's own, or an Elder Spike on a chestplate.
+        state.setData(SPIKES, ease(SPIKE_STATE, entity.getId(), (shellLook & MobLook.SPIKES) != 0, tick, 3f, 5f));
         if (mob == null) return;
         Integer bits = entity.getAttached(MobAttachments.LOOK);
         int look = bits == null ? 0 : bits;
@@ -1117,7 +1124,6 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         state.setData(FUSE, Math.max(mob.equals("creeper") ? fuse : 0f, selfFuse));
         state.setData(CHARGED, mob.equals("creeper") && (look & MobLook.CHARGED) != 0);
         // Spikes shoot out fast and go back in a little slower. Tendrils settle down slowly, like a warden's.
-        state.setData(SPIKES, ease(SPIKE_STATE, id, (look & MobLook.SPIKES) != 0, now, 3f, 5f));
         state.setData(SHAKE, ease(SHAKE_STATE, id, (look & MobLook.SENSING) != 0, now, 4f, 20f));
         state.setData(WINGS_OPEN, ease(WING_STATE, id, (look & MobLook.FLYING) != 0, now, 6f, 8f));
         state.setData(FULL_WINGS, Boolean.TRUE.equals(entity.getAttached(MobAttachments.DRAGON_WINGS)));

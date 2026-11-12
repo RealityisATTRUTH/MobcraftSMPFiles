@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 1.5
+- Elder Spike: now goes on a chestplate in a crafting grid, and gives you the Elder Guardian's spikes. When someone hits you up close, spikes shoot out of your back and shoulders for 1.5 seconds and they take 1 heart of thorns damage. Arrows don't set it off. Helmets that already have an Elder Spike keep Water Breathing and Night Vision underwater
 # Season 3 Beta 1.4
 - Rabbit Ears disguise: the rabbit you turn into is animated now. Every hop and every jump plays a real rabbit's hop, its legs kicking and body stretching, and when you sit still it tilts its head now and then like a curious rabbit. Everyone watching sees it too
 # Season 3 Beta 1.3
