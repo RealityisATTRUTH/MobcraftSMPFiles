@@ -38,6 +38,13 @@
         "slot": "feet",
         "asset_id": "mobcraft:gloamite",
         "equip_sound": "minecraft:item.armor.equip_netherite"
+      },
+      "minecraft:max_damage": 553,
+      "minecraft:enchantable": {
+        "value": 18
+      },
+      "minecraft:repairable": {
+        "items": "mobcraft:gloamite"
       }
     }
   }

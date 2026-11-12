@@ -38,6 +38,9 @@ public final class Duskvein {
     public static final String NAME = "duskvein";
     private static final float PLUS_ONE = 0.35f;         // chance a maxed enchant goes one past
     private static final float PLUS_TWO = 0.25f;         // of those, chance it goes two past
+    // Gloamite gear takes the greater enchants more easily: it came from Duskvein.
+    private static final float GLOAMITE_PLUS_ONE = 0.6f;
+    private static final float GLOAMITE_PLUS_TWO = 0.45f;
 
     private Duskvein() {}
 
@@ -80,13 +83,14 @@ public final class Duskvein {
      */
     public static void empower(ItemStack result, Player player, RandomSource random) {
         if (result.isEmpty()) return;
+        boolean gloamite = Gloamite.isGloamite(result);
         int[] raised = {0};
         EnchantmentHelper.updateEnchantments(result, enchants -> {
             for (Holder<Enchantment> e : List.copyOf(enchants.keySet())) {
                 int level = enchants.getLevel(e), max = e.value().getMaxLevel();
                 if (max <= 1 || level < max || e.is(EnchantmentTags.CURSE)) continue;
-                if (random.nextFloat() >= PLUS_ONE) continue;
-                int extra = random.nextFloat() < PLUS_TWO ? 2 : 1;
+                if (random.nextFloat() >= (gloamite ? GLOAMITE_PLUS_ONE : PLUS_ONE)) continue;
+                int extra = random.nextFloat() < (gloamite ? GLOAMITE_PLUS_TWO : PLUS_TWO) ? 2 : 1;
                 enchants.set(e, max + extra);
                 raised[0]++;
             }

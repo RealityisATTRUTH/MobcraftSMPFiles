@@ -101,6 +101,12 @@ public final class Gloamite {
                 .withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
+    /** True for armor, tools and weapons upgraded with Gloamite. */
+    public static boolean isGloamite(net.minecraft.world.item.ItemStack stack) {
+        net.minecraft.resources.Identifier model = stack.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
+        return model != null && model.getNamespace().equals(MobCraft.MOD_ID) && model.getPath().startsWith("gloamite_");
+    }
+
     static void addToTab(net.minecraft.world.item.CreativeModeTab.Output output) {
         for (Item i : List.of(GLOAMITE, ROSE_GOLD_INGOT, DUSK_BINDING, BOUND_GLOAMITE, TEMPLATE)) output.accept(i);
     }

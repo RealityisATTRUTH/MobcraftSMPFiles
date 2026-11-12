@@ -1,6 +1,12 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 4.1
+- New: Gloamite tools and weapons. Upgrade a netherite sword, axe, pickaxe, shovel or hoe at the smithing table with the Gloamite Upgrade and Bound Gloamite
+- Gloamite tools: 1 more attack damage than netherite, mining speed 11 instead of 9, and 2500 durability instead of 2031
+- Gloamite armor now has about 15% more durability than netherite
+- All Gloamite gear is easier to enchant than netherite, is repaired with Gloamite, and keeps its enchants when you upgrade it
+- Gloamite gear takes the greater enchants more easily: with Duskvein in the enchanting table, maxed enchants go past their max much more often than on other gear
 # Season 3 Beta 4.0
 - Fixed: Duskvein Ore was turning into Gloamite every time. Now it really is a 1 in 20 chance
 - Fixed: Fortune didn't give extra Duskvein. It works now
