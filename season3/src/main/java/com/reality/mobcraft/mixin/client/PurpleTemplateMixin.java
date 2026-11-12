@@ -26,7 +26,7 @@ public interface PurpleTemplateMixin {
             target = "Lcom/mojang/blaze3d/platform/NativeImage;read(Ljava/io/InputStream;)Lcom/mojang/blaze3d/platform/NativeImage;"))
     private static NativeImage mobcraft$purpleTemplate(NativeImage image, @Local(argsOnly = true) Identifier id) {
         if (!"mobcraft".equals(id.getNamespace())) return image;
-        if (id.getPath().contains("duskvein_anvil")) {
+        if (id.getPath().matches(".*duskvein_anvil(_top)?(\\.png)?")) {
             String src = id.getPath().contains("duskvein_anvil_top") ? "anvil_top" : "anvil";
             return mobcraft$tinted(image, "textures/block/" + src + ".png");
         }
