@@ -36,7 +36,9 @@
     "TierAnvilMixin",
     "AbstractArrowAccessor",
     "BowTierMixin",
-    "CrossbowTierMixin"
+    "CrossbowTierMixin",
+    "ServerPlayerGameModeAccessor",
+    "ServerLevelSoundMixin"
   ],
   "injectors": {
     "defaultRequire": 1

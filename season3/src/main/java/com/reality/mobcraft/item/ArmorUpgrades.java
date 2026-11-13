@@ -160,7 +160,7 @@ public final class ArmorUpgrades {
             case STALKER_SHARD -> slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST;
             case BREEZE_CORE -> slot == EquipmentSlot.FEET;
             case IRON_HEART, CREEPER_FUSE, VEX_WING, ELDER_SCALE -> slot == EquipmentSlot.CHEST;
-            case LUCKY_PAW, SKULL_VISOR, ILLUSION_LENS -> slot == EquipmentSlot.HEAD;
+            case LUCKY_PAW, SKULL_VISOR, ILLUSION_LENS, Hush.UPGRADE -> slot == EquipmentSlot.HEAD;
             default -> false;
         };
     }
@@ -227,6 +227,8 @@ public final class ArmorUpgrades {
             case ILLUSION_LENS -> List.of("Blindness and Darkness can't affect you");
             case ELDER_SCALE -> List.of("Spikes: when someone hits you up close,",
                     "spikes shoot out and they take 1 heart back");
+            case Hush.UPGRADE -> List.of("Armor Power key: the player you look at",
+                    "can't hear anything for 15 seconds. Cooldown: 2 minutes");
             case STAR_SHARD -> List.of(
                     "Hold right-click for 10 seconds to charge,",
                     "then let go to fire a beam of star energy.",
@@ -251,6 +253,7 @@ public final class ArmorUpgrades {
         if (stack.is(ModItems.VEX_WING)) return VEX_WING;
         if (stack.is(ModItems.ILLUSION_LENS)) return ILLUSION_LENS;
         if (stack.is(ModItems.ELDER_SCALE)) return ELDER_SCALE;
+        if (stack.is(Hush.ITEM)) return Hush.UPGRADE;
         return null;
     }
 
@@ -300,6 +303,7 @@ public final class ArmorUpgrades {
             case SKULL_VISOR -> "Skull Visor";
             case ILLUSION_LENS -> "Illusion Lens";
             case ELDER_SCALE -> "Elder Spike";
+            case Hush.UPGRADE -> "The Hush";
             default -> id;
         };
     }
@@ -456,7 +460,9 @@ public final class ArmorUpgrades {
         boolean stalker = STALKER_SHARD.equals(helmet) || STALKER_SHARD.equals(chest);
         boolean ender = ENDER_SHARD.equals(chest);
 
-        if (LUCKY_PAW.equals(helmet)) {
+        if (Hush.UPGRADE.equals(helmet) && !sneaking) {
+            Hush.silence(player);
+        } else if (LUCKY_PAW.equals(helmet)) {
             RabbitEars.toggle(player);
         } else if (stalker && !sneaking) {
             stalk(player);

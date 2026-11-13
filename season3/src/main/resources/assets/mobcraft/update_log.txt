@@ -1,6 +1,12 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.6
+- The Unseenhush (a Dr. Stone reference): a new ore rarer than Duskvein. A single block deep in the deepslate, in about 1 chunk out of 1000
+- It's shy: look straight at it for a second and it slips into a nearby deepslate block. Wear a carved pumpkin or stand in Darkness and it can't tell you're there
+- It takes a very long time to mine, and any sound within 16 blocks starts the mining over. Make the world around it silent first
+- Mining it drops The Hush, and the world goes silent around it for a few seconds
+- Put The Hush on a helmet. The Armor Power key silences the player you look at, so they can't hear anything for 15 seconds. 2 minute cooldown
 # Season 3 Beta 5.5
 - The Witch's Shadow (a Re:Zero reference): kill a player who isn't playing as a mob and they drop a Shadow Essence. Combine it with an amethyst shard to make a Shadow Shard, then right-click to absorb it. It has its own slot, so it works alongside a mob essence
 - Shadow Crush (X key, needs the Shadow): a shadow hand reaches into whoever you look at, up to 16 blocks away, and slowly crushes their heart down to two hearts. It never kills, and everyone can see it. 3 minute cooldown

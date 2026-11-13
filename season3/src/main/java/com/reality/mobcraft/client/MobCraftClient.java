@@ -22,6 +22,8 @@ import java.util.List;
 /** MobCraft Season 3, client entrypoint. */
 public class MobCraftClient implements ClientModInitializer {
 
+    private static boolean hushedLastTick;
+
     @Override
     public void onInitializeClient() {
         SkybreakerClient.register();
@@ -51,6 +53,30 @@ public class MobCraftClient implements ClientModInitializer {
                         .append(net.minecraft.network.chat.Component.literal(" - " + com.reality.mobcraft.item.GloamiteTraits.WHAT.get(t))
                                 .withStyle(net.minecraft.ChatFormatting.GRAY)));
             }
+        });
+        // The Unseenhush: a sound nearby restarts your mining, and being silenced stops what's already playing.
+        ClientPlayNetworking.registerGlobalReceiver(com.reality.mobcraft.net.HushResetPayload.TYPE, (payload, context) -> {
+            var gm = (com.reality.mobcraft.mixin.client.MultiPlayerGameModeAccessor) context.client().gameMode;
+            if (gm != null && payload.pos().equals(gm.mobcraft$destroyBlockPos())) {
+                gm.mobcraft$setDestroyProgress(0);
+                gm.mobcraft$setDestroyTicks(0);
+            }
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            boolean now = client.player != null && com.reality.mobcraft.item.Hush.hushed(client.player);
+            if (now && !hushedLastTick) client.getSoundManager().stop();
+            hushedLastTick = now;
+        });
+        // Silenced: say so on screen, so it doesn't look like your sound broke.
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(com.reality.mobcraft.MobCraft.id("hushed"), (graphics, tick) -> {
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            if (mc.player == null) return;
+            Long until = mc.player.getAttached(com.reality.mobcraft.item.Hush.HUSHED);
+            if (until == null) return;
+            long left = until - mc.player.level().getGameTime();
+            if (left <= 0) return;
+            graphics.centeredText(mc.font, "The world is silent  " + (left / 20 + 1) + "s",
+                    graphics.guiWidth() / 2, 12, 0xFF9BE59B);
         });
         HudConfig.load();
         AbilityKeys.register();

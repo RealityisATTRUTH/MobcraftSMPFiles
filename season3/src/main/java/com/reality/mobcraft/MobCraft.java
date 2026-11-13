@@ -100,6 +100,7 @@ public class MobCraft implements ModInitializer {
         com.reality.mobcraft.item.Tiers.register();
         com.reality.mobcraft.item.Shadow.register();
         com.reality.mobcraft.item.UnseenHand.register();
+        com.reality.mobcraft.item.Hush.register();
         com.reality.mobcraft.item.GearEnchants.register();
         com.reality.mobcraft.item.Skybreaker.register();
         com.reality.mobcraft.item.TomePowers.register();

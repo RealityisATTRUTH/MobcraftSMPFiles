@@ -29,7 +29,9 @@
     "ItemStackRenderStateGlowMixin",
     "ItemLayerGlowMixin",
     "TomeArmsMixin",
-    "TomeHandsMixin"
+    "TomeHandsMixin",
+    "HushSoundMixin",
+    "MultiPlayerGameModeAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
