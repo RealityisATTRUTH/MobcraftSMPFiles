@@ -36,7 +36,7 @@ public final class ShadowHandRenderer {
     private static final Identifier CORE = MobCraft.id("textures/entity/shadow_hand.png");
     private static final Identifier WHITE = MobCraft.id("textures/entity/shadow_glow.png");
     private static final int FULL_BRIGHT = 0xF000F0;
-    private static final int GLOW = 0x38B060FF, CLAW = 0xFF9A5CE6, HEART = 0xFFB0142C, HEART_DARK = 0xFF6A0A1A;
+    private static final int GLOW = 0x38B060FF, CLAW = 0xFFC9A0FF, HAND = 0xFF3E2366, KNUCKLE = 0xFF55318A, HEART = 0xFFB0142C, HEART_DARK = 0xFF6A0A1A;
     private static final float PX = 1 / 16f;
 
     /** One box to draw: its transform (already camera-relative, in blocks), its size in pixels, and its tint. */
@@ -100,8 +100,9 @@ public final class ShadowHandRenderer {
             Vec3 start = local(feet, fwd, right, side * 2.0, 24 - (k % 3) * 3, 2.5);
             Vec3 ctrl = local(feet, fwd, right, Math.sin(ang) * r * 0.5 + side * 6, h + 14, 12);
             Vec3 tip = local(feet, fwd, right, Math.sin(ang) * r, h, -Math.cos(ang) * r);
-            Vec3 out = fwd.scale(Math.cos(ang)).add(right.scale(-Math.sin(ang))).add(0, 0.15, 0);
-            float curl = new float[]{20, 35, 50}[k % 3], size = 0.95f - 0.08f * (k % 3);
+            // Palms face the front (where the enemy is), tilted a little outward, so the fingers read as a hand.
+            Vec3 out = fwd.scale(1.0).add(fwd.scale(Math.cos(ang) * 0.3)).add(right.scale(-Math.sin(ang) * 0.45)).add(0, 0.1, 0);
+            float curl = new float[]{8, 14, 22}[k % 3], size = 0.95f - 0.08f * (k % 3);
             if (reacher) {
                 Vec3 at = target.getPosition(partial).add(0, target.getBbHeight() * 0.55, 0);
                 float reach = Mth.clamp(age / 8f, 0f, 1f);
@@ -147,12 +148,13 @@ public final class ShadowHandRenderer {
         lit.add(new Box(hm, -1.1f, -2.2f, -1.0f, 1.1f, -1.0f, 1.0f, c2));
         lit.add(new Box(hm, -0.4f, -3.0f, -0.6f, 0.4f, -2.2f, 0.6f, c2));
         // The hand comes out of the chest from behind the heart and closes round it.
-        Vec3 start = heart.subtract(fwd.scale(t.getBbWidth() * 0.55)).add(0, -0.08 * scale, 0);
-        // The palm faces the heart, so the fingers come up in front of it and curl round it.
-        Vec3 tip = heart.add(fwd.scale(0.13)).add(0, -0.3 * scale, 0);
-        Vec3 ctrl = start.add(tip).scale(0.5).add(0, -0.08, 0);
+        // It rises from low in the chest, so the last bit of arm points up and the fingers come up in front of
+        // the heart with the palm facing it, then curl round it.
+        Vec3 start = heart.subtract(fwd.scale(t.getBbWidth() * 0.55)).add(0, -0.5 * scale, 0);
+        Vec3 tip = heart.add(fwd.scale(0.12)).add(0, -0.26 * scale, 0);
+        Vec3 ctrl = tip.add(0, -0.25 * scale, 0).add(fwd.scale(-0.02));
         float curl = 50 + 25 * squeezed + 6 * Mth.sin(age * 0.6f);
-        arm(start, ctrl, tip, fwd.scale(-1), 0.5f * scale * grow, curl, camera, 7, core, glow, lit, 0);
+        arm(start, ctrl, tip, fwd.scale(-1), 0.34f * scale * grow, curl, camera, 7, core, glow, lit, 0);
     }
 
     // ---------------------------------------------------------------- one shadow arm and hand
@@ -178,34 +180,50 @@ public final class ShadowHandRenderer {
         }
         if (dir == null || dir.lengthSqr() < 1e-8) return;
         Matrix4f h = frame(tip.subtract(camera), dir, out);
-        h.scale(size);
-        seg(new Matrix4f(h), 2, 3.2f, 2.4f, core, glow);
+        h.scale(size * 1.5f);   // the hand is drawn a bit bigger than the arm so the fingers read from a distance
+        shade(new Matrix4f(h), 2, 3.2f, 2.4f, lit, glow, 0.5f, HAND);
         h.translate(0, 2 * PX, 0);
-        seg(new Matrix4f(h), 7, 7.5f, 2.2f, core, glow);
-        Matrix4f palm = new Matrix4f(h).translate(0, 7 * PX, 0);
-        float spread = 12;
+        shade(new Matrix4f(h), 4.5f, 6.8f, 2.2f, lit, glow, 0.35f, HAND);
+        Matrix4f palm = new Matrix4f(h).translate(0, 4.5f * PX, 0);
+        // Four long, thin, splayed fingers with gaps between them, so each one shows on its own.
+        float spread = 20;
         for (int i = 0; i < 4; i++) {
-            Matrix4f f = new Matrix4f(palm).translate((-2.7f + i * 1.8f) * PX, 0, 0).rotateZ((i - 1.5f) * -spread * Mth.DEG_TO_RAD);
-            float[] lens = {5.5f + (i == 1 || i == 2 ? 1.2f : 0), 4.5f, 3.2f};
+            Matrix4f f = new Matrix4f(palm).translate((-3.0f + i * 2.0f) * PX, 0, 0).rotateZ((i - 1.5f) * -spread * Mth.DEG_TO_RAD);
+            float[] lens = {6.5f + (i == 1 || i == 2 ? 1.5f : 0), 5.0f, 4.0f};
             for (int j = 0; j < 3; j++) {
-                seg(new Matrix4f(f), lens[j], 1.5f - j * 0.2f, 1.5f - j * 0.2f, core, glow);
+                float w = 1.5f - j * 0.25f;
+                shade(new Matrix4f(f), lens[j], w, w, lit, glow, 0.15f, HAND);
+                // knuckle: a slightly wider band where each joint bends
+                lit.add(new Box(f, -w / 2 - 0.15f, lens[j] - 0.45f, -w / 2 - 0.15f, w / 2 + 0.15f, lens[j] + 0.25f, w / 2 + 0.15f, KNUCKLE));
                 f.translate(0, lens[j] * PX, 0).rotateX(-curl * Mth.DEG_TO_RAD);
             }
-            lit.add(new Box(f, -0.45f, 0, -0.45f, 0.45f, 2.2f, 0.45f, CLAW));
+            lit.add(new Box(f, -0.4f, 0, -0.4f, 0.4f, 3.2f, 0.4f, CLAW));
         }
-        Matrix4f th = new Matrix4f(h).translate(-3.8f * PX, 2.5f * PX, 0).rotateZ(55 * Mth.DEG_TO_RAD).rotateX(-10 * Mth.DEG_TO_RAD);
+        Matrix4f th = new Matrix4f(h).translate(-3.8f * PX, 1.5f * PX, 0).rotateZ(60 * Mth.DEG_TO_RAD).rotateX(-15 * Mth.DEG_TO_RAD);
         for (int j = 0; j < 2; j++) {
-            float L = j == 0 ? 4 : 3.5f;
-            seg(new Matrix4f(th), L, 1.6f - j * 0.2f, 1.6f - j * 0.2f, core, glow);
+            float L = j == 0 ? 4.2f : 3.6f;
+            float w = 1.5f - j * 0.2f;
+            shade(new Matrix4f(th), L, w, w, lit, glow, 0.15f, HAND);
             th.translate(0, L * PX, 0).rotateX(-curl * 0.8f * Mth.DEG_TO_RAD);
         }
-        lit.add(new Box(th, -0.45f, 0, -0.45f, 0.45f, 2.0f, 0.45f, CLAW));
+        lit.add(new Box(th, -0.4f, 0, -0.4f, 0.4f, 2.4f, 0.4f, CLAW));
     }
 
     /** One piece of arm or finger along +y: the dark core and its glow shell. */
     private static void seg(Matrix4f m, float len, float w, float d, List<Box> core, List<Box> glow) {
+        seg(m, len, w, d, core, glow, 0.5f);
+    }
+
+    /** A hand piece in a flat colour: fingers are too thin for the arm texture to show, it just turns black. */
+    private static void shade(Matrix4f m, float len, float w, float d, List<Box> lit, List<Box> glow, float pad, int color) {
+        lit.add(new Box(m, -w / 2, 0, -d / 2, w / 2, len, d / 2, color));
+        glow.add(new Box(m, -w / 2 - pad, -0.3f, -d / 2 - pad, w / 2 + pad, len + 0.3f, d / 2 + pad, GLOW));
+    }
+
+    /** pad is how far the glow reaches past the core; fingers get a thin one so they don't blur into one block. */
+    private static void seg(Matrix4f m, float len, float w, float d, List<Box> core, List<Box> glow, float pad) {
         core.add(new Box(m, -w / 2, 0, -d / 2, w / 2, len, d / 2, 0xFFFFFFFF));
-        glow.add(new Box(m, -w / 2 - 0.5f, -0.3f, -d / 2 - 0.5f, w / 2 + 0.5f, len + 0.3f, d / 2 + 0.5f, GLOW));
+        glow.add(new Box(m, -w / 2 - pad, -0.3f, -d / 2 - pad, w / 2 + pad, len + 0.3f, d / 2 + pad, GLOW));
     }
 
     /** A transform at pos whose +y runs along y and whose -z faces out (the palm side), scaled to pixels. */

@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.9
+- Reworked the shadow hands so you can see the fingers. Before, the hand looked like a dark square on the end of the arm
+- Hands are bigger, with long splayed fingers, gaps between them, knuckles and bright claw tips, and a thinner glow so the fingers don't blur together
+- The hands now face the front, toward whoever the user is fighting
+- The Shadow Crush hand rises from low in the chest and its fingers close up over the heart
 # Season 3 Beta 5.8
 - Fixed Shieldbreaker never working: the axe knocked the shield down first, so the enchant couldn't find it. It now shatters the shield as intended (extra cooldown and 15 durability per level)
 - Checked in multiplayer: the Shadow Essence drop, Unseen Hand visibility (hidden without the Shadow, shown with it), Shadow Crush, the mantle, Skybreaker and the Backwards grip
