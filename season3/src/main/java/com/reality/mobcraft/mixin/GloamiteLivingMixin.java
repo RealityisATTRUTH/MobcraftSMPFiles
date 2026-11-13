@@ -16,13 +16,13 @@ public abstract class GloamiteLivingMixin {
 
     @ModifyVariable(method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private double mobcraft$rooted(double strength) {
-        return GloamiteTraits.holds((LivingEntity) (Object) this, "axe") ? strength * 0.5 : strength;
+        return GloamiteTraits.has((LivingEntity) (Object) this, "Rooted") ? strength * 0.5 : strength;
     }
 
     @Inject(method = "getBlockSpeedFactor", at = @At("RETURN"), cancellable = true)
     private void mobcraft$soulWalk(CallbackInfoReturnable<Float> cir) {
         LivingEntity self = (LivingEntity) (Object) this;
-        if (!(self instanceof Player) || cir.getReturnValue() >= 1f || !GloamiteTraits.holds(self, "shovel")) return;
+        if (!(self instanceof Player) || cir.getReturnValue() >= 1f || !GloamiteTraits.has(self, "Soul Dig")) return;
         var below = self.level().getBlockState(self.getBlockPosBelowThatAffectsMyMovement());
         if (below.is(Blocks.SOUL_SAND) || below.is(Blocks.SOUL_SOIL) || self.level().getBlockState(self.blockPosition()).is(Blocks.SOUL_SAND)) {
             cir.setReturnValue(1f);

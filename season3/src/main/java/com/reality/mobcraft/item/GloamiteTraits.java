@@ -59,7 +59,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The traits Gloamite tools have on top of being stronger than netherite. Each tool has five, all always on.
+ * The traits Gloamite tools can have on top of being stronger than netherite. Each tool rolls two from its list
+ * (Tiers rolls them and the Duskvein Anvil rerolls them with a Dusk Binding).
  *
  * Sword:   Sweep Hiss, Soul Siphon, Brittle Armor, Last Crack
  * Pickaxe: Vein Sense, Ore Echo, Shard Bonus, Self Mend, Glow Trail
@@ -125,6 +126,20 @@ public final class GloamiteTraits {
         return e != null && kind.equals(kind(e.getMainHandItem()));
     }
 
+    /** The traits this Gloamite tool rolled, two of its kind's list. Empty until it has rolled. */
+    public static List<String> rolled(ItemStack stack) {
+        Tiers.Rolled r = stack.get(Tiers.GLOAMITE_TRAITS);
+        return r == null ? List.of() : r.names();
+    }
+
+    public static boolean has(ItemStack stack, String trait) {
+        return kind(stack) != null && rolled(stack).contains(trait);
+    }
+
+    public static boolean has(LivingEntity e, String trait) {
+        return e != null && has(e.getMainHandItem(), trait);
+    }
+
     /** True while this class is doing its own extra hits or breaks, so they don't set off more traits. */
     private static boolean busy;
 
@@ -143,7 +158,7 @@ public final class GloamiteTraits {
         ServerLivingEntityEvents.AFTER_DAMAGE.register(GloamiteTraits::afterDamage);
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             // Soul Siphon: a kill with the sword gives back a heart.
-            if (source.getEntity() instanceof Player p && source.getDirectEntity() == p && holds(p, "sword") && p.isAlive()) {
+            if (source.getEntity() instanceof Player p && source.getDirectEntity() == p && has(p, "Soul Siphon") && p.isAlive()) {
                 p.heal(2f);
                 if (p.level() instanceof ServerLevel s) s.sendParticles(PURPLE, entity.getX(), entity.getY() + entity.getBbHeight() / 2,
                         entity.getZ(), 10, 0.3, 0.4, 0.3, 0);
@@ -157,10 +172,10 @@ public final class GloamiteTraits {
             if (!(level instanceof ServerLevel server)) return InteractionResult.PASS;
             BlockPos pos = hit.getBlockPos();
             ItemStack held = player.getItemInHand(hand);
-            if ("hoe".equals(kind(held)) && hit.getDirection() != Direction.DOWN) tillWave(server, player, pos, held);
+            if (has(held, "Till Wave") && hit.getDirection() != Direction.DOWN) tillWave(server, player, pos, held);
             if (held.is(Items.BONE_MEAL)) {
                 InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-                if ("hoe".equals(kind(player.getItemInHand(other)))) return crystalBloom(server, player, pos, held);
+                if (has(player.getItemInHand(other), "Crystal Bloom")) return crystalBloom(server, player, pos, held);
             }
             return InteractionResult.PASS;
         });
@@ -175,7 +190,7 @@ public final class GloamiteTraits {
     /** Called from the damage hook before damage is applied. Last Crack lives here. */
     public static float modifyDamage(LivingEntity victim, DamageSource source, float amount) {
         if (busy) return amount;
-        if (source.getEntity() instanceof Player p && source.getDirectEntity() == p && holds(p, "sword") && p.getHealth() <= 6f) {
+        if (source.getEntity() instanceof Player p && source.getDirectEntity() == p && has(p, "Last Crack") && p.getHealth() <= 6f) {
             if (p.level() instanceof ServerLevel s) {
                 s.sendParticles(PURPLE, victim.getX(), victim.getY() + victim.getBbHeight() / 2, victim.getZ(), 14, 0.35, 0.4, 0.35, 0);
                 s.sendParticles(ParticleTypes.ELECTRIC_SPARK, victim.getX(), victim.getY() + victim.getBbHeight() / 2, victim.getZ(), 10, 0.3, 0.4, 0.3, 0.15);
@@ -193,15 +208,15 @@ public final class GloamiteTraits {
         switch (kind) {
             case "sword" -> {
                 // Brittle Armor: each hit wears the target's armor down two extra points.
-                for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                if (has(p, "Brittle Armor")) for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
                     ItemStack armor = victim.getItemBySlot(slot);
                     if (!armor.isEmpty() && armor.isDamageableItem()) armor.hurtAndBreak(2, victim, slot);
                 }
             }
-            case "axe" -> crack(victim, p);
+            case "axe" -> { if (has(p, "Crystal Bite")) crack(victim, p); }
             case "hoe" -> {
                 // Wither Touch.
-                victim.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), p);
+                if (has(p, "Wither Touch")) victim.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), p);
             }
             default -> {}
         }
@@ -233,7 +248,7 @@ public final class GloamiteTraits {
 
     /** Dusk Cleave: a critical hit with the axe at night hits everything in a small arc in front of you. */
     private static void duskCleave(ServerLevel level, Player p, Entity target) {
-        if (busy || !holds(p, "axe") || !level.isDarkOutside()) return;
+        if (busy || !has(p, "Dusk Cleave") || !level.isDarkOutside()) return;
         boolean crit = p.getAttackStrengthScale(0.5f) > 0.9f && p.fallDistance > 0 && !p.onGround() && !p.onClimbable()
                 && !p.isInWater() && !p.hasEffect(MobEffects.BLINDNESS) && !p.isPassenger() && !p.isSprinting();
         if (!crit) return;
@@ -258,7 +273,7 @@ public final class GloamiteTraits {
 
     /** Sweep Hiss: called after the sword's normal sweep. It also catches mobs a little farther out and draws a purple arc. */
     public static void sweepHiss(Player p, Entity target, float damage, DamageSource source) {
-        if (busy || !holds(p, "sword") || !(p.level() instanceof ServerLevel level)) return;
+        if (busy || !has(p, "Sweep Hiss") || !(p.level() instanceof ServerLevel level)) return;
         AABB vanilla = target.getBoundingBox().inflate(1, 0.25, 1);
         List<LivingEntity> extra = level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(2.3, 0.5, 2.3), e ->
                 e != target && !vanilla.intersects(e.getBoundingBox()) && MaceEnchants.affects(e, p, null) && p.distanceToSqr(e) < 20);
@@ -302,7 +317,7 @@ public final class GloamiteTraits {
 
     private static void pickaxe(ServerLevel level, ServerPlayer p, BlockPos pos, BlockState state, ItemStack tool) {
         // Ore Echo: a chime when more of the same ore is touching the one you broke.
-        if (state.is(ConventionalBlockTags.ORES) || state.is(Duskvein.ORE)) {
+        if (has(tool, "Ore Echo") && (state.is(ConventionalBlockTags.ORES) || state.is(Duskvein.ORE))) {
             for (Direction d : Direction.values()) {
                 if (level.getBlockState(pos.relative(d)).is(state.getBlock())) {
                     level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.2f, 1.6f);
@@ -312,13 +327,14 @@ public final class GloamiteTraits {
             }
         }
         // Shard Bonus: crystals sometimes drop one more. Duskvein is left out so Gloamite stays rare.
-        if (level.getRandom().nextFloat() < 0.35f) {
+        if (has(tool, "Shard Bonus") && level.getRandom().nextFloat() < 0.35f) {
             if (state.is(Blocks.AMETHYST_CLUSTER)) Block.popResource(level, pos, new ItemStack(Items.AMETHYST_SHARD));
             else if (state.is(Blocks.NETHER_QUARTZ_ORE)) Block.popResource(level, pos, new ItemStack(Items.QUARTZ));
         }
         // Self Mend: in the dark, mining sometimes fixes the point it just used.
-        if (dark(level, pos) && level.getRandom().nextBoolean()) mend(tool);
+        if (has(tool, "Self Mend") && dark(level, pos) && level.getRandom().nextBoolean()) mend(tool);
         // Glow Trail: the spot glows faintly purple for five seconds.
+        if (!has(tool, "Glow Trail")) return;
         double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
         for (int i = 0; i < 10; i++) {
             MaceEnchants.later(level, i * 10, () -> level.sendParticles(PURPLE_SMALL, x, y, z, 2, 0.25, 0.25, 0.25, 0));
@@ -328,9 +344,9 @@ public final class GloamiteTraits {
     private static void axe(ServerLevel level, ServerPlayer p, BlockPos pos, BlockState state, ItemStack tool) {
         if (!state.is(BlockTags.LOGS)) return;
         // Sap Mend.
-        if (level.getRandom().nextBoolean()) mend(tool);
+        if (has(tool, "Sap Mend") && level.getRandom().nextBoolean()) mend(tool);
         // Splinter: one in four logs throws splinters into whatever is close.
-        if (level.getRandom().nextFloat() < 0.25f) {
+        if (has(tool, "Splinter") && level.getRandom().nextFloat() < 0.25f) {
             Vec3 c = Vec3.atCenterOf(pos);
             List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(3),
                     e -> MaceEnchants.affects(e, p, null) && e.position().distanceTo(c) <= 3.5);
@@ -346,13 +362,14 @@ public final class GloamiteTraits {
 
     private static void shovel(ServerLevel level, ServerPlayer p, BlockPos pos, BlockState state) {
         long now = level.getGameTime();
+        ItemStack tool = p.getMainHandItem();
         // Buried Echo: digging sand or gravel sometimes turns a block next to it into a suspicious one with loot.
-        if ((state.is(Blocks.SAND) || state.is(Blocks.GRAVEL)) && level.getRandom().nextFloat() < 0.03f) buriedEcho(level, p, pos);
+        if (has(tool, "Buried Echo") && (state.is(Blocks.SAND) || state.is(Blocks.GRAVEL)) && level.getRandom().nextFloat() < 0.03f) buriedEcho(level, p, pos);
         if (busy) return;
         // Excavate: sneaking digs the 3 by 3 around it.
-        if (p.isShiftKeyDown() && state.is(BlockTags.MINEABLE_WITH_SHOVEL)) excavate(level, p, pos);
+        if (has(tool, "Excavate") && p.isShiftKeyDown() && state.is(BlockTags.MINEABLE_WITH_SHOVEL)) excavate(level, p, pos);
         // Ground Sense: a hiss when there's a cave or lava just under where you dug.
-        if (now - SENSE_COOLDOWN.getOrDefault(p.getUUID(), -100L) >= 40) {
+        if (has(tool, "Ground Sense") && now - SENSE_COOLDOWN.getOrDefault(p.getUUID(), -100L) >= 40) {
             for (int dy = 1; dy <= 4; dy++) {
                 BlockPos below = pos.below(dy);
                 BlockState b = level.getBlockState(below);
@@ -368,6 +385,7 @@ public final class GloamiteTraits {
             }
         }
         // Dust Cloud: digging fast kicks up purple dust that blinds and slows mobs close by.
+        if (!has(tool, "Dust Cloud")) return;
         Deque<Long> digs = DIGS.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
         digs.addLast(now);
         while (!digs.isEmpty() && now - digs.peekFirst() > 40) digs.removeFirst();
@@ -440,11 +458,12 @@ public final class GloamiteTraits {
 
     private static void hoe(ServerLevel level, ServerPlayer p, BlockPos pos, BlockState state) {
         if (!ripe(state)) return;
+        ItemStack tool = p.getMainHandItem();
         // Auto Replant: plant it back with one of the seeds it just dropped. The break event comes before the drops,
         // so this waits for the end of the tick.
         net.minecraft.world.item.Item seed = state.getBlock().asItem();
         BlockPos at = pos.immutable();
-        MaceEnchants.later(level, 0, () -> {
+        if (has(tool, "Auto Replant")) MaceEnchants.later(level, 0, () -> {
             for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1),
                     e -> e.getItem().is(seed) && e.getAge() <= 2)) {
                 BlockState young = state.getBlock().defaultBlockState();
@@ -456,7 +475,7 @@ public final class GloamiteTraits {
                 break;
             }
         });
-        if (busy) return;
+        if (busy || !has(tool, "Harvest Sweep")) return;
         // Harvest Sweep: the ripe crops around it come up too.
         quietly(() -> {
             for (int dx = -1; dx <= 1; dx++) {
@@ -535,7 +554,7 @@ public final class GloamiteTraits {
 
     /** Sneaking with the pickaxe for a second makes Duskvein ore close by glow through walls for three seconds. */
     private static void veinSense(ServerPlayer p) {
-        if (!p.isShiftKeyDown() || !holds(p, "pickaxe") || !(p.level() instanceof ServerLevel level)) {
+        if (!p.isShiftKeyDown() || !has(p, "Vein Sense") || !(p.level() instanceof ServerLevel level)) {
             SNEAK.remove(p.getUUID());
             return;
         }

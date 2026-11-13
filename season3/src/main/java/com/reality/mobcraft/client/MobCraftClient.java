@@ -30,7 +30,7 @@ public class MobCraftClient implements ClientModInitializer {
             String kind = com.reality.mobcraft.item.GloamiteTraits.kind(stack);
             if (kind == null) return;
             int at = Math.min(1, lines.size());
-            for (String t : com.reality.mobcraft.item.GloamiteTraits.TRAITS.get(kind)) {
+            for (String t : com.reality.mobcraft.item.GloamiteTraits.rolled(stack)) {
                 lines.add(at++, net.minecraft.network.chat.Component.literal(t).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
                         .append(net.minecraft.network.chat.Component.literal(" - " + com.reality.mobcraft.item.GloamiteTraits.WHAT.get(t))
                                 .withStyle(net.minecraft.ChatFormatting.GRAY)));

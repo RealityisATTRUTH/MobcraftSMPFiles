@@ -1,6 +1,13 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.1
+- Tiers: every weapon and tool rolls a tier the first time it's in your inventory. It shows in front of the name, like "Keen Iron Sword"
+- The tiers are Broken, Dull, Plain, Keen, Swift, Heavy, Balanced, Far-Reaching and Legendary. Plain is the most common and changes nothing
+- Swords, axes, spears, maces and tridents get damage, swing speed or reach. Pickaxes, shovels and hoes get mining speed instead of damage
+- Reroll a tier at any anvil: a tool at full durability plus one of its repair material, for 3 levels
+- Gloamite tools now roll 2 of their traits instead of having them all. Reroll them at the Duskvein Anvil with a Dusk Binding, for 5 levels. The tier stays
+- Upgrading a tool to Gloamite keeps its tier
 # Season 3 Beta 5.0
 - Gloamite tools now have traits. Hover a Gloamite tool to see its list
 - Sword: Sweep Hiss (sweeps reach farther), Soul Siphon (kills heal a heart), Brittle Armor (wears down their armor faster), Last Crack (hits harder under 3 hearts)

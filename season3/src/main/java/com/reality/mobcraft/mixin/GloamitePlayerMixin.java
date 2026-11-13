@@ -23,7 +23,7 @@ public abstract class GloamitePlayerMixin {
 
     @Inject(method = "getDestroySpeed", at = @At("RETURN"), cancellable = true)
     private void mobcraft$soulDig(BlockState state, CallbackInfoReturnable<Float> cir) {
-        if ((state.is(Blocks.SOUL_SAND) || state.is(Blocks.SOUL_SOIL)) && GloamiteTraits.holds((Player) (Object) this, "shovel")) {
+        if ((state.is(Blocks.SOUL_SAND) || state.is(Blocks.SOUL_SOIL)) && GloamiteTraits.has((Player) (Object) this, "Soul Dig")) {
             cir.setReturnValue(cir.getReturnValue() * 3f);
         }
     }

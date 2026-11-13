@@ -31,7 +31,9 @@
     "SkullVisorBowMixin",
     "SkullVisorTargetMixin",
     "GloamitePlayerMixin",
-    "GloamiteLivingMixin"
+    "GloamiteLivingMixin",
+    "TierNameMixin",
+    "TierAnvilMixin"
   ],
   "injectors": {
     "defaultRequire": 1
