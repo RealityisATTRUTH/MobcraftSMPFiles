@@ -41,6 +41,9 @@ public final class AbilityKeys {
     /** Uses an absorbed mob essence, like the Shulker Essence's shell. */
     private static KeyMapping essence;
 
+    /** Shadow Crush, for players who absorbed a Shadow Shard. */
+    private static KeyMapping shadowCrush;
+
     public static KeyMapping rtsKey() {
         return rts;
     }
@@ -66,6 +69,8 @@ public final class AbilityKeys {
                 "key.mobcraft.team", InputConstants.KEY_Y, CATEGORY));
         essence = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.mobcraft.essence", InputConstants.KEY_B, CATEGORY));
+        shadowCrush = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.mobcraft.shadow_crush", InputConstants.KEY_X, CATEGORY));
     }
 
     /** Called every client tick. Sends one packet per press. */
@@ -83,6 +88,10 @@ public final class AbilityKeys {
         // Armor powers work for everyone, with or without a mob.
         while (essence.consumeClick()) {
             if (client.player != null) ClientPlayNetworking.send(new com.reality.mobcraft.net.EssencePayload());
+        }
+        while (shadowCrush.consumeClick()) {
+            if (client.player != null && com.reality.mobcraft.item.Shadow.has(client.player))
+                ClientPlayNetworking.send(new com.reality.mobcraft.net.ShadowCrushPayload());
         }
         while (armorPower.consumeClick()) {
             if (client.player != null) ClientPlayNetworking.send(new ArmorPowerPayload(client.player.isShiftKeyDown()));

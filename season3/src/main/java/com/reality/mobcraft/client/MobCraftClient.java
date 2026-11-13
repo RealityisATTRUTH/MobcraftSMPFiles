@@ -70,6 +70,8 @@ public class MobCraftClient implements ClientModInitializer {
         EvokerChainRenderer.register();
         TomeChainRenderer.register();
         TomeWordRenderer.register();
+        ShadowHandRenderer.register();
+        GearEnchantsClient.register();
         // Binding Word: looking down and attacking while chained hits the chains, not the block.
         net.fabricmc.fabric.api.event.player.AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
             if (!level.isClientSide() || !com.reality.mobcraft.item.TomeBinding.isBound(player)

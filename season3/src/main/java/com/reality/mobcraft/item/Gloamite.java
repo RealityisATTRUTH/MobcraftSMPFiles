@@ -109,5 +109,7 @@ public final class Gloamite {
 
     static void addToTab(net.minecraft.world.item.CreativeModeTab.Output output) {
         for (Item i : List.of(GLOAMITE, ROSE_GOLD_INGOT, DUSK_BINDING, BOUND_GLOAMITE, TEMPLATE)) output.accept(i);
+        output.accept(Shadow.ESSENCE);
+        output.accept(Shadow.SHARD);
     }
 }

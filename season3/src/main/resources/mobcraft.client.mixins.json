@@ -11,6 +11,7 @@
     "CameraShakeMixin",
     "BackwardsItemMixin",
     "BackwardsFirstPersonMixin",
+    "UnseenHandClickMixin",
     "EntityTeamColorMixin",
     "EntityHitboxDebugRendererMixin",
     "AvatarHelmetMixin",

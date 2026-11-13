@@ -96,6 +96,7 @@ public final class Duskvein {
             }
         });
         MaceEnchants.awaken(result, player, random);
+        GearEnchants.awaken(result, player, random);
         if (raised[0] > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.SCULK_CATALYST_BLOOM, SoundSource.BLOCKS, 1.0f, 1.2f);
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);

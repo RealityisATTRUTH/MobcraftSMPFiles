@@ -1,6 +1,20 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.5
+- The Witch's Shadow (a Re:Zero reference): kill a player who isn't playing as a mob and they drop a Shadow Essence. Combine it with an amethyst shard to make a Shadow Shard, then right-click to absorb it. It has its own slot, so it works alongside a mob essence
+- Shadow Crush (X key, needs the Shadow): a shadow hand reaches into whoever you look at, up to 16 blocks away, and slowly crushes their heart down to two hearts. It never kills, and everyone can see it. 3 minute cooldown
+- 24 new enchants. They come from Ancient City chests, ominous vaults, and the enchanting table only when Duskvein is in the slot. The Duskvein Anvil can push them past their max
+  - Swords: Phantom Edge, Executioner, Bloodmoon, Duelist
+  - Axes: Earthsplitter, Ricochet, Shieldbreaker
+  - Bows: Homing, Split Shot, Rift Arrow
+  - Crossbows: Grapple, Chain Lightning, Cluster Rocket
+  - Tridents: Maelstrom, Thunderlord
+  - Helmets: Duskvision, Danger Sense
+  - Chestplates: Unseen Hand, Thorn Aura
+  - Leggings: Dash, Lurk
+  - Boots: Double Jump, Magnetic, Lava Walker
+- Unseen Hand: sneak and right-click with an empty hand. Shadow hands rise out of your back (2, 4 or 6 by level) and one drags whoever you're looking at to you. At II and III it lifts and squeezes them. Only you and players with the Shadow can see the hands
 # Season 3 Beta 5.4
 - Armor now rolls tiers: Cracked, Worn, Plain, Sturdy, Tough, Light, Steadfast, Hearty and Legendary. Each piece rolls its own
 - Bows and crossbows now roll tiers: Warped, Slack, Plain, Taut, Quick, Far-Shot and Legendary

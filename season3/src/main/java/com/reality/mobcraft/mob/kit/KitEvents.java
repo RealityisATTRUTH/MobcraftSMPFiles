@@ -148,6 +148,7 @@ public final class KitEvents {
         }
         amount = com.reality.mobcraft.item.GloamiteTraits.modifyDamage(victim, source, amount);
         amount = com.reality.mobcraft.item.TrollTiers.modifyDamage(victim, source, amount);
+        amount = com.reality.mobcraft.item.GearEnchants.modifyDamage(victim, source, amount);
         return com.reality.mobcraft.item.ArmorUpgrades.modifyIncoming(victim, source, amount);
     }
 

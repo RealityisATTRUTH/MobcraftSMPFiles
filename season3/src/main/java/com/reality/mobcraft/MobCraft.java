@@ -98,6 +98,9 @@ public class MobCraft implements ModInitializer {
         com.reality.mobcraft.item.MaceEnchants.register();
         com.reality.mobcraft.item.GloamiteTraits.register();
         com.reality.mobcraft.item.Tiers.register();
+        com.reality.mobcraft.item.Shadow.register();
+        com.reality.mobcraft.item.UnseenHand.register();
+        com.reality.mobcraft.item.GearEnchants.register();
         com.reality.mobcraft.item.Skybreaker.register();
         com.reality.mobcraft.item.TomePowers.register();
         com.reality.mobcraft.item.DuskveinAnvil.register();
