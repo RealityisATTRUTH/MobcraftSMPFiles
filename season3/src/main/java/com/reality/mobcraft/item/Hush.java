@@ -65,12 +65,22 @@ import java.util.UUID;
  * It drops The Hush. In theory the Hush is what a Medusa would be made of, but nobody was ever advanced enough to
  * build one. What you can make is a helmet: put the Hush on one, and the Armor Power key silences the player you look
  * at, so they can't hear anything for 15 seconds.
+ *
+ * DEV ITEM: all of this is coded but switched off. It doesn't generate, isn't in the creative tab, and does nothing
+ * until a moderator runs /mobcraftdev unseenhush on (which lasts until the server restarts). It waits on the
+ * players' vote before it's released. To release it, set ENABLED_BY_DEFAULT and turn the worldgen line back on.
  */
 public final class Hush {
 
     private Hush() {}
 
     public static final String UPGRADE = "hush";
+
+    /** Off until the players vote it in. */
+    public static final boolean ENABLED_BY_DEFAULT = false;
+    private static boolean enabled = ENABLED_BY_DEFAULT;
+
+    public static boolean enabled() { return enabled; }
 
     public static final int STARE_TICKS = 20;          // a second of looking and it slips away
     public static final double STARE_RANGE = 24;
@@ -93,7 +103,8 @@ public final class Hush {
                     line("The hush of the world going silent", ChatFormatting.GREEN),
                     line("In theory, the stuff a Medusa is made of.", ChatFormatting.GRAY),
                     line("Nobody was ever advanced enough to build one.", ChatFormatting.GRAY),
-                    line("Craft it with a helmet to silence others", ChatFormatting.DARK_GREEN))))));
+                    line("Craft it with a helmet to silence others", ChatFormatting.DARK_GREEN),
+                    line("Dev item: not turned on yet", ChatFormatting.DARK_GRAY))))));
 
     public static final ResourceKey<Block> ORE_KEY = ResourceKey.create(Registries.BLOCK, MobCraft.id("unseenhush"));
     /** Hardness 600: about 18 seconds with Efficiency V netherite and Haste II, 26 without Haste. Blast proof. */
@@ -115,14 +126,33 @@ public final class Hush {
     }
 
     public static void register() {
-        net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+        // Worldgen stays off while it's a dev item. On release, turn this back on:
+        if (ENABLED_BY_DEFAULT) net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
                 net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
                 net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES, PLACED);
+        net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register((dispatcher, access, env) ->
+                dispatcher.register(net.minecraft.commands.Commands.literal("mobcraftdev")
+                        .requires(src -> src.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_MODERATOR))
+                        .then(net.minecraft.commands.Commands.literal("unseenhush")
+                                .executes(ctx -> devStatus(ctx.getSource()))
+                                .then(net.minecraft.commands.Commands.literal("on").executes(ctx -> devSet(ctx.getSource(), true)))
+                                .then(net.minecraft.commands.Commands.literal("off").executes(ctx -> devSet(ctx.getSource(), false))))));
         PayloadTypeRegistry.clientboundPlay().register(HushResetPayload.TYPE, HushResetPayload.CODEC);
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, be) -> {
-            if (state.is(ORE) && level instanceof ServerLevel server && player instanceof ServerPlayer sp) mined(server, sp, pos);
+            if (enabled && state.is(ORE) && level instanceof ServerLevel server && player instanceof ServerPlayer sp) mined(server, sp, pos);
         });
         ServerTickEvents.END_SERVER_TICK.register(Hush::tick);
+    }
+
+    private static int devStatus(net.minecraft.commands.CommandSourceStack src) {
+        src.sendSuccess(() -> Component.literal("The Unseenhush is " + (enabled ? "on" : "off") + " (dev item)"), false);
+        return enabled ? 1 : 0;
+    }
+
+    private static int devSet(net.minecraft.commands.CommandSourceStack src, boolean on) {
+        enabled = on;
+        src.sendSuccess(() -> Component.literal("The Unseenhush is now " + (on ? "on until the server restarts. It still won't generate in new chunks; use /give or /setblock to test it." : "off")), true);
+        return 1;
     }
 
     // --- The shy ore ---------------------------------------------------------------------------
@@ -137,6 +167,7 @@ public final class Hush {
     }
 
     private static void tick(MinecraftServer server) {
+        if (!enabled) return;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p.isSpectator() || unnoticed(p)) { STARES.remove(p.getUUID()); continue; }
             HitResult hit = p.pick(STARE_RANGE, 1.0f, false);
@@ -193,7 +224,7 @@ public final class Hush {
      * their progress, unless they made the sound themselves.
      */
     public static void noise(ServerLevel level, double x, double y, double z, Entity except) {
-        if (quiet) return;
+        if (quiet || !enabled) return;
         for (ServerPlayer p : level.players()) {
             if (p == except) continue;
             var gm = (ServerPlayerGameModeAccessor) p.gameMode;
@@ -226,6 +257,10 @@ public final class Hush {
 
     /** Armor Power key with the Hush on your helmet: the player you look at can't hear a thing for 15 seconds. */
     public static void silence(ServerPlayer p) {
+        if (!enabled) {
+            KitUtil.actionBar(p, "The Hush is still in development.");
+            return;
+        }
         int left = Cooldowns.remaining(p, COOLDOWN_KEY);
         if (left > 0) {
             KitUtil.actionBar(p, "The Hush is ready in " + KitUtil.seconds(left) + ".");

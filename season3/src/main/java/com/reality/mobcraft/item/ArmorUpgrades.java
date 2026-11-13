@@ -253,7 +253,7 @@ public final class ArmorUpgrades {
         if (stack.is(ModItems.VEX_WING)) return VEX_WING;
         if (stack.is(ModItems.ILLUSION_LENS)) return ILLUSION_LENS;
         if (stack.is(ModItems.ELDER_SCALE)) return ELDER_SCALE;
-        if (stack.is(Hush.ITEM)) return Hush.UPGRADE;
+        if (stack.is(Hush.ITEM) && Hush.enabled()) return Hush.UPGRADE;
         return null;
     }
 

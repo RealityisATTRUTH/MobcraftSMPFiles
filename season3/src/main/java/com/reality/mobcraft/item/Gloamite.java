@@ -111,7 +111,5 @@ public final class Gloamite {
         for (Item i : List.of(GLOAMITE, ROSE_GOLD_INGOT, DUSK_BINDING, BOUND_GLOAMITE, TEMPLATE)) output.accept(i);
         output.accept(Shadow.ESSENCE);
         output.accept(Shadow.SHARD);
-        output.accept(Hush.ORE_ITEM);
-        output.accept(Hush.ITEM);
     }
 }
