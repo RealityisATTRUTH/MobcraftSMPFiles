@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.3
+- Fixed: Crystal Bloom only worked when you clicked bare grass blocks. It now also works on the grass growing on top, which is what you usually click after the first bone meal
+- Fixed: Crystal Bloom could grow rare flowers without using any bone meal by clicking a flower over and over
+- Dust Cloud blinds and slows mobs for 3 seconds instead of 2.5
+- Glow Trail's purple glow is brighter so you can see it
 # Season 3 Beta 5.2
 - Echo Slam's rings are now blue soul flames with sculk bubbles. They close in on the spot you hit instead of trailing after a target that gets knocked away
 # Season 3 Beta 5.1

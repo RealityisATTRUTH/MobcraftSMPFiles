@@ -337,7 +337,7 @@ public final class GloamiteTraits {
         if (!has(tool, "Glow Trail")) return;
         double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
         for (int i = 0; i < 10; i++) {
-            MaceEnchants.later(level, i * 10, () -> level.sendParticles(PURPLE_SMALL, x, y, z, 2, 0.25, 0.25, 0.25, 0));
+            MaceEnchants.later(level, i * 10, () -> level.sendParticles(PURPLE, x, y, z, 4, 0.25, 0.25, 0.25, 0));
         }
     }
 
@@ -396,8 +396,8 @@ public final class GloamiteTraits {
             level.sendParticles(ParticleTypes.WHITE_ASH, p.getX(), p.getY() + 0.6, p.getZ(), 40, 1.8, 0.5, 1.8, 0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(3.5),
                     e -> MaceEnchants.affects(e, p, null))) {
-                e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0), p);
-                e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1), p);
+                e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0), p);
+                e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), p);
             }
         }
     }
@@ -530,10 +530,15 @@ public final class GloamiteTraits {
             if (!p.hasInfiniteMaterials()) meal.shrink(1);
             return InteractionResult.SUCCESS;
         }
-        if (s.is(Blocks.GRASS_BLOCK) && random.nextFloat() < 0.2f) {
+        // Clicking the grass growing on a grass block counts too, since the first bone meal covers the block in grass.
+        BlockPos ground = s.is(Blocks.GRASS_BLOCK) ? pos : level.getBlockState(pos.below()).is(Blocks.GRASS_BLOCK) ? pos.below() : null;
+        // Only when the bone meal is really used on it, so clicking a flower over and over can't grow free ones.
+        boolean used = s.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock b && b.isValidBonemealTarget(level, pos, s, net.minecraft.world.level.block.BonemealSource.INTERACTION);
+        if (ground != null && used && random.nextFloat() < 0.2f) {
             for (int tries = 0; tries < 12; tries++) {
-                BlockPos q = pos.offset(random.nextInt(5) - 2, 1, random.nextInt(5) - 2);
-                if (level.getBlockState(q).isAir() && level.getBlockState(q.below()).is(Blocks.GRASS_BLOCK)) {
+                BlockPos q = ground.offset(random.nextInt(5) - 2, 1, random.nextInt(5) - 2);
+                BlockState at = level.getBlockState(q);
+                if ((at.isAir() || at.is(Blocks.SHORT_GRASS)) && level.getBlockState(q.below()).is(Blocks.GRASS_BLOCK)) {
                     level.setBlockAndUpdate(q, RARE_FLOWERS[random.nextInt(RARE_FLOWERS.length)].defaultBlockState());
                     bloom(level, q);
                     break;
