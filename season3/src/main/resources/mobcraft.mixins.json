@@ -29,7 +29,9 @@
     "PetSunMixin",
     "BoundTotemMixin",
     "SkullVisorBowMixin",
-    "SkullVisorTargetMixin"
+    "SkullVisorTargetMixin",
+    "GloamitePlayerMixin",
+    "GloamiteLivingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

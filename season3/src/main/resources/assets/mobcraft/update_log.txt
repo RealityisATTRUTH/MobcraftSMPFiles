@@ -1,6 +1,13 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.0
+- Gloamite tools now have traits. Hover a Gloamite tool to see its list
+- Sword: Sweep Hiss (sweeps reach farther), Soul Siphon (kills heal a heart), Brittle Armor (wears down their armor faster), Last Crack (hits harder under 3 hearts)
+- Pickaxe: Vein Sense (sneak to see Duskvein through walls), Ore Echo (chimes when more ore touches it), Shard Bonus (extra amethyst and quartz), Self Mend (repairs while mining in the dark), Glow Trail (mined spots glow for a while)
+- Axe: Splinter (chopping can splinter nearby mobs), Crystal Bite (hits crack mobs for damage over time), Rooted (half knockback while held), Sap Mend (repairs while chopping logs), Dusk Cleave (night crits hit everything in front)
+- Shovel: Excavate (sneak to dig 3 by 3), Ground Sense (warns of caves and lava below), Soul Dig (fast on soul sand, no slowdown), Buried Echo (can uncover suspicious sand or gravel), Dust Cloud (digging fast blinds mobs nearby)
+- Hoe: Harvest Sweep (harvests the ripe crops around), Auto Replant (replants with the seeds it drops), Till Wave (tills 3 by 3), Crystal Bloom (bone meal can grow rare flowers or amethyst), Wither Touch (hits wither mobs)
 # Season 3 Beta 4.9
 - Fixed: Gravity Well threw mobs right past the impact to the other side. The pull now matches how far away they are, so they land in a ring around where you hit
 - Fixed: Aftershock never hurt the mobs around you, because the mace's own knockback lifted them off the ground first. It now lands while they're still standing

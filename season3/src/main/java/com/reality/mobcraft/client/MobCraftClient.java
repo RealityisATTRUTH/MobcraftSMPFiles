@@ -25,6 +25,17 @@ public class MobCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SkybreakerClient.register();
+        // Gloamite tools list their traits in the tooltip.
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            String kind = com.reality.mobcraft.item.GloamiteTraits.kind(stack);
+            if (kind == null) return;
+            int at = Math.min(1, lines.size());
+            for (String t : com.reality.mobcraft.item.GloamiteTraits.TRAITS.get(kind)) {
+                lines.add(at++, net.minecraft.network.chat.Component.literal(t).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
+                        .append(net.minecraft.network.chat.Component.literal(" - " + com.reality.mobcraft.item.GloamiteTraits.WHAT.get(t))
+                                .withStyle(net.minecraft.ChatFormatting.GRAY)));
+            }
+        });
         HudConfig.load();
         AbilityKeys.register();
         EnergyHud.register();
