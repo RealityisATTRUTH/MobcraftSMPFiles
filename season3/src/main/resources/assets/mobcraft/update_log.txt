@@ -1,6 +1,15 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.4
+- Armor now rolls tiers: Cracked, Worn, Plain, Sturdy, Tough, Light, Steadfast, Hearty and Legendary. Each piece rolls its own
+- Bows and crossbows now roll tiers: Warped, Slack, Plain, Taut, Quick, Far-Shot and Legendary
+- Reroll armor with its repair material, a bow with string, or a crossbow with a stick, at any anvil
+- New rare troll tiers:
+  - Weapons and tools: Squeaky (hits squeak and knock mobs way back), Butterfingers (sometimes slips out of your hand), Confetti (kills burst into confetti, a little weaker) and Backwards (held upside down)
+  - Armor: Squeaky (your steps squeak, even sneaking), Itchy (you stop to scratch now and then), Drippy (you drip water everywhere, even in the Nether) and Bouncy (less fall damage, but you bounce)
+  - Bows: Boomerang (some arrows come back), Party (arrows trail confetti and pop), Wobbly (arrows wobble) and Chicken Shot (some arrows land as chickens)
+- Bow and troll tiers say what they do in the tooltip
 # Season 3 Beta 5.3
 - Fixed: Crystal Bloom only worked when you clicked bare grass blocks. It now also works on the grass growing on top, which is what you usually click after the first bone meal
 - Fixed: Crystal Bloom could grow rare flowers without using any bone meal by clicking a flower over and over

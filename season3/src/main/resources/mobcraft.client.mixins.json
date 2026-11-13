@@ -9,6 +9,8 @@
     "SkybreakerPoseMixin",
     "SkybreakerRotationMixin",
     "CameraShakeMixin",
+    "BackwardsItemMixin",
+    "BackwardsFirstPersonMixin",
     "EntityTeamColorMixin",
     "EntityHitboxDebugRendererMixin",
     "AvatarHelmetMixin",

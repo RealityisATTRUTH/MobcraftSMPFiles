@@ -26,6 +26,22 @@ public class MobCraftClient implements ClientModInitializer {
     public void onInitializeClient() {
         SkybreakerClient.register();
         // Gloamite tools list their traits in the tooltip.
+        // Tiers whose effect isn't an attribute (bow and troll tiers) say what they do under the name.
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            com.reality.mobcraft.item.Tiers.Tier tier = com.reality.mobcraft.item.Tiers.tier(stack);
+            if (tier == null || tier.desc() == null || lines.isEmpty()) return;
+            lines.add(1, net.minecraft.network.chat.Component.literal(tier.desc()).withStyle(tier.color()));
+        });
+        // Itchy armor: now and then you stop to scratch, and the camera shakes a little.
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            var p = client.player;
+            if (p == null || client.isPaused() || !com.reality.mobcraft.item.Tiers.wearing(p, "itchy")) return;
+            if (p.getRandom().nextInt(1200) != 0) return;
+            p.swing(net.minecraft.world.InteractionHand.OFF_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+            SkybreakerClient.shake = Math.max(SkybreakerClient.shake, 8);
+            p.level().playLocalSound(p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(),
+                    net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.6f, false);
+        });
         net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             String kind = com.reality.mobcraft.item.GloamiteTraits.kind(stack);
             if (kind == null) return;

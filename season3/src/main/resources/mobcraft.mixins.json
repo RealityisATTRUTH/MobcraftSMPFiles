@@ -33,7 +33,10 @@
     "GloamitePlayerMixin",
     "GloamiteLivingMixin",
     "TierNameMixin",
-    "TierAnvilMixin"
+    "TierAnvilMixin",
+    "AbstractArrowAccessor",
+    "BowTierMixin",
+    "CrossbowTierMixin"
   ],
   "injectors": {
     "defaultRequire": 1
