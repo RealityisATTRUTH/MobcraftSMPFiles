@@ -230,11 +230,14 @@ public final class GearEnchants {
         }
         if (direct != p) return;
         // Shieldbreaker: an axe that knocks a shield down shatters it.
-        if (blocked && held.is(ItemTags.AXES) && victim instanceof Player vp && vp.isBlocking()) {
+        // The axe has already knocked the shield down by now, so find the shield in either hand.
+        if (blocked && held.is(ItemTags.AXES) && victim instanceof Player vp) {
             int sb = lv(held, SHIELDBREAKER, level);
-            if (sb > 0) {
-                ItemStack shield = vp.getUseItem();
-                InteractionHand hand = vp.getUsedItemHand();
+            InteractionHand hand = null;
+            for (InteractionHand h : InteractionHand.values())
+                if (vp.getItemInHand(h).has(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS)) { hand = h; break; }
+            if (sb > 0 && hand != null) {
+                ItemStack shield = vp.getItemInHand(hand);
                 vp.getCooldowns().addCooldown(shield, 100 + 40 * sb);
                 vp.stopUsingItem();
                 shield.hurtAndBreak(15 * sb, vp, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);

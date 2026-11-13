@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.8
+- Fixed Shieldbreaker never working: the axe knocked the shield down first, so the enchant couldn't find it. It now shatters the shield as intended (extra cooldown and 15 durability per level)
+- Checked in multiplayer: the Shadow Essence drop, Unseen Hand visibility (hidden without the Shadow, shown with it), Shadow Crush, the mantle, Skybreaker and the Backwards grip
 # Season 3 Beta 5.7
 - The Unseenhush is now a dev item. The code is all there, but it's switched off until the players vote on it
 - It doesn't generate, isn't in the creative tab, and the Hush helmet does nothing while it's off
