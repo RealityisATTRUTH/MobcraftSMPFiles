@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.2
+- Echo Slam's rings are now blue soul flames with sculk bubbles. They close in on the spot you hit instead of trailing after a target that gets knocked away
 # Season 3 Beta 5.1
 - Tiers: every weapon and tool rolls a tier the first time it's in your inventory. It shows in front of the name, like "Keen Iron Sword"
 - The tiers are Broken, Dull, Plain, Keen, Swift, Heavy, Balanced, Far-Reaching and Legendary. Plain is the most common and changes nothing

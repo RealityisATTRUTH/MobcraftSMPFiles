@@ -237,20 +237,26 @@ public final class MaceEnchants {
         target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60 + 20 * lv, 0, false, false, true), attacker);
         level.playSound(null, target.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0f, 1.2f);
         level.playSound(null, target.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.5f, 1.0f);
-        // Blue rings close in around the target, then the echo lands.
+        // Blue rings close in on the spot where the mace hit, then the echo lands. They stay at the impact instead of
+        // following the target, so a target knocked away doesn't smear them into a trail.
+        double cx = target.getX(), cy = target.getY(), cz = target.getZ(), h = target.getBbHeight();
         for (int step = 0; step < 4; step++) {
             int s = step;
             later(level, step * 3, () -> {
-                if (!target.isAlive()) return;
-                double r = 1.8 - s * 0.4;
+                // Each wave is a ring of blue soul flames, which stay where they're put (and show from any angle), plus
+                // sculk charge bubbles that show from the side.
+                double r = 1.9 - s * 0.45;
                 for (int ring = 0; ring < 2; ring++) {
-                    double y = target.getY() + 0.3 + ring * target.getBbHeight() * 0.55;
-                    for (int i = 0; i < 32; i++) {
-                        double a = Math.PI * 2 * i / 32 + s * 0.3;
-                        level.sendParticles(SCULK_BLUE, target.getX() + Math.cos(a) * r, y, target.getZ() + Math.sin(a) * r, 1, 0, 0, 0, 0);
+                    double y = cy + 0.3 + ring * h * 0.55;
+                    for (int i = 0; i < 28; i++) {
+                        double a = Math.PI * 2 * i / 28 + s * 0.3;
+                        double x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
+                        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, true, false, x, y, z, 0, 0, 0, 0, 0);
+                        if (i % 2 == 0) level.sendParticles(new net.minecraft.core.particles.SculkChargeParticleOptions(0f), true, false,
+                                x, y, z, 1, 0, 0, 0, 0);
                     }
                 }
-                level.playSound(null, target.blockPosition(), SoundEvents.SCULK_CLICKING, SoundSource.PLAYERS, 1.0f, 0.8f + s * 0.15f);
+                level.playSound(null, cx, cy, cz, SoundEvents.SCULK_CLICKING, SoundSource.PLAYERS, 1.0f, 0.8f + s * 0.15f);
             });
         }
         later(level, ECHO_DELAY, () -> {
