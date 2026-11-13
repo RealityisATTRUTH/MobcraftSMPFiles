@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.10
+- Fixed the shadow hands' fingers for real. A bug squashed every finger into the palm, so the hand looked like a square on the end of the arm. The fingers now stretch out long with claw tips, like the concept art
+- The hands are back to the concept's pose and size
+- The Shadow Crush hand shows its fingers too, rising up over the heart
 # Season 3 Beta 5.9
 - Reworked the shadow hands so you can see the fingers. Before, the hand looked like a dark square on the end of the arm
 - Hands are bigger, with long splayed fingers, gaps between them, knuckles and bright claw tips, and a thinner glow so the fingers don't blur together
