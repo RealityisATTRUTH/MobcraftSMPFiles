@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.14
+- The helmet's bat ears are now 3D. Every pixel is a little block, with real thickness you can see from any side
+- Each ear is a cupped bowl: the dark rim stands out and the pink inside sits deep in the middle
+- The ears are thickest at the base and thinner toward the tip, and they curve gently forward near the top
 # Season 3 Beta 5.13
 - A helmet's warden tendrils, bat ears or rabbit ears never show together with your mob's own ears, tendrils or gills. The helmet's piece shows and your mob's steps aside, like a Rabbit's ears under a tendril helmet, or a Warden's tendrils under a rabbit-ears helmet
 - One tendril or one bat ear on the helmet still pairs with the Warden's or Bat's own on the other side
