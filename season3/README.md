@@ -1,4 +1,4 @@
-# MobCraft Season 3 (beta 5.14)
+# MobCraft Season 3 (beta 5.15)
 
 Minecraft 26.3, Fabric. Every player needs this mod installed on their own game.
 
@@ -10,7 +10,7 @@ Improvements are welcome.
 
 ## What's in this build
 
-- **Mob roles.** /setmob gives a player a mob. Their mob, energy and curse are
+- **Mob roles.** /setmob gives a player a mob. Each mob belongs to one player at a time, online or not; /freemob <mob> takes it back so it can go to someone else. Their mob, energy and curse are
   saved with the world and kept through death.
 - **Energy.** Each mob has a max and a regen rate. The energy bar shows the
   mob name, energy and curse timer. Press H to drag it anywhere on screen.

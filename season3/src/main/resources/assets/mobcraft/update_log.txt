@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.15
+- Each mob belongs to one player at a time, like in the original MobCraft plugin. /setmob won't give a mob that someone else already has, even while they're offline
+- A mob is free again once its player switches to another mob or to none
+- New admin command /freemob <mob> takes a mob from whoever has it, even while they're offline. They join with no mob next time
+- Long headings in the Update Log wrap onto the next line instead of running past the panel
 # Season 3 Beta 5.14
 - The helmet's bat ears are now 3D. Every pixel is a little block, with real thickness you can see from any side
 - Each ear is a cupped bowl: the dark rim stands out and the pink inside sits deep in the middle
