@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.13
+- A helmet's warden tendrils, bat ears or rabbit ears never show together with your mob's own ears, tendrils or gills. The helmet's piece shows and your mob's steps aside, like a Rabbit's ears under a tendril helmet, or a Warden's tendrils under a rabbit-ears helmet
+- One tendril or one bat ear on the helmet still pairs with the Warden's or Bat's own on the other side
 # Season 3 Beta 5.12
 - Enchant cap: each item can hold only so many MobCraft enchants. Mace, trident, helmet, chestplate and leggings take 1. Sword, axe, bow, crossbow and boots take 2. Vanilla enchants don't count
 - Unbinding Severance doesn't count toward the cap

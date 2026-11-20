@@ -1,4 +1,4 @@
-# MobCraft Season 3 (beta 5.12)
+# MobCraft Season 3 (beta 5.13)
 
 Minecraft 26.3, Fabric. Every player needs this mod installed on their own game.
 
