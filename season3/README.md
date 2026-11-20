@@ -1,4 +1,4 @@
-# MobCraft Season 3 (alpha)
+# MobCraft Season 3 (beta 5.12)
 
 Minecraft 26.3, Fabric. Every player needs this mod installed on their own game.
 
@@ -312,6 +312,37 @@ Improvements are welcome.
   the body, bursts in light and splinters into 2 Star Fragments.
 - **Advancement tabs.** Everyone gets the vanilla tab roots on join, so every
   tab shows from the start.
+
+## Gear and items
+
+- **Duskvein and Gloamite.** Duskvein is a rare Deep Dark ore. In the enchanting
+  table's lapis slot it can push maxed enchants past their max and awaken custom
+  enchants. Mining it sometimes gives Gloamite, a tier above netherite: seal it
+  with rose gold (Dusk Binding) and smith it onto netherite gear with the
+  template from Ancient City chests.
+- **Gloamite traits.** Every Gloamite tool rolls 2 traits from its own list of
+  5 or so (24 in all). The Duskvein Anvil rerolls them.
+- **Tiers.** Weapons, tools, armor, bows and crossbows roll a tier the first
+  time you get them (Broken to Legendary), shown before the name. Reroll at an
+  anvil. 12 rare troll tiers, like Squeaky, Butterfingers, Backwards and
+  Chicken Shot.
+- **Custom enchants.** 24 enchants for every kind of gear, from Phantom Edge and
+  Ricochet to Homing, Grapple, Maelstrom, Dash and Magnetic. Found in Ancient
+  City chests and ominous vaults, or awakened by Duskvein.
+- **Mace enchants.** Gravity Well, Aftershock, Skybreaker and Echo Slam, plus
+  Wind Burst IV and V.
+- **The Stronghold Tome.** A rare book with four powers: Binding Word, Word of
+  Silence, Unwriting and Page Storm. The Strongholder's Mantle appears while
+  you read. The Unbinding Severance enchant cuts its chains faster.
+- **The Witch's Shadow.** Kill a normal player for a Shadow Essence, combine it
+  with an amethyst shard and absorb it. It gives Shadow Crush (X) and lets you
+  see Unseen Hands.
+- **Unseen Hand.** A chestplate enchant: shadow hands rise from your back and
+  drag whoever you look at to you. Only you and Shadow holders see the hands.
+- **The Unseenhush.** A dev item, coded but switched off until the players vote
+  on it. Moderators can test it with `/mobcraftdev unseenhush on`.
+
+The full history is in src/main/resources/assets/mobcraft/update_log.txt.
 
 ## Build
 

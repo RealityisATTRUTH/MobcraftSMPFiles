@@ -1,0 +1,50 @@
+/item replace entity Reality armor.chest with netherite_chestplate[enchantments={"mobcraft:unseen_hand":3}]
+/tp Swapper 100.5 200 106.5 180 0
+/tp Reality 100.5 200 98.5 0 0
+/kill @e[type=!player]
+/summon husk 100.5 200 106.5 {Rotation:[180f,0f],attributes:[{id:"minecraft:movement_speed",base:0}]}
+/tp Swapper 106.5 200 102.5 90 0
+/tp Reality 100.5 200 98.5 0 0
+/kill @e[type=!player]
+/summon husk 100.5 200 104.5 {Rotation:[180f,0f],attributes:[{id:"minecraft:movement_speed",base:0}]}
+/tp Swapper 104.5 200 101.5 90 10
+/tp Reality 100.5 200 98.5 0 0
+/item replace entity Swapper weapon.mainhand with mobcraft:shadow_shard
+/kill @e[type=!player]
+/summon husk 100.5 200 104.5 {Rotation:[180f,0f],attributes:[{id:"minecraft:movement_speed",base:0}]}
+/tp Swapper 104.5 200 101.5 90 10
+/tp Reality 100.5 200 98.5 0 0
+/kill @e[type=!player]
+/summon husk 100.5 200 103.5 {Rotation:[0f,0f],attributes:[{id:"minecraft:movement_speed",base:0}]}
+/tp Swapper 100.5 200 108.5 180 10
+/tp Reality 103.5 200 101.5 45 10
+/tp Swapper 100.5 200 105.5 180 15
+/kill @e[type=!player]
+/clear Swapper
+/item replace entity Swapper weapon.offhand with shield
+/item replace entity Reality weapon.mainhand with netherite_axe[enchantments={"mobcraft:shieldbreaker":3}]
+/tp Swapper 100.5 200 101.5 180 0
+/tp Reality 100.5 200 98.5 0 0
+/data get entity Swapper equipment.offhand
+/clear @a
+/item replace entity Reality weapon.mainhand with diamond_sword[mobcraft:tier={names:["backwards"],seed:1}]
+/tp Swapper 100.5 200 102.5 180 0
+/tp Reality 100.5 200 99.5 0 0
+/item replace entity Reality weapon.mainhand with mobcraft:stronghold_tome
+/item replace entity Reality weapon.mainhand with diamond_sword[mobcraft:tier={names:["backwards"],seed:1}]
+/tp Swapper 101.5 200 102 160 0
+/tp Reality 100.5 200 100 0 0
+/item replace entity Reality weapon.mainhand with mace[enchantments={"mobcraft:skybreaker":3}]
+/tp Swapper 100.5 200 110 180 -35
+/tp Reality 100.5 200 100 180 0
+/tp Swapper 100.5 200 105 180 -45
+/tp Reality 100.5 200 99 180 0
+/item replace entity Reality weapon.mainhand with mace[enchantments={"mobcraft:skybreaker":3}]
+/kill @e[type=!player]
+/clear @a
+/effect give @a resistance 999 4 true
+/item replace entity Swapper weapon.offhand with shield
+/item replace entity Reality weapon.mainhand with netherite_axe[enchantments={"mobcraft:shieldbreaker":3}]
+/tp Swapper 100.5 200 101.5 180 0
+/tp Reality 100.5 200 98.5 0 0
+/data get entity Swapper equipment.offhand

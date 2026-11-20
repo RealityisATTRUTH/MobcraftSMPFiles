@@ -1,6 +1,12 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.12
+- Enchant cap: each item can hold only so many MobCraft enchants. Mace, trident, helmet, chestplate and leggings take 1. Sword, axe, bow, crossbow and boots take 2. Vanilla enchants don't count
+- Unbinding Severance doesn't count toward the cap
+- The anvil shows no result if it would go past the cap, and Duskvein won't awaken an enchant past it. Gear that already has more keeps them
+- The tooltip shows how many MobCraft enchants an item holds out of its cap
+- Same number on every Minecraft version: Beta 5.11 was the 26.1, 26.2 and 1.21.x builds, so 26.3 goes from 5.10 straight to 5.12
 # Season 3 Beta 5.10
 - Fixed the shadow hands' fingers for real. A bug squashed every finger into the palm, so the hand looked like a square on the end of the arm. The fingers now stretch out long with claw tips, like the concept art
 - The hands are back to the concept's pose and size

@@ -1,0 +1,7 @@
+# MobCraft anti-cheat. Each check is on or off. ESP and X-ray are allowed and never checked.
+# It never kicks or bans: it logs, warns operators and tells the player.
+# allowed= lines are players taken off the anti-cheat. Easiest to change with /mobcraftanticheat.
+flight=on
+auto_totem=on
+crystal_macro=on
+anchor_macro=on
