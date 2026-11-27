@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.23
+- The King of the Last Chain holds its head higher on a bone neck, so you can see its open jaw and teeth
+- It rises as soon as you arrive in the Shattered Court, instead of waiting for you to step onto the arena
+- It walks straight at you now. It doesn't spin round on the spot when it gets close
 # Season 3 Beta 5.22
 - The Axolotl is half size now, like the Rabbit and the Bat, and keeps the full-size hitbox for getting hit
 - An Axolotl's third-person camera sits farther back, like the Rabbit's

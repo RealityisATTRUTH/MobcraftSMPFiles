@@ -71,7 +71,7 @@ public class ColossusModel extends EntityModel<ColossusRenderState> {
         this.body.zRot = this.body.zRot + Mth.sin(t) * 0.04F * sp;
         this.body.xRot = this.body.xRot + Mth.sin(age * 0.05F) * 0.025F;
         this.head.yRot = this.head.yRot + Mth.clamp(s.yRot, -55.0F, 55.0F) * (float) (Math.PI / 180.0) * 0.75F;
-        this.head.xRot = this.head.xRot + s.xRot * (float) (Math.PI / 180.0) * 0.45F;
+        this.head.xRot = this.head.xRot + Mth.clamp(s.xRot, -30.0F, 12.0F) * (float) (Math.PI / 180.0) * 0.35F;
         this.head.zRot = this.head.zRot + (Mth.sin(age * 0.037F) * 0.1F + (Mth.sin(age * 0.9F) > 0.97F ? 0.12F : 0.0F));
         this.jaw.xRot = this.jaw.xRot + (Mth.sin(age * 0.06F) * 0.1F + Mth.sin(age * 0.7F) * 0.02F);
 

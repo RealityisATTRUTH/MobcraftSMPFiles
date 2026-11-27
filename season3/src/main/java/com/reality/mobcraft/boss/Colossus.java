@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,6 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.damagesource.DamageSource;
@@ -37,6 +39,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 public class Colossus extends Monster {
@@ -68,6 +71,8 @@ public class Colossus extends Monster {
     private int meleeCooldown;
     private int lastStride;
     private int spinTicks;
+    private int repathTicks;
+    private Path route;
 
     public Colossus(EntityType<? extends Colossus> type, Level level) {
         super(type, level);
@@ -235,8 +240,11 @@ public class Colossus extends Monster {
                 this.entityData.set(DATA_SWING, 12);
                 this.doHurtTarget(level, target);
                 this.meleeCooldown = 30;
-            } else if (dist > 4.0) {
-                this.getNavigation().moveTo(target, 1.0);
+            } else if (dist > 4.5) {
+                this.walkTowards(target);
+            } else {
+                this.getNavigation().stop();
+                this.turnTowards(target);
             }
         }
 
@@ -258,6 +266,67 @@ public class Colossus extends Monster {
             server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_DEATH, SoundSource.HOSTILE, 5.0F, 0.4F);
             Court.killed(server);
         }
+    }
+
+    private void walkTowards(Player target) {
+        if (this.distanceTo(target) < 28.0F && this.hasLineOfSight(target) && this.groundAhead(target)) {
+            this.route = null;
+            this.getNavigation().stop();
+            this.getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), 1.0);
+        } else {
+            boolean moved = this.route != null && this.route.getEndNode() != null && this.route.getEndNode().asBlockPos().distSqr(target.blockPosition()) > 9.0;
+            if (this.route == null || this.route.isDone() || --this.repathTicks <= 0 && moved) {
+                this.repathTicks = 20;
+                this.route = this.getNavigation().createPath(target, 1);
+                this.getNavigation().stop();
+                if (this.route != null && !this.route.isDone()) {
+                    this.route.advance();
+                }
+            }
+
+            if (this.route != null) {
+                while (!this.route.isDone()) {
+                    Vec3 at = this.route.getEntityPosAtNode(this, this.route.getNextNodeIndex());
+                    double dx = at.x - this.getX();
+                    double dz = at.z - this.getZ();
+                    if (dx * dx + dz * dz > 6.25) {
+                        break;
+                    }
+
+                    this.route.advance();
+                }
+
+                if (!this.route.isDone()) {
+                    Vec3 at = this.route.getNextEntityPos(this);
+                    this.getMoveControl().setWantedPosition(at.x, at.y, at.z, 1.0);
+                }
+            }
+        }
+    }
+
+    private boolean groundAhead(Player target) {
+        double dx = target.getX() - this.getX();
+        double dz = target.getZ() - this.getZ();
+        double len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 0.01) {
+            return true;
+        } else {
+            BlockPos ahead = BlockPos.containing(this.getX() + dx / len * 3.0, this.getY() - 0.5, this.getZ() + dz / len * 3.0);
+
+            for (int i = 0; i < 4; i++) {
+                if (!this.level().getBlockState(ahead.below(i)).isAir()) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
+    private void turnTowards(Player target) {
+        float want = (float)(Mth.atan2(target.getZ() - this.getZ(), target.getX() - this.getX()) * 180.0F / (float)Math.PI) - 90.0F;
+        this.setYRot(Mth.approachDegrees(this.getYRot(), want, 8.0F));
+        this.setYBodyRot(this.getYRot());
     }
 
     private void startMove() {

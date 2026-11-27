@@ -104,8 +104,7 @@ public final class Court {
                         rescue(court, p, bosses.isEmpty() ? null : bosses.get(0), now);
                     }
 
-                    boolean onArena = Math.hypot(p.getX(), p.getZ()) < 28.0 && p.getY() > 97.0;
-                    if (onArena && bosses.isEmpty() && !p.isCreative() && now - lastKill > 3600L) {
+                    if (bosses.isEmpty() && now - lastKill > 3600L && court.isPositionEntityTicking(new BlockPos(0, 100, 0))) {
                         bosses = List.of(rise(court));
                     }
                 }
