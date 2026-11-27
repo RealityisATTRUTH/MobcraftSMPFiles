@@ -1,6 +1,8 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.18
+- Turning into a rabbit with the helmet's Rabbit Ears moves the third-person camera farther back too, so the view isn't cramped
 # Season 3 Beta 5.17
 - The Bat's own ears are now 3D, built from the same little blocks as the helmet's bat ears
 - A Rabbit's third-person camera sits farther back, so you can see yourself and what's around you

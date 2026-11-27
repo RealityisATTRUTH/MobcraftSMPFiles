@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin({Camera.class})
 public abstract class RabbitCameraMixin {
-    private static final float RABBIT_ZOOM = 1.75F;
+    private static final float RABBIT_ZOOM = 0.875F;
     @Shadow
     private Entity entity;
 
@@ -21,6 +21,14 @@ public abstract class RabbitCameraMixin {
         argsOnly = true
     )
     private float mobcraft$rabbitZoom(float distance) {
-        return this.entity instanceof Player player && "rabbit".equals(player.getAttached(MobAttachments.MOB)) ? distance * 1.75F : distance;
+        if (this.entity instanceof Player player
+            && (Boolean.TRUE.equals(player.getAttached(MobAttachments.RABBIT_DISGUISE)) || "rabbit".equals(player.getAttached(MobAttachments.MOB)))) {
+            float scale = player.getScale();
+            if (scale > 0.0F && scale < 1.0F) {
+                return Math.max(distance, distance / scale * 0.875F);
+            }
+        }
+
+        return distance;
     }
 }
