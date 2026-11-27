@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.19
+- The 3D bat ears curl forward more: 45 degrees at the tip instead of 35, with the bend starting a little lower
+- Same ears on the helmet's Bat Ears and on the Bat mob
 # Season 3 Beta 5.18
 - Turning into a rabbit with the helmet's Rabbit Ears moves the third-person camera farther back too, so the view isn't cramped
 # Season 3 Beta 5.17
