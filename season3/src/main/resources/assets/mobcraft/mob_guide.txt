@@ -37,7 +37,7 @@
 - Ultimate, U: Arrow Rain. Arrows rain down where you look, up to 48 blocks away: 48 arrows over 3 seconds across 5 blocks. They can't be picked up.
 - Mob item: Skull Visor, a shattered skeleton's skull with eye sockets carved like old snow goggles, worn as a helmet. Skeletons, strays, bogged, parched and wither skeletons can't hurt you, projectiles do 40% less damage, and bows draw 25% faster. But you burn in sunlight like a skeleton and see out only through the goggles' two narrow slits. As strong as a leather helmet, repaired with bones. Drops when another player kills you.
 # AXOLOTL
-- Passive: Water Breathing, Dolphin's Grace, instant respawn. Regeneration II only in water or rain.
+- Passive: half size, Water Breathing, Dolphin's Grace, instant respawn. Regeneration II only in water or rain.
 - Drying out: after 5 minutes dry, takes half a heart every 2 seconds until wet
 - Gills: the axolotl's pink gills around your head. They fan out and flutter in water or rain, and droop back when you're dry.
 - Play Dead: R, in water: 10s frozen, can't attack, mobs lose interest, Regeneration III. 25 energy, 45s cooldown.

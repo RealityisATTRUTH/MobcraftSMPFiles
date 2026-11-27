@@ -22,7 +22,11 @@ public abstract class RabbitCameraMixin {
     )
     private float mobcraft$rabbitZoom(float distance) {
         if (this.entity instanceof Player player
-            && (Boolean.TRUE.equals(player.getAttached(MobAttachments.RABBIT_DISGUISE)) || "rabbit".equals(player.getAttached(MobAttachments.MOB)))) {
+            && (
+                Boolean.TRUE.equals(player.getAttached(MobAttachments.RABBIT_DISGUISE))
+                    || "rabbit".equals(player.getAttached(MobAttachments.MOB))
+                    || "axolotl".equals(player.getAttached(MobAttachments.MOB))
+            )) {
             float scale = player.getScale();
             if (scale > 0.0F && scale < 1.0F) {
                 return Math.max(distance, distance / scale * 0.875F);
