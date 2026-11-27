@@ -73,6 +73,7 @@ import com.reality.mobcraft.net.SetGroupsPayload;
 import com.reality.mobcraft.net.TeamPingPayload;
 import com.reality.mobcraft.net.ToggleAbilityPayload;
 import com.reality.mobcraft.net.ToggleBehaviorPayload;
+import com.reality.mobcraft.outer.Outer;
 import com.reality.mobcraft.rts.MobBehavior;
 import com.reality.mobcraft.rts.PetSystem;
 import com.reality.mobcraft.rts.RtsControl;
@@ -156,6 +157,7 @@ public class MobCraft implements ModInitializer {
         ThornCrown.register();
         CourtPortal.register();
         Court.register();
+        Outer.register();
         PayloadTypeRegistry.clientboundPlay().register(GlowPayload.TYPE, GlowPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(GhostSyncPayload.TYPE, GhostSyncPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(EssenceOrbPayload.TYPE, EssenceOrbPayload.CODEC);

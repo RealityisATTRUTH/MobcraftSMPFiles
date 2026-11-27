@@ -119,5 +119,16 @@
   "item.mobcraft.hush": "The Hush",
   "block.mobcraft.gloamite_block": "Block of Gloamite",
   "block.mobcraft.gloamite_portal": "Gloamite Portal",
-  "item.mobcraft.thorn_crown": "Thorn Crown"
+  "item.mobcraft.thorn_crown": "Thorn Crown",
+  "block.mobcraft.thornmoss": "Thornmoss",
+  "block.mobcraft.gloam_turf": "Gloam Turf",
+  "block.mobcraft.thornwood_log": "Thornwood Log",
+  "block.mobcraft.thorn_bramble": "Thorn Bramble",
+  "block.mobcraft.thorn_bud": "Thorn Bud",
+  "block.mobcraft.gloambloom": "Gloambloom",
+  "block.mobcraft.duskbloom": "Duskbloom",
+  "block.mobcraft.gloambulb": "Gloambulb",
+  "entity.mobcraft.gloamwalker": "Gloamwalker",
+  "biome.mobcraft.thornwood": "Thornwood",
+  "biome.mobcraft.gloam_gardens": "Gloam Gardens"
 }

@@ -13,6 +13,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -46,6 +47,8 @@ public final class Court {
     public static final BlockPos ARRIVAL = new BlockPos(0, 97, -60);
     private static final BlockPos BUILT_MARKER = new BlockPos(0, 40, 0);
     private static final BlockPos SEEDED_MARKER = new BlockPos(1, 40, 0);
+    private static final BlockPos DEFEATED_MARKER = new BlockPos(2, 40, 0);
+    private static final BlockPos GATEWAY = new BlockPos(0, 103, 0);
     private static final int VOID_Y = 60;
     private static final int RESPAWN_COOLDOWN = 3600;
     public static final AttachmentType<GlobalPos> RETURN = AttachmentRegistry.create(
@@ -107,7 +110,7 @@ public final class Court {
                         rescue(court, p, bosses.isEmpty() ? null : bosses.get(0), now);
                     }
 
-                    if (bosses.isEmpty() && now - lastKill > 3600L && now - lastRise > 200L && court.isPositionEntityTicking(new BlockPos(0, 100, 0))) {
+                    if (bosses.isEmpty() && !defeated(court) && now - lastRise > 200L && court.isPositionEntityTicking(new BlockPos(0, 100, 0))) {
                         lastRise = now;
                         bosses = List.of(rise(court));
                     }
@@ -163,6 +166,52 @@ public final class Court {
 
     static void killed(ServerLevel level) {
         lastKill = level.getGameTime();
+        if (isCourt(level)) {
+            level.setBlock(DEFEATED_MARKER, Blocks.BEDROCK.defaultBlockState(), 2);
+            buildGateway(level, GATEWAY);
+            level.playSound(null, GATEWAY.getX(), GATEWAY.getY(), GATEWAY.getZ(), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 4.0F, 0.8F);
+
+            for (ServerPlayer p : level.players()) {
+                p.sendSystemMessage(Component.literal("The last chain breaks. A gateway opens on the dais.").withStyle(ChatFormatting.LIGHT_PURPLE), false);
+            }
+        }
+    }
+
+    public static boolean defeated(ServerLevel court) {
+        return court.getBlockState(DEFEATED_MARKER).is(Blocks.BEDROCK);
+    }
+
+    public static boolean atGateway(ServerPlayer p) {
+        return Math.hypot(p.getX() - 1.0, p.getZ()) < 6.0 && p.getY() > 100.0;
+    }
+
+    public static void buildGateway(ServerLevel level, BlockPos corner) {
+        BlockState frame = Blocks.CRYING_OBSIDIAN.defaultBlockState();
+
+        for (int x = -1; x <= 2; x++) {
+            level.setBlock(corner.offset(x, -1, 0), frame, 2);
+            level.setBlock(corner.offset(x, 3, 0), frame, 2);
+        }
+
+        for (int y = 0; y < 3; y++) {
+            level.setBlock(corner.offset(-1, y, 0), frame, 2);
+            level.setBlock(corner.offset(2, y, 0), frame, 2);
+
+            for (int x = 0; x < 2; x++) {
+                level.setBlock(corner.offset(x, y, 0), CourtPortal.PORTAL.defaultBlockState().setValue(CourtPortal.PortalBlock.AXIS, Axis.X), 18);
+            }
+        }
+    }
+
+    public static void fromOuter(ServerPlayer player) {
+        ServerLevel court = player.level().getServer().getLevel(LEVEL);
+        if (court != null) {
+            player.teleport(
+                new TeleportTransition(
+                    court, new Vec3(GATEWAY.getX() + 1, GATEWAY.getY(), GATEWAY.getZ() + 3.5), Vec3.ZERO, 0.0F, 0.0F, TeleportTransition.PLAY_PORTAL_SOUND
+                )
+            );
+        }
     }
 
     private static BlockState block(String id, Block fallback) {

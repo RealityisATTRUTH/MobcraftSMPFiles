@@ -1,0 +1,26 @@
+{
+  "attributes": {
+    "minecraft:visual/fog_color": "#2c1042",
+    "minecraft:visual/sky_color": "#14061f"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

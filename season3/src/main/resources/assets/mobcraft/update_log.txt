@@ -1,6 +1,14 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.25
+- The King of the Last Chain only rises once. When he dies he stays dead, and a gateway opens on the dais
+- The gateway leads to the outer islands: endless floating islands round the Shattered Court, like the End's
+- Thornwood: black thorn trees crowned with purple thorns and glowing buds, on thornmoss
+- The Cages: iron cages hanging on chains from a dead thornwood tree out over the void, with bones and a chest of loot
+- Gloam Gardens: gloam turf covered in glowing gloamblooms, duskblooms and gloambulbs, with amethyst spires
+- New mob, the Gloamwalker: the outer islands' enderman. Faceless, with crystals growing out of it. Look at it and it comes for you. It plants flowers where it walks and sometimes drops Gloamite
+- New blocks: Thornmoss, Gloam Turf, Thornwood Log, Thorn Bramble, Thorn Bud, Gloambloom, Duskbloom, Gloambulb
 # Season 3 Beta 5.24
 - The King of the Last Chain has new moves:
 - Chain Hook: it flings a chain at you when you keep your distance and reels you in. Break its line of sight or have your shield up and it misses

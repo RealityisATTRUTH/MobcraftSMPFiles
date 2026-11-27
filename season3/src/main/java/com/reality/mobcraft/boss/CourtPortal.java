@@ -2,6 +2,7 @@ package com.reality.mobcraft.boss;
 
 import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.item.Gloamite;
+import com.reality.mobcraft.outer.Outer;
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -265,7 +266,13 @@ public final class CourtPortal {
                     } else {
                         COOLDOWN.put(p.getUUID(), now);
                         if (Court.isCourt(level)) {
-                            Court.leave(p);
+                            if (Court.atGateway(p)) {
+                                Outer.enter(p);
+                            } else {
+                                Court.leave(p);
+                            }
+                        } else if (Outer.isOuter(level)) {
+                            Court.fromOuter(p);
                         } else {
                             Court.enter(p);
                         }

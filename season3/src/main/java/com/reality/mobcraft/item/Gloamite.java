@@ -6,6 +6,7 @@ import com.mojang.serialization.JsonOps;
 import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.boss.CourtPortal;
 import com.reality.mobcraft.boss.ThornCrown;
+import com.reality.mobcraft.outer.OuterBlocks;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -164,6 +165,11 @@ public final class Gloamite {
 
         output.accept(CourtPortal.GLOAMITE_BLOCK_ITEM);
         output.accept(ThornCrown.ITEM);
+
+        for (Item i : OuterBlocks.ITEMS) {
+            output.accept(i);
+        }
+
         output.accept(Shadow.ESSENCE);
         output.accept(Shadow.SHARD);
     }

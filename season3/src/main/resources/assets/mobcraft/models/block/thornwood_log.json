@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "mobcraft:block/thornwood_log_top",
+    "side": "mobcraft:block/thornwood_log"
+  }
+}
