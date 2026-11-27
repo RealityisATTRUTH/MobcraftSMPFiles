@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "mobcraft:block/gloamite_portal_ns"
+    },
+    "axis=z": {
+      "model": "mobcraft:block/gloamite_portal_ew"
+    }
+  }
+}

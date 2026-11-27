@@ -2,6 +2,7 @@ package com.reality.mobcraft.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.reality.mobcraft.MobCraft;
+import com.reality.mobcraft.boss.ThornCrown;
 import com.reality.mobcraft.item.ModItems;
 import com.reality.mobcraft.item.StrongholdTome;
 import com.reality.mobcraft.mob.MobAttachments;
@@ -1112,6 +1113,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         SkybreakerClient.extract(entity, state, partialTicks);
         MantleRenderer.extract(entity, state, partialTicks);
         state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
+        state.setData(ThornCrownLayer.WEARING, entity.getItemBySlot(EquipmentSlot.HEAD).is(ThornCrown.ITEM));
         state.setData(REALLY_INVISIBLE, entity.isInvisible());
         Integer shellBits = (Integer)entity.getAttached(MobAttachments.LOOK);
         int shellLook = shellBits == null ? 0 : shellBits;

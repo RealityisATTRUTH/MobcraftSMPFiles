@@ -4,6 +4,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import com.reality.mobcraft.MobCraft;
+import com.reality.mobcraft.boss.CourtPortal;
+import com.reality.mobcraft.boss.ThornCrown;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -14,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -41,14 +42,9 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
-import net.minecraft.world.level.storage.loot.BuiltInLootTables;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.phys.AABB;
 
 public final class Gloamite {
-    private static final float TEMPLATE_CHANCE = 0.16F;
     public static final Item GLOAMITE = item(
         "gloamite", Rarity.EPIC, "Duskvein that reacted with the air", "Bind it with a Dusk Binding to put it on netherite armor"
     );
@@ -57,7 +53,9 @@ public final class Gloamite {
     public static final Item BOUND_GLOAMITE = item(
         "bound_gloamite", Rarity.EPIC, "Use it in a smithing table with the Gloamite Upgrade", "and a piece of netherite armor"
     );
-    public static final Item TEMPLATE = item("gloamite_upgrade_smithing_template", Rarity.EPIC, "Smithing template", "Netherite armor + Bound Gloamite");
+    public static final Item TEMPLATE = item(
+        "gloamite_upgrade_smithing_template", Rarity.EPIC, "Smithing template", "Netherite armor + Bound Gloamite", "Dropped by the Crowned Colossus"
+    );
     private static final Map<BlockPos, Gloamite.Pending> PENDING = new HashMap<>();
     private static final List<String> GEAR = List.of("helmet", "chestplate", "leggings", "boots", "sword", "axe", "pickaxe", "shovel", "hoe");
 
@@ -78,11 +76,6 @@ public final class Gloamite {
     }
 
     public static void register() {
-        LootTableEvents.MODIFY.register((key, table, source, registries) -> {
-            if (source.isBuiltin() && key.equals(BuiltInLootTables.ANCIENT_CITY)) {
-                table.withPool(LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(0.16F)).add(LootItem.lootTableItem(TEMPLATE)));
-            }
-        });
         PlayerBlockBreakEvents.AFTER
             .register(
                 (level, player, pos, state, blockEntity) -> {
@@ -169,6 +162,8 @@ public final class Gloamite {
             output.accept(i);
         }
 
+        output.accept(CourtPortal.GLOAMITE_BLOCK_ITEM);
+        output.accept(ThornCrown.ITEM);
         output.accept(Shadow.ESSENCE);
         output.accept(Shadow.SHARD);
     }

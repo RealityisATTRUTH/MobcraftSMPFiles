@@ -1,6 +1,15 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.20
+- New boss: the Crowned Colossus, a hollow titan with a crumbling skull face, long clawed fingers in purple bone, a glowing core in a cage of ribs, and a thorn crown that spins every time it attacks
+- It shakes the ground with every step. It claws at you up close and smashes the ground, sending out a shockwave you have to jump over
+- It lives in a new dimension, the Shattered Court: purple void with floating islands, a ring of broken pillars round its arena, chains and crystals
+- Getting there: make Blocks of Gloamite (4 Gloamite each), build a frame like a nether portal (at least 2 wide and 3 tall inside) and use a piece of Gloamite on it
+- You arrive on a small island with the way home. Stepping stones lead to the arena, and the Colossus rises when you step onto it
+- Fall into the void while it's alive and it drags you back onto the arena. It won't let the fight end early
+- It always drops the Gloamite Upgrade template and its crown, the Thorn Crown, which you can wear. It comes back three minutes after it falls
+- The Gloamite Upgrade template isn't in Ancient City chests any more
 # Season 3 Beta 5.19
 - The 3D bat ears curl forward more: 45 degrees at the tip instead of 35, with the bend starting a little lower
 - Same ears on the helmet's Bat Ears and on the Bat mob

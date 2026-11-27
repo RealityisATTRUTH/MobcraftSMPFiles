@@ -64,6 +64,7 @@
   "key.mobcraft.essence": "Essence Power",
   "item.mobcraft.shulker_scale": "Shulker Essence",
   "entity.mobcraft.ghast_wisp": "Ghast Wisp",
+  "entity.mobcraft.colossus": "Crowned Colossus",
   "item.mobcraft.stronghold_tome": "Stronghold Tome",
   "item.mobcraft.duskvein": "Duskvein",
   "block.mobcraft.duskvein_ore": "Duskvein Ore",
@@ -115,5 +116,8 @@
   "item.mobcraft.shadow_shard": "Shadow Shard",
   "key.mobcraft.shadow_crush": "Shadow Crush",
   "block.mobcraft.unseenhush": "The Unseenhush",
-  "item.mobcraft.hush": "The Hush"
+  "item.mobcraft.hush": "The Hush",
+  "block.mobcraft.gloamite_block": "Block of Gloamite",
+  "block.mobcraft.gloamite_portal": "Gloamite Portal",
+  "item.mobcraft.thorn_crown": "Thorn Crown"
 }

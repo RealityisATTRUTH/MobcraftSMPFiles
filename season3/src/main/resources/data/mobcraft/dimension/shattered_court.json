@@ -1,0 +1,18 @@
+{
+  "type": "mobcraft:shattered_court",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "mobcraft:shattered_court",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}
