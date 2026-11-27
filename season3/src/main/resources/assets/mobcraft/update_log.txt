@@ -1,6 +1,12 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.17
+- The Bat's own ears are now 3D, built from the same little blocks as the helmet's bat ears
+- A Rabbit's third-person camera sits farther back, so you can see yourself and what's around you
+- The MobCraft creative tab has every MobCraft enchanted book now, one for each level
+- The MobCraft creative tab has the Gloamite armor and tools too
+- Same number on Fabric and NeoForge: Beta 5.16 was the first NeoForge release, so Fabric goes from 5.15 to 5.17
 # Season 3 Beta 5.15
 - Each mob belongs to one player at a time, like in the original MobCraft plugin. /setmob won't give a mob that someone else already has, even while they're offline
 - A mob is free again once its player switches to another mob or to none

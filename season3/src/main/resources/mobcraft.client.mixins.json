@@ -9,6 +9,7 @@
     "SkybreakerPoseMixin",
     "SkybreakerRotationMixin",
     "CameraShakeMixin",
+    "RabbitCameraMixin",
     "BackwardsItemMixin",
     "BackwardsFirstPersonMixin",
     "UnseenHandClickMixin",
