@@ -1,6 +1,7 @@
 package com.reality.mobcraft.boss;
 
 import com.reality.mobcraft.MobCraft;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,12 +45,14 @@ public final class Court {
     public static final int ARENA_RADIUS = 26;
     public static final BlockPos ARRIVAL = new BlockPos(0, 97, -60);
     private static final BlockPos BUILT_MARKER = new BlockPos(0, 40, 0);
+    private static final BlockPos SEEDED_MARKER = new BlockPos(1, 40, 0);
     private static final int VOID_Y = 60;
     private static final int RESPAWN_COOLDOWN = 3600;
     public static final AttachmentType<GlobalPos> RETURN = AttachmentRegistry.create(
         MobCraft.id("court_return"), builder -> builder.persistent(GlobalPos.CODEC)
     );
     private static long lastKill = -3600L;
+    private static long lastRise = -1000L;
     private static final Map<UUID, Long> RESCUED = new HashMap<>();
 
     private Court() {
@@ -104,7 +107,8 @@ public final class Court {
                         rescue(court, p, bosses.isEmpty() ? null : bosses.get(0), now);
                     }
 
-                    if (bosses.isEmpty() && now - lastKill > 3600L && court.isPositionEntityTicking(new BlockPos(0, 100, 0))) {
+                    if (bosses.isEmpty() && now - lastKill > 3600L && now - lastRise > 200L && court.isPositionEntityTicking(new BlockPos(0, 100, 0))) {
+                        lastRise = now;
                         bosses = List.of(rise(court));
                     }
                 }
@@ -142,6 +146,7 @@ public final class Court {
     }
 
     private static Colossus rise(ServerLevel court) {
+        repairPillars(court);
         Colossus boss = Colossus.TYPE.create(court, EntitySpawnReason.EVENT);
         boss.snapTo(0.5, 103.0, 0.5, 180.0F, 0.0F);
         court.addFreshEntity(boss);
@@ -165,8 +170,15 @@ public final class Court {
     }
 
     public static void build(ServerLevel court) {
-        if (!court.getBlockState(BUILT_MARKER).is(Blocks.BEDROCK)) {
-            RandomSource r = RandomSource.create(4242L);
+        if (court.getBlockState(BUILT_MARKER).is(Blocks.BEDROCK)) {
+            if (!court.getBlockState(SEEDED_MARKER).is(Blocks.BEDROCK)) {
+                upgrade(court);
+            }
+        } else {
+            long seed = court.getSeed();
+            RandomSource r = RandomSource.create(seed ^ 1263095367L);
+            int cracks = 5 + r.nextInt(5);
+            double crackTurn = r.nextDouble() * (float) (Math.PI * 2);
             BlockState chain = block("iron_chain", Blocks.IRON_BARS);
             if (chain.is(Blocks.IRON_BARS)) {
                 chain = block("chain", Blocks.IRON_BARS);
@@ -181,7 +193,7 @@ public final class Court {
                         BlockState floor;
                         if (Math.abs(d - 9.0) < 0.7 || Math.abs(d - 17.0) < 0.7) {
                             floor = Blocks.DEEPSLATE_TILES.defaultBlockState();
-                        } else if (crack(x, z, d)) {
+                        } else if (crack(x, z, d, cracks, crackTurn)) {
                             floor = Blocks.CRYING_OBSIDIAN.defaultBlockState();
                         } else {
                             floor = r.nextInt(5) == 0 ? Blocks.BLACKSTONE.defaultBlockState() : Blocks.POLISHED_BLACKSTONE.defaultBlockState();
@@ -196,12 +208,8 @@ public final class Court {
             disk(court, 0, 102, 0, 3.6, Blocks.DEEPSLATE_TILES.defaultBlockState());
             court.setBlock(new BlockPos(0, 102, 0), Blocks.AMETHYST_BLOCK.defaultBlockState(), 2);
 
-            for (int k = 0; k < 10; k++) {
-                double a = k * (float) (Math.PI * 2) / 10.0F;
-                int px = (int)Math.round(Math.cos(a) * 21.0);
-                int pz = (int)Math.round(Math.sin(a) * 21.0);
-                int h = 7 + r.nextInt(9);
-                pillar(court, r, px, 101, pz, h, k % 3 != 0);
+            for (Court.Pillar p : pillars(seed)) {
+                p.build(court);
             }
 
             for (int k = 0; k < 6; k++) {
@@ -229,16 +237,13 @@ public final class Court {
             island(court, r, ARRIVAL.getX(), ARRIVAL.getY() - 1, ARRIVAL.getZ(), 8, true, 3);
             CourtPortal.buildFrame(court, ARRIVAL.offset(-2, 0, -4));
             int[] stones = new int[]{-51, -44, -37, -31};
+            int sway = r.nextBoolean() ? 1 : -1;
 
             for (int i = 0; i < stones.length; i++) {
-                island(court, r, (i % 2 == 0 ? -2 : 2) + r.nextInt(3) - 1, ARRIVAL.getY() - 1 + i, stones[i], 3, true, 0);
+                island(court, r, sway * (i % 2 == 0 ? -2 : 2) + r.nextInt(3) - 1, ARRIVAL.getY() - 1 + i, stones[i], 3, true, 0);
             }
 
-            int[][] far = new int[][]{
-                {-44, 92, 14, 8}, {40, 106, 26, 9}, {-28, 114, 52, 7}, {46, 96, -24, 7}, {-56, 104, -30, 10}, {14, 118, 64, 8}, {58, 88, 58, 9}
-            };
-
-            for (int[] f : far) {
+            for (int[] f : outerIslands(r)) {
                 island(court, r, f[0], f[1], f[2], f[3], false, 3);
 
                 for (int c = 0; c < 4; c++) {
@@ -254,15 +259,127 @@ public final class Court {
             }
 
             court.setBlock(BUILT_MARKER, Blocks.BEDROCK.defaultBlockState(), 2);
+            court.setBlock(SEEDED_MARKER, Blocks.BEDROCK.defaultBlockState(), 2);
         }
     }
 
-    private static boolean crack(int x, int z, double d) {
+    private static void upgrade(ServerLevel court) {
+        for (int k = 0; k < 10; k++) {
+            double a = k * (float) (Math.PI * 2) / 10.0F;
+            int px = (int)Math.round(Math.cos(a) * 21.0);
+            int pz = (int)Math.round(Math.sin(a) * 21.0);
+
+            for (int y = 101; y <= 118; y++) {
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        court.setBlock(new BlockPos(px + dx, y, pz + dz), Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
+            }
+        }
+
+        for (Court.Pillar p : pillars(court.getSeed())) {
+            p.build(court);
+        }
+
+        court.setBlock(SEEDED_MARKER, Blocks.BEDROCK.defaultBlockState(), 2);
+    }
+
+    private static List<int[]> outerIslands(RandomSource r) {
+        List<int[]> out = new ArrayList<>();
+        int want = 6 + r.nextInt(4);
+
+        for (int tries = 0; tries < 400 && out.size() < want; tries++) {
+            double a = r.nextDouble() * (float) (Math.PI * 2);
+            double d = 42.0 + r.nextDouble() * 26.0;
+            int x = (int)(Math.cos(a) * d);
+            int z = (int)(Math.sin(a) * d);
+            int rad = 6 + r.nextInt(5);
+            int y = 86 + r.nextInt(30);
+            if (Math.abs(x) >= 16 + rad || z >= -20) {
+                boolean clear = true;
+
+                for (int[] o : out) {
+                    if (Math.hypot(o[0] - x, o[2] - z) < o[3] + rad + 8) {
+                        clear = false;
+                        break;
+                    }
+                }
+
+                if (clear) {
+                    out.add(new int[]{x, y, z, rad});
+                }
+            }
+        }
+
+        return out;
+    }
+
+    static List<Court.Pillar> pillars(long seed) {
+        RandomSource r = RandomSource.create(seed ^ 1346980940L);
+        int count = 8 + r.nextInt(5);
+        double turn = r.nextDouble() * (float) (Math.PI * 2);
+        double radius = 20.0 + r.nextDouble() * 2.0;
+        List<Court.Pillar> out = new ArrayList<>();
+
+        for (int k = 0; k < count; k++) {
+            double a = turn + k * (float) (Math.PI * 2) / count + (r.nextDouble() - 0.5) * 0.12;
+            out.add(
+                new Court.Pillar(
+                    (int)Math.round(Math.cos(a) * radius), (int)Math.round(Math.sin(a) * radius), 7 + r.nextInt(10), r.nextInt(3) != 0, r.nextLong()
+                )
+            );
+        }
+
+        return out;
+    }
+
+    static void repairPillars(ServerLevel court) {
+        for (Court.Pillar p : pillars(court.getSeed())) {
+            p.repair(court);
+        }
+    }
+
+    static BlockPos pillarTop(ServerLevel court, Vec3 pos, double range) {
+        BlockPos best = null;
+        double bestD = range;
+
+        for (Court.Pillar p : pillars(court.getSeed())) {
+            double d = p.centre().distanceTo(new Vec3(pos.x, 101.0, pos.z));
+            if (!(d >= bestD)) {
+                BlockPos top = p.top(court);
+                if (top != null) {
+                    best = top;
+                    bestD = d;
+                }
+            }
+        }
+
+        return best;
+    }
+
+    static Vec3 nearestPillar(ServerLevel court, Vec3 pos, double range) {
+        Vec3 best = null;
+        double bestD = range;
+
+        for (Court.Pillar p : pillars(court.getSeed())) {
+            Vec3 c = p.centre().add(0.0, 2.0, 0.0);
+            double d = c.distanceTo(pos);
+            if (d < bestD) {
+                best = c;
+                bestD = d;
+            }
+        }
+
+        return best;
+    }
+
+    private static boolean crack(int x, int z, double d, int cracks, double turn) {
         if (!(d < 4.0) && !(d > 23.0)) {
             double a = Math.atan2(z, x);
 
-            for (int k = 0; k < 7; k++) {
-                double ca = k * (float) (Math.PI * 2) / 7.0F + Math.sin(d * 0.35 + k) * 0.08;
+            for (int k = 0; k < cracks; k++) {
+                double ca = turn + k * (float) (Math.PI * 2) / cracks + Math.sin(d * 0.35 + k) * 0.08;
                 double diff = Math.abs(Mth.wrapDegrees(Math.toDegrees(a - ca)));
                 if (diff * (float) (Math.PI / 180.0) * d < 0.6) {
                     return true;
@@ -377,6 +494,39 @@ public final class Court {
             }
 
             level.setBlock(new BlockPos(cx, y0 + h + 1, cz), Blocks.CRYING_OBSIDIAN.defaultBlockState(), 2);
+        }
+    }
+
+    record Pillar(int x, int z, int height, boolean broken, long seed) {
+        Vec3 centre() {
+            return new Vec3(this.x + 0.5, 101.0, this.z + 0.5);
+        }
+
+        void build(ServerLevel court) {
+            Court.pillar(court, RandomSource.create(this.seed), this.x, 101, this.z, this.height, this.broken);
+        }
+
+        void repair(ServerLevel court) {
+            for (int y = 102; y <= 100 + this.height + 3; y++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        court.setBlock(new BlockPos(this.x + dx, y, this.z + dz), Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
+            }
+
+            this.build(court);
+        }
+
+        BlockPos top(ServerLevel court) {
+            for (int y = 100 + this.height + 2; y > 104; y--) {
+                BlockPos p = new BlockPos(this.x, y, this.z);
+                if (!court.getBlockState(p).isAir()) {
+                    return p;
+                }
+            }
+
+            return null;
         }
     }
 }

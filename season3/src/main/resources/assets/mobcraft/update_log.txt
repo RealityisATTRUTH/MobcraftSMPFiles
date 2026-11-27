@@ -1,6 +1,14 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.24
+- The King of the Last Chain has new moves:
+- Chain Hook: it flings a chain at you when you keep your distance and reels you in. Break its line of sight or have your shield up and it misses
+- Pillar Throw: it lashes a chain round the top of a pillar, tears off a chunk and hurls it at you. The pillars wear down over the fight and are rebuilt when it rises again
+- Grab and Throw: up close it can grab you, hold you up and throw you into the nearest pillar
+- The Stare: look into its eyes too long and you freeze while the world goes dark
+- Every world's Shattered Court is different now: its pillars, cracks and outer islands are laid out from the world seed
+- A Court built before this update keeps its islands, but its pillars are rebuilt to match the seed
 # Season 3 Beta 5.23
 - The King of the Last Chain holds its head higher on a bone neck, so you can see its open jaw and teeth
 - It rises as soon as you arrive in the Shattered Court, instead of waiting for you to step onto the arena

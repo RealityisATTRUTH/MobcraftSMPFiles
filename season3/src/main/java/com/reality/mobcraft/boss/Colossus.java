@@ -32,6 +32,7 @@ import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.EntityType.Builder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -62,6 +63,13 @@ public class Colossus extends Monster {
     private static final EntityDataAccessor<Integer> DATA_SPIN = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_SWING = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
     public static final int SWING_TIME = 12;
+    static final EntityDataAccessor<Integer> DATA_MOVE = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Integer> DATA_MOVE_TICK = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Integer> DATA_CHAIN_ARM = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Float> DATA_CHAIN_X = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
+    static final EntityDataAccessor<Float> DATA_CHAIN_Y = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
+    static final EntityDataAccessor<Float> DATA_CHAIN_Z = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
+    static final EntityDataAccessor<Float> DATA_CHAIN = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
     public static BiConsumer<Vec3, Float> quake = (pos, strength) -> {};
     private final ServerBossEvent bossBar = new ServerBossEvent(
         UUID.randomUUID(), Component.translatable("entity.mobcraft.colossus"), BossBarColor.PURPLE, BossBarOverlay.NOTCHED_10
@@ -73,6 +81,10 @@ public class Colossus extends Monster {
     private int spinTicks;
     private int repathTicks;
     private Path route;
+    private final KingMoves moves = new KingMoves(this);
+    public static final int MOVE_HOOK = 1;
+    public static final int MOVE_YANK = 2;
+    public static final int MOVE_GRAB = 3;
 
     public Colossus(EntityType<? extends Colossus> type, Level level) {
         super(type, level);
@@ -104,10 +116,39 @@ public class Colossus extends Monster {
         builder.define(DATA_SLAM, -1);
         builder.define(DATA_SPIN, 0);
         builder.define(DATA_SWING, 0);
+        builder.define(DATA_MOVE, 0);
+        builder.define(DATA_MOVE_TICK, 0);
+        builder.define(DATA_CHAIN_ARM, 0);
+        builder.define(DATA_CHAIN_X, 0.0F);
+        builder.define(DATA_CHAIN_Y, 0.0F);
+        builder.define(DATA_CHAIN_Z, 0.0F);
+        builder.define(DATA_CHAIN, 0.0F);
     }
 
     public int slamTick() {
         return this.entityData.get(DATA_SLAM);
+    }
+
+    public int move() {
+        return this.entityData.get(DATA_MOVE);
+    }
+
+    public int moveTick() {
+        return this.entityData.get(DATA_MOVE_TICK);
+    }
+
+    public int chainArm() {
+        return this.entityData.get(DATA_CHAIN_ARM);
+    }
+
+    public Vec3 chainEnd() {
+        return new Vec3(
+            this.entityData.get(DATA_CHAIN_X).floatValue(), this.entityData.get(DATA_CHAIN_Y).floatValue(), this.entityData.get(DATA_CHAIN_Z).floatValue()
+        );
+    }
+
+    public float chainOut() {
+        return this.entityData.get(DATA_CHAIN);
     }
 
     public int swingTicks() {
@@ -200,6 +241,10 @@ public class Colossus extends Monster {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        if (Court.isCourt(level) && this.getY() < 60.0) {
+            this.teleportTo(0.5, 103.0, 0.5);
+        }
+
         this.bossBar.setProgress(this.getHealth() / this.getMaxHealth());
         if (this.spinTicks > 0) {
             this.entityData.set(DATA_SPIN, --this.spinTicks);
@@ -210,50 +255,61 @@ public class Colossus extends Monster {
             this.entityData.set(DATA_SWING, sw - 1);
         }
 
-        Player target = level.getNearestPlayer(this, 64.0);
-        if (target != null && (target.isCreative() || target.isSpectator())) {
-            target = null;
-        }
-
+        Player target = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), 64.0, e -> e instanceof Player p && !p.isCreative() && !p.isSpectator());
         int slam = this.slamTick();
-        if (slam >= 0) {
-            this.getNavigation().stop();
-            if (target != null) {
-                this.getLookControl().setLookAt(target);
-            }
-
-            if (slam == 20) {
-                this.impact(level);
-            }
-
-            this.entityData.set(DATA_SLAM, slam + 1 >= 34 ? -1 : slam + 1);
-        } else if (target != null) {
-            this.getLookControl().setLookAt(target, 30.0F, 30.0F);
-            double dist = this.distanceTo(target);
-            if (--this.slamCooldown <= 0 && dist < 14.0) {
-                this.startMove();
-                this.entityData.set(DATA_SLAM, 0);
-                this.slamCooldown = 140;
-                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 4.0F, 0.5F);
-            } else if (dist < 5.5 && --this.meleeCooldown <= 0) {
-                this.startMove();
-                this.entityData.set(DATA_SWING, 12);
-                this.doHurtTarget(level, target);
-                this.meleeCooldown = 30;
-            } else if (dist > 4.5) {
-                this.walkTowards(target);
-            } else {
+        this.moves.tickAlways(level);
+        if (slam < 0 && this.moves.busy()) {
+            this.moves.tick(level, target);
+            this.tickWaves(level);
+        } else {
+            if (slam >= 0) {
                 this.getNavigation().stop();
-                this.turnTowards(target);
-            }
-        }
+                if (target != null) {
+                    this.getLookControl().setLookAt(target);
+                }
 
-        this.tickWaves(level);
+                if (slam == 20) {
+                    this.impact(level);
+                }
+
+                this.entityData.set(DATA_SLAM, slam + 1 >= 34 ? -1 : slam + 1);
+            } else if (target != null) {
+                this.getLookControl().setLookAt(target, 30.0F, 30.0F);
+                double dist = this.distanceTo(target);
+                if (this.moves.tryStart(level, target, dist)) {
+                    this.tickWaves(level);
+                    return;
+                }
+
+                if (--this.slamCooldown <= 0 && dist < 14.0) {
+                    this.startMove();
+                    this.entityData.set(DATA_SLAM, 0);
+                    this.slamCooldown = 140;
+                    level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 4.0F, 0.5F);
+                } else if (dist < 5.5 && --this.meleeCooldown <= 0) {
+                    this.startMove();
+                    this.entityData.set(DATA_SWING, 12);
+                    this.doHurtTarget(level, target);
+                    this.meleeCooldown = 30;
+                } else if (dist > 4.5) {
+                    this.walkTowards(target);
+                } else {
+                    this.getNavigation().stop();
+                    this.turnTowards(target);
+                }
+            }
+
+            this.tickWaves(level);
+        }
     }
 
     @Override
     public void die(DamageSource source) {
         super.die(source);
+        if (!this.level().isClientSide()) {
+            this.moves.stop();
+        }
+
         if (this.level() instanceof ServerLevel server) {
             for (ItemStack stack : List.of(new ItemStack(Gloamite.TEMPLATE), new ItemStack(ThornCrown.ITEM))) {
                 ItemEntity item = new ItemEntity(server, this.getX(), this.getY() + 2.0, this.getZ(), stack);
@@ -329,7 +385,16 @@ public class Colossus extends Monster {
         this.setYBodyRot(this.getYRot());
     }
 
-    private void startMove() {
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!this.level().isClientSide()) {
+            this.moves.stop();
+        }
+
+        super.remove(reason);
+    }
+
+    void startMove() {
         this.spinTicks = 20;
         this.entityData.set(DATA_SPIN, this.spinTicks);
     }

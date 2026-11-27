@@ -16,7 +16,9 @@ import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class ColossusRenderer extends MobRenderer<Colossus, ColossusRenderState, ColossusModel> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(MobCraft.id("colossus"), "main");
@@ -68,6 +70,14 @@ public class ColossusRenderer extends MobRenderer<Colossus, ColossusRenderState,
         state.spin = spin > 0 ? 1.0F - (spin - partial) / 20.0F : 0.0F;
         int sw = entity.swingTicks();
         state.swing = sw > 0 ? 1.0F - (sw - partial) / 12.0F : 0.0F;
+        state.move = entity.move();
+        state.moveTick = state.move == 0 ? 0.0F : entity.moveTick() + partial;
+        state.chainArm = entity.chainArm();
+        state.chainOut = entity.chainOut();
+        Vec3 end = entity.chainEnd();
+        state.chainX = end.x - Mth.lerp((double)partial, entity.xo, entity.getX());
+        state.chainY = end.y - Mth.lerp((double)partial, entity.yo, entity.getY());
+        state.chainZ = end.z - Mth.lerp((double)partial, entity.zo, entity.getZ());
     }
 
     protected void scale(ColossusRenderState state, PoseStack pose) {

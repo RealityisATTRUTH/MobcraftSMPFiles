@@ -24,6 +24,13 @@ public class ColossusModel extends EntityModel<ColossusRenderState> {
     private final ModelPart leftShin;
     private final ModelPart rightShin;
     private final List<ModelPart> fingers = new ArrayList<>();
+    private final List<ModelPart> rightFingers = new ArrayList<>();
+    private final ModelPart[] leftChain = new ModelPart[46];
+    private final ModelPart[] rightChain = new ModelPart[46];
+    private static final float CHAIN_START = 52.0F;
+    private static final float CHAIN_STEP = 6.0F;
+    private static final int CHAIN_LINKS = 46;
+    private static final float PX = 8.888889F;
 
     public ColossusModel(ModelPart root) {
         super(root);
@@ -49,6 +56,15 @@ public class ColossusModel extends EntityModel<ColossusRenderState> {
             for (String f : List.of("f0", "f1", "f2", "f3", "thumb")) {
                 this.fingers.add(hand.getChild(f));
             }
+        }
+
+        for (String f : List.of("f0", "f1", "f2", "f3", "thumb")) {
+            this.rightFingers.add(this.rightHand.getChild(f));
+        }
+
+        for (int i = 0; i < 46; i++) {
+            this.leftChain[i] = this.leftArm.getChild("chain" + i);
+            this.rightChain[i] = this.rightArm.getChild("chain" + i);
         }
     }
 
@@ -108,6 +124,68 @@ public class ColossusModel extends EntityModel<ColossusRenderState> {
             this.rightFore.xRot -= 0.6F * raise;
             this.head.xRot -= 0.3F * raise;
             this.jaw.xRot += 0.25F * raise;
+        }
+
+        int shown = 0;
+        ModelPart[] links = null;
+        if (s.chainArm != 0) {
+            boolean left = s.chainArm == 1;
+            ModelPart arm = left ? this.leftArm : this.rightArm;
+            ModelPart fore = left ? this.leftFore : this.rightFore;
+            ModelPart hand = left ? this.leftHand : this.rightHand;
+            float k = smooth(s.moveTick / 6.0F);
+            float yaw = s.bodyRot * (float) (Math.PI / 180.0);
+            double lx = Mth.cos(yaw);
+            double lz = Mth.sin(yaw);
+            double fx = -Mth.sin(yaw);
+            double fz = Mth.cos(yaw);
+            float tx = (float)((s.chainX * lx + s.chainZ * lz) * 8.888889F);
+            float ty = (float)(24.0 - s.chainY * 8.888889F);
+            float tz = (float)(-(s.chainX * fx + s.chainZ * fz) * 8.888889F);
+            float bx = this.body.xRot;
+            float side = left ? 17.0F : -17.0F;
+            float sy = 24.0F + this.body.y - 30.0F * Mth.cos(bx);
+            float sz = this.body.z - 30.0F * Mth.sin(bx);
+            float vx = tx - side;
+            float vy = ty - sy;
+            float vz = tz - sz;
+            float vy2 = vy * Mth.cos(-bx) - vz * Mth.sin(-bx);
+            float vz2 = vy * Mth.sin(-bx) + vz * Mth.cos(-bx);
+            float len = Mth.sqrt(vx * vx + vy2 * vy2 + vz2 * vz2);
+            if (len > 1.0F) {
+                float a = (float)Math.acos(Mth.clamp(vy2 / len, -1.0F, 1.0F));
+                float b = (float)Mth.atan2(-vx, -vz2);
+                arm.xRot = Mth.lerp(k, arm.xRot, -a);
+                arm.yRot = Mth.lerp(k, arm.yRot, b);
+                arm.zRot = Mth.lerp(k, arm.zRot, 0.0F);
+                fore.xRot = Mth.lerp(k, fore.xRot, 0.0F);
+                hand.xRot = Mth.lerp(k, hand.xRot, 0.0F);
+                shown = Mth.clamp(Mth.ceil((len * s.chainOut - 52.0F) / 6.0F), 0, 46);
+                links = left ? this.leftChain : this.rightChain;
+            }
+        }
+
+        for (int i = 0; i < 46; i++) {
+            this.leftChain[i].visible = links == this.leftChain && i < shown;
+            this.rightChain[i].visible = links == this.rightChain && i < shown;
+        }
+
+        if (s.move == 3) {
+            float p = s.moveTick;
+            float reach = smooth(p / 10.0F);
+            float hold = p >= 10.0F && p < 30.0F ? 1.0F : 0.0F;
+            float fling = p >= 30.0F ? Mth.sin(Mth.clamp((p - 30.0F) / 6.0F, 0.0F, 1.0F) * (float) Math.PI) : 0.0F;
+            float back = p >= 30.0F ? 1.0F - Mth.clamp((p - 30.0F) / 6.0F, 0.0F, 1.0F) : 1.0F;
+            this.rightArm.xRot = Mth.lerp(reach * back, this.rightArm.xRot, -0.9F) - fling * 1.2F;
+            this.rightArm.yRot = Mth.lerp(reach * back, this.rightArm.yRot, 0.25F);
+            this.rightArm.zRot += fling * 0.9F;
+            this.rightFore.xRot = Mth.lerp(reach * back, this.rightFore.xRot, -0.9F);
+
+            for (ModelPart f : this.rightFingers) {
+                f.xRot += hold * 0.9F;
+            }
+
+            this.body.yRot += fling * 0.35F;
         }
 
         this.crown.y = this.crown.y + Mth.sin(age * 0.08F) * 0.3F;
