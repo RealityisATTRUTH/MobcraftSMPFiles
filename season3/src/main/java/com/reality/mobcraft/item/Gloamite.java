@@ -54,7 +54,7 @@ public final class Gloamite {
         "bound_gloamite", Rarity.EPIC, "Use it in a smithing table with the Gloamite Upgrade", "and a piece of netherite armor"
     );
     public static final Item TEMPLATE = item(
-        "gloamite_upgrade_smithing_template", Rarity.EPIC, "Smithing template", "Netherite armor + Bound Gloamite", "Dropped by the Crowned Colossus"
+        "gloamite_upgrade_smithing_template", Rarity.EPIC, "Smithing template", "Netherite armor + Bound Gloamite", "Dropped by the King of the Last Chain"
     );
     private static final Map<BlockPos, Gloamite.Pending> PENDING = new HashMap<>();
     private static final List<String> GEAR = List.of("helmet", "chestplate", "leggings", "boots", "sword", "axe", "pickaxe", "shovel", "hoe");

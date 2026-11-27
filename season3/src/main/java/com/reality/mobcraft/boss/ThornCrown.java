@@ -33,7 +33,8 @@ public final class ThornCrown {
                     DataComponents.LORE,
                     new ItemLore(
                         List.of(
-                            Component.literal("Taken from the Crowned Colossus").withStyle(s -> s.withColor(ChatFormatting.LIGHT_PURPLE).withItalic(false)),
+                            Component.literal("Taken from the King of the Last Chain")
+                                .withStyle(s -> s.withColor(ChatFormatting.LIGHT_PURPLE).withItalic(false)),
                             Component.literal("Wear it on your head").withStyle(s -> s.withColor(ChatFormatting.GRAY).withItalic(false))
                         )
                     )

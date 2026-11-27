@@ -127,8 +127,7 @@ public final class Court {
             double d = 12.0 + r.nextDouble() * 6.0;
             to = new Vec3(Math.cos(a) * d + 0.5, 102.0, Math.sin(a) * d + 0.5);
             p.sendSystemMessage(
-                Component.literal("The " + boss.getName().getString() + " drags you back. It won't let the fight end like that.")
-                    .withStyle(ChatFormatting.LIGHT_PURPLE),
+                Component.literal(boss.getName().getString() + " drags you back. It won't let the fight end like that.").withStyle(ChatFormatting.LIGHT_PURPLE),
                 true
             );
             court.playSound(null, to.x, to.y, to.z, SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 2.0F, 0.6F);
@@ -152,9 +151,7 @@ public final class Court {
         court.sendParticles(ParticleTypes.REVERSE_PORTAL, 0.5, 104.0, 0.5, 300, 2.0, 4.0, 2.0, 0.3);
 
         for (ServerPlayer p : court.players()) {
-            p.sendSystemMessage(
-                Component.literal("The " + boss.getName().getString() + " rises.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), true
-            );
+            p.sendSystemMessage(Component.literal(boss.getName().getString() + " rises.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), true);
         }
 
         return boss;

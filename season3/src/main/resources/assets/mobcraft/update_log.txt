@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.21
+- The boss has its name: The King of the Last Chain
+- The Thorn Crown and the Gloamite Upgrade template say who they came from
 # Season 3 Beta 5.20
 - New boss: the Crowned Colossus, a hollow titan with a crumbling skull face, long clawed fingers in purple bone, a glowing core in a cage of ribs, and a thorn crown that spins every time it attacks
 - It shakes the ground with every step. It claws at you up close and smashes the ground, sending out a shockwave you have to jump over
