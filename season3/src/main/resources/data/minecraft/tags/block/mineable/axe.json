@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mobcraft:thornwood_log"
+    "mobcraft:thornwood_log",
+    "mobcraft:thornwood_planks"
   ]
 }

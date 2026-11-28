@@ -24,7 +24,7 @@ final class Gaol {
     static final ResourceKey<LootTable> CELL_LOOT = ResourceKey.create(Registries.LOOT_TABLE, MobCraft.id("chests/gaol_cell"));
     static final ResourceKey<LootTable> TREASURE_LOOT = ResourceKey.create(Registries.LOOT_TABLE, MobCraft.id("chests/gaol_treasure"));
     static final int DECK_DROP = 15;
-    private static final int BARGE_DROP = 36;
+    private static final int SHIP_DROP = 46;
     private static final int SIDE_X = 15;
     private static final int SIDE_Z = 2;
     private static final Gaol.Section[] MAIN = new Gaol.Section[]{
@@ -106,7 +106,7 @@ final class Gaol {
         this.bridge(MAIN[0].w + 2, 15 - SIDE[0].w - 2, -2, f0);
         this.bridge(-15 + SIDE[1].w + 2, -MAIN[1].w - 2, 2, f1);
         this.bridge(MAIN[1].w + 2, 15 - SIDE[1].w - 2, -2, f1);
-        this.barge(mainBottom);
+        this.ship(mainBottom);
     }
 
     private Direction[] pick(Direction... from) {
@@ -533,89 +533,172 @@ final class Gaol {
         this.set(cx, bottom - 1, cz, this.lamp);
     }
 
-    private static boolean hull(int dx, int dz, int shrink) {
-        int ax = Math.abs(dx);
-        int az = Math.abs(dz);
-        return ax <= 7 - shrink && az <= 4 - shrink - Math.max(0, ax - 4 + shrink);
+    private static int beam(int x) {
+        if (x >= 0) {
+            return x <= 6 ? 4 : (x <= 8 ? 3 : (x == 9 ? 2 : (x <= 11 ? 1 : -1)));
+        } else {
+            return x >= -9 ? 4 : (x >= -11 ? 3 : -1);
+        }
     }
 
-    private void barge(int mainBottom) {
-        int by = this.DT - 36;
+    private void ship(int mainBottom) {
+        int d = this.DT - 46;
+        BlockState planks = OuterBlocks.THORNWOOD_PLANKS.defaultBlockState();
+        BlockState log = OuterBlocks.THORNWOOD_LOG.defaultBlockState();
+        BlockState logX = log.setValue(RotatedPillarBlock.AXIS, Axis.X);
+        BlockState logZ = log.setValue(RotatedPillarBlock.AXIS, Axis.Z);
+        BlockState glow = Blocks.CRYING_OBSIDIAN.defaultBlockState();
 
-        for (int dx = -8; dx <= 8; dx++) {
-            for (int dz = -4; dz <= 4; dz++) {
-                if (hull(dx, dz, 0)) {
-                    boolean edge = !hull(dx + 1, dz, 0) || !hull(dx - 1, dz, 0) || !hull(dx, dz + 1, 0) || !hull(dx, dz - 1, 0);
-                    this.set(dx, by, dz, this.brick);
-                    this.set(dx, by + 1, dz, edge ? this.trim : this.air);
+        for (int x = -11; x <= 11; x++) {
+            int hw = beam(x);
+            int deck = d + (x >= 7 ? 1 : 0);
+            int lowest = d - 4 + (Math.abs(x) >= 10 ? 2 : (Math.abs(x) >= 9 ? 1 : 0));
 
-                    for (int y = by + 2; y <= by + 4; y++) {
-                        this.set(dx, y, dz, this.air);
+            for (int y = lowest; y <= deck; y++) {
+                int w = y >= d - 1 ? hw : hw - (d - 1 - y);
+
+                for (int z = -hw; z <= hw; z++) {
+                    if (Math.abs(z) > w) {
+                        this.set(x, y, z, this.air);
+                    } else {
+                        this.set(x, y, z, planks);
                     }
                 }
+            }
 
-                if (hull(dx, dz, 1)) {
-                    this.set(dx, by - 1, dz, this.base);
+            for (int zx = -hw; zx <= hw; zx++) {
+                for (int y = deck + 1; y <= deck + 4; y++) {
+                    this.set(x, y, zx, y != deck + 1 || Math.abs(zx) != hw && x != 11 ? this.air : this.trim);
+                }
+            }
+
+            if (x % 3 == 0 && Math.abs(x) <= 6) {
+                for (int s = -1; s <= 1; s += 2) {
+                    this.set(x, d - 1, s * hw, this.pane);
+                    this.set(x, d - 1, s * (hw - 1), glow);
+                }
+            }
+
+            if (Math.abs(x) <= 8) {
+                this.set(x, d - 5, 0, logX);
+            }
+        }
+
+        for (int x = -11; x <= -6; x++) {
+            for (int zx = -3; zx <= 3; zx++) {
+                boolean wall = x == -11 || x == -6 || Math.abs(zx) == 3;
+                boolean corner = (x == -11 || x == -6) && Math.abs(zx) == 3;
+
+                for (int y = d + 1; y <= d + 4; y++) {
+                    this.set(x, y, zx, corner ? log : (wall ? (y == d + 4 ? this.trim : planks) : this.air));
                 }
 
-                if (Math.abs(dx) <= 5 && Math.abs(dz) <= 1) {
-                    this.set(dx, by - 2, dz, this.base);
+                this.set(x, d + 5, zx, wall ? this.trim : planks);
+            }
+        }
+
+        for (int y = d + 1; y <= d + 2; y++) {
+            this.set(-6, y, 0, this.air);
+        }
+
+        for (int y = d + 2; y <= d + 3; y++) {
+            for (int zx = -2; zx <= 2; zx += 2) {
+                this.set(-11, y, zx, this.pane);
+            }
+
+            for (int s = -1; s <= 1; s += 2) {
+                this.set(-8, y, s * 3, this.pane);
+                this.set(-10, y, s * 3, this.pane);
+            }
+        }
+
+        BlockState carpet = OuterIslands.vanilla("purple_carpet", this.air);
+
+        for (int x = -9; x <= -7; x++) {
+            for (int zx = -1; zx <= 1; zx++) {
+                this.set(x, d + 1, zx, carpet);
+            }
+        }
+
+        this.set(-10, d + 1, -2, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.EAST));
+        this.set(-10, d + 1, 2, Blocks.BOOKSHELF.defaultBlockState());
+        this.set(-10, d + 2, 2, Blocks.BOOKSHELF.defaultBlockState());
+        this.set(-8, d + 4, 0, this.lamp);
+        this.container(-10, d + 1, 0, this.chest(Direction.EAST), TREASURE_LOOT);
+
+        for (int s = -1; s <= 1; s += 2) {
+            this.set(-11, d + 6, s * 3, Blocks.SOUL_LANTERN.defaultBlockState());
+        }
+
+        for (int y = d + 1; y <= d + 16; y++) {
+            this.set(1, y, 0, log);
+        }
+
+        for (int zx = -4; zx <= 4; zx++) {
+            if (zx != 0) {
+                this.set(1, d + 14, zx, logZ);
+
+                for (int y = d + 10; y <= d + 13; y++) {
+                    this.set(1, y, zx, OuterBlocks.bramble());
+                }
+
+                if (Math.abs(zx) <= 3) {
+                    this.set(1, d + 9, zx, logZ);
+
+                    for (int y = d + 5; y <= d + 8; y++) {
+                        this.set(1, y, zx, OuterBlocks.bramble());
+                    }
                 }
             }
         }
 
-        this.set(8, by + 1, 0, this.trim);
-        this.set(9, by + 2, 0, this.trim);
+        for (int s = -1; s <= 1; s += 2) {
+            this.set(1, d + 15, s * 4, OuterBlocks.THORN_BUD.defaultBlockState());
+        }
+
+        for (int x = 0; x <= 2; x++) {
+            for (int zxx = -1; zxx <= 1; zxx++) {
+                if (x != 1 || zxx != 0) {
+                    this.set(x, d + 16, zxx, this.trim);
+                }
+            }
+        }
+
+        this.set(1, d + 17, 0, Blocks.SOUL_LANTERN.defaultBlockState());
+
+        for (int x = 12; x <= 16; x++) {
+            this.set(x, d + 2, 0, logX);
+        }
+
+        this.set(15, d + 1, 0, this.chain);
+        this.set(15, d, 0, this.chain);
 
         for (int a = -1; a <= 1; a++) {
             for (int b = -1; b <= 1; b++) {
-                this.set(a, by + 4, b, a == 0 && b == 0 ? this.trim : this.base);
+                this.set(15 + a, d - 1, b, a == 0 && b == 0 ? this.trim : this.base);
+                this.set(15 + a, d - 4, b, this.base);
 
-                for (int y = by + 1; y <= by + 3; y++) {
-                    this.set(a, y, b, a == 0 && b == 0 ? this.air : this.bars);
+                for (int y = d - 3; y <= d - 2; y++) {
+                    this.set(15 + a, y, b, a == 0 && b == 0 ? this.air : this.bars);
                 }
             }
         }
 
-        for (int y = by + 1; y <= by + 2; y++) {
-            this.set(0, y, 1, this.air);
-        }
-
-        this.container(0, by + 1, 0, this.chest(Direction.SOUTH), TREASURE_LOOT);
-        this.set(0, by + 5, 0, Blocks.SOUL_LANTERN.defaultBlockState());
-        BlockState log = OuterBlocks.THORNWOOD_LOG.defaultBlockState();
-
-        for (int y = by + 1; y <= by + 7; y++) {
-            this.set(5, y, 0, log);
-        }
-
-        for (int dz = -2; dz <= 2; dz++) {
-            if (dz != 0) {
-                this.set(5, by + 6, dz, log.setValue(RotatedPillarBlock.AXIS, Axis.Z));
-            }
-        }
-
-        for (int dzx = -2; dzx <= 2; dzx += 4) {
-            for (int y = by + 4; y <= by + 5; y++) {
-                this.set(5, y, dzx, OuterBlocks.bramble());
-            }
-        }
-
-        this.set(-7, by + 2, 0, Blocks.SOUL_LANTERN.defaultBlockState());
+        this.set(15, d - 3, 0, Blocks.SKELETON_SKULL.defaultBlockState());
 
         for (int sx = -1; sx <= 1; sx += 2) {
             for (int sz = -1; sz <= 1; sz += 2) {
-                for (int y = by + 2; y < mainBottom; y++) {
+                for (int y = d + 2; y < mainBottom; y++) {
                     this.set(4 * sx, y, 4 * sz, this.chain);
                 }
             }
         }
 
-        for (int y = by + 1; y < mainBottom; y++) {
+        for (int y = d + 1; y < mainBottom; y++) {
             this.set(0, y, 5, this.brick);
         }
 
-        for (int y = by + 1; y <= mainBottom; y++) {
+        for (int y = d + 1; y <= mainBottom; y++) {
             this.set(0, y, 4, this.ladder);
         }
     }

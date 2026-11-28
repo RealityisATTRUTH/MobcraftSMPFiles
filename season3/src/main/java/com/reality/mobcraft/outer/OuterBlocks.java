@@ -55,6 +55,9 @@ public final class OuterBlocks {
         p -> new OuterBlocks.Bud(p),
         Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.6F).sound(SoundType.WART_BLOCK).lightLevel(s -> 10).noOcclusion()
     );
+    public static final Block THORNWOOD_PLANKS = block(
+        "thornwood_planks", Block::new, Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F, 3.0F).sound(SoundType.STEM)
+    );
     public static final Block GLOAM_BRICKS = block(
         "gloam_bricks",
         Block::new,

@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.28
+- The barge under the Hanging Gaol is now a prison galleon: a curved thornwood hull, glowing barred portholes, sails of thorn and a crow's nest
+- The treasure is in the captain's cabin at the stern. A cage hangs off the bowsprit for a figurehead
+- New block: Thornwood Planks. One Thornwood Log crafts into four
 # Season 3 Beta 5.27
 - The Cages are gone. In their place, under the biggest Thornwood islands, hangs the Hanging Gaol: a prison fortress hung upside down, like an End City
 - A gatehouse on the island has a ladder shaft down to the roof deck, which hangs on great chains. Three towers hang under it: a guard hall, cell blocks, the warden's office and the stores
