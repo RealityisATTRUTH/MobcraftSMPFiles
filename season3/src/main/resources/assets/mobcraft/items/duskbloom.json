@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mobcraft:block/duskbloom"
+    "model": "mobcraft:item/duskbloom"
   }
 }

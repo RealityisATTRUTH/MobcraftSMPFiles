@@ -4,6 +4,7 @@ import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.client.rts.RtsMarkers;
 import com.reality.mobcraft.client.rts.RtsView;
 import com.reality.mobcraft.client.rts.TeamPings;
+import com.reality.mobcraft.compat.RenderLayers;
 import com.reality.mobcraft.item.CreeperEssence;
 import com.reality.mobcraft.item.EnchantCap;
 import com.reality.mobcraft.item.GhastWisp;
@@ -134,6 +135,7 @@ public class MobCraftClient implements ClientModInitializer {
         ColossusRenderer.register();
         ThornCrownLayer.register();
         GloamwalkerRenderer.register();
+        RenderLayers.register();
         EvokerChainRenderer.register();
         TomeChainRenderer.register();
         TomeWordRenderer.register();

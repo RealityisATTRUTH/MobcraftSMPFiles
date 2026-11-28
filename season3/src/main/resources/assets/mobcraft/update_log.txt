@@ -1,6 +1,13 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.26
+- The Gloamite Portal is see-through now, its swirls lavender and blue
+- Gloamblooms, duskblooms and gloambulbs are flat like vanilla mushrooms
+- The Thorn Bramble works like leaves: see-through with fancy leaves, solid with fast
+- The Thorn Bud has its own knobbly model, like a chorus flower
+- New textures for Thornmoss, Gloam Turf, the Thorn Bramble, the Thorn Bud and the mushrooms
+- Thornmoss and Gloam Turf give off a little light. With Complementary or Photon (resource-pack PBR on), their bright specks glow
 # Season 3 Beta 5.25
 - The King of the Last Chain only rises once. When he dies he stays dead, and a gateway opens on the dais
 - The gateway leads to the outer islands: endless floating islands round the Shattered Court, like the End's

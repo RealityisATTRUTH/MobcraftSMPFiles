@@ -169,7 +169,7 @@ public final class OuterIslands {
             int z = is.z + (int)(Math.sin(a) * d);
             int top = top(is, x, z);
             if (top != Integer.MIN_VALUE) {
-                put.setIfAir(x, top + 1, z, (r.nextInt(4) == 0 ? OuterBlocks.THORN_BUD : OuterBlocks.THORN_BRAMBLE).defaultBlockState());
+                put.setIfAir(x, top + 1, z, r.nextInt(4) == 0 ? OuterBlocks.THORN_BUD.defaultBlockState() : OuterBlocks.bramble());
             }
         }
 
@@ -195,7 +195,7 @@ public final class OuterIslands {
         }
 
         int cy = y + h;
-        BlockState bramble = OuterBlocks.THORN_BRAMBLE.defaultBlockState();
+        BlockState bramble = OuterBlocks.bramble();
         BlockState bud = OuterBlocks.THORN_BUD.defaultBlockState();
 
         for (int dx = -2; dx <= 2; dx++) {

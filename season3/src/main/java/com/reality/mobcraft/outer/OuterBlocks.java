@@ -1,6 +1,7 @@
 package com.reality.mobcraft.outer;
 
 import com.reality.mobcraft.MobCraft;
+import com.reality.mobcraft.compat.Leaves;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,19 +27,33 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class OuterBlocks {
     public static final List<Item> ITEMS = new ArrayList<>();
     public static final Block THORNMOSS = block(
-        "thornmoss", Block::new, Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.NYLIUM)
+        "thornmoss",
+        Block::new,
+        Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.NYLIUM).lightLevel(s -> 3)
     );
     public static final Block GLOAM_TURF = block(
-        "gloam_turf", Block::new, Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.NYLIUM)
+        "gloam_turf",
+        Block::new,
+        Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.NYLIUM).lightLevel(s -> 3)
     );
     public static final Block THORNWOOD_LOG = block(
         "thornwood_log", RotatedPillarBlock::new, Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F).sound(SoundType.STEM)
     );
     public static final Block THORN_BRAMBLE = block(
-        "thorn_bramble", Block::new, Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.8F).sound(SoundType.WART_BLOCK)
+        "thorn_bramble",
+        Leaves::create,
+        Properties.of()
+            .mapColor(MapColor.COLOR_PURPLE)
+            .strength(0.4F)
+            .sound(SoundType.WART_BLOCK)
+            .noOcclusion()
+            .isSuffocating(OuterBlocks::never)
+            .isRedstoneConductor(OuterBlocks::never)
     );
     public static final Block THORN_BUD = block(
-        "thorn_bud", Block::new, Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.8F).sound(SoundType.WART_BLOCK).lightLevel(s -> 10)
+        "thorn_bud",
+        p -> new OuterBlocks.Bud(p),
+        Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.6F).sound(SoundType.WART_BLOCK).lightLevel(s -> 10).noOcclusion()
     );
     public static final Block GLOAMBLOOM = block("gloambloom", p -> new OuterBlocks.Plant(p, 5, 9), plant().lightLevel(s -> 7));
     public static final Block DUSKBLOOM = block("duskbloom", p -> new OuterBlocks.Plant(p, 5, 9), plant().lightLevel(s -> 7));
@@ -47,6 +63,10 @@ public final class OuterBlocks {
     }
 
     public static void register() {
+    }
+
+    private static boolean never(BlockState state, BlockGetter level, BlockPos pos) {
+        return false;
     }
 
     private static Properties plant() {
@@ -67,8 +87,25 @@ public final class OuterBlocks {
         return block;
     }
 
+    public static BlockState bramble() {
+        return THORN_BRAMBLE.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+    }
+
     public static boolean isGround(BlockState s) {
         return s.is(THORNMOSS) || s.is(GLOAM_TURF);
+    }
+
+    public static final class Bud extends Block {
+        private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 14.0, 14.0);
+
+        Bud(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return SHAPE;
+        }
     }
 
     public static final class Plant extends Block {

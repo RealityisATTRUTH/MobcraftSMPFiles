@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mobcraft:block/gloambulb"
+    "model": "mobcraft:item/gloambulb"
   }
 }
