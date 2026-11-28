@@ -1,6 +1,16 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.29
+- /locate structure mobcraft:hanging_gaol finds the nearest Hanging Gaol, in the outer islands
+- New prize on every Gaol ship: Gloamwings. They look like a purple elytra but fly their own way: tap jump in the air to flap, hold jump to hover, let go to glide gently down
+- Gloamwings: flapping and hovering share a stamina bar shown over the hotbar, refilled when you land. Rockets do nothing for them. Repair them with Gloamite
+- Every ship also always has a MobCraft enchanted book
+- Better Gaol loot: more in every chest, plus lapis, bottles o' enchanting, an enchanted diamond axe, enchanted golden apples and netherite scrap
+- No mob drops in the Gaol any more: no ender pearls or bones in the chests, and no skulls or cobwebs in the cells
+- The Gloamwalker is now a hooded Wraith in a torn gloam cloak, with glowing eyes and a lantern that goes out when it gets angry
+- The Gloamwalker drops amethyst shards instead of ender pearls, and Gloamite a little more often
+- Great chains of the new Gloomsteel block now hang between neighbouring outer islands. Walk along them if you dare
 # Season 3 Beta 5.28
 - The barge under the Hanging Gaol is now a prison galleon: a curved thornwood hull, glowing barred portholes, sails of thorn and a crow's nest
 - The treasure is in the captain's cabin at the stern. A cage hangs off the bowsprit for a figurehead

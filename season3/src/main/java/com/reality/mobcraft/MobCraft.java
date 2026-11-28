@@ -73,6 +73,7 @@ import com.reality.mobcraft.net.SetGroupsPayload;
 import com.reality.mobcraft.net.TeamPingPayload;
 import com.reality.mobcraft.net.ToggleAbilityPayload;
 import com.reality.mobcraft.net.ToggleBehaviorPayload;
+import com.reality.mobcraft.outer.GaolLocate;
 import com.reality.mobcraft.outer.Outer;
 import com.reality.mobcraft.rts.MobBehavior;
 import com.reality.mobcraft.rts.PetSystem;
@@ -280,6 +281,7 @@ public class MobCraft implements ModInitializer {
             AntiCheat.registerCommand(dispatcher);
             TeamList.register(dispatcher);
             PetSystem.registerCommands(dispatcher);
+            GaolLocate.register(dispatcher);
         });
         LOGGER.info("MobCraft Season 3 beta loaded.");
     }

@@ -9,19 +9,6 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "max": 7,
-              "min": 2
-            }
-          },
-          "name": "minecraft:bone",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
               "max": 8,
               "min": 3
             }
@@ -35,8 +22,8 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "max": 6,
-              "min": 2
+              "max": 7,
+              "min": 3
             }
           },
           "name": "minecraft:gold_ingot",
@@ -49,11 +36,50 @@
             "count": {
               "type": "minecraft:uniform",
               "max": 8,
-              "min": 2
+              "min": 3
             }
           },
           "name": "minecraft:amethyst_shard",
-          "weight": 12
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 9,
+              "min": 4
+            }
+          },
+          "name": "minecraft:lapis_lazuli",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 5,
+              "min": 2
+            }
+          },
+          "name": "minecraft:emerald",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 5,
+              "min": 2
+            }
+          },
+          "name": "minecraft:experience_bottle",
+          "weight": 6
         },
         {
           "type": "minecraft:item",
@@ -65,20 +91,7 @@
               "min": 1
             }
           },
-          "name": "minecraft:ender_pearl",
-          "weight": 8
-        },
-        {
-          "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "max": 4,
-              "min": 1
-            }
-          },
-          "name": "minecraft:emerald",
+          "name": "minecraft:diamond",
           "weight": 6
         },
         {
@@ -143,11 +156,11 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "max": 3,
+              "max": 1,
               "min": 1
             }
           },
-          "name": "minecraft:diamond",
+          "name": "minecraft:golden_apple",
           "weight": 4
         },
         {
@@ -156,25 +169,12 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "max": 1,
-              "min": 1
-            }
-          },
-          "name": "minecraft:golden_apple",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "max": 2,
+              "max": 3,
               "min": 1
             }
           },
           "name": "mobcraft:rose_gold_ingot",
-          "weight": 3
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -187,13 +187,26 @@
             }
           },
           "name": "mobcraft:duskvein",
-          "weight": 2
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 1,
+              "min": 1
+            }
+          },
+          "name": "mobcraft:gloamite",
+          "weight": 1
         }
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 4,
-        "min": 2
+        "max": 5,
+        "min": 3
       }
     }
   ]

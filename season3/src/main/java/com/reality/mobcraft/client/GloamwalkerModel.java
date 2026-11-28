@@ -11,6 +11,7 @@ public class GloamwalkerModel extends EntityModel<GloamwalkerRenderState> {
     private final ModelPart rightArm;
     private final ModelPart leftLeg;
     private final ModelPart rightLeg;
+    private final ModelPart lantern;
     private final ModelPart[] shards = new ModelPart[5];
 
     public GloamwalkerModel(ModelPart root) {
@@ -22,6 +23,7 @@ public class GloamwalkerModel extends EntityModel<GloamwalkerRenderState> {
         this.rightArm = top.getChild("right_arm");
         this.leftLeg = top.getChild("left_leg");
         this.rightLeg = top.getChild("right_leg");
+        this.lantern = this.rightArm.getChild("lantern");
 
         for (int i = 0; i < this.shards.length; i++) {
             this.shards[i] = this.body.getChild("s" + i);
@@ -45,6 +47,9 @@ public class GloamwalkerModel extends EntityModel<GloamwalkerRenderState> {
             this.shards[i].xRot = this.shards[i].xRot + Mth.sin(s.ageInTicks * 0.3F + i) * 0.03F;
         }
 
+        this.lantern.xRot = this.lantern.xRot - (this.rightArm.xRot - Mth.sin(s.ageInTicks * 0.09F) * 0.12F);
+        this.lantern.zRot = this.lantern.zRot - this.rightArm.zRot;
+        this.lantern.visible = !s.creepy;
         if (s.creepy) {
             this.leftArm.xRot -= 0.9F;
             this.rightArm.xRot -= 0.9F;

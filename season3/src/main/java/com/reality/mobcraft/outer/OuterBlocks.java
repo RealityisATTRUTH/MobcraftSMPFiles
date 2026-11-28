@@ -63,9 +63,15 @@ public final class OuterBlocks {
         Block::new,
         Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.POLISHED_DEEPSLATE)
     );
+    public static final Block GLOOMSTEEL = block(
+        "gloomsteel",
+        Block::new,
+        Properties.of().mapColor(MapColor.COLOR_GRAY).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(s -> 2)
+    );
     public static final Block GLOAMBLOOM = block("gloambloom", p -> new OuterBlocks.Plant(p, 5, 9), plant().lightLevel(s -> 7));
     public static final Block DUSKBLOOM = block("duskbloom", p -> new OuterBlocks.Plant(p, 5, 9), plant().lightLevel(s -> 7));
     public static final Block GLOAMBULB = block("gloambulb", p -> new OuterBlocks.Plant(p, 6, 14), plant().lightLevel(s -> 13).sound(SoundType.SHROOMLIGHT));
+    public static final Item GLOAMWINGS = item(Gloamwings.create());
 
     private OuterBlocks() {
     }
@@ -75,6 +81,11 @@ public final class OuterBlocks {
 
     private static boolean never(BlockState state, BlockGetter level, BlockPos pos) {
         return false;
+    }
+
+    private static Item item(Item item) {
+        ITEMS.add(item);
+        return item;
     }
 
     private static Properties plant() {

@@ -126,7 +126,126 @@ public final class OuterIslands {
             }
         }
 
+        greatChains(level, put);
         put.finish();
+    }
+
+    private static void greatChains(ServerLevel level, OuterIslands.Put put) {
+        int span = 112;
+        int g0x = Math.floorDiv(put.x0 - span, 56) - 1;
+        int g1x = Math.floorDiv(put.x0 + 16 + span, 56);
+        int g0z = Math.floorDiv(put.z0 - span, 56) - 1;
+        int g1z = Math.floorDiv(put.z0 + 16 + span, 56);
+        int w = g1x - g0x + 2;
+        int h = g1z - g0z + 2;
+        OuterIslands.Island[][] grid = new OuterIslands.Island[w][h];
+
+        for (int gx = g0x; gx <= g1x + 1; gx++) {
+            for (int gz = g0z; gz <= g1z + 1; gz++) {
+                grid[gx - g0x][gz - g0z] = island(level, gx, gz);
+            }
+        }
+
+        for (int gx = g0x; gx <= g1x; gx++) {
+            for (int gz = g0z; gz <= g1z; gz++) {
+                OuterIslands.Island a = grid[gx - g0x][gz - g0z];
+                if (a != null) {
+                    OuterIslands.Island east = grid[gx + 1 - g0x][gz - g0z];
+                    OuterIslands.Island south = grid[gx - g0x][gz + 1 - g0z];
+                    if (east != null) {
+                        chain(put, a, east);
+                    }
+
+                    if (south != null) {
+                        chain(put, a, south);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void chain(OuterIslands.Put put, OuterIslands.Island a, OuterIslands.Island b) {
+        double dx = b.x - a.x;
+        double dz = b.z - a.z;
+        double m = Math.hypot(dx, dz);
+        if (!(m < 1.0)) {
+            double ux = dx / m;
+            double uz = dz / m;
+            double px = a.x + ux * (a.radius - 2);
+            double py = a.y - 2;
+            double pz = a.z + uz * (a.radius - 2);
+            double qx = b.x - ux * (b.radius - 2);
+            double qy = b.y - 2;
+            double qz = b.z - uz * (b.radius - 2);
+            if (!(Math.max(px, qx) + 4.0 < put.x0)
+                && !(Math.min(px, qx) - 4.0 > put.x0 + 15)
+                && !(Math.max(pz, qz) + 4.0 < put.z0)
+                && !(Math.min(pz, qz) - 4.0 > put.z0 + 15)) {
+                double len = Math.sqrt((qx - px) * (qx - px) + (qy - py) * (qy - py) + (qz - pz) * (qz - pz));
+                if (!(len < 8.0)) {
+                    put.structure = true;
+                    double sag = Math.max(4.0, len * 0.12);
+                    int n = (int)Math.ceil(len / 4.0);
+                    BlockState steel = OuterBlocks.GLOOMSTEEL.defaultBlockState();
+
+                    for (int i = 0; i <= n; i++) {
+                        double t = (double)i / n;
+                        double cx = px + (qx - px) * t;
+                        double cy = py + (qy - py) * t - sag * 4.0 * t * (1.0 - t);
+                        double cz = pz + (qz - pz) * t;
+                        double tx = qx - px;
+                        double ty = qy - py - sag * 4.0 * (1.0 - 2.0 * t);
+                        double tz = qz - pz;
+                        double tn = Math.sqrt(tx * tx + ty * ty + tz * tz);
+                        link(put, cx, cy, cz, tx / tn, ty / tn, tz / tn, i % 2 == 1, steel);
+                    }
+
+                    BlockState anchor = OuterBlocks.GLOAM_BRICKS.defaultBlockState();
+
+                    for (int k = -1; k <= 1; k++) {
+                        for (int j = -1; j <= 1; j++) {
+                            for (int l = -1; l <= 1; l++) {
+                                put.set((int)Math.floor(px) + k, (int)Math.floor(py) + j, (int)Math.floor(pz) + l, anchor);
+                                put.set((int)Math.floor(qx) + k, (int)Math.floor(qy) + j, (int)Math.floor(qz) + l, anchor);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static void link(OuterIslands.Put put, double cx, double cy, double cz, double dx, double dy, double dz, boolean upright, BlockState steel) {
+        double ax;
+        double ay;
+        double az;
+        if (upright) {
+            ax = -dx * dy;
+            ay = 1.0 - dy * dy;
+            az = -dz * dy;
+        } else {
+            ax = -dz;
+            ay = 0.0;
+            az = dx;
+        }
+
+        double an = Math.sqrt(ax * ax + ay * ay + az * az);
+        if (!(an < 1.0E-6)) {
+            ax /= an;
+            ay /= an;
+            az /= an;
+
+            for (int a = -2; a <= 2; a++) {
+                for (int b = -1; b <= 1; b++) {
+                    if (Math.abs(a) >= 2 || b != 0) {
+                        int x = (int)Math.floor(cx + dx * a + ax * b + 0.5);
+                        int y = (int)Math.floor(cy + dy * a + ay * b + 0.5);
+                        int z = (int)Math.floor(cz + dz * a + az * b + 0.5);
+                        put.setIfAir(x, y, z, steel);
+                    }
+                }
+            }
+        }
     }
 
     private static void rock(OuterIslands.Put put, OuterIslands.Island is) {

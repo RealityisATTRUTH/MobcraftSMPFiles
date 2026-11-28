@@ -94,6 +94,7 @@ public final class Outer {
             heavyArms(server);
         }
 
+        Gloamwings.tick(server);
         ServerLevel outer = server.getLevel(LEVEL);
         if (outer != null && !outer.players().isEmpty()) {
             int budget = 4;

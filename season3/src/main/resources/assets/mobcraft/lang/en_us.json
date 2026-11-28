@@ -132,5 +132,7 @@
   "biome.mobcraft.thornwood": "Thornwood",
   "biome.mobcraft.gloam_gardens": "Gloam Gardens",
   "block.mobcraft.gloam_bricks": "Gloam Bricks",
-  "block.mobcraft.thornwood_planks": "Thornwood Planks"
+  "block.mobcraft.thornwood_planks": "Thornwood Planks",
+  "block.mobcraft.gloomsteel": "Gloomsteel",
+  "item.mobcraft.gloamwings": "Gloamwings"
 }

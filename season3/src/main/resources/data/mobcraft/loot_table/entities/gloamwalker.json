@@ -10,7 +10,7 @@
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1,
+                "max": 2,
                 "min": 0
               }
             },
@@ -18,13 +18,13 @@
               "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1.0,
+                "max": 2,
                 "min": 0.0
               },
               "enchantment": "minecraft:looting"
             }
           ],
-          "name": "minecraft:ender_pearl"
+          "name": "minecraft:amethyst_shard"
         }
       ],
       "rolls": 1
@@ -39,7 +39,7 @@
         },
         {
           "type": "minecraft:empty",
-          "weight": 39
+          "weight": 19
         }
       ]
     }

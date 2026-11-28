@@ -393,13 +393,13 @@ final class Gaol {
                 if (roll < 0.12F) {
                     this.container(cx + e, floor + 1, back, this.chest(sgn > 0 ? Direction.NORTH : Direction.SOUTH), CELL_LOOT);
                 } else if (roll < 0.55F) {
-                    this.set(cx + e, floor + 1, back, Blocks.SKELETON_SKULL.defaultBlockState());
+                    this.set(cx + e, floor + 1, back, Blocks.SOUL_LANTERN.defaultBlockState());
                 } else if (roll < 0.8F) {
                     this.set(cx + e, floor + 1, back, Blocks.BONE_BLOCK.defaultBlockState());
                 }
 
                 if (this.r.nextFloat() < 0.35F) {
-                    this.set(cx + s, ceiling - 1, back, Blocks.COBWEB.defaultBlockState());
+                    this.set(cx + s, ceiling - 1, back, this.chain);
                 }
             }
         }
@@ -447,7 +447,9 @@ final class Gaol {
                 int x = cx + sx * (w - 1);
                 int z = cz + sz * (w - 1);
                 this.container(x, floor + 1, z, barrel, k++ == lucky ? CELL_LOOT : null);
-                this.set(x, floor + 2, z, this.r.nextBoolean() ? barrel : Blocks.COBWEB.defaultBlockState());
+                if (this.r.nextBoolean()) {
+                    this.set(x, floor + 2, z, barrel);
+                }
             }
         }
     }
@@ -456,11 +458,12 @@ final class Gaol {
         if (this.r.nextFloat() < 0.5F) {
             this.container(cx - 1, floor + 1, cz - 1, this.chest(Direction.EAST), CELL_LOOT);
         } else {
-            this.set(cx - 1, floor + 1, cz - 1, Blocks.SKELETON_SKULL.defaultBlockState());
+            this.set(cx - 1, floor + 1, cz - 1, Blocks.SOUL_LANTERN.defaultBlockState());
         }
 
         this.set(cx + 1, floor + 1, cz - 1, Blocks.BONE_BLOCK.defaultBlockState());
-        this.set(cx + 1, floor + 3, cz + 1, Blocks.COBWEB.defaultBlockState());
+        this.set(cx + 1, floor + 4, cz + 1, this.chain);
+        this.set(cx + 1, floor + 3, cz + 1, this.chain);
     }
 
     private void cage(int cx, int cz, int floor, int ceiling, int w, Direction d) {
@@ -494,7 +497,7 @@ final class Gaol {
         if (this.r.nextFloat() < 0.3F) {
             this.container(px, floor + 1, pz, this.chest(d.getOpposite()), CELL_LOOT);
         } else {
-            this.set(px, floor + 1, pz, this.r.nextBoolean() ? Blocks.SKELETON_SKULL.defaultBlockState() : Blocks.BONE_BLOCK.defaultBlockState());
+            this.set(px, floor + 1, pz, this.r.nextBoolean() ? Blocks.SOUL_LANTERN.defaultBlockState() : Blocks.BONE_BLOCK.defaultBlockState());
         }
     }
 
@@ -684,7 +687,7 @@ final class Gaol {
             }
         }
 
-        this.set(15, d - 3, 0, Blocks.SKELETON_SKULL.defaultBlockState());
+        this.set(15, d - 3, 0, Blocks.SOUL_LANTERN.defaultBlockState());
 
         for (int sx = -1; sx <= 1; sx += 2) {
             for (int sz = -1; sz <= 1; sz += 2) {
