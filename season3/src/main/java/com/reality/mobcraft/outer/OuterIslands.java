@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction.Plane;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,7 +28,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 public final class OuterIslands {
     public static final ResourceKey<Biome> THORNWOOD = ResourceKey.create(Registries.BIOME, MobCraft.id("thornwood"));
     public static final ResourceKey<Biome> GLOAM_GARDENS = ResourceKey.create(Registries.BIOME, MobCraft.id("gloam_gardens"));
-    public static final ResourceKey<LootTable> CAGE_LOOT = ResourceKey.create(Registries.LOOT_TABLE, MobCraft.id("chests/thorn_cage"));
     static final int CELL = 56;
     private static final int CLEAR = 48;
     private static final int REACH = 26;
@@ -62,7 +62,9 @@ public final class OuterIslands {
                 return null;
             } else {
                 boolean thornwood = level.getBiome(new BlockPos(x, y, z)).is(THORNWOOD);
-                return new OuterIslands.Island(x, y, z, radius, r.nextLong(), thornwood);
+                long islandSeed = r.nextLong();
+                boolean gaol = thornwood && radius >= 16 && r.nextFloat() < 0.6F;
+                return new OuterIslands.Island(x, y, z, radius, islandSeed, thornwood, gaol);
             }
         }
     }
@@ -71,10 +73,20 @@ public final class OuterIslands {
         double d = Math.hypot(x - is.x, z - is.z) + (noise(is.seed, x, z) - 0.5) * 1.2;
         if (d > is.radius) {
             return Integer.MIN_VALUE;
+        } else if (is.gaol && Math.hypot(x - is.x, z - is.z) <= 7.0) {
+            return is.y;
         } else {
             double bump = Math.sin((x + is.seed % 17L) * 0.35) * Math.cos((z - is.seed % 13L) * 0.3);
             return is.y + (int)Math.round(bump * Math.min(1.5, is.radius / 8.0));
         }
+    }
+
+    static int depth(OuterIslands.Island is, int x, int z) {
+        double t = Math.hypot(x - is.x, z - is.z) / is.radius;
+        double n = noise(is.seed + 1L, x, z);
+        return is.gaol
+            ? Math.max(2, Math.min(6, (int)((1.0 - t) * 10.0) + 2)) + (n < 0.5 ? 0 : 1)
+            : (int)(Math.pow(Math.max(0.0, 1.0 - t), 1.4) * is.radius * 1.2) + 2 + (n < 0.5 ? 0 : 1);
     }
 
     static void buildChunk(ServerLevel level, int cx, int cz) {
@@ -108,6 +120,12 @@ public final class OuterIslands {
             }
         }
 
+        for (OuterIslands.Island isx : near) {
+            if (isx.gaol) {
+                Gaol.build(put, isx);
+            }
+        }
+
         put.finish();
     }
 
@@ -118,9 +136,8 @@ public final class OuterIslands {
             for (int z = Math.max(put.z0, is.z - is.radius - 1); z <= Math.min(put.z0 + 15, is.z + is.radius + 1); z++) {
                 int top = top(is, x, z);
                 if (top != Integer.MIN_VALUE) {
-                    double t = Math.hypot(x - is.x, z - is.z) / is.radius;
                     double n = noise(is.seed + 1L, x, z);
-                    int depth = (int)(Math.pow(Math.max(0.0, 1.0 - t), 1.4) * is.radius * 1.2) + 2 + (n < 0.5 ? 0 : 1);
+                    int depth = depth(is, x, z);
 
                     for (int y = top - depth; y <= top; y++) {
                         int below = top - y;
@@ -156,9 +173,11 @@ public final class OuterIslands {
             double d = r.nextDouble() * is.radius * 0.7;
             int x = is.x + (int)(Math.cos(a) * d);
             int z = is.z + (int)(Math.sin(a) * d);
-            int top = top(is, x, z);
-            if (top != Integer.MIN_VALUE) {
-                thornTree(put, r, x, top + 1, z, 5 + r.nextInt(4));
+            if (!is.gaol || !(Math.hypot(x - is.x, z - is.z) < 8.0)) {
+                int top = top(is, x, z);
+                if (top != Integer.MIN_VALUE) {
+                    thornTree(put, r, x, top + 1, z, 5 + r.nextInt(4));
+                }
             }
         }
 
@@ -171,10 +190,6 @@ public final class OuterIslands {
             if (top != Integer.MIN_VALUE) {
                 put.setIfAir(x, top + 1, z, r.nextInt(4) == 0 ? OuterBlocks.THORN_BUD.defaultBlockState() : OuterBlocks.bramble());
             }
-        }
-
-        if (is.radius >= 10 && r.nextInt(4) == 0) {
-            cages(put, r, is);
         }
     }
 
@@ -218,74 +233,12 @@ public final class OuterIslands {
         put.set(x, cy + 1, z, bud);
     }
 
-    private static void cages(OuterIslands.Put put, Random r, OuterIslands.Island is) {
-        Direction out = Direction.from2DDataValue(r.nextInt(4));
-        int tx = is.x + out.getStepX() * (is.radius - 4);
-        int tz = is.z + out.getStepZ() * (is.radius - 4);
-        int top = top(is, tx, tz);
-        if (top != Integer.MIN_VALUE) {
-            BlockState log = OuterBlocks.THORNWOOD_LOG.defaultBlockState();
-            int h = 12;
-
-            for (int i = 1; i <= h; i++) {
-                put.set(tx, top + i, tz, log);
-            }
-
-            int armLen = 19;
-            BlockState arm = log.setValue(RotatedPillarBlock.AXIS, out.getAxis());
-
-            for (int k = 1; k <= armLen; k++) {
-                put.set(tx + out.getStepX() * k, top + h, tz + out.getStepZ() * k, arm);
-            }
-
-            BlockState chain = chainBlock();
-            boolean chestDone = false;
-
-            for (int c = 0; c < 3; c++) {
-                int k = 8 + c * 5;
-                int x = tx + out.getStepX() * k;
-                int z = tz + out.getStepZ() * k;
-                int drop = 2 + r.nextInt(4);
-
-                for (int i = 1; i <= drop; i++) {
-                    put.set(x, top + h - i, z, chain);
-                }
-
-                int cageTop = top + h - drop - 1;
-                boolean chest = !chestDone && (c == 2 || r.nextInt(2) == 0);
-                cage(put, r, x, cageTop, z, chest, out);
-                chestDone |= chest;
-            }
-        }
+    static BlockState vanilla(String id, BlockState fallback) {
+        Optional<Block> b = BuiltInRegistries.BLOCK.getOptional(Identifier.withDefaultNamespace(id));
+        return b.isPresent() ? b.get().defaultBlockState() : fallback;
     }
 
-    private static void cage(OuterIslands.Put put, Random r, int x, int topY, int z, boolean chest, Direction out) {
-        BlockState frame = Blocks.POLISHED_BLACKSTONE.defaultBlockState();
-        BlockState bars = Blocks.IRON_BARS.defaultBlockState();
-
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                put.set(x + dx, topY, z + dz, frame);
-                put.set(x + dx, topY - 3, z + dz, frame);
-                boolean edge = dx != 0 || dz != 0;
-
-                for (int y = topY - 2; y <= topY - 1; y++) {
-                    put.set(x + dx, y, z + dz, edge ? bars : Blocks.AIR.defaultBlockState());
-                }
-            }
-        }
-
-        put.set(x, topY - 2, z, Blocks.BONE_BLOCK.defaultBlockState());
-        if (r.nextBoolean()) {
-            put.set(x, topY - 1, z, Blocks.SKELETON_SKULL.defaultBlockState());
-        }
-
-        if (chest) {
-            put.chest(x, topY - 2, z, out.getOpposite());
-        }
-    }
-
-    private static BlockState chainBlock() {
+    static BlockState chainBlock() {
         for (String id : new String[]{"iron_chain", "chain"}) {
             Optional<Block> b = BuiltInRegistries.BLOCK.getOptional(Identifier.withDefaultNamespace(id));
             if (b.isPresent()) {
@@ -337,15 +290,18 @@ public final class OuterIslands {
         }
     }
 
-    record Island(int x, int y, int z, int radius, long seed, boolean thornwood) {
+    record Island(int x, int y, int z, int radius, long seed, boolean thornwood, boolean gaol) {
     }
 
-    private static final class Put {
+    static final class Put {
         final ServerLevel level;
         final int x0;
         final int z0;
         final List<BlockPos> bars = new ArrayList<>();
-        final List<Object[]> chests = new ArrayList<>();
+        final List<Object[]> containers = new ArrayList<>();
+        int lowY = Integer.MAX_VALUE;
+        int highY = Integer.MIN_VALUE;
+        boolean structure;
 
         Put(ServerLevel level, int x0, int z0) {
             this.level = level;
@@ -357,13 +313,20 @@ public final class OuterIslands {
             return x >= this.x0 && x < this.x0 + 16 && z >= this.z0 && z < this.z0 + 16;
         }
 
+        static boolean joins(BlockState s) {
+            return s.getBlock() instanceof IronBarsBlock;
+        }
+
         void set(int x, int y, int z, BlockState s) {
             if (this.inside(x, z) && y >= this.level.getMinY() + 2 && y < this.level.getMaxY()) {
                 BlockPos p = new BlockPos(x, y, z);
                 this.level.setBlock(p, s, 18);
-                if (s.is(Blocks.IRON_BARS)) {
+                if (joins(s)) {
                     this.bars.add(p);
                 }
+
+                this.lowY = Math.min(this.lowY, y);
+                this.highY = Math.max(this.highY, y);
             }
         }
 
@@ -373,25 +336,51 @@ public final class OuterIslands {
             }
         }
 
-        void chest(int x, int y, int z, Direction facing) {
+        void container(int x, int y, int z, BlockState s, ResourceKey<LootTable> loot) {
             if (this.inside(x, z)) {
-                this.chests.add(new Object[]{new BlockPos(x, y, z), facing});
+                this.containers.add(new Object[]{new BlockPos(x, y, z), s, loot});
             }
         }
 
         void finish() {
             for (BlockPos p : this.bars) {
-                BlockState s = Block.updateFromNeighbourShapes(this.level.getBlockState(p), this.level, p);
-                this.level.setBlock(p, s, 18);
+                this.join(p);
             }
 
-            for (Object[] c : this.chests) {
-                BlockPos p = (BlockPos)c[0];
-                this.level.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, (Direction)c[1]), 2);
-                if (this.level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity box) {
-                    box.setLootTable(OuterIslands.CAGE_LOOT, OuterIslands.hash(this.level.getSeed(), p.getX(), p.getZ()));
+            if (this.structure && this.lowY <= this.highY) {
+                MutableBlockPos m = new MutableBlockPos();
+
+                for (int k = -1; k <= 16; k++) {
+                    int[][] edge = new int[][]{
+                        {this.x0 - 1, this.z0 + k}, {this.x0 + 16, this.z0 + k}, {this.x0 + k, this.z0 - 1}, {this.x0 + k, this.z0 + 16}
+                    };
+
+                    for (int[] e : edge) {
+                        if (this.level.hasChunk(e[0] >> 4, e[1] >> 4)) {
+                            for (int y = this.lowY - 1; y <= this.highY + 1; y++) {
+                                m.set(e[0], y, e[1]);
+                                if (joins(this.level.getBlockState(m))) {
+                                    this.join(m.immutable());
+                                }
+                            }
+                        }
+                    }
                 }
             }
+
+            for (Object[] c : this.containers) {
+                BlockPos p = (BlockPos)c[0];
+                this.level.setBlock(p, (BlockState)c[1], 2);
+                ResourceKey<LootTable> loot = (ResourceKey<LootTable>)c[2];
+                if (loot != null && this.level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity box) {
+                    box.setLootTable(loot, OuterIslands.hash(this.level.getSeed(), p.getX() * 31L + p.getY(), p.getZ()));
+                }
+            }
+        }
+
+        private void join(BlockPos p) {
+            BlockState s = Block.updateFromNeighbourShapes(this.level.getBlockState(p), this.level, p);
+            this.level.setBlock(p, s, 18);
         }
     }
 }

@@ -55,6 +55,11 @@ public final class OuterBlocks {
         p -> new OuterBlocks.Bud(p),
         Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.6F).sound(SoundType.WART_BLOCK).lightLevel(s -> 10).noOcclusion()
     );
+    public static final Block GLOAM_BRICKS = block(
+        "gloam_bricks",
+        Block::new,
+        Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.POLISHED_DEEPSLATE)
+    );
     public static final Block GLOAMBLOOM = block("gloambloom", p -> new OuterBlocks.Plant(p, 5, 9), plant().lightLevel(s -> 7));
     public static final Block DUSKBLOOM = block("duskbloom", p -> new OuterBlocks.Plant(p, 5, 9), plant().lightLevel(s -> 7));
     public static final Block GLOAMBULB = block("gloambulb", p -> new OuterBlocks.Plant(p, 6, 14), plant().lightLevel(s -> 13).sound(SoundType.SHROOMLIGHT));

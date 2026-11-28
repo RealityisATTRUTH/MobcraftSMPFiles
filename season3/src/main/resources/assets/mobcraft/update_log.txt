@@ -1,6 +1,15 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.27
+- The Cages are gone. In their place, under the biggest Thornwood islands, hangs the Hanging Gaol: a prison fortress hung upside down, like an End City
+- A gatehouse on the island has a ladder shaft down to the roof deck, which hangs on great chains. Three towers hang under it: a guard hall, cell blocks, the warden's office and the stores
+- Bridges join the towers, cages hang off the balconies, and every tower ends in an upside-down crown of thorns
+- The prison barge hangs below on four chains, with the treasure cage aboard: enchanted diamond gear, golden apples, Gloamite, the Gloamite Upgrade template and MobCraft enchanted books
+- Cells, cages, the warden's chest and the stores hold ordinary loot: iron, gold, amethyst, pearls, emeralds, enchanted iron gear, diamonds, rose gold and duskvein
+- Gloamwalkers prowl inside the Gaol
+- New block: Gloam Bricks, the Gaol's purple trim stone
+- Your arms feel heavy in the outer islands: every block takes ten times as long to mine there
 # Season 3 Beta 5.26
 - The Gloamite Portal is see-through now, its swirls lavender and blue
 - Gloamblooms, duskblooms and gloambulbs are flat like vanilla mushrooms
