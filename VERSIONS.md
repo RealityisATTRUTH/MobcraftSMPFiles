@@ -130,4 +130,4 @@ Every saved version and the commit that holds it, oldest first. Check one out wi
 | beta 5.27, rebuilt | `5f9eeef` | 2026-11-27 |
 | beta 5.28, rebuilt | `50c21ce` | 2026-11-27 |
 | beta 5.29, rebuilt | `6641e07` | 2026-11-28 |
-| beta 5.30 | `0f02a49` | 2026-12-20 |
+| beta 5.30 | `7c181e9` | 2026-12-20 |
