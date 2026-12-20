@@ -1,6 +1,14 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.30
+- 13 new mobs: Chicken, Cow, Pig, Sheep, Squid, Fish, Turtle, Snow Golem, Cat, Parrot, Panda, Polar Bear and Goat
+- Each new mob has two abilities on R and G, an ultimate on U, passives, allies, a home, a curse, self-give items and death drops. The Mob Guide has them all
+- The new mobs are built from one shared set of moves, so every future mob is quicker to add: buffs, pulses, charges, dashes, volleys, summons, short-lived walls, cages and trails, glowing, primed hits and a last-chance guard
+- Every shared move has its own look: rings, shockwaves, bursts, trails and lines of particles, with sounds
+- Walls, cages and trails only ever fill air, and go away on their own. They're cleared when the server stops
+- New mobs have no mob item yet
+- Jeff's menu no longer sells the new mobs' self-give items and drops, like wool, leather, feathers and ink sacs. The players who are those mobs supply them now
 # Season 3 Beta 5.29
 - /locate structure mobcraft:hanging_gaol finds the nearest Hanging Gaol, in the outer islands
 - New prize on every Gaol ship: Gloamwings. They look like a purple elytra but fly their own way: tap jump in the air to flap, hold jump to hover, let go to glide gently down

@@ -148,6 +148,8 @@ public class MobCraft implements ModInitializer {
         Ultimate.register();
         SculkEruption.register();
         UltimateFx.register();
+        com.reality.mobcraft.mob.kit.moves.ProjectileHits.register();
+        com.reality.mobcraft.mob.kit.moves.TempBlocks.register();
         SpellFx.register();
         StarDeath.register();
         MobAdvancements.register();

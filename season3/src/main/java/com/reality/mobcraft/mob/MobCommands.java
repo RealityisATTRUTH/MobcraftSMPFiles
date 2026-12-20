@@ -52,6 +52,15 @@ public final class MobCommands {
                                 .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(mobIds, builder))
                                 .executes(MobCommands::setMob))));
 
+        // For admins testing a role or filming it: presses an ability key for a player.
+        // 1, 2 and 3 are R, G and V. "ultimate" fills the charge first, then fires it.
+        dispatcher.register(Commands.literal("mobkey")
+                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
+                .then(Commands.argument("targets", EntityArgument.players())
+                        .then(Commands.argument("key", StringArgumentType.word())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(List.of("1", "2", "3", "ultimate"), builder))
+                                .executes(MobCommands::pressKey))));
+
         dispatcher.register(Commands.literal("freemob")
                 .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                 .then(Commands.argument("mob", StringArgumentType.word())
@@ -173,5 +182,27 @@ public final class MobCommands {
 
     private static String format(int seconds) {
         return String.format("%d:%02d", seconds / 60, seconds % 60);
+    }
+
+    private static int pressKey(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        String key = StringArgumentType.getString(ctx, "key");
+        int pressed = 0;
+        for (ServerPlayer player : EntityArgument.getPlayers(ctx, "targets")) {
+            MobType type = PlayerMob.get(player);
+            if (type == null) continue;
+            if (key.equals("ultimate")) {
+                player.setAttached(MobAttachments.ULTIMATE, Ultimate.MAX);
+                Ultimate.use(player);
+            } else if (key.equals("1") || key.equals("2") || key.equals("3")) {
+                MobKits.get(type).onAbility(player, Integer.parseInt(key) - 1, player.isShiftKeyDown());
+            } else {
+                ctx.getSource().sendFailure(Component.literal("Key must be 1, 2, 3 or ultimate."));
+                return 0;
+            }
+            pressed++;
+        }
+        int count = pressed;
+        ctx.getSource().sendSuccess(() -> Component.literal("Pressed " + key + " for " + count + " player(s)."), true);
+        return count;
     }
 }

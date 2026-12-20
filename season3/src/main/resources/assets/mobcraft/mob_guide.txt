@@ -251,4 +251,131 @@
 - Drops: 4 breeze rods and 32 wind charges.
 - Ultimate, U: Tempest. 8 wind charges fly out in a ring, enemies within 10 blocks are thrown high into the air, and you're lifted up with them.
 
-- Mob item: Breeze Core. Goes on boots: no fall damage. Drops when another player kills you.
+- Mob item: Breeze Core. Goes on boots: no fall damage. Drops when another player kills you.# CHICKEN
+- Passive: half size, Slow Falling, no fall damage, instant respawn
+- Egg Volley, R: 3 eggs in a fan with feather trails. Enemies they land on get Slowness I for 3s. 10 energy, 4s cooldown.
+- Panic Flutter, G: a burst of feathers throws you up and back. 15 energy, 10s cooldown.
+- Allies: chickens
+- Home: Plains, Sunflower Plains, Meadow: double energy regen
+- Self-give: eggs, feathers
+- Curse: no Slow Falling, no Egg Volley, no self-give
+- Drops: 64 feathers, 32 raw chicken, 16 eggs
+- Ultimate, U: Coop Rush. 8 chickens burst out in a storm of feathers and fight for you for 10s. Enemies within 8 blocks are blinded for 6s.
+# COW
+- Passive: half knockback. Mooshroom: Regeneration I in Mushroom Fields.
+- Milk Share, R: clears bad effects from you and teammates within 6 blocks, with a splash ring. 25 energy, 30s cooldown.
+- Stampede Charge, G: you charge forward in a cloud of dirt. Enemies you reach are thrown back and take 2 hearts. 15 energy, 8s cooldown.
+- Allies: cows and mooshrooms
+- Home: Plains, Mushroom Fields: double energy regen
+- Self-give: milk buckets, leather, mushroom stew
+- Curse: no Milk Share
+- Drops: 64 leather, 32 raw beef
+- Ultimate, U: Herd Stampede. A wall of dirt tears forward 12 blocks with a roar. Every enemy in front is flung away and takes 3 hearts.
+# PIG
+- Truffle Sniff, R: enemies within 16 blocks glow for 5s and you get Night Vision. 20 energy, 30s cooldown.
+- Mud Slam, G: a ring of mud spreads out. Enemies within 5 blocks get Slowness II for 4s. 20 energy, 15s cooldown.
+- Allies: pigs
+- Home: Swamp, Mangrove Swamp: Resistance I and double energy regen
+- Self-give: carrots, saddles
+- Curse: no Truffle Sniff
+- Drops: 64 raw porkchops
+- Ultimate, U: Hog Wild. You grow to 1.6 size with Speed II for 8s, and anything that gets close is knocked flying and takes a heart.
+# SHEEP
+- Wool Wall, R: a 5 wide, 2 tall wall of wool in a random color, 2 blocks in front of you, for 10s. It only fills air. 20 energy, 20s cooldown.
+- Shear Shield, G: 4 hearts of absorption for 10s. 25 energy, 40s cooldown.
+- Allies: sheep
+- Home: Meadow, Plains: double energy regen
+- Self-give: wool in every color
+- Curse: no Wool Wall
+- Drops: 64 white wool, 32 raw mutton
+- Ultimate, U: Rainbow Fleece. Rings of rainbow color spread round you for 8s. You and teammates within 8 blocks get Regeneration II and Resistance I.
+# SQUID
+- Passive: Water Breathing, Dolphin's Grace in water. After 2 minutes out of water and rain you dry out: half a heart every 2 seconds until wet.
+- Ink Cloud, R: a burst of ink. Enemies within 5 blocks are blinded for 4s. 20 energy, 15s cooldown.
+- Jet, G, in water: shoots you the way you look. 10 energy, 5s cooldown.
+- Allies: squid and glow squid
+- Home: in water: double energy regen
+- Self-give: ink sacs, glow ink sacs
+- Curse: no Ink Cloud, and you dry out twice as fast
+- Drops: 64 ink sacs
+- Ultimate, U: Abyss. A huge cloud of ink and glow ink. Enemies within 10 blocks get Blindness and Darkness for 8s, and glow so you can see them.
+# FISH
+- Passive: tiny, instant respawn, Water Breathing, Dolphin's Grace in water. Slowness III on land.
+- Puff Up, R: poison spikes. Enemies within 3 blocks get Poison II for 5s. 15 energy, 12s cooldown.
+- School Dash, G, in water: shoots you the way you look in a bubble trail. 10 energy, 5s cooldown.
+- Allies: cod, salmon, tropical fish, pufferfish
+- Home: in water: double energy regen
+- Self-give: raw cod, raw salmon, tropical fish
+- Curse: no Puff Up, no School Dash
+- Drops: 32 raw cod, 32 raw salmon
+- Ultimate, U: Shoal. 10 cod swirl round you, you turn invisible with Speed II for 6s, and enemies within 6 blocks are poisoned.
+# TURTLE
+- Passive: Water Breathing. Regeneration I on beaches.
+- Shell Up, R: Resistance III for 4s, but you can barely move. 20 energy, 20s cooldown.
+- Scute Toss, G: a spinning scute that hits for 2 hearts and knocks back. 10 energy, 6s cooldown.
+- Allies: turtles
+- Home: Beach, Snowy Beach: double energy regen
+- Self-give: turtle eggs, seagrass
+- Curse: no Shell Up
+- Drops: 16 turtle scutes, 64 seagrass
+- Ultimate, U: Tidal Shell. A wave splashes out. You and teammates within 8 blocks get Resistance II and Regeneration II for 10s and Water Breathing for a minute.
+# SNOW_GOLEM
+- Passive: never freezes. Melts in hot biomes, water and rain: half a heart every 2 seconds.
+- Snowball Storm, R: 10 snowballs in a fan with snowflake trails. Each knocks back and slows. 15 energy, 8s cooldown.
+- Frost Trail, G: you leave snow behind you for 6s, and get Speed I. The snow melts after 8s. 10 energy, 10s cooldown.
+- Allies: snow golems
+- Home: snowy biomes: double energy regen
+- Self-give: snowballs, snow blocks
+- Curse: melts everywhere, no Snowball Storm
+- Drops: 64 snowballs and a carved pumpkin
+- Ultimate, U: Blizzard. A storm of snow for 8s. Enemies within 12 blocks freeze like in powder snow and slow to a crawl.
+# CAT
+- Passive: half size, no fall damage. Creepers and phantoms won't go after you.
+- Pounce, R: you leap forward, and your next hit within 3s does 2 more hearts with a claw slash. 15 energy, 6s cooldown.
+- Night Prowl, G: invisible with Speed I for 6s, vanishing in smoke. 30 energy, 40s cooldown.
+- Allies: cats and ocelots
+- Home: jungles: Speed I and double energy regen
+- Self-give: string, raw cod
+- Curse: creepers and phantoms come for you again
+- Drops: 64 string
+- Ultimate, U: Nine Lives. For 20s, the next hit that would kill you misses: you vanish and reappear behind whoever made it. You also turn invisible with Speed II for 5s.
+# PARROT
+- Passive: tiny, flies at walking speed, no fall damage, instant respawn
+- Mimic, R: a hostile mob's sound plays where you look, up to 24 blocks away, to fake an ambush. 10 energy, 10s cooldown.
+- Squawk, G: enemies within 5 blocks get Weakness I for 4s. 15 energy, 12s cooldown.
+- Allies: parrots
+- Home: jungles: double energy regen
+- Self-give: seeds, feathers
+- Curse: can't fly
+- Drops: 32 feathers
+- Ultimate, U: Parrot Party. Music notes spin round you for 8s. Enemies within 10 blocks get Nausea and Slowness II, and mobs nearby stop going after you.
+# PANDA
+- Passive: 1.2 size. A personality is picked when you become the Panda: aggressive gives Strength I, lazy Regeneration I, playful Speed I.
+- Roll, R: you roll forward. Enemies in front are knocked back and take 1.5 hearts. 15 energy, 8s cooldown.
+- Bamboo Snack, G: heal 4 hearts. 20 energy, 25s cooldown.
+- Allies: pandas
+- Home: Bamboo Jungle: double energy regen
+- Self-give: bamboo
+- Curse, Weak Panda: no personality bonus. You sneeze now and then and sometimes drop what you're holding.
+- Drops: 64 bamboo, 3 slime balls
+- Ultimate, U: Bamboo Forest. A ring of bamboo blocks shoots up 5 blocks round you for 8s, trapping enemies inside with you. Enemies within 5 blocks are slowed.
+# POLAR_BEAR
+- Passive: 1.3 size, never freezes, Dolphin's Grace in water. Strength I in snowy places.
+- Maul, R: your next hit within 3s does 3 more hearts and knocks back in a burst of snow. 15 energy, 6s cooldown.
+- Rear Up, G: a roar and a ring of frost. Enemies within 6 blocks get Slowness II for 4s. 25 energy, 25s cooldown.
+- Allies: polar bears
+- Home: snowy places: double energy regen
+- Self-give: raw cod, raw salmon
+- Curse: no Strength, no Rear Up
+- Drops: 64 raw salmon
+- Ultimate, U: Avalanche. A wave of snow rolls 10 blocks ahead. Enemies in it freeze, slow to a crawl, are knocked back and take 2 hearts.
+# GOAT
+- Passive: Jump Boost II, no fall damage up to 10 blocks
+- Ram, R: you charge and slam the first enemies in front, throwing them far and dealing 2 hearts. 20 energy, 10s cooldown.
+- Goat Horn, G: you and teammates within 10 blocks get Speed I and Strength I for 10s. 30 energy, 45s cooldown.
+- Allies: goats
+- Home: mountains: Speed I and double energy regen
+- Self-give: milk buckets
+- Curse: no Ram
+- Drops: 2 goat horns, 32 raw mutton
+- Ultimate, U: Mountain's Call. A great horn blast and a ring of stone. Every enemy within 10 blocks is thrown away and takes 2 hearts.

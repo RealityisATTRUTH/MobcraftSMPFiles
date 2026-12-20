@@ -47,6 +47,21 @@ public final class MobItems {
         ITEMS.put(MobType.ELDER_GUARDIAN, List.of("prismarine_shard", "prismarine_crystals", "sponge"));
         ITEMS.put(MobType.BREEZE, List.of("wind_charge"));
         ITEMS.put(MobType.ENDER_DRAGON, List.of("dragon_egg", "end_portal_frame", "dragon_breath"));
+        ITEMS.put(MobType.CHICKEN, List.of("egg", "feather"));
+        ITEMS.put(MobType.COW, List.of("milk_bucket", "leather", "mushroom_stew"));
+        ITEMS.put(MobType.PIG, List.of("carrot", "saddle"));
+        ITEMS.put(MobType.SHEEP, List.of("white_wool", "orange_wool", "magenta_wool", "light_blue_wool", "yellow_wool",
+                "lime_wool", "pink_wool", "gray_wool", "light_gray_wool", "cyan_wool", "purple_wool", "blue_wool",
+                "brown_wool", "green_wool", "red_wool", "black_wool"));
+        ITEMS.put(MobType.SQUID, List.of("ink_sac", "glow_ink_sac"));
+        ITEMS.put(MobType.FISH, List.of("cod", "salmon", "tropical_fish"));
+        ITEMS.put(MobType.TURTLE, List.of("turtle_egg", "seagrass"));
+        ITEMS.put(MobType.SNOW_GOLEM, List.of("snowball", "snow_block"));
+        ITEMS.put(MobType.CAT, List.of("string", "cod"));
+        ITEMS.put(MobType.PARROT, List.of("wheat_seeds", "feather"));
+        ITEMS.put(MobType.PANDA, List.of("bamboo"));
+        ITEMS.put(MobType.POLAR_BEAR, List.of("cod", "salmon"));
+        ITEMS.put(MobType.GOAT, List.of("milk_bucket"));
         // Axolotl and Villager have no self-give items. Bat has none yet.
     }
 

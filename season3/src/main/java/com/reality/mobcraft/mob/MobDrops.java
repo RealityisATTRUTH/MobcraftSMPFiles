@@ -41,6 +41,19 @@ public final class MobDrops {
         DROPS.put(MobType.BLAZE, List.of(new Drop("blaze_rod", 16), new Drop("blaze_powder", 32)));
         DROPS.put(MobType.BREEZE, List.of(new Drop("breeze_rod", 4), new Drop("wind_charge", 32)));
         DROPS.put(MobType.ENDER_DRAGON, List.of(new Drop("dragon_breath", 64), new Drop("dragon_head", 1)));
+        DROPS.put(MobType.CHICKEN, List.of(new Drop("feather", 64), new Drop("chicken", 32), new Drop("egg", 16)));
+        DROPS.put(MobType.COW, List.of(new Drop("leather", 64), new Drop("beef", 32)));
+        DROPS.put(MobType.PIG, List.of(new Drop("porkchop", 64)));
+        DROPS.put(MobType.SHEEP, List.of(new Drop("white_wool", 64), new Drop("mutton", 32)));
+        DROPS.put(MobType.SQUID, List.of(new Drop("ink_sac", 64)));
+        DROPS.put(MobType.FISH, List.of(new Drop("cod", 32), new Drop("salmon", 32)));
+        DROPS.put(MobType.TURTLE, List.of(new Drop("turtle_scute", 16), new Drop("seagrass", 64)));
+        DROPS.put(MobType.SNOW_GOLEM, List.of(new Drop("snowball", 64), new Drop("carved_pumpkin", 1)));
+        DROPS.put(MobType.CAT, List.of(new Drop("string", 64)));
+        DROPS.put(MobType.PARROT, List.of(new Drop("feather", 32)));
+        DROPS.put(MobType.PANDA, List.of(new Drop("bamboo", 64), new Drop("slime_ball", 3)));
+        DROPS.put(MobType.POLAR_BEAR, List.of(new Drop("salmon", 64)));
+        DROPS.put(MobType.GOAT, List.of(new Drop("goat_horn", 2), new Drop("mutton", 32)));
         // Axolotl, Bat and Vex drop nothing by design.
         // Silverfish, Enderman, Illusioner, Warden, Villager: not on the sheets yet.
     }

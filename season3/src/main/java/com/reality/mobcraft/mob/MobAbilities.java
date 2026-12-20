@@ -62,6 +62,11 @@ public final class MobAbilities {
         ABILITIES.put(type, List.copyOf(list));
     }
 
+    /** For kits built from shared moves, which list their own abilities. */
+    public static void register(MobType type, List<Ability> abilities) {
+        ABILITIES.put(type, List.copyOf(abilities));
+    }
+
     public static List<Ability> get(MobType type) {
         return type == null ? List.of() : ABILITIES.getOrDefault(type, List.of());
     }

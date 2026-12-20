@@ -108,6 +108,19 @@ public final class EnergyHud {
             case BLAZE -> 0xFFFF8020;          // flame orange
             case ELDER_GUARDIAN -> 0xFF63B5A0; // prismarine
             case BREEZE -> 0xFFB8C8FF;         // wind
+            case CHICKEN -> 0xFFF2F2F2;        // white feathers
+            case COW -> 0xFF5A3A22;            // brown hide
+            case PIG -> 0xFFF0A0A8;            // pink
+            case SHEEP -> 0xFFE8E8E8;          // wool
+            case SQUID -> 0xFF2E4E78;          // deep blue
+            case FISH -> 0xFFE89040;           // tropical orange
+            case TURTLE -> 0xFF3F9A4A;         // shell green
+            case SNOW_GOLEM -> 0xFFDDEEFF;     // snow
+            case CAT -> 0xFFD9A14A;            // tabby
+            case PARROT -> 0xFFE03030;         // red feathers
+            case PANDA -> 0xFF2A2A2A;          // black patches
+            case POLAR_BEAR -> 0xFFF6F6EE;     // white fur
+            case GOAT -> 0xFFCFC6B0;           // goat hair
         };
     }
 

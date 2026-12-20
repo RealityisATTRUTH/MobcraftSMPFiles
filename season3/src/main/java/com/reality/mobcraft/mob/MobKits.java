@@ -1,6 +1,8 @@
 package com.reality.mobcraft.mob;
 
 import com.reality.mobcraft.mob.kit.AxolotlKit;
+import com.reality.mobcraft.mob.kit.EasyKits;
+import com.reality.mobcraft.mob.kit.moves.SimpleKit;
 import com.reality.mobcraft.mob.kit.BatKit;
 import com.reality.mobcraft.mob.kit.BlazeKit;
 import com.reality.mobcraft.mob.kit.BreezeKit;
@@ -64,5 +66,26 @@ public final class MobKits {
         register(MobType.ENDER_DRAGON, new EnderDragonKit());
         register(MobType.ELDER_GUARDIAN, new ElderGuardianKit());
         register(MobType.BREEZE, new BreezeKit());
+
+        simple(MobType.CHICKEN, EasyKits.chicken());
+        simple(MobType.COW, EasyKits.cow());
+        simple(MobType.PIG, EasyKits.pig());
+        simple(MobType.SHEEP, EasyKits.sheep());
+        simple(MobType.SQUID, EasyKits.squid());
+        simple(MobType.FISH, EasyKits.fish());
+        simple(MobType.TURTLE, EasyKits.turtle());
+        simple(MobType.SNOW_GOLEM, EasyKits.snowGolem());
+        simple(MobType.CAT, EasyKits.cat());
+        simple(MobType.PARROT, EasyKits.parrot());
+        simple(MobType.PANDA, EasyKits.panda());
+        simple(MobType.POLAR_BEAR, EasyKits.polarBear());
+        simple(MobType.GOAT, EasyKits.goat());
+    }
+
+    /** A kit built from shared moves. Its abilities show up in /mobcraftsettings on their own. */
+    private static void simple(MobType type, SimpleKit kit) {
+        register(type, kit);
+        MobAbilities.register(type, kit.moves().stream()
+                .map(move -> new MobAbilities.Ability(move.id, move.name)).toList());
     }
 }

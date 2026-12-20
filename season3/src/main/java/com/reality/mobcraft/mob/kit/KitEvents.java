@@ -186,6 +186,7 @@ public final class KitEvents {
         EnderDragonKit.forget(player);
         ElderGuardianKit.forget(player);
         BreezeKit.forget(player);
+        EasyKits.forget(player.getUUID());
         CombatTag.forget(player);
         ArmorUpgrades.forget(player);
     }

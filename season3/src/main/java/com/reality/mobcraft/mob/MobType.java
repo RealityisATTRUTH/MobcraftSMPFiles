@@ -33,7 +33,21 @@ public enum MobType {
     ENDER_DRAGON("Ender Dragon", 100, 1.0f),
     BLAZE("Blaze", 100, 1.0f),
     ELDER_GUARDIAN("Elder Guardian", 100, 1.0f),
-    BREEZE("Breeze", 100, 1.0f);
+    BREEZE("Breeze", 100, 1.0f),
+    // Simple roles, built from the shared moves in mob.kit.moves (see EasyKits)
+    CHICKEN("Chicken", 100, 1.0f),
+    COW("Cow", 100, 1.0f),
+    PIG("Pig", 100, 1.0f),
+    SHEEP("Sheep", 100, 1.0f),
+    SQUID("Squid", 100, 1.0f),
+    FISH("Fish", 100, 1.0f),
+    TURTLE("Turtle", 100, 1.0f),
+    SNOW_GOLEM("Snow Golem", 100, 1.0f),
+    CAT("Cat", 100, 1.0f),
+    PARROT("Parrot", 100, 1.0f),
+    PANDA("Panda", 100, 1.0f),
+    POLAR_BEAR("Polar Bear", 100, 1.0f),
+    GOAT("Goat", 100, 1.0f);
 
     public final String displayName;
     public final int maxEnergy;
