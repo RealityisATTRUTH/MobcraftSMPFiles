@@ -16,25 +16,20 @@ The original plugin's full commit history lives in the [Mobcraft fork](https://g
 
 ## Versions
 
-Each saved version of Season 3 is a tag, oldest to newest:
+Each saved version of Season 3 is its own commit, from the first alpha through 0.2.56 alpha, beta 1.0 to 5.10, and
+beta 5.12 to 5.15. [VERSIONS.md](VERSIONS.md) lists every version with its commit. Commit dates match when each
+version was saved.
 
-- `s3-alpha`, then `s3-0.2.2-alpha` to `s3-0.2.56-alpha`
-- `s3-beta-1.0` to `s3-beta-5.10`
-- `s3-beta-5.12` to `s3-beta-5.15`
-- `s3-neoforge-beta-5.16`
-
-Commit dates match when each version was saved.
-
-To look at an older version:
+To look at an older version, use its commit from VERSIONS.md:
 
 ```
-git checkout s3-beta-4.0
+git checkout <commit>
 ```
 
 To see everything that changed between two versions:
 
 ```
-git diff s3-beta-5.0 s3-beta-5.15 -- season3
+git diff <older commit> <newer commit> -- season3
 ```
 
 ## Missing versions
