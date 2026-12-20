@@ -251,7 +251,8 @@
 - Drops: 4 breeze rods and 32 wind charges.
 - Ultimate, U: Tempest. 8 wind charges fly out in a ring, enemies within 10 blocks are thrown high into the air, and you're lifted up with them.
 
-- Mob item: Breeze Core. Goes on boots: no fall damage. Drops when another player kills you.# CHICKEN
+- Mob item: Breeze Core. Goes on boots: no fall damage. Drops when another player kills you.
+# CHICKEN
 - Passive: half size, Slow Falling, no fall damage, instant respawn
 - Egg Volley, R: 3 eggs in a fan with feather trails. Enemies they land on get Slowness I for 3s. 10 energy, 4s cooldown.
 - Panic Flutter, G: a burst of feathers throws you up and back. 15 energy, 10s cooldown.
