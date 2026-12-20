@@ -1,6 +1,6 @@
 # Versions
 
-Every saved version and the commit that holds it, oldest first. Check one out with `git checkout <commit>`.
+Every saved version and the commit that holds it, oldest first. Check one out with `git checkout <commit>`. Versions marked rebuilt came from their released jars, see RECOVERED.md.
 
 | Version | Commit | Saved |
 | --- | --- | --- |
@@ -117,3 +117,16 @@ Every saved version and the commit that holds it, oldest first. Check one out wi
 | beta 5.14 | `4e1803e` | 2026-11-20 |
 | beta 5.15 | `04b267c` | 2026-11-20 |
 | NeoForge beta 5.16 | `fc15683` | 2026-11-20 |
+| beta 5.17, rebuilt | `76386a9` | 2026-11-26 |
+| beta 5.18, rebuilt | `126e198` | 2026-11-26 |
+| beta 5.19, rebuilt | `219fe7d` | 2026-11-26 |
+| beta 5.20, rebuilt | `db416ba` | 2026-11-27 |
+| beta 5.21, rebuilt | `aa373e1` | 2026-11-27 |
+| beta 5.22, rebuilt | `51eb0d9` | 2026-11-27 |
+| beta 5.23, rebuilt | `ef7e29f` | 2026-11-27 |
+| beta 5.24, rebuilt | `7bb36f8` | 2026-11-27 |
+| beta 5.25, rebuilt | `cafc4c2` | 2026-11-27 |
+| beta 5.26, rebuilt | `af5b6f2` | 2026-11-27 |
+| beta 5.27, rebuilt | `5f9eeef` | 2026-11-27 |
+| beta 5.28, rebuilt | `50c21ce` | 2026-11-27 |
+| beta 5.29, rebuilt | `6641e07` | 2026-11-28 |
