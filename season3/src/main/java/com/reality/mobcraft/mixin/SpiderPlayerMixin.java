@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * A Spider player climbs walls and isn't slowed by cobwebs, like a vanilla spider.
- * Players move themselves, so this has to run on their own game as well as the server.
+ * A Spider player holding on to a wall or ceiling counts as climbing, and cobwebs don't slow it, like a
+ * vanilla spider. The movement itself is in SpiderMove, on the player's own game.
  */
 @Mixin(Player.class)
 public abstract class SpiderPlayerMixin {
@@ -23,7 +23,8 @@ public abstract class SpiderPlayerMixin {
     @Inject(method = "onClimbable", at = @At("RETURN"), cancellable = true)
     private void mobcraft$climbWalls(CallbackInfoReturnable<Boolean> cir) {
         Player self = (Player) (Object) this;
-        if (!cir.getReturnValueZ() && self.horizontalCollision && SpiderClimb.canClimb(self)) cir.setReturnValue(true);
+        // Not on the player's own game: SpiderMove does the moving there, and ladder rules would fight it.
+        if (!cir.getReturnValueZ() && !self.level().isClientSide() && SpiderClimb.holding(self)) cir.setReturnValue(true);
     }
 
     @Inject(method = "makeStuckInBlock", at = @At("HEAD"), cancellable = true)

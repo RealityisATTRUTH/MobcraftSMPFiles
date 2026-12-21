@@ -391,13 +391,16 @@
 - Drops: 64 rotten flesh, 8 iron ingots, 4 carrots
 - Ultimate, U: Outbreak. For 10s, anything that dies within 12 blocks gets back up as a zombie that fights for you for 20s, up to 8 of them. Enemies nearby get Darkness and Hunger.
 # SPIDER
-- Passive: you climb any wall by walking into it, and cobwebs don't slow you. No fall damage up to 8 blocks.
+- Passive: four long legs on your back that everyone can see. They plant on the ground, walls and ceilings around you and walk along as you move. Cobwebs don't slow you. No fall damage up to 8 blocks.
+- Walls: walk into a wall to grab it, then move the way you look. You stay put when you stop. Grabbing a wall while falling stops the fall.
+- Ceilings: climb up a wall onto the ceiling, or look up and hold jump under a low one. Going off an edge takes you round it.
+- Jump leaps off the way you look. Sneak lets go.
 - Web Shot, R: look at an enemy within 16 blocks and a line of silk wraps them in cobwebs for 5s. 15 energy, 10s cooldown.
 - Venom Bite, G: your next hit within 3s gives Poison II for 5s. 10 energy, 5s cooldown.
 - Allies: spiders and cave spiders
 - Home: anywhere dark, light level 7 or lower: double energy regen
 - Self-give: string, spider eyes
-- Curse: you can't climb walls
+- Curse: you can't hold on to walls or ceilings, and your legs hang limp
 - Drops: 64 string, 16 spider eyes
 - Ultimate, U: Brood. Webs cover the ground around you for 10s, and 8 cave spiders hunt your enemies for 12s.
 # WOLF

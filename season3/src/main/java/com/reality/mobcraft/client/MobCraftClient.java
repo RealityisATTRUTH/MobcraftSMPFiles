@@ -138,6 +138,7 @@ public class MobCraftClient implements ClientModInitializer {
         RenderLayers.register();
         ClientTickEvents.END_CLIENT_TICK.register(GloamwingsClient::tick);
         EvokerChainRenderer.register();
+        SpiderLegs.register();
         TomeChainRenderer.register();
         TomeWordRenderer.register();
         ShadowHandRenderer.register();

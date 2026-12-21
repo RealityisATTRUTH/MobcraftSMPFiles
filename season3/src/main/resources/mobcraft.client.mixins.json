@@ -8,6 +8,8 @@
     "PurpleTemplateMixin",
     "SkybreakerPoseMixin",
     "SkybreakerRotationMixin",
+    "SpiderTravelMixin",
+    "SpiderBodyMixin",
     "CameraShakeMixin",
     "RabbitCameraMixin",
     "BackwardsItemMixin",

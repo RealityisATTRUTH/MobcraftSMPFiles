@@ -133,6 +133,8 @@ public final class MediumKits {
                 .scale(0.8).safeFall(8)
                 .allies(EntityTypes.SPIDER, EntityTypes.CAVE_SPIDER)
                 .home(p -> p.level().getMaxLocalRawBrightness(p.blockPosition()) <= 7)
+                .onTick(SpiderClimb::tick)
+                .onRemove(SpiderClimb::remove)
                 .ability(new Move("web_shot", "Web Shot", 15, 10,
                         Moves.aim(16, (o, t) -> {
                             Fx.line(o.level(), ParticleTypes.ITEM_COBWEB, o.getEyePosition().add(0, -0.2, 0), t.position().add(0, 0.8, 0), 0.25);
@@ -770,6 +772,7 @@ public final class MediumKits {
         UUID uuid = player.getUUID();
         ROLLED.forget(uuid);
         INFESTING.forget(uuid);
+        SpiderClimb.forget(uuid);
         NEAR_MUSIC.forget(player);
         Outbreak.forget(uuid);
     }

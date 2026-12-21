@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
  *   WHIRL     Breeze: the wind swirl grows during Whirlwind
  *   TELEPORTING  Enderman: glowing purple just before and after a teleport
  *   SHELL     Shulker: the shell closed around it while Blocking
+ *   ON_WALL, ON_CEILING  Spider: holding on, see SpiderLegs
  *   EXPLOSIVE Creeper Essence, on anyone: glowing orange while holding a charge
  */
 public final class MobLook {
@@ -38,6 +39,10 @@ public final class MobLook {
     public static final int EXPLOSIVE = 4096;
     /** Creeper Essence's last stand: swelling and flashing like a creeper's fuse. Any player, any mob. */
     public static final int SELF_FUSE = 8192;
+
+    /** Spider: holding on to a wall, or hanging from a ceiling. */
+    public static final int ON_WALL = 16384;
+    public static final int ON_CEILING = 32768;
 
     private MobLook() { }
 

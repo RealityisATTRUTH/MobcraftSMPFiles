@@ -257,7 +257,7 @@ public final class AntiCheat {
         MobType type = PlayerMob.get(player);
         if (type != null && FLYING_MOBS.contains(type)) return true;
         if (RtsState.isActive(player)) return true;
-        if (com.reality.mobcraft.mob.kit.SpiderClimb.onWall(player)) return true;
+        if (com.reality.mobcraft.mob.kit.SpiderClimb.inReach(player)) return true;
         return player.isFallFlying() || player.isPassenger() || player.onClimbable()
                 || player.isInWater() || player.isInLava() || player.isAutoSpinAttack()
                 || player.hasEffect(MobEffects.LEVITATION) || player.hasEffect(MobEffects.SLOW_FALLING)

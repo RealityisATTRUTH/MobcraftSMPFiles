@@ -1,6 +1,13 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.32
+- The Spider has four long legs on its back. Each foot finds a real spot on the ground, wall or ceiling, stays planted there and steps when you move on, two at a time like a real spider
+- The Spider sticks to walls and ceilings and stays there when you stop. Before, it only climbed while you walked into a wall
+- On a ceiling the Spider crawls belly down with its back to it. You can go round corners, over the top of a wall, and from a ceiling up its side
+- Jump leaps off the way you look, and Sneak lets go. Catching a wall while falling stops the fall
+- The front legs stab forward when you punch, and all four hang limp while you're cursed
+- The Spider's old climbing by walking into walls is replaced by this
 # Season 3 Beta 5.31
 - 15 new mobs: Zombie, Spider, Wolf, Fox, Bee, Frog, Armadillo, Dolphin, Hoglin, Witch, Pillager, Vindicator, Endermite, Allay and Sniffer
 - Each has two abilities on R and G, an ultimate on U, passives, allies, a home, a curse, self-give items and death drops. The Mob Guide has them all
