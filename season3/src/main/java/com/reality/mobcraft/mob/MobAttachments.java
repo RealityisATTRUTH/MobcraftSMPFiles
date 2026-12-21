@@ -319,5 +319,14 @@ public final class MobAttachments {
                     .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
     );
 
+    /**
+     * On a player the Fox robbed: the item that was taken. Saved with the player, next to their
+     * inventory, so it can't be lost or doubled. See Theft.
+     */
+    public static final AttachmentType<net.minecraft.world.item.ItemStack> STOLEN = AttachmentRegistry.create(
+            MobCraft.id("stolen"),
+            builder -> builder.persistent(net.minecraft.world.item.ItemStack.CODEC)
+    );
+
     public static void init() {}
 }

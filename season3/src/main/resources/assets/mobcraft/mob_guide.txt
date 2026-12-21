@@ -380,3 +380,151 @@
 - Curse: no Ram
 - Drops: 2 goat horns, 32 raw mutton
 - Ultimate, U: Mountain's Call. A great horn blast and a ring of stone. Every enemy within 10 blocks is thrown away and takes 2 hearts.
+# ZOMBIE
+- Passive: undead, with 4 extra armor. Your form follows where you stand. In a desert or badlands you're a Husk and your hits give Hunger, in water you're a Drowned and breathe, and in the Nether you're a Zombified Piglin with Fire Resistance.
+- Infect, R: your next hit within 5s gives Hunger II and Weakness I for 8s. 15 energy, 8s cooldown.
+- Rise, G: 3 zombies of your form dig out of the ground and hunt for you for 30s. 30 energy, 30s cooldown.
+- Allies: every kind of zombie
+- Home: anywhere in the Overworld at night: double energy regen
+- Self-give: rotten flesh
+- Curse: you burn in the sun without a helmet, and you can't use Rise
+- Drops: 64 rotten flesh, 8 iron ingots, 4 carrots
+- Ultimate, U: Outbreak. For 10s, anything that dies within 12 blocks gets back up as a zombie that fights for you for 20s, up to 8 of them. Enemies nearby get Darkness and Hunger.
+# SPIDER
+- Passive: you climb any wall by walking into it, and cobwebs don't slow you. No fall damage up to 8 blocks.
+- Web Shot, R: look at an enemy within 16 blocks and a line of silk wraps them in cobwebs for 5s. 15 energy, 10s cooldown.
+- Venom Bite, G: your next hit within 3s gives Poison II for 5s. 10 energy, 5s cooldown.
+- Allies: spiders and cave spiders
+- Home: anywhere dark, light level 7 or lower: double energy regen
+- Self-give: string, spider eyes
+- Curse: you can't climb walls
+- Drops: 64 string, 16 spider eyes
+- Ultimate, U: Brood. Webs cover the ground around you for 10s, and 8 cave spiders hunt your enemies for 12s.
+# WOLF
+- Passive: half size, Speed I
+- Howl, R: 3 wolves join you and hunt for 30s. 30 energy, 30s cooldown.
+- Lunge, G: you leap forward, and your next hit within 3s does 1.5 more hearts. 15 energy, 6s cooldown.
+- Allies: wolves
+- Home: forests and taigas: Strength I and double energy regen
+- Self-give: bones
+- Curse: no wolves answer your Howl
+- Drops: 32 bones
+- Ultimate, U: Pack Hunt. 10 wolves close in from all sides for 15s. Enemies within 24 blocks glow, and you get Speed II.
+# FOX
+- Passive: half size, Night Vision, fast sneaking, no fall damage up to 8 blocks
+- Snatch, R: look at an enemy within 5 blocks and take what they're holding for 10s. They always get it back, even if they die or log out. 25 energy, 40s cooldown.
+- Fox Leap, G: a high pounce with an orange streak, and your next hit within 3s does 1.5 more hearts. 15 energy, 6s cooldown.
+- Allies: foxes
+- Home: taigas: Speed I and double energy regen
+- Self-give: sweet berries
+- Curse: no Snatch
+- Drops: 64 sweet berries
+- Ultimate, U: Night Raid. Invisible with Speed II for 10s, and every hit takes what they're holding for 10s.
+# BEE
+- Passive: tiny, flies at walking speed, no fall damage, instant respawn
+- Sting, R: your next hit within 4s gives Poison II for 5s. 15 energy, 8s cooldown.
+- Pollinate, G: crops within 5 blocks grow one stage, in a wave. 20 energy, 20s cooldown.
+- Allies: bees
+- Home: Flower Forest, Meadow, Cherry Grove, Sunflower Plains: Regeneration I and double energy regen
+- Self-give: honeycomb, honey bottles
+- Curse: you can't fly
+- Drops: 32 honeycomb, 16 honey bottles
+- Ultimate, U: The Swarm. 10 bees pour out and chase your enemies for 12s.
+# FROG
+- Passive: half size, Jump Boost II, Water Breathing, Dolphin's Grace in water, no fall damage up to 12 blocks
+- Tongue Grab, R: look at an enemy within 12 blocks and your tongue pulls them to you, for a heart of damage. 20 energy, 12s cooldown.
+- Leap, G: a long jump. 10 energy, 4s cooldown.
+- Allies: frogs and tadpoles
+- Home: Swamp, Mangrove Swamp: double energy regen
+- Self-give: slime balls
+- Curse: no Tongue Grab
+- Drops: one froglight of each color, 16 slime balls
+- Ultimate, U: Swamp Song. Rings of swamp water roll out for 8s. Enemies within 12 blocks get Slowness III.
+# ARMADILLO
+- Passive: half size. Wolves leave you alone, and wolves and the Wolf player do half damage to you.
+- Roll Up, R: Resistance IV for 5s, but you can barely move. Sparks fly off your shell when you're hit. 20 energy, 15s cooldown.
+- Scute Shed, G: drops an armadillo scute for a teammate's wolf armor. 30 energy, 60s cooldown.
+- Allies: armadillos
+- Home: savannas and badlands: Speed I and double energy regen
+- Self-give: spider eyes
+- Curse: no Roll Up
+- Drops: 8 armadillo scutes
+- Ultimate, U: Living Boulder. You roll the way you look for 8s with Resistance II, and anything you touch is thrown aside and takes 1.5 hearts.
+# DOLPHIN
+- Passive: Water Breathing, Dolphin's Grace in water. Teammates swimming within 10 blocks get Dolphin's Grace too. After 2 minutes out of water and rain you dry out.
+- Treasure Sense, R: for 10s a trail points to the nearest shipwreck or ocean ruin and tells you how far it is. 30 energy, 60s cooldown.
+- Leap, G, in water: you jump out of the water the way you look. 10 energy, 4s cooldown.
+- Allies: dolphins
+- Home: in water: double energy regen
+- Self-give: raw cod
+- Curse: teammates don't get your Dolphin's Grace
+- Drops: 32 raw cod
+- Ultimate, U: Pod Rush. 6 dolphins join you for 12s. You and teammates within 12 blocks are pulled through the water the way you look for 6s, with Dolphin's Grace II, Speed II and Water Breathing.
+# HOGLIN
+- Passive: 1.25 size, half knockback. Warped fungus within 7 blocks scares you: Weakness I.
+- Toss, R: look at an enemy within 4 blocks and you launch them high into the air, for 2 hearts. 15 energy, 8s cooldown.
+- Charge, G: you run forward, throwing back enemies in front for 2.5 hearts. 20 energy, 12s cooldown.
+- Allies: hoglins and zoglins
+- Home: Crimson Forest: Strength I and double energy regen
+- Self-give: raw porkchops, leather
+- Curse, Zoglin: hoglins and zoglins attack you, and you can't use Charge
+- Drops: 64 raw porkchops, 16 leather
+- Ultimate, U: Stampede. Enemies within 8 blocks are thrown away for 2 hearts, and 6 hoglins hunt for you for 12s.
+# WITCH
+- Passive: half damage from magic
+- Hex Splash, R: throws a potion with a random hex: Poison, Slowness, Weakness, Blindness or Mining Fatigue. It only hits enemies. 15 energy, 8s cooldown.
+- Brew, G: drink a random good potion: Speed, Strength, Regeneration, Resistance, Invisibility or Fire Resistance. 25 energy, 30s cooldown.
+- Allies: witches
+- Home: witch huts: Regeneration I and double energy regen
+- Self-give: glass bottles, redstone, glowstone dust
+- Curse: Brew always goes wrong and gives you a hex, and magic does full damage
+- Drops: 32 redstone, 32 glowstone dust, 16 sugar
+- Ultimate, U: Coven. 3 witches fight for you for 15s, and you throw 5 hexes at once every 2s for 8s.
+# PILLAGER
+- Volley, R: while holding a crossbow, 4 fans of 5 arrows fire in 2s. 25 energy, 40s cooldown.
+- Call Raid, G: a raid horn sounds and 3 pillagers hunt for you for 45s. 40 energy, 2 minute cooldown.
+- Allies: every illager and ravagers
+- Home: Pillager Outposts: Strength I and double energy regen
+- Self-give: arrows, crossbows
+- Curse: no Volley
+- Drops: 64 arrows, 1 ominous banner. The Evoker can wear the banner for Raid Captain.
+- Ultimate, U: Raid Night. 4 pillagers, 2 vindicators and a ravager march in for 30s. Enemies within 16 blocks get Darkness and glow.
+# VINDICATOR
+- Cleave, R: a wide red axe swing. Enemies in front take 3 hearts and are knocked back. 20 energy, 8s cooldown.
+- Here's Johnny, G: Speed I and Strength I for 8s. 35 energy, 45s cooldown.
+- Allies: every illager and ravagers
+- Home: Woodland Mansions: Strength I and double energy regen
+- Self-give: iron axes
+- Curse: you can't hit with an axe
+- Drops: 32 emeralds
+- Ultimate, U: Breach. You charge forward, wooden doors within 5 blocks smash open, and enemies around you are thrown away for 3 hearts. You get Strength II and Resistance I for 8s.
+# ENDERMITE
+- Passive: tiny, instant respawn. Wild endermen within 12 blocks attack you.
+- Blink, R: teleport up to 8 blocks the way you look, but never through walls. 10 energy, 4s cooldown.
+- Gnaw, G: your next hit within 4s does 1 more heart and gives Mining Fatigue II for 10s. 15 energy, 10s cooldown.
+- Allies: endermites
+- Home: the End: Speed I and double energy regen
+- Self-give: nothing
+- Curse: no Blink
+- Drops: nothing
+- Ultimate, U: Infestation. 12 endermites hunt for you for 15s, and wild endermen within 32 blocks attack your enemies instead of you.
+# ALLAY
+- Passive: tiny, flies at walking speed, no fall damage, instant respawn
+- Collect, R: brings you every dropped item within 16 blocks that matches what you're holding. With an empty hand, it picks the nearest kind. 20 energy, 20s cooldown.
+- Lullaby, G: you and teammates within 8 blocks get Regeneration II for 6s. 25 energy, 30s cooldown.
+- Allies: allays
+- Home: within 12 blocks of a playing jukebox: Regeneration I and double energy regen
+- Self-give: amethyst shards
+- Curse: you can't fly
+- Drops: 16 amethyst shards
+- Ultimate, U: Choir. 6 allays fly round you for 8s. You and teammates within 12 blocks heal a heart a second and get 2 hearts of absorption.
+# SNIFFER
+- Passive: 1.6 size, 5 extra hearts, barely knocked back, steps up full blocks, but 15% slower
+- Dig, R: stand on dirt, grass, moss or mud and dig up a torchflower seed or a pitcher pod. 30 energy, 60s cooldown.
+- Stomp, G: the ground shakes. Enemies within 6 blocks bounce up, take 1.5 hearts and get Slowness II for 4s. 20 energy, 15s cooldown.
+- Allies: sniffers
+- Home: Lush Caves, Meadow, Flower Forest, Cherry Grove: double energy regen
+- Self-give: moss blocks
+- Curse: no Dig
+- Drops: 4 sniffer eggs, 8 torchflower seeds
+- Ultimate, U: Ancient Garden. Torchflowers and pitcher plants burst out for 12s. You and teammates within 8 blocks get Regeneration II and Resistance I.

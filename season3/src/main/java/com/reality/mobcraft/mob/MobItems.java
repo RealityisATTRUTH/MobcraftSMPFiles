@@ -62,6 +62,21 @@ public final class MobItems {
         ITEMS.put(MobType.PANDA, List.of("bamboo"));
         ITEMS.put(MobType.POLAR_BEAR, List.of("cod", "salmon"));
         ITEMS.put(MobType.GOAT, List.of("milk_bucket"));
+        ITEMS.put(MobType.ZOMBIE, List.of("rotten_flesh"));
+        ITEMS.put(MobType.SPIDER, List.of("string", "spider_eye"));
+        ITEMS.put(MobType.WOLF, List.of("bone"));
+        ITEMS.put(MobType.FOX, List.of("sweet_berries"));
+        ITEMS.put(MobType.BEE, List.of("honeycomb", "honey_bottle"));
+        ITEMS.put(MobType.FROG, List.of("slime_ball"));
+        ITEMS.put(MobType.ARMADILLO, List.of("spider_eye"));
+        ITEMS.put(MobType.DOLPHIN, List.of("cod"));
+        ITEMS.put(MobType.HOGLIN, List.of("porkchop", "leather"));
+        ITEMS.put(MobType.WITCH, List.of("glass_bottle", "redstone", "glowstone_dust"));
+        ITEMS.put(MobType.PILLAGER, List.of("arrow", "crossbow"));
+        ITEMS.put(MobType.VINDICATOR, List.of("iron_axe"));
+        ITEMS.put(MobType.ALLAY, List.of("amethyst_shard"));
+        ITEMS.put(MobType.SNIFFER, List.of("moss_block"));
+        // The Endermite gives itself nothing.
         // Axolotl and Villager have no self-give items. Bat has none yet.
     }
 

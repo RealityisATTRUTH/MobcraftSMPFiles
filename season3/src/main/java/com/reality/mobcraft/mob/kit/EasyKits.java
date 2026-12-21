@@ -191,7 +191,7 @@ public final class EasyKits {
     }
 
     /** Out of water and rain for longer than limit ticks: half a heart every 2 seconds until wet. */
-    private static void dryOut(ServerPlayer player, int limit) {
+    static void dryOut(ServerPlayer player, int limit) {
         if (player.isInWaterOrRain() || player.isCreative() || player.isSpectator()) {
             DRY_TICKS.remove(player.getUUID());
             return;

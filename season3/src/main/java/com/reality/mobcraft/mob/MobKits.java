@@ -2,6 +2,7 @@ package com.reality.mobcraft.mob;
 
 import com.reality.mobcraft.mob.kit.AxolotlKit;
 import com.reality.mobcraft.mob.kit.EasyKits;
+import com.reality.mobcraft.mob.kit.MediumKits;
 import com.reality.mobcraft.mob.kit.moves.SimpleKit;
 import com.reality.mobcraft.mob.kit.BatKit;
 import com.reality.mobcraft.mob.kit.BlazeKit;
@@ -80,6 +81,22 @@ public final class MobKits {
         simple(MobType.PANDA, EasyKits.panda());
         simple(MobType.POLAR_BEAR, EasyKits.polarBear());
         simple(MobType.GOAT, EasyKits.goat());
+
+        simple(MobType.ZOMBIE, MediumKits.zombie());
+        simple(MobType.SPIDER, MediumKits.spider());
+        simple(MobType.WOLF, MediumKits.wolf());
+        simple(MobType.FOX, MediumKits.fox());
+        simple(MobType.BEE, MediumKits.bee());
+        simple(MobType.FROG, MediumKits.frog());
+        simple(MobType.ARMADILLO, MediumKits.armadillo());
+        simple(MobType.DOLPHIN, MediumKits.dolphin());
+        simple(MobType.HOGLIN, MediumKits.hoglin());
+        simple(MobType.WITCH, MediumKits.witch());
+        simple(MobType.PILLAGER, MediumKits.pillager());
+        simple(MobType.VINDICATOR, MediumKits.vindicator());
+        simple(MobType.ENDERMITE, MediumKits.endermite());
+        simple(MobType.ALLAY, MediumKits.allay());
+        simple(MobType.SNIFFER, MediumKits.sniffer());
     }
 
     /** A kit built from shared moves. Its abilities show up in /mobcraftsettings on their own. */

@@ -187,6 +187,7 @@ public final class KitEvents {
         ElderGuardianKit.forget(player);
         BreezeKit.forget(player);
         EasyKits.forget(player.getUUID());
+        MediumKits.forget(player);
         CombatTag.forget(player);
         ArmorUpgrades.forget(player);
     }

@@ -54,11 +54,12 @@ public final class MobCommands {
 
         // For admins testing a role or filming it: presses an ability key for a player.
         // 1, 2 and 3 are R, G and V. "ultimate" fills the charge first, then fires it.
+        // "energy" fills their energy and clears their cooldowns.
         dispatcher.register(Commands.literal("mobkey")
                 .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                 .then(Commands.argument("targets", EntityArgument.players())
                         .then(Commands.argument("key", StringArgumentType.word())
-                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(List.of("1", "2", "3", "ultimate"), builder))
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(List.of("1", "2", "3", "ultimate", "energy"), builder))
                                 .executes(MobCommands::pressKey))));
 
         dispatcher.register(Commands.literal("freemob")
@@ -184,6 +185,14 @@ public final class MobCommands {
         return String.format("%d:%02d", seconds / 60, seconds % 60);
     }
 
+    /**
+     * A command can't run another command until it's done, and summoning uses one. Pressing on the
+     * next tick, like a real key, lets summoned mobs be claimed by the player who called them.
+     */
+    private static void onNextTick(ServerPlayer player, java.util.function.Consumer<ServerPlayer> press) {
+        com.reality.mobcraft.mob.kit.UltimateFx.later(player, 1, press);
+    }
+
     private static int pressKey(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         String key = StringArgumentType.getString(ctx, "key");
         int pressed = 0;
@@ -191,12 +200,20 @@ public final class MobCommands {
             MobType type = PlayerMob.get(player);
             if (type == null) continue;
             if (key.equals("ultimate")) {
-                player.setAttached(MobAttachments.ULTIMATE, Ultimate.MAX);
-                Ultimate.use(player);
+                onNextTick(player, p -> {
+                    p.setAttached(MobAttachments.ULTIMATE, Ultimate.MAX);
+                    Ultimate.use(p);
+                });
             } else if (key.equals("1") || key.equals("2") || key.equals("3")) {
-                MobKits.get(type).onAbility(player, Integer.parseInt(key) - 1, player.isShiftKeyDown());
+                int slot = Integer.parseInt(key) - 1;
+                onNextTick(player, p -> {
+                    if (PlayerMob.get(p) == type) MobKits.get(type).onAbility(p, slot, p.isShiftKeyDown());
+                });
+            } else if (key.equals("energy")) {
+                player.setAttached(MobAttachments.ENERGY, (float) type.maxEnergy);
+                com.reality.mobcraft.mob.kit.Cooldowns.clear(player);
             } else {
-                ctx.getSource().sendFailure(Component.literal("Key must be 1, 2, 3 or ultimate."));
+                ctx.getSource().sendFailure(Component.literal("Key must be 1, 2, 3, ultimate or energy."));
                 return 0;
             }
             pressed++;

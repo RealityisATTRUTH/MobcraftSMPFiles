@@ -58,6 +58,11 @@ public final class Move {
         return only(ServerPlayer::isInWater, name + " only works in water.");
     }
 
+    /** Needs an enemy near your crosshair, up to range blocks away. Goes with Moves.aim. */
+    public Move needsTarget(double range) {
+        return only(p -> Moves.aimedAt(p, range) != null, "Look at an enemy within " + (int) range + " blocks.");
+    }
+
     /** The curse switches this move off. */
     public Move lostToCurse() {
         worksWhileCursed = false;

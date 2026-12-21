@@ -35,14 +35,16 @@ public final class ProjectileHits {
         final UUID owner;
         final Hit hit;
         final ParticleOptions trail;
+        final double splash;
         Vec3 last;
         int age;
 
-        Tracked(Projectile projectile, UUID owner, Hit hit, ParticleOptions trail) {
+        Tracked(Projectile projectile, UUID owner, Hit hit, ParticleOptions trail, double splash) {
             this.projectile = projectile;
             this.owner = owner;
             this.hit = hit;
             this.trail = trail;
+            this.splash = splash;
             this.last = projectile.position();
         }
     }
@@ -58,7 +60,12 @@ public final class ProjectileHits {
 
     /** trail may be null for none. */
     public static void watch(ServerPlayer owner, Projectile projectile, Hit hit, ParticleOptions trail) {
-        FLYING.add(new Tracked(projectile, owner.getUUID(), hit, trail));
+        watch(owner, projectile, hit, trail, SPLASH);
+    }
+
+    /** splash is how far from the landing spot enemies are hit, in blocks. */
+    public static void watch(ServerPlayer owner, Projectile projectile, Hit hit, ParticleOptions trail, double splash) {
+        FLYING.add(new Tracked(projectile, owner.getUUID(), hit, trail, splash));
     }
 
     private static void tick(MinecraftServer server) {
@@ -81,7 +88,7 @@ public final class ProjectileHits {
             }
             ServerPlayer owner = server.getPlayerList().getPlayer(t.owner);
             if (owner == null || owner.level() != t.projectile.level()) continue;
-            AABB splash = new AABB(t.last, t.last).inflate(SPLASH);
+            AABB splash = new AABB(t.last, t.last).inflate(t.splash);
             for (LivingEntity target : owner.level().getEntitiesOfClass(LivingEntity.class, splash,
                     e -> UltimateFx.isEnemy(owner, e))) {
                 t.hit.apply(owner, target);

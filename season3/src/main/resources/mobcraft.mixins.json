@@ -16,6 +16,7 @@
     "SculkShriekerMixin",
     "PlayerPhaseMixin",
     "StoneSwimMixin",
+    "SpiderPlayerMixin",
     "EnchantLapisSlotMixin",
     "EnchantShiftClickMixin",
     "EnchantDuskveinMixin",

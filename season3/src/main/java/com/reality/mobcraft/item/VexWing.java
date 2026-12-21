@@ -71,6 +71,8 @@ public final class VexWing {
         // Killing an allay while wearing the wing repairs it.
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity.getType() != EntityTypes.ALLAY || !(source.getEntity() instanceof ServerPlayer player)) return;
+            // Allays a player called up don't count, or an Allay player could be farmed for repairs.
+            if (entity.hasAttached(com.reality.mobcraft.mob.MobAttachments.OWNER)) return;
             ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
             if (!ArmorUpgrades.VEX_WING.equals(chest.get(ModItems.ARMOR_UPGRADE))) return;
             int before = durability(chest);

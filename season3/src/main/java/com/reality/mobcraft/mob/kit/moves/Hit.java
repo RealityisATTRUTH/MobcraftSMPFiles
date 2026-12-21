@@ -6,6 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * What happens to one enemy that a move reaches: a projectile landing, a
@@ -43,6 +44,19 @@ public interface Hit {
     /** Pushes the target away from the owner: outward along the ground, plus lift. */
     static Hit knock(double outward, double up) {
         return (owner, target) -> UltimateFx.throwFrom(target, owner.position(), outward, up);
+    }
+
+    /** Drags the target toward the owner, harder the further away it is, so it lands close by. */
+    static Hit pull(double up) {
+        return (owner, target) -> {
+            Vec3 to = owner.position().subtract(target.position());
+            Vec3 flat = new Vec3(to.x, 0, to.z);
+            double distance = flat.length();
+            if (distance < 1.5) return;
+            Vec3 drag = flat.normalize().scale(Math.min(2.2, distance / 6));
+            target.setDeltaMovement(drag.x, up, drag.z);
+            KitUtil.syncMotion(target);
+        };
     }
 
     /** Damage counted as the owner's attack, so kills and ultimate charge go to them. */

@@ -121,6 +121,21 @@ public final class EnergyHud {
             case PANDA -> 0xFF2A2A2A;          // black patches
             case POLAR_BEAR -> 0xFFF6F6EE;     // white fur
             case GOAT -> 0xFFCFC6B0;           // goat hair
+            case ZOMBIE -> 0xFF4F8F4A;         // rotting green
+            case SPIDER -> 0xFFA02828;         // red eyes
+            case WOLF -> 0xFFC9C4BD;           // grey fur
+            case FOX -> 0xFFE8792B;            // fox orange
+            case BEE -> 0xFFFFD83A;            // bee yellow
+            case FROG -> 0xFFB8763A;           // swamp frog
+            case ARMADILLO -> 0xFFB06A5A;      // shell pink
+            case DOLPHIN -> 0xFF8FB4C8;        // sea grey
+            case HOGLIN -> 0xFFC98A6A;         // crimson hide
+            case WITCH -> 0xFF7A3FA0;          // witch purple
+            case PILLAGER -> 0xFF6A7478;       // illager grey
+            case VINDICATOR -> 0xFFD02020;     // rage red
+            case ENDERMITE -> 0xFF5E3A78;      // ender purple
+            case ALLAY -> 0xFF57C8F0;          // allay blue
+            case SNIFFER -> 0xFFB8402E;        // ancient red
         };
     }
 

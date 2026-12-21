@@ -2,9 +2,11 @@ package com.reality.mobcraft.mob;
 
 import com.reality.mobcraft.MobCraft;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -21,6 +23,9 @@ import java.util.Map;
  * Mobs with no entry drop nothing extra. Their own inventory drops as normal.
  */
 public final class MobDrops {
+
+    /** The raid captain's banner, which the Evoker wears for the Raid Captain ability. */
+    private static final String OMINOUS_BANNER = "ominous_banner";
 
     public record Drop(String itemId, int count) {}
 
@@ -54,7 +59,21 @@ public final class MobDrops {
         DROPS.put(MobType.PANDA, List.of(new Drop("bamboo", 64), new Drop("slime_ball", 3)));
         DROPS.put(MobType.POLAR_BEAR, List.of(new Drop("salmon", 64)));
         DROPS.put(MobType.GOAT, List.of(new Drop("goat_horn", 2), new Drop("mutton", 32)));
-        // Axolotl, Bat and Vex drop nothing by design.
+        DROPS.put(MobType.ZOMBIE, List.of(new Drop("rotten_flesh", 64), new Drop("iron_ingot", 8), new Drop("carrot", 4)));
+        DROPS.put(MobType.SPIDER, List.of(new Drop("string", 64), new Drop("spider_eye", 16)));
+        DROPS.put(MobType.WOLF, List.of(new Drop("bone", 32)));
+        DROPS.put(MobType.FOX, List.of(new Drop("sweet_berries", 64)));
+        DROPS.put(MobType.BEE, List.of(new Drop("honeycomb", 32), new Drop("honey_bottle", 16)));
+        DROPS.put(MobType.FROG, List.of(new Drop("ochre_froglight", 1), new Drop("verdant_froglight", 1), new Drop("pearlescent_froglight", 1), new Drop("slime_ball", 16)));
+        DROPS.put(MobType.ARMADILLO, List.of(new Drop("armadillo_scute", 8)));
+        DROPS.put(MobType.DOLPHIN, List.of(new Drop("cod", 32)));
+        DROPS.put(MobType.HOGLIN, List.of(new Drop("porkchop", 64), new Drop("leather", 16)));
+        DROPS.put(MobType.WITCH, List.of(new Drop("redstone", 32), new Drop("glowstone_dust", 32), new Drop("sugar", 16)));
+        DROPS.put(MobType.PILLAGER, List.of(new Drop("arrow", 64), new Drop("ominous_banner", 1)));
+        DROPS.put(MobType.VINDICATOR, List.of(new Drop("emerald", 32)));
+        DROPS.put(MobType.ALLAY, List.of(new Drop("amethyst_shard", 16)));
+        DROPS.put(MobType.SNIFFER, List.of(new Drop("sniffer_egg", 4), new Drop("torchflower_seeds", 8)));
+        // Axolotl, Bat, Vex and Endermite drop nothing by design.
         // Silverfish, Enderman, Illusioner, Warden, Villager: not on the sheets yet.
     }
 
@@ -69,6 +88,13 @@ public final class MobDrops {
         Level level = player.level();
         int total = 0;
         for (Drop drop : get(type)) {
+            if (drop.itemId().equals(OMINOUS_BANNER)) {
+                // A white banner with a pattern on it, not an item of its own.
+                ItemStack banner = Raid.getOminousBannerInstance(level.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN));
+                level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY() + 0.5, player.getZ(), banner));
+                total++;
+                continue;
+            }
             Identifier id = Identifier.fromNamespaceAndPath("minecraft", drop.itemId());
             Item item = BuiltInRegistries.ITEM.containsKey(id) ? BuiltInRegistries.ITEM.getValue(id) : null;
             if (item == null) {

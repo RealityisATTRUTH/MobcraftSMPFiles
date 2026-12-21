@@ -4,6 +4,7 @@ import com.reality.mobcraft.mob.MobKit;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.KitUtil;
+import com.reality.mobcraft.mob.kit.UltimateFx;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -57,6 +59,18 @@ public final class SimpleKit implements MobKit {
     private boolean undead;
     private boolean selfGiveWhileCursed = true;
 
+    private DamageRule incoming = (player, source, amount) -> amount;
+    private BiPredicate<ServerPlayer, LivingEntity> mayAttack = (player, victim) -> true;
+    private Hit onMelee;
+    private Consumer<ServerPlayer> hurt = p -> {};
+    private boolean alliesTurnWhileCursed;
+
+    /** Changes damage this mob takes. */
+    @FunctionalInterface
+    public interface DamageRule {
+        float apply(ServerPlayer player, DamageSource source, float amount);
+    }
+
     private final KitUtil.Flags atHome = new KitUtil.Flags();
 
     private SimpleKit(String id) {
@@ -89,6 +103,11 @@ public final class SimpleKit implements MobKit {
     public SimpleKit keptPassive(Holder<MobEffect> effect, int level, Predicate<ServerPlayer> when) {
         passives.add(new Passive(effect, level - 1, when, true));
         return this;
+    }
+
+    /** A passive for home only. Uses the once-a-second home check, so homes inside structures stay cheap. */
+    public SimpleKit homePassive(Holder<MobEffect> effect, int level) {
+        return passive(effect, level, atHome::is);
     }
 
     /** 0.5 is half size, 1.3 is 30% bigger. */
@@ -142,6 +161,34 @@ public final class SimpleKit implements MobKit {
         return this;
     }
 
+    public SimpleKit incoming(DamageRule rule) {
+        this.incoming = rule;
+        return this;
+    }
+
+    /** Return false to stop a hit, like a cursed Vindicator's axe. */
+    public SimpleKit mayAttack(BiPredicate<ServerPlayer, LivingEntity> rule) {
+        this.mayAttack = rule;
+        return this;
+    }
+
+    /** Every melee hit on an enemy also does this, while not cursed. */
+    public SimpleKit onMelee(Hit hit) {
+        this.onMelee = hit;
+        return this;
+    }
+
+    public SimpleKit whenHurt(Consumer<ServerPlayer> hurt) {
+        this.hurt = hurt;
+        return this;
+    }
+
+    /** While cursed, this mob's own kind no longer leaves it alone. */
+    public SimpleKit alliesTurnWhileCursed() {
+        this.alliesTurnWhileCursed = true;
+        return this;
+    }
+
     /** Anything extra each tick, like drying out or melting. */
     public SimpleKit onTick(Consumer<ServerPlayer> tick) {
         this.tick = tick;
@@ -179,7 +226,7 @@ public final class SimpleKit implements MobKit {
             KitUtil.passive(player, passive.effect(), passive.level(), on);
         }
         for (Modifier m : modifiers) KitUtil.modifier(player, m.attribute(), m.name(), m.amount(), m.operation(), true);
-        if (!allies.isEmpty() && player.tickCount % 10 == 0) KitUtil.calmAllies(player, 32, allies);
+        if (!allies.isEmpty() && player.tickCount % 10 == 0 && !(cursed && alliesTurnWhileCursed)) KitUtil.calmAllies(player, 32, allies);
         tick.accept(player);
     }
 
@@ -213,7 +260,25 @@ public final class SimpleKit implements MobKit {
 
     @Override
     public void afterAttack(ServerPlayer player, LivingEntity victim, DamageSource source, float damage) {
-        if (source.getDirectEntity() == player) Moves.usePrimed(player, victim);
+        if (source.getDirectEntity() != player) return;
+        Moves.usePrimed(player, victim);
+        Moves.useFrenzy(player, victim);
+        if (onMelee != null && !PlayerMob.isCursed(player) && UltimateFx.isEnemy(player, victim)) onMelee.apply(player, victim);
+    }
+
+    @Override
+    public boolean allowAttack(ServerPlayer player, LivingEntity victim, DamageSource source) {
+        return source.getDirectEntity() != player || mayAttack.test(player, victim);
+    }
+
+    @Override
+    public void afterHurt(ServerPlayer player, DamageSource source, float damage) {
+        hurt.accept(player);
+    }
+
+    @Override
+    public float modifyIncomingDamage(ServerPlayer player, DamageSource source, float amount) {
+        return incoming.apply(player, source, amount);
     }
 
     @Override

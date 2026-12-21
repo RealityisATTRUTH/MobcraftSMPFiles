@@ -1,6 +1,19 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.31
+- 15 new mobs: Zombie, Spider, Wolf, Fox, Bee, Frog, Armadillo, Dolphin, Hoglin, Witch, Pillager, Vindicator, Endermite, Allay and Sniffer
+- Each has two abilities on R and G, an ultimate on U, passives, allies, a home, a curse, self-give items and death drops. The Mob Guide has them all
+- The Spider climbs walls by walking into them and isn't slowed by cobwebs
+- The Fox can take what someone is holding for 10 seconds. The item always comes back, even if they die, log out or the server stops
+- The Pillager drops an ominous banner, which the Evoker can wear for Raid Captain
+- New shared moves for future mobs: aiming at one enemy, tongue pulls, blinks, waves that repeat, packs that hunt on their own, thrown potions, arrow volleys and plants that are only for show
+- Fixed: mobs summoned through the /mobkey admin command didn't belong to the player, so they stood around and never left. The real ability keys were fine
+- /mobkey <player> energy fills their energy and clears their cooldowns, for testing and filming
+- Mobs summoned by the new mobs and the 5.30 mobs drop nothing, so they can't be farmed
+- Allays that belong to a player no longer repair a Vex Wing when killed
+- Jeff's menu no longer sells the new mobs' self-give items and drops, like arrows, redstone, crossbows and slime balls
+- New mobs have no mob item yet
 # Season 3 Beta 5.30
 - 13 new mobs: Chicken, Cow, Pig, Sheep, Squid, Fish, Turtle, Snow Golem, Cat, Parrot, Panda, Polar Bear and Goat
 - Each new mob has two abilities on R and G, an ultimate on U, passives, allies, a home, a curse, self-give items and death drops. The Mob Guide has them all

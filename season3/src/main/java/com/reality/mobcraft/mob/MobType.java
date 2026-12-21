@@ -47,7 +47,23 @@ public enum MobType {
     PARROT("Parrot", 100, 1.0f),
     PANDA("Panda", 100, 1.0f),
     POLAR_BEAR("Polar Bear", 100, 1.0f),
-    GOAT("Goat", 100, 1.0f);
+    GOAT("Goat", 100, 1.0f),
+    // The second group from the shared moves (see MediumKits)
+    ZOMBIE("Zombie", 100, 1.0f),
+    SPIDER("Spider", 100, 1.0f),
+    WOLF("Wolf", 100, 1.0f),
+    FOX("Fox", 100, 1.0f),
+    BEE("Bee", 100, 1.0f),
+    FROG("Frog", 100, 1.0f),
+    ARMADILLO("Armadillo", 100, 1.0f),
+    DOLPHIN("Dolphin", 100, 1.0f),
+    HOGLIN("Hoglin", 100, 1.0f),
+    WITCH("Witch", 100, 1.0f),
+    PILLAGER("Pillager", 100, 1.0f),
+    VINDICATOR("Vindicator", 100, 1.0f),
+    ENDERMITE("Endermite", 100, 1.0f),
+    ALLAY("Allay", 100, 1.0f),
+    SNIFFER("Sniffer", 100, 1.0f);
 
     public final String displayName;
     public final int maxEnergy;
