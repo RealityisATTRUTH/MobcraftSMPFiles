@@ -2,6 +2,7 @@ package com.reality.mobcraft.mob.kit;
 
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
+import com.reality.mobcraft.mob.MobKit;
 import com.reality.mobcraft.mob.kit.moves.Fx;
 import com.reality.mobcraft.mob.kit.moves.Hit;
 import com.reality.mobcraft.mob.kit.moves.Move;
@@ -135,6 +136,10 @@ public final class MediumKits {
                 .home(p -> p.level().getMaxLocalRawBrightness(p.blockPosition()) <= 7)
                 .onTick(SpiderClimb::tick)
                 .onRemove(SpiderClimb::remove)
+                .onMelee(LegArms::afterHit)
+                .whenHurt(LegArms::afterHurt)
+                .block(LegArms::blocks)
+                .onKey(MediumKits::legKey)
                 .ability(new Move("web_shot", "Web Shot", 15, 10,
                         Moves.aim(16, (o, t) -> {
                             Fx.line(o.level(), ParticleTypes.ITEM_COBWEB, o.getEyePosition().add(0, -0.2, 0), t.position().add(0, 0.8, 0), 0.25);
@@ -147,6 +152,11 @@ public final class MediumKits {
                         Moves.prime(3, Hit.effects(effect(MobEffects.POISON, 5, 2))
                                         .then((o, t) -> Fx.burst(o.level(), Fx.dust(0x6FA030, 1.2f), t.position().add(0, 1, 0), 25, 0.4, 0.02)))
                                 .and(p -> Fx.sound(p, SoundEvents.SPIDER_HURT, 1.0f, 0.6f))))
+                .ability(new Move("leg_grab", "Leg Grab", 25, 20, Moves.aim(LegArms.GRAB_RANGE, LegArms::grab))
+                        .only(SpiderHarness::worn, "Your legs need a Weaver's Harness for that.")
+                        .needsTarget(LegArms.GRAB_RANGE)
+                        .only(LegArms::canLift, "They're too big to lift.")
+                        .lostToCurse())
                 .ultimate("Brood", p -> {
                     for (int i = 0; i < 45; i++) {
                         double angle = p.getRandom().nextDouble() * Math.PI * 2;
@@ -162,6 +172,15 @@ public final class MediumKits {
                     Fx.sound(p, SoundEvents.SPIDER_AMBIENT, 2.0f, 0.4f);
                     Fx.sound(p, SoundEvents.COBWEB_BREAK, 2.0f, 0.5f);
                 });
+    }
+
+    /** V throws whoever the legs are holding. Sneak + V opens the harness. */
+    private static boolean legKey(ServerPlayer player, int slot, boolean sneaking) {
+        if (slot != MobKit.ABILITY_3 || !SpiderHarness.worn(player)) return false;
+        if (LegArms.isHolding(player)) LegArms.hurl(player);
+        else if (sneaking) SpiderHarness.open(player);
+        else return false;
+        return true;
     }
 
     // --- Wolf -----------------------------------------------------------------------------

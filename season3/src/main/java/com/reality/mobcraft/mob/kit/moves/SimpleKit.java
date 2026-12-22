@@ -71,6 +71,21 @@ public final class SimpleKit implements MobKit {
         float apply(ServerPlayer player, DamageSource source, float amount);
     }
 
+    private KeyRule key = (player, slot, sneaking) -> false;
+    private HitRule block = (player, source, amount) -> false;
+
+    /** Handles an ability key before its move does. Return true when it's dealt with. */
+    @FunctionalInterface
+    public interface KeyRule {
+        boolean press(ServerPlayer player, int slot, boolean sneaking);
+    }
+
+    /** Return true to stop a hit completely. */
+    @FunctionalInterface
+    public interface HitRule {
+        boolean stops(ServerPlayer player, DamageSource source, float amount);
+    }
+
     private final KitUtil.Flags atHome = new KitUtil.Flags();
 
     private SimpleKit(String id) {
@@ -183,6 +198,17 @@ public final class SimpleKit implements MobKit {
         return this;
     }
 
+    /** For a key that does something else at times, like throwing whoever you're holding. */
+    public SimpleKit onKey(KeyRule key) {
+        this.key = key;
+        return this;
+    }
+
+    public SimpleKit block(HitRule rule) {
+        this.block = rule;
+        return this;
+    }
+
     /** While cursed, this mob's own kind no longer leaves it alone. */
     public SimpleKit alliesTurnWhileCursed() {
         this.alliesTurnWhileCursed = true;
@@ -246,6 +272,7 @@ public final class SimpleKit implements MobKit {
 
     @Override
     public void onAbility(ServerPlayer player, int slot, boolean sneaking) {
+        if (key.press(player, slot, sneaking)) return;
         if (slot < 0 || slot >= moves.size()) {
             KitUtil.actionBar(player, "No ability on that key.");
             return;
@@ -284,6 +311,7 @@ public final class SimpleKit implements MobKit {
     @Override
     public boolean allowHurt(ServerPlayer player, DamageSource source, float amount) {
         if (safeFallBlocks > 0 && source.is(DamageTypes.FALL) && player.fallDistance <= safeFallBlocks) return false;
+        if (block.stops(player, source, amount)) return false;
         if (Moves.useGuard(player, amount)) {
             Fx.sound(player, SoundEvents.TOTEM_USE, 0.8f, 1.4f);
             Fx.burst(player.level(), net.minecraft.core.particles.ParticleTypes.POOF, Fx.chest(player), 30, 0.4, 0.05);

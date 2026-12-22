@@ -1,14 +1,18 @@
 package com.reality.mobcraft.client;
 
+import com.reality.mobcraft.mob.MobAttachments;
 import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.SpiderClimb;
+import com.reality.mobcraft.mob.kit.SpiderHarness;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -26,6 +30,8 @@ import net.minecraft.world.phys.Vec3;
  *   - Swimming, they reach forward tucked in, then sweep back wide to push off the water. The front
  *     pair goes first and the back pair follows. Floating upright, they scull in slow circles, and
  *     where the bottom is in reach they simply walk on it.
+ *   - With a Weaver's Harness, a front leg that holds something is an arm: it stays up, ready to use
+ *     it, unless it's needed to hang on. Both front legs close round whoever they've grabbed.
  *
  * This runs once a tick. Feet keep their speed as well as their place, so SpiderLegs can draw a
  * smooth curve in between.
@@ -73,6 +79,7 @@ final class SpiderStride {
         double lift;
         int sinceLift;
         int sinceDown;
+        boolean arm;                       // up and holding something, so the claw is free to show it
 
         Leg(int side, boolean front) {
             this.side = side;
@@ -158,6 +165,7 @@ final class SpiderStride {
         boolean swimming = player.isInWater() && player.isVisuallySwimming();
         boolean canStand = !limp && !player.isPassenger() && !swimming;
         rig.stroke += swimming ? SWIM_STROKE + rig.pace.length() / body.scale * STROKE_BY_SPEED : FLOAT_STROKE;
+        Entity grabbed = grabbed(player);
         Vec3 toward = wall ? SpiderClimb.surfaces(player, 0.6).toward() : Vec3.ZERO;
         for (int i = 0; i < 4; i++) {
             Leg leg = rig.legs[i];
@@ -166,18 +174,22 @@ final class SpiderStride {
             leg.kneeBefore = leg.knee;
             leg.sinceLift++;
             leg.sinceDown++;
-            boolean stab = leg.front && !limp && player.isSwinging() && (player.tickCount / 3 % 2 == 0) == (leg.side < 0);
-            Vec3 rest = stab ? stab(player, leg, body) : limp || !player.isInWater() ? resting(player, leg, body, limp, i)
+            ItemStack held = SpiderHarness.held(player, i);
+            boolean clutch = leg.front && grabbed != null && !limp;
+            leg.arm = clutch || leg.front && !held.isEmpty() && !limp && !wall && !ceiling && !swimming;
+            boolean stab = leg.front && !limp && !clutch && player.isSwinging() && (player.tickCount / 3 % 2 == 0) == (leg.side < 0)
+                    && (held.isEmpty() || SpiderHarness.use(held) == SpiderHarness.Use.STRIKE);
+            Vec3 rest = clutch ? clutch(leg, body, grabbed) : leg.arm && !stab ? ready(player, leg, body, held, i) : stab ? stab(player, leg, body) : limp || !player.isInWater() ? resting(player, leg, body, limp, i)
                     : swimming ? stroke(leg, body, rig.stroke) : scull(leg, body, rig.stroke, i);
             if (leg.foot == null || jumped) {
                 leg.foot = leg.footBefore = rest;
                 leg.speed = leg.speedBefore = Vec3.ZERO;
                 leg.down = leg.stepping = false;
             }
-            BlockHitResult spot = canStand && !stab ? footing(player, leg, body, lead(rig, body), wall, ceiling, toward) : null;
+            BlockHitResult spot = canStand && !stab && !leg.arm ? footing(player, leg, body, lead(rig, body), wall, ceiling, toward) : null;
             if (spot == null) {
-                hang(leg, rest, moved, stab ? STAB : player.isInWater() ? WATER : AIR, i);
-                if (swimming) {
+                hang(leg, rest, moved, stab || clutch ? STAB : player.isInWater() ? WATER : AIR, i);
+                if (swimming && !leg.arm) {
                     leg.normal = body.ahead.scale(-1);     // knees up off the back
                     bubbles(player, leg, rig.stroke, body);
                 }
@@ -337,6 +349,24 @@ final class SpiderStride {
         if (Math.sin(phase(leg, stroke)) < 0.6 || player.getRandom().nextInt(3) != 0) return;
         Vec3 push = body.up.scale(-0.1);
         player.level().addParticle(ParticleTypes.BUBBLE, leg.foot.x, leg.foot.y, leg.foot.z, push.x, push.y, push.z);
+    }
+
+    private static Entity grabbed(Player player) {
+        Integer id = player.getAttached(MobAttachments.SPIDER_GRAB);
+        return id == null ? null : player.level().getEntity(id);
+    }
+
+    /** Round whoever is being held, one claw on each side. */
+    private static Vec3 clutch(Leg leg, Body body, Entity grabbed) {
+        return grabbed.getBoundingBox().getCenter().add(body.right.scale((grabbed.getBbWidth() / 2 + 0.05) * leg.side))
+                .add(0, grabbed.getBbHeight() * 0.12, 0);
+    }
+
+    /** Holding something up, ready to use it. A shield goes in front, anything else beside the head. */
+    private static Vec3 ready(Player player, Leg leg, Body body, ItemStack held, int i) {
+        double breath = Math.sin(player.tickCount * 0.09 + i * 1.7) * 0.05;
+        if (SpiderHarness.use(held) == SpiderHarness.Use.BLOCK) return body.at(0.5 * leg.side, 1.15, breath);
+        return body.at(1.0 * leg.side, 0.85, 0.5 + breath);
     }
 
     /** Along with a punch, one front leg after the other. */

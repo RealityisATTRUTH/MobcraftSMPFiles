@@ -116,6 +116,7 @@ public final class ModItems {
         MobCraft.id("armor_upgrade"),
         DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build()
     );
+    public static final Item WEAVER_HARNESS = registerHarness();
     public static final Item STRONGHOLD_TOME = StrongholdTome.create();
     public static final Item DUSKVEIN = Duskvein.create();
     public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(Registries.CREATIVE_MODE_TAB, MobCraft.id("items"));
@@ -131,6 +132,21 @@ public final class ModItems {
             .food(new Builder().nutrition(6).saturationModifier(0.6F).alwaysEdible().build())
             .usingConvertsTo(Items.BOWL);
         return Registry.register(BuiltInRegistries.ITEM, key, new CurseAntidoteItem(properties));
+    }
+
+    private static Item registerHarness() {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MobCraft.id("weaver_harness"));
+        ItemLore lore = new ItemLore(
+            List.of(
+                Component.literal("The Spider's upgrade").withStyle(ChatFormatting.GOLD),
+                Component.literal("Right-click as the Spider to put it on your legs").withStyle(ChatFormatting.GRAY),
+                Component.literal("Each leg can hold an item and use it for you").withStyle(ChatFormatting.DARK_AQUA),
+                Component.literal("V: grab and throw. Sneak+V: open your legs").withStyle(ChatFormatting.DARK_AQUA)
+            )
+        );
+        return Registry.register(
+            BuiltInRegistries.ITEM, key, new WeaverHarness(new Properties().setId(key).stacksTo(1).component(DataComponents.LORE, lore))
+        );
     }
 
     private static ItemLore mobItemLore(String mob, String how, String does) {
@@ -235,6 +251,7 @@ public final class ModItems {
                         output.accept(STAR_FRAGMENT);
                         output.accept(NETHER_STAR_SHARD);
                         output.accept(CURSE_ANTIDOTE);
+                        output.accept(WEAVER_HARNESS);
                         output.accept(STRONGHOLD_TOME);
                         output.accept(DUSKVEIN);
                         output.accept(Duskvein.ORE_ITEM);

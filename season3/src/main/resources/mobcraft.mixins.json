@@ -17,6 +17,7 @@
     "PlayerPhaseMixin",
     "StoneSwimMixin",
     "SpiderPlayerMixin",
+    "LastHurtAccessor",
     "ride.RidePlayersMixin",
     "ride.SeatMixin",
     "ride.LavaWalkMixin",

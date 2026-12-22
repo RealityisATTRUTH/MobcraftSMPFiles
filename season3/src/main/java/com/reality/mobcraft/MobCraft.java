@@ -153,6 +153,7 @@ public class MobCraft implements ModInitializer {
         com.reality.mobcraft.mob.kit.moves.Scenery.register();
         com.reality.mobcraft.mob.kit.Theft.register();
         com.reality.mobcraft.ride.Saddles.register();
+        com.reality.mobcraft.mob.kit.SpiderHarness.register();
         com.reality.mobcraft.mob.kit.Outbreak.register();
         SpellFx.register();
         StarDeath.register();

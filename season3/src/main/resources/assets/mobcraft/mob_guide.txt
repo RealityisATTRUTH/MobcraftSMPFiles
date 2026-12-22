@@ -397,11 +397,19 @@
 - Jump leaps off the way you look. Sneak lets go.
 - Web Shot, R: look at an enemy within 16 blocks and a line of silk wraps them in cobwebs for 5s. 15 energy, 10s cooldown.
 - Venom Bite, G: your next hit within 3s gives Poison II for 5s. 10 energy, 5s cooldown.
+- Upgrade: the Weaver's Harness turns your legs to steel and lets each one hold an item. Craft it with 4 iron blocks in the corners, a piston top and bottom, string left and right, and a redstone block in the middle. Right-click it to put it on.
+- Sneak+V opens your legs: 2 front, 2 back, and the harness. Take the harness out to take it off. Front legs hold things up ready, back legs strap them on.
+- Weapon in a leg: joins in when you hit someone, for a quarter of its damage. Up to 2 legs a hit, 3 energy each. Enchantments don't count.
+- Shield in a leg: blocks one hit from the front by itself, then rests for 8s, or 16s after an axe. 5 energy.
+- Bow or crossbow in a leg: shoots whoever you last hit for 8s, with arrows from your inventory. 3 energy a shot.
+- Tool in a leg: 15% faster mining each. Light in a leg: lights up around you. Anything else is just carried.
+- Leg Grab, V: with the harness on, seize an enemy within 5 blocks and hold them up for 2.5s. Press V again to throw them where you look. 2 hits on you and they break free. Not for bosses. 25 energy, 20s cooldown.
+- With the harness on, falls up to 16 blocks don't hurt.
 - Allies: spiders and cave spiders
 - Home: anywhere dark, light level 7 or lower: double energy regen
 - Self-give: string, spider eyes
-- Curse: you can't hold on to walls or ceilings, and your legs hang limp
-- Drops: 64 string, 16 spider eyes
+- Curse: you can't hold on to walls or ceilings, and your legs hang limp and do nothing with what they hold
+- Drops: 64 string, 16 spider eyes, plus your harness and everything it holds
 - Ultimate, U: Brood. Webs cover the ground around you for 10s, and 8 cave spiders hunt your enemies for 12s.
 # WOLF
 - Passive: half size, Speed I

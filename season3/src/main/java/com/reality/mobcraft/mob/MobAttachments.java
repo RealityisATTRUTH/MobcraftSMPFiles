@@ -340,5 +340,23 @@ public final class MobAttachments {
                     .syncWith(net.minecraft.world.item.ItemStack.STREAM_CODEC, AttachmentSyncPredicate.all())
     );
 
+    /**
+     * The Spider's Weaver's Harness and what its legs hold: front left, front right, back left, back
+     * right, then the harness itself. Everyone's game draws them. See mob.kit.SpiderHarness.
+     */
+    public static final AttachmentType<java.util.List<net.minecraft.world.item.ItemStack>> SPIDER_HARNESS = AttachmentRegistry.create(
+            MobCraft.id("spider_harness"),
+            builder -> builder
+                    .persistent(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.listOf(5, 5))
+                    .copyOnDeath()
+                    .syncWith(net.minecraft.world.item.ItemStack.OPTIONAL_LIST_STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
+    /** The id of whoever the Spider's front legs are holding up, so the legs can be drawn around them. */
+    public static final AttachmentType<Integer> SPIDER_GRAB = AttachmentRegistry.create(
+            MobCraft.id("spider_grab"),
+            builder -> builder.syncWith(net.minecraft.network.codec.ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
+    );
+
     public static void init() {}
 }

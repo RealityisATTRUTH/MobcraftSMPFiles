@@ -1,6 +1,13 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.36
+- New upgrade for the Spider: the Weaver's Harness. Your legs turn to steel and each one can hold an item, which everyone can see
+- Craft it with 4 iron blocks, 2 pistons, 2 string and a redstone block, then right-click it as the Spider. Sneak+V opens your legs
+- Weapons strike along with your hits, shields block, bows and crossbows shoot whoever you hit, tools speed up mining, and lights light up around you
+- New third ability with the harness on, Leg Grab on V: seize someone, hold them up and throw them. They can hit you twice to break free
+- The harness also makes falls up to 16 blocks safe
+- Items with Curse of Vanishing can't go in a leg, and a Totem of Undying only works in your hands
 # Season 3 Beta 5.35
 - The Spider swims with its back legs. They reach forward, then sweep back wide to push off the water, front pair first, with bubbles off the feet
 - Floating upright, the legs scull in slow circles. In shallow water and along the bottom they walk
