@@ -60,7 +60,8 @@ final class MobParts {
         private final CubeListBuilder cubes = CubeListBuilder.create();
         private final float restX, restY, restZ;
         private float restXRot, restYRot, restZRot;
-        private float size = 1;
+        private float xSize = 1, ySize = 1, zSize = 1;
+        private boolean underArmor;
         private Motion motion = (joint, state, t) -> {};
         /** 1 for the player's left, -1 for the right, 0 in the middle. Motions use it to mirror. */
         int side;
@@ -81,7 +82,19 @@ final class MobParts {
         }
 
         Joint size(double size) {
-            this.size = (float) size;
+            return stretch(size, size, size);
+        }
+
+        Joint stretch(double x, double y, double z) {
+            xSize = (float) x;
+            ySize = (float) y;
+            zSize = (float) z;
+            return this;
+        }
+
+        /** Wraps round the chest, so a chestplate covers it. */
+        Joint underArmor() {
+            underArmor = true;
             return this;
         }
 
@@ -125,13 +138,16 @@ final class MobParts {
         }
 
         private void pose(AvatarRenderState state) {
+            part.visible = !(underArmor && Boolean.TRUE.equals(state.getData(CHESTPLATE)));
             part.x = restX;
             part.y = restY;
             part.z = restZ;
             part.xRot = restXRot;
             part.yRot = restYRot;
             part.zRot = restZRot;
-            part.xScale = part.yScale = part.zScale = size;
+            part.xScale = xSize;
+            part.yScale = ySize;
+            part.zScale = zSize;
             motion.move(this, state, state.ageInTicks);
             for (Joint child : children) child.pose(state);
         }
@@ -324,8 +340,8 @@ final class MobParts {
     }
 
     /**
-     * The Pig's curly tail. It's a spring: it breathes in and out, stretches with jumps and steps, and every few
-     * seconds it goes boing. Stretching a coil also unwinds it a little.
+     * The Pig's tail, a spring that hangs down and out. It breathes in and out, stretches with jumps and steps, and
+     * every few seconds it goes boing.
      */
     static Motion spring() {
         return (j, s, t) -> {
@@ -333,10 +349,46 @@ final class MobParts {
             float boing = Mth.cos(since * 0.9f) * (float) Math.exp(-since / 9) * 0.7f;
             float step = Mth.sin(s.walkAnimationPos * 1.3f) * Math.min(1, s.walkAnimationSpeed) * 0.35f;
             float stretch = 0.08f * Mth.sin(t * 0.12f) + boing + step + jump(s) * 0.9f - (cursed(s) ? 0.35f : 0);
-            j.part.zScale *= Mth.clamp(1 + stretch, 0.35f, 2.2f);
-            j.part.zRot += stretch * 1.1f;
+            j.part.yScale *= Mth.clamp(1 + stretch, 0.35f, 2.2f);
+            j.part.xScale *= Mth.clamp(1 - stretch * 0.25f, 0.7f, 1.2f); // a stretched spring gets thinner
             j.part.xRot += 0.06f * Mth.sin(t * 0.09f) + boing * 0.25f;
-            j.part.yRot += 0.12f * Mth.sin(t * 0.07f);
+            j.part.zRot += 0.1f * Mth.sin(t * 0.07f);
+        };
+    }
+
+    /** Piece number `link` of a crawling body: a wave runs down it from side to side, with a smaller one up and down. */
+    static Motion wriggle(int link) {
+        return (j, s, t) -> {
+            float beat = t * (0.35f + running(s) * 0.45f) - link * 0.95f;
+            j.part.yRot += Mth.sin(beat) * (link == 0 ? 0.15f : 0.3f);
+            j.part.xRot += Mth.cos(beat * 0.5f) * 0.06f + jump(s) * 0.12f - (cursed(s) ? 0.12f : 0);
+        };
+    }
+
+    /** A head on top of the player's: looks about a little, by itself. */
+    static Motion nod() {
+        return (j, s, t) -> {
+            j.part.xRot += 0.04f * Mth.sin(t * 0.07f);
+            j.part.zRot += 0.02f * Mth.sin(t * 0.05f) + 0.06f * Mth.sin(t * 0.9f) * flick(t, 150, 60);
+        };
+    }
+
+    /** A lower jaw that hangs open and snaps now and then. */
+    static Motion jaw() {
+        return (j, s, t) -> j.part.xRot += 0.1f + 0.05f * Mth.sin(t * 0.08f) + 0.18f * flick(t, 120, 9);
+    }
+
+    /** A slime sitting on the player: every few seconds it hops, and it squashes when it or the player lands. */
+    static Motion hop() {
+        return (j, s, t) -> {
+            float since = t % 80;
+            float up = since < 10 ? Mth.sin(since * Mth.PI / 10) : 0;
+            float land = since >= 10 && since < 24 ? Mth.cos((since - 10) * 0.9f) * (float) Math.exp(-(since - 10) / 5) : 0;
+            float squash = up * 0.18f - land * 0.28f + 0.03f * Mth.sin(t * 0.15f) + jump(s) * 0.3f;
+            j.part.y -= up * 2.2f;
+            j.part.yScale *= 1 + squash;
+            j.part.xScale *= 1 - squash * 0.5f;
+            j.part.zScale *= 1 - squash * 0.5f;
         };
     }
 
@@ -390,16 +442,6 @@ final class MobParts {
             float jolt = since < 8 ? Mth.sin(since * 2.4f) * (1 - since / 8) : 0;
             j.part.zRot += j.side * (0.03f * Mth.sin(t * 0.04f) + jolt * 0.16f);
             j.part.yRot += jolt * 0.1f;
-        };
-    }
-
-    /** Jelly: squashes and stretches as it's thrown about, and never quite settles. */
-    static Motion wobble() {
-        return (j, s, t) -> {
-            float squash = 0.03f * Mth.sin(t * 0.15f) + jump(s) * 0.12f + Mth.sin(s.walkAnimationPos * 1.3f) * running(s) * 0.05f;
-            j.part.yScale *= 1 + squash;
-            j.part.xScale *= 1 - squash * 0.5f;
-            j.part.zScale *= 1 - squash * 0.5f;
         };
     }
 

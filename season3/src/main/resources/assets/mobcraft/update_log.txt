@@ -1,6 +1,14 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.45
+- The Slime has a slime on its head and the Frog has a frog on its head, so you can tell who is who
+- The Dolphin and the Ravager wear their mob's head as a hood, and the Dolphin has flippers
+- The Snow Golem is a proper snowman: a carved pumpkin, a snow body with buttons, and stick arms with twigs
+- The Piglin has a snout and tusks, and the Hoglin's tusks are longer and bend up
+- The Endermite has a long body that wriggles behind it, and the Pig's springy tail is flat
+- Wings beat faster the faster you fly, for every mob with wings
+- Parts worn round the chest tuck away under a chestplate
 # Season 3 Beta 5.44
 - 37 mobs now look the part. There are ears, horns, tails, shells, fins, beaks, a witch's hat and more, and every one of them moves a little even when you stand still
 - The Pig has a curly tail that is a real spring. It stretches when you jump and goes boing

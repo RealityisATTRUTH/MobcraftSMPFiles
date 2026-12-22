@@ -50,7 +50,7 @@
 - Mob item: Axolotl Roe, a round caviar tin full of pink axolotl eggs. The lid swings open when you pull it out, and the eggs go down as you eat. Eat it: Water Breathing 5:00, Regeneration I 0:30, Dolphin's Grace 1:00. Drops when another player kills you.
 # PIGLIN
 - Passive: Strength I. Inside a Bastion Remnant: Strength II and Resistance I.
-- Ears: the piglin's ears on your head, flapping as you walk and flopping out when you're hit. Zombified ears while you're cursed.
+- Ears: the piglin's ears on your head, flapping as you walk and flopping out when you're hit. Zombified ears while you're cursed. You have a snout and tusks too.
 - Allies: piglins and piglin brutes, so mining gold never angers them
 - Gold Rush, R: Speed II for 8s. 20 energy, 30s cooldown.
 - Crossbow, G: a crossbow for 1:00 with Piercing V, Multishot I and Curse of Vanishing. It vanishes if you die. 2:00 cooldown after it's gone.
@@ -277,7 +277,7 @@
 - Ultimate, U: Herd Stampede. A wall of dirt tears forward 12 blocks with a roar. Every enemy in front is flung away and takes 3 hearts.
 - Mob item: Marbled Steak. Eat it: 4 more hearts for 3:00 and Regeneration I for 0:20. Drops when another player kills you.
 # PIG
-- Snout and tail: a snout, ears and a curly tail. The tail is a real spring: it stretches when you jump and step, and goes boing every few seconds.
+- Snout and tail: a snout, ears and a flat springy tail. It stretches when you jump and step, and goes boing every few seconds.
 - Truffle Sniff, R: enemies within 16 blocks glow for 5s and you get Night Vision. 20 energy, 30s cooldown.
 - Mud Slam, G: a ring of mud spreads out. Enemies within 5 blocks get Slowness II for 4s. 20 energy, 15s cooldown.
 - Allies: pigs
@@ -332,7 +332,7 @@
 - Drops: 16 turtle scutes, 64 seagrass
 - Ultimate, U: Tidal Shell. A wave splashes out. You and teammates within 8 blocks get Resistance II and Regeneration II for 10s and Water Breathing for a minute.
 # SNOW_GOLEM
-- Snow and sticks: snow on your head and shoulders, and two stick arms out of your back.
+- Snowman: a carved pumpkin on a cap of snow, a snow body with buttons, and two stick arms with twig fingers.
 - Passive: never freezes. Melts in hot biomes, water and rain: half a heart every 2 seconds.
 - Snowball Storm, R: 10 snowballs in a fan with snowflake trails. Each knocks back and slows. 15 energy, 8s cooldown.
 - Frost Trail, G: you leave snow behind you for 6s, and get Speed I. The snow melts after 8s. 10 energy, 10s cooldown.
@@ -469,7 +469,7 @@
 - Ultimate, U: The Swarm. 10 bees pour out and chase your enemies for 12s.
 - Mob item: Royal Jelly. Drink it: Regeneration II for 0:30, and it cures Poison. Drops when another player kills you.
 # FROG
-- Eyes and throat: two big eyes on your head that blink, and a throat that puffs out.
+- Frog: a whole frog sits on your head. It blinks, looks about and puffs out its throat.
 - Passive: half size, Jump Boost II, Water Breathing, Dolphin's Grace in water, no fall damage up to 12 blocks
 - Tongue Grab, R: look at an enemy within 12 blocks and your tongue pulls them to you, for a heart of damage. 20 energy, 12s cooldown.
 - Leap, G: a long jump. 10 energy, 4s cooldown.
@@ -492,7 +492,7 @@
 - Drops: 8 armadillo scutes
 - Ultimate, U: Living Boulder. You roll the way you look for 8s with Resistance II, and anything you touch is thrown aside and takes 1.5 hearts.
 # DOLPHIN
-- Fin and tail: a fin on your back and a tail that beats up and down.
+- Dolphin: its head is your hood, with a fin on your back, flippers, and a tail that beats up and down.
 - Passive: Water Breathing, Dolphin's Grace in water. Teammates swimming within 10 blocks get Dolphin's Grace too. After 2 minutes out of water and rain you dry out.
 - Treasure Sense, R: for 10s a trail points to the nearest shipwreck or ocean ruin and tells you how far it is. 30 energy, 60s cooldown.
 - Leap, G, in water: you jump out of the water the way you look. 10 energy, 4s cooldown.
@@ -503,7 +503,7 @@
 - Drops: 32 raw cod
 - Ultimate, U: Pod Rush. 6 dolphins join you for 12s. You and teammates within 12 blocks are pulled through the water the way you look for 6s, with Dolphin's Grace II, Speed II and Water Breathing.
 # HOGLIN
-- Tusks and mane: ears, tusks and a dark mane down your back. You look like a zoglin while cursed.
+- Tusks and mane: a snout, long tusks that bend up, ears and a dark mane down your back. You look like a zoglin while cursed.
 - Passive: 1.25 size, half knockback. Warped fungus within 7 blocks scares you: Weakness I.
 - Toss, R: look at an enemy within 4 blocks and you launch them high into the air, for 2 hearts. 15 energy, 8s cooldown.
 - Charge, G: you run forward, throwing back enemies in front for 2.5 hearts. 20 energy, 12s cooldown.
@@ -546,7 +546,7 @@
 - Drops: 32 emeralds
 - Ultimate, U: Breach. You charge forward, wooden doors within 5 blocks smash open, and enemies around you are thrown away for 3 hearts. You get Strength II and Resistance I for 8s.
 # ENDERMITE
-- Tail: an endermite's body wriggles behind you.
+- Body: a long endermite's body wriggles behind you, faster when you move.
 - Passive: tiny, instant respawn. Wild endermen within 12 blocks attack you.
 - Blink, R: teleport up to 8 blocks the way you look, but never through walls. 10 energy, 4s cooldown.
 - Gnaw, G: your next hit within 4s does 1 more heart and gives Mining Fatigue II for 10s. 15 energy, 10s cooldown.
@@ -676,7 +676,7 @@
 - Drops: 32 phantom membranes
 - Ultimate, U: Insomnia. 6 phantoms circle over you for 12s and take turns diving at enemies within 20 blocks. They hit players who haven't slept for 3 days twice as hard. A roof keeps them off.
 # SLIME
-- Jelly: your head and body are inside clear green jelly that wobbles.
+- Slime: a slime sits on your head, face and all. It hops now and then, and squashes when you land.
 - Passive: no fall damage. You bounce when you land from high up. Sneak to land flat.
 - Bounce, R: a high jump forward. 10 energy, 4s cooldown.
 - Engulf, G: look at an enemy within 4 blocks. You swell into a big cube of jelly and swallow them. They float inside you for 3s and lose a heart each second, then you spit them out the way you look. Press G again to spit them out early. It doesn't work on bosses or anything as big as a ravager. 40 energy, 30s cooldown.
@@ -688,7 +688,7 @@
 - Drops: 64 slime balls
 - Ultimate, U: Gelatinous Flood. For 8s you're a giant slime, 5 blocks wide, that bounds along the way you look. Every landing hurts and throws everyone within 6 blocks.
 # RAVAGER
-- Horns: two huge horns, a big nose and a tail.
+- Beast: a ravager's head is your hood, horns and all, and its jaw hangs under your chin. You have its tail too.
 - Passive: 1.35 times normal size, can't be knocked back, walks up full blocks, safe falls up to 6 blocks
 - Mount: teammates can ride you with no saddle. Anyone else needs to saddle you first.
 - Roar, R: after a short wind-up, enemies within 8 blocks take 2 hearts, get slowed and are blown away. 30 energy, 30s cooldown.

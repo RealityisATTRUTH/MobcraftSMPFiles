@@ -1380,20 +1380,19 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         double vx = entity.getX() - entity.xo;
         double vy = entity.getY() - entity.yo;
         double vz = entity.getZ() - entity.zo;
-        float fast = Mth.clamp((float)Math.sqrt(vx * vx + vz * vz) / 0.5F, 0.0F, 1.0F);
+        // 0 hovering, 1 at a sprint, a bit more when faster still.
+        float fast = Mth.clamp((float)Math.sqrt(vx * vx + vy * vy + vz * vz) / 0.6F, 0.0F, 1.4F);
         float climb = Mth.clamp((float)vy / 0.25F, -1.0F, 1.0F);
-        float wantAmp;
-        float wantRate;
+        // The faster you go, the faster the wings beat, in shorter strokes. Going down they mostly glide.
+        float wantAmp = lerp(fast, 1.0F, 0.75F) + Math.max(0.0F, climb) * 0.3F;
+        float wantRate = lerp(fast, 0.03F, 0.085F) + Math.max(0.0F, climb) * 0.02F;
         if (climb < -0.15F) {
-            wantAmp = 0.15F;
-            wantRate = 0.02F;
-        } else {
-            wantAmp = lerp(fast, 1.0F, 0.6F) + Math.max(0.0F, climb) * 0.4F;
-            wantRate = lerp(fast, 0.045F, 0.035F) + Math.max(0.0F, climb) * 0.03F;
+            wantAmp = 0.15F + fast * 0.15F;
+            wantRate *= 0.5F;
         }
 
         if (bat) {
-            wantRate *= 3.2F;
+            wantRate *= 3.0F;
         }
 
         float k = 1.0F - (float)Math.exp(-dt * 0.12F);
