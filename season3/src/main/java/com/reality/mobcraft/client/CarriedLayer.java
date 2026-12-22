@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -37,7 +36,7 @@ public final class CarriedLayer extends RenderLayer<AvatarRenderState, PlayerMod
 
     private static final float CHEST_SIZE = 0.62f;
     private static final float ROD_SIZE = 0.75f;
-    private static final float PUMPKIN_SIZE = 0.46f;
+    private static final float PUMPKIN_SIZE = 0.54f;
 
     private CarriedLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
         super(parent);
@@ -81,20 +80,18 @@ public final class CarriedLayer extends RenderLayer<AvatarRenderState, PlayerMod
             chest.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
             pose.popPose();
         }
-        onHead(rod, ROD_SIZE, 0, pose, collector, light, state);
-        // Sits in the snow on top of the head, tipped a little to one side.
-        onHead(state.getData(PUMPKIN), PUMPKIN_SIZE, 6 + 2 * Mth.sin(state.ageInTicks * 0.06f), pose, collector, light, state);
+        onHead(rod, ROD_SIZE, pose, collector, light, state);
+        onHead(state.getData(PUMPKIN), PUMPKIN_SIZE, pose, collector, light, state);
     }
 
-    private void onHead(ItemStackRenderState block, float size, float tilt, PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState state) {
+    private void onHead(ItemStackRenderState block, float size, PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState state) {
         if (block == null || block.isEmpty()) return;
         boolean helmet = Boolean.TRUE.equals(state.getData(MobLookLayer.HELMET));
         pose.pushPose();
         getParentModel().head.translateAndRotate(pose);
-        pose.translate(0, -0.5 - (helmet ? 0.06 : 0) - (tilt == 0 ? 0 : 0.08) - size * 0.5, 0);
+        pose.translate(0, -0.5 - (helmet ? 0.06 : 0) - size * 0.5, 0);
         pose.rotateDegrees(Axis.XP, 180);
         pose.rotateDegrees(Axis.YP, 180);
-        if (tilt != 0) pose.rotateDegrees(Axis.ZP, tilt);
         pose.scale(size, size, size);
         block.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
         pose.popPose();

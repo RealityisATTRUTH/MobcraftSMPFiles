@@ -2,7 +2,10 @@ package com.reality.mobcraft.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.BiFunction;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -35,7 +38,7 @@ import net.minecraft.util.Mth;
  *
  * Models are shared by every player with that mob, so a Motion may only use the render state it's given.
  */
-final class MobParts {
+public final class MobParts {
 
     /** Whether the player wears something on the chest, which pushes parts on the back outward. */
     static final RenderStateDataKey<Boolean> CHESTPLATE = RenderStateDataKey.create(() -> "mobcraft wears chestplate");
@@ -157,7 +160,7 @@ final class MobParts {
         private final int width, height;
         private final Identifier texture;
         private Identifier cursed;
-        private boolean glowing, clear, wings;
+        private boolean glowing, clear, wings, isHead;
         private final List<Joint> head = new ArrayList<>();
         private final List<Joint> body = new ArrayList<>();
         private EntityModel<AvatarRenderState> model;
@@ -187,6 +190,12 @@ final class MobParts {
         /** See-through, like a slime. */
         Look clear() {
             clear = true;
+            return this;
+        }
+
+        /** Takes the place of the player's own head, which isn't drawn. A helmet goes on over it. */
+        Look asHead() {
+            isHead = true;
             return this;
         }
 
@@ -241,8 +250,8 @@ final class MobParts {
                 @Override
                 public void setupAnim(AvatarRenderState state) {
                     // A helmet with ears or tendrils of its own replaces the mob's, like the Rabbit's.
-                    onHead.visible = !MobLookLayer.helmetHeadPiece(state.getData(HelmetUpgradeLayer.UPGRADE));
-                    float grow = Boolean.TRUE.equals(state.getData(MobLookLayer.HELMET)) ? HELMET_SIZE : 1;
+                    onHead.visible = isHead || !MobLookLayer.helmetHeadPiece(state.getData(HelmetUpgradeLayer.UPGRADE));
+                    float grow = !isHead && Boolean.TRUE.equals(state.getData(MobLookLayer.HELMET)) ? HELMET_SIZE : 1;
                     onHead.xScale = onHead.yScale = onHead.zScale = grow;
                     onHead.y = HEAD_MIDDLE * (1 - grow);
                     onBody.z = Boolean.TRUE.equals(state.getData(CHESTPLATE)) ? CHESTPLATE_DEPTH : 0;
@@ -260,6 +269,22 @@ final class MobParts {
     }
 
     // --- Drawing -----------------------------------------------------------------------------
+
+    /** The player models that show skins, as opposed to the ones that show armor, which are the same class. */
+    private static final Set<PlayerModel> SKINS = Collections.newSetFromMap(new WeakHashMap<>());
+
+    static void addSkin(PlayerModel model) {
+        SKINS.add(model);
+    }
+
+    /** Hides the player's own head while a mob's is drawn in its place. Runs for every player, so it comes back for the rest. */
+    public static void hideHead(PlayerModel model, AvatarRenderState state) {
+        if (!SKINS.contains(model)) return;
+        boolean replaced = false;
+        String mob = state.getData(MobLookLayer.MOB);
+        if (mob != null) for (Look look : MobPartShapes.of(mob)) replaced |= look.isHead;
+        model.head.visible = !replaced;
+    }
 
     static boolean winged(String mob) {
         for (Look look : MobPartShapes.of(mob)) if (look.hasWings()) return true;
@@ -339,30 +364,79 @@ final class MobParts {
         };
     }
 
-    /**
-     * The Pig's tail, a spring that hangs down and out. It breathes in and out, stretches with jumps and steps, and
-     * every few seconds it goes boing.
-     */
-    static Motion spring() {
+    /** The Pig's flat, curly tail. It's springy: it bounces with jumps and steps, and every few seconds it goes boing. */
+    static Motion curl() {
         return (j, s, t) -> {
             float since = t % 110;
-            float boing = Mth.cos(since * 0.9f) * (float) Math.exp(-since / 9) * 0.7f;
-            float step = Mth.sin(s.walkAnimationPos * 1.3f) * Math.min(1, s.walkAnimationSpeed) * 0.35f;
-            float stretch = 0.08f * Mth.sin(t * 0.12f) + boing + step + jump(s) * 0.9f - (cursed(s) ? 0.35f : 0);
-            j.part.yScale *= Mth.clamp(1 + stretch, 0.35f, 2.2f);
-            j.part.xScale *= Mth.clamp(1 - stretch * 0.25f, 0.7f, 1.2f); // a stretched spring gets thinner
-            j.part.xRot += 0.06f * Mth.sin(t * 0.09f) + boing * 0.25f;
-            j.part.zRot += 0.1f * Mth.sin(t * 0.07f);
+            float boing = Mth.cos(since * 0.9f) * (float) Math.exp(-since / 9) * 0.45f;
+            float step = Mth.sin(s.walkAnimationPos * 1.3f) * Math.min(1, s.walkAnimationSpeed) * 0.2f;
+            float stretch = 0.05f * Mth.sin(t * 0.12f) + boing + step + jump(s) * 0.5f;
+            j.part.yScale *= Mth.clamp(1 + stretch, 0.5f, 1.6f);
+            j.part.xScale *= Mth.clamp(1 - stretch * 0.6f, 0.6f, 1.4f);
+            j.part.xRot += running(s) * 0.4f + 0.05f * Mth.sin(t * 0.09f);
+            j.part.zRot += 0.1f * Mth.sin(t * 0.11f) - (cursed(s) ? 0.5f : 0);
         };
     }
 
-    /** Piece number `link` of a crawling body: a wave runs down it from side to side, with a smaller one up and down. */
-    static Motion wriggle(int link) {
+    static final float CRAWLER_SIZE = 0.62f;
+
+    // The body and arms together are a box 16 wide and 4 deep. The crawler goes round it, with rounded corners.
+    private static final float CRAWL_SIDE = 8, CRAWL_FRONT = 2, CRAWL_CORNER = 1.5f;
+
+    /**
+     * One piece of something crawling round the player's body, `behind` pixels after its head. The path winds up and
+     * down as it goes. Every piece works out its own place on it, so a long body bends round the corners.
+     */
+    static Motion crawl(double behind) {
         return (j, s, t) -> {
-            float beat = t * (0.35f + running(s) * 0.45f) - link * 0.95f;
-            j.part.yRot += Mth.sin(beat) * (link == 0 ? 0.15f : 0.3f);
-            j.part.xRot += Mth.cos(beat * 0.5f) * 0.06f + jump(s) * 0.12f - (cursed(s) ? 0.12f : 0);
+            boolean chestplate = Boolean.TRUE.equals(s.getData(CHESTPLATE));
+            float armor = chestplate ? 1 : 0;
+            // It scuttles: fast, slow, fast. Walking hurries it along.
+            float along = t * 0.36f + 3 * Mth.sin(t * 0.11f) + s.walkAnimationPos * 0.8f - (float) behind * CRAWLER_SIZE;
+            float[] at = corner(along, CRAWL_SIDE + armor, CRAWL_FRONT + armor);
+            float x = at[0], z = at[1], outX = at[2], outZ = at[3];
+            float climb = 3.8f * 0.062f * Mth.cos(along * 0.062f);
+            j.part.x = x;
+            j.part.y = 6.2f + 3.8f * Mth.sin(along * 0.062f);
+            j.part.z = z - (chestplate ? CHESTPLATE_DEPTH : 0); // the parts on the back are already pushed out
+
+            // Its back faces away from the body and its head faces along the path. Which way round is "sideways" to that?
+            float length = Mth.sqrt(1 + climb * climb);
+            float headX = -outZ / length, headY = climb / length, headZ = outX / length;
+            float backX = -outX, backZ = -outZ; // the model's +y, toward the body
+            float tailX = -headX, tailY = -headY, tailZ = -headZ; // the model's +z
+            float sideX = -backZ * tailY, sideY = backZ * tailX - backX * tailZ, sideZ = backX * tailY;
+            j.part.xRot = (float) Mth.atan2(backZ, tailZ);
+            j.part.yRot = (float) Math.asin(Mth.clamp(-sideZ, -1, 1));
+            j.part.zRot = (float) Mth.atan2(sideY, sideX);
         };
+    }
+
+    /** A point some way along a rounded box seen from above: x, z, and which way is straight out from there. */
+    private static float[] corner(float along, float halfWide, float halfDeep) {
+        float r = CRAWL_CORNER, wide = 2 * (halfWide - r), deep = 2 * (halfDeep - r), turn = Mth.HALF_PI * r;
+        float left = Mth.positiveModulo(along, 2 * (wide + deep + 2 * turn));
+        // Start on the front, going round by way of the player's left. Quarter by quarter: a side, then a corner.
+        float outX = 0, outZ = -1;
+        float x = -wide / 2, z = -halfDeep;
+        for (int quarter = 0; ; quarter++) {
+            float side = quarter % 2 == 0 ? wide : deep;
+            float goX = -outZ, goZ = outX;
+            if (left < side) return new float[] {x + goX * left, z + goZ * left, outX, outZ};
+            left -= side;
+            x += goX * side;
+            z += goZ * side;
+            if (left < turn) {
+                float a = left / r, sin = Mth.sin(a), cos = Mth.cos(a);
+                return new float[] {x + goX * r * sin - outX * r * (1 - cos), z + goZ * r * sin - outZ * r * (1 - cos),
+                        outX * cos + goX * sin, outZ * cos + goZ * sin};
+            }
+            left -= turn;
+            x += goX * r - outX * r;
+            z += goZ * r - outZ * r;
+            outX = goX;
+            outZ = goZ;
+        }
     }
 
     /** A head on top of the player's: looks about a little, by itself. */
@@ -373,19 +447,12 @@ final class MobParts {
         };
     }
 
-    /** A lower jaw that hangs open and snaps now and then. */
-    static Motion jaw() {
-        return (j, s, t) -> j.part.xRot += 0.1f + 0.05f * Mth.sin(t * 0.08f) + 0.18f * flick(t, 120, 9);
-    }
-
-    /** A slime sitting on the player: every few seconds it hops, and it squashes when it or the player lands. */
-    static Motion hop() {
+    /** Jelly standing on the neck: it quivers, wobbles now and then, and squashes when the player lands. */
+    static Motion jelly() {
         return (j, s, t) -> {
-            float since = t % 80;
-            float up = since < 10 ? Mth.sin(since * Mth.PI / 10) : 0;
-            float land = since >= 10 && since < 24 ? Mth.cos((since - 10) * 0.9f) * (float) Math.exp(-(since - 10) / 5) : 0;
-            float squash = up * 0.18f - land * 0.28f + 0.03f * Mth.sin(t * 0.15f) + jump(s) * 0.3f;
-            j.part.y -= up * 2.2f;
+            float since = t % 90;
+            float wobble = since < 26 ? Mth.sin(since * 0.75f) * (float) Math.exp(-since / 8) * 0.16f : 0;
+            float squash = wobble + 0.03f * Mth.sin(t * 0.15f) + jump(s) * 0.3f + Mth.sin(s.walkAnimationPos * 1.3f) * running(s) * 0.06f;
             j.part.yScale *= 1 + squash;
             j.part.xScale *= 1 - squash * 0.5f;
             j.part.zScale *= 1 - squash * 0.5f;

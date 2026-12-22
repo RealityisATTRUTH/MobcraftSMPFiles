@@ -32,6 +32,7 @@
     "ItemModelResolverGlowMixin",
     "ItemStackRenderStateGlowMixin",
     "ItemLayerGlowMixin",
+    "MobHeadMixin",
     "TomeArmsMixin",
     "TomeHandsMixin",
     "HushSoundMixin",

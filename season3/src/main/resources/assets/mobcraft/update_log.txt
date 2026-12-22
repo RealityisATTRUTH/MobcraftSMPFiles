@@ -1,6 +1,13 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.46
+- The Slime's head is a slime now, with its face. Helmets fit over it
+- A little endermite crawls round and round the Endermite's body
+- The Pig's tail is a flat pink curl, like the one on the pig itself, and still springy
+- The Piglin's tusks stand at the corners of its jaw, and it has no snout
+- The Ravager has only its horns and tail, with the horns out of the sides of the head. The Dolphin has only its tail
+- The Snow Golem's pumpkin sits right on its head
 # Season 3 Beta 5.45
 - The Slime has a slime on its head and the Frog has a frog on its head, so you can tell who is who
 - The Dolphin and the Ravager wear their mob's head as a hood, and the Dolphin has flippers

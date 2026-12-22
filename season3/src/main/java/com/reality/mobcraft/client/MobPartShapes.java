@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * What each mob from beta 5.30 on wears, and the Piglin's snout and tusks: see MobParts for how it's built and moved.
+ * What each mob from beta 5.30 on wears, and the Piglin's tusks: see MobParts for how it's built and moved.
  *
  * To add one, copy the box's texture spot and size from the vanilla model, put its joint where it meets the
  * player and give it a motion. The player's head is a box from (-4, -8, -4) to (4, 0, 4) about the neck, face
@@ -42,11 +42,10 @@ final class MobPartShapes {
         mounts();
         strange();
 
-        // The Piglin's ears are in MobLookLayer. This is the rest of its face.
-        Look piglin = look("piglin", "piglin/piglin", 64, 64).whileCursed("piglin/zombified_piglin");
-        piglin.head(0, -2, -4).box(31, 1, -2, -2, -1, 4, 4, 1).moves(MobParts.breathe(0.04));
-        piglin.pair((look, side) -> look.head(side * 2.6, 0, -4.4).size(1.5).rot(-0.12, 0, side * 0.2)
-                .box(2, side > 0 ? 4 : 0, -0.5, -2, -0.5, 1, 2, 1).moves(MobParts.horn()));
+        // The Piglin's ears are in MobLookLayer. These are its tusks, standing up from the corners of the jaw.
+        look("piglin", "piglin/piglin", 64, 64).whileCursed("piglin/zombified_piglin").pair((look, side) ->
+                look.head(side * 3.1, 0.4, -4.3).size(1.6).rot(0, 0, side * 0.12)
+                        .box(2, side > 0 ? 4 : 0, -0.5, -2, -0.5, 1, 2, 1).moves(MobParts.horn()));
     }
 
     private static void farm() {
@@ -72,15 +71,24 @@ final class MobPartShapes {
         pig.head(0, -1.9, -4).box(16, 16, -2, -1.5, -1, 4, 3, 1).moves(MobParts.breathe(0.05));
         pig.pair((look, side) -> look.head(side * 3, -7.6, -1.5).rot(0.35, 0, side * 0.3).size(1.35)
                 .box(8, 1, -1.5, -2, -0.5, 3, 2, 1).moves(MobParts.ear()));
-        // A flat drawing of a spring, turned a little so it shows from behind and from the side. The light strands
-        // cross in front and the dark ones go round the back.
-        var spring = pig.body(0, 9.3, 2.1).rot(0.95, 0.5, 0).moves(MobParts.spring());
-        double coil = 1.9;
-        for (int i = 0; i < 9; i++) {
-            boolean front = i % 2 == 0;
-            // Each strand is half a turn and ends where the next one starts.
-            spring.child(0, 0.6 + i * coil / 2, front ? 0.06 : -0.06).rot(0, 0, front ? 0.19 : -0.19).size(1 - i * 0.045)
-                    .box(front ? 8 : 16, 1, -2.5, -0.5, 0, 5, 1, 0, 0.08, false);
+        // A flat curl like the one painted on the back of the vanilla pig, in its own pinks: light on top, darker below.
+        // It has the thickness of an item in the hand, so it still shows from the side.
+        String[] curl = {
+                "..####..",
+                ".##..##.",
+                "##....##",
+                "##.##.##",
+                "##..#.##",
+                ".####.##",
+                "......##",
+                ".....##."};
+        var tail = pig.body(1, 11.6, 2.6).side(0).size(0.95).rot(-0.25, 0, 0).moves(MobParts.curl());
+        for (int y = 0; y < curl.length; y++) {
+            for (int x = 0; x < curl[y].length(); x++) {
+                if (curl[y].charAt(x) != '#') continue;
+                boolean under = y + 1 >= curl.length || x >= curl[y + 1].length() || curl[y + 1].charAt(x) != '#';
+                tail.box(under ? 17 : 9, under ? 1 : 5, x - 5.5, y - 8, 0, 1, 1, 0, 0.1, false);
+            }
         }
 
         Look sheep = look("sheep", "sheep/sheep_wool", 64, 32);
@@ -112,11 +120,6 @@ final class MobPartShapes {
         turtle.body(0, 11.5, 2).rot(0.5, 0, 0).box(5, 4, -1, 0, -0.5, 2, 3, 1).moves(MobParts.tail(0.14, 0.3));
 
         Look dolphin = look("dolphin", "dolphin/dolphin", 64, 64);
-        // Its head, worn like a hood with the nose for a brim.
-        dolphin.head(0, -6.6, 0).size(1.12).box(0, 0, -4, -7, -4.2, 8, 7, 6).box(0, 13, -1, -2, -8.2, 2, 2, 4).moves(MobParts.nod());
-        dolphin.body(0, 3.5, 2.2).rot(1.05, 0, 0).size(1.15).box(51, 0, -0.5, -0.5, 0, 1, 4, 5).moves(MobParts.horn());
-        dolphin.pair((look, side) -> look.body(side * 3.4, 7, 1.6).size(0.95).rot(0.35, side * 0.7, side * 1.75)
-                .box(48, 20, -0.5, -4, 0, 1, 4, 7, 0, side > 0).moves(MobParts.ear()));
         var dolphinTail = dolphin.body(0, 10, 1.5).size(0.8).rot(-0.75, 0, 0).box(0, 19, -2, -2.5, 0, 4, 5, 11).moves(MobParts.fluke(0.12, 0.1, 0));
         dolphinTail.child(0, 0, 9).size(1.1).box(19, 20, -5, -0.5, 0, 10, 1, 6).moves(MobParts.fluke(0.12, 0.28, 1));
 
@@ -297,21 +300,15 @@ final class MobPartShapes {
         }
 
         Look ravager = look("ravager", "illager/ravager", 128, 128);
-        // The beast's head worn as a hood, tipped back, with the jaw under the chin so the face looks out of its mouth.
-        var beast = ravager.head(0, -5, 1).size(0.58).rot(-0.12, 0, 0)
-                .box(0, 0, -8, -20, -9, 16, 20, 16).box(0, 0, -2, -6, -13, 4, 8, 4).moves(MobParts.nod());
-        for (int side : new int[] {1, -1}) {
-            beast.child(side * 9, -14, -3).side(side).rot(1.1, 0, side * 0.12).box(74, 55, -1, -14, -2, 2, 14, 4, 0, side > 0).moves(MobParts.horn());
-        }
-        ravager.head(0, 0.2, 1.4).size(0.58).box(0, 36, -8, 0, -16, 16, 3, 16).moves(MobParts.jaw());
-        ravager.body(0, 0, 0).stretch(0.62, 0.62, 0.5).box(0, 91, -7, 0, -5.5, 14, 6, 11, 0.4, false).underArmor().moves(MobParts.breathe(0.012));
+        // The horns alone, out of the sides of the head and forward past the face.
+        ravager.pair((look, side) -> look.head(side * 4.6, -4.6, 1.2).size(0.58).rot(1.0, side * -0.15, side * 0.3)
+                .box(74, 55, -1, -14, -2, 2, 14, 4, 0, side > 0).moves(MobParts.horn()));
         ravager.body(0, 9.5, 2).rot(0.4, 0, 0).size(1.2).box(68, 73, -1, 0, -1, 2, 8, 2).moves(MobParts.tail(0.08, 0.2));
     }
 
     private static void strange() {
-        // The carved pumpkin on top is a real block, see CarriedLayer.
+        // The carved pumpkin on the head is a real block, see CarriedLayer.
         Look golem = look("snow_golem", "snow_golem/snow_golem", 64, 64);
-        golem.head(0, -7.6, 0).box(0, 16, -4, -1.6, -4, 8, 2, 8, 0.3, false).moves(MobParts.breathe(0.01));
         golem.body(0, 0, 0).stretch(0.94, 1.12, 0.56).box(0, 16, -5, 0, -5, 10, 10, 10).underArmor().moves(MobParts.breathe(0.012));
         golem.body(0, 10.5, 0).stretch(0.86, 0.3, 0.6).box(0, 36, -6, 0, -6, 12, 12, 12).underArmor().moves(MobParts.breathe(0.012));
         golem.pair((look, side) -> {
@@ -324,19 +321,21 @@ final class MobPartShapes {
             return arm;
         });
 
-        // A whole endermite's worth of body behind you, each piece smaller than the last, curling up at the end.
+        // A whole endermite crawling round and round the body. Each piece follows the same path, head first.
         Look endermite = look("endermite", "endermite/endermite", 64, 32);
-        var link = endermite.body(0, 9.6, 0.8).rot(-0.45, 0, 0).size(0.85).box(0, 5, -3, -2, 0, 6, 4, 5).moves(MobParts.wriggle(0));
-        for (int i = 1; i < 6; i++) {
-            link = link.child(0, 0, 4.3).rot(0.16, 0, 0).size(0.84).box(0, 5, -3, -2, 0, 6, 4, 5).moves(MobParts.wriggle(i));
+        int[][] pieces = {{0, 0, 4, 3, 2}, {0, 5, 6, 4, 5}, {0, 14, 3, 3, 1}, {0, 18, 1, 2, 1}};
+        double[] behind = {0, 3.5, 6.5, 7.5};
+        for (int i = 0; i < pieces.length; i++) {
+            int[] b = pieces[i];
+            endermite.body(0, 0, 0).size(MobParts.CRAWLER_SIZE).box(b[0], b[1], -b[2] / 2.0, -b[3], -b[4] / 2.0, b[2], b[3], b[4])
+                    .moves(MobParts.crawl(behind[i]));
         }
-        link.child(0, 0, 5).box(0, 14, -1.5, -1.5, 0, 3, 3, 1).box(0, 18, -0.5, -1, 1, 1, 2, 1);
 
-        // The whole slime, face and all. The jelly around it is drawn after the inside, so the face shows through.
-        look("slime", "slime/slime", 64, 32).head(0, -7.9, 0).size(0.9)
+        // The slime is the player's head, face and all. The jelly is drawn after the inside, so the face shows through.
+        look("slime", "slime/slime", 64, 32).asHead().head(0, 0, 0).size(1.08)
                 .box(0, 16, -3, -7, -3, 6, 6, 6).box(32, 0, -3.25, -6, -3.5, 2, 2, 2).box(32, 4, 1.25, -6, -3.5, 2, 2, 2)
-                .box(32, 8, 0, -3, -3.5, 1, 1, 1).moves(MobParts.hop());
-        look("slime", "slime/slime", 64, 32).clear().head(0, -7.9, 0).size(0.9).box(0, 0, -4, -8, -4, 8, 8, 8).moves(MobParts.hop());
+                .box(32, 8, 0, -3, -3.5, 1, 1, 1).moves(MobParts.jelly());
+        look("slime", "slime/slime", 64, 32).asHead().clear().head(0, 0, 0).size(1.08).box(0, 0, -4, -8, -4, 8, 8, 8).moves(MobParts.jelly());
 
         Look creaking = look("creaking", "creaking/creaking", 64, 64);
         creaking.pair((look, side) -> look.head(side * 2.5, -6.5, 0.5).size(1)

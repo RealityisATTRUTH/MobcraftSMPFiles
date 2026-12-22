@@ -186,6 +186,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
 
     public MobLookLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, Context context) {
         super(parent);
+        MobParts.addSkin(parent.getModel());
         this.tendrilLeft = tendril(context.bakeLayer(TENDRIL_LEFT_LAYER), 1);
         this.tendrilRight = tendril(context.bakeLayer(TENDRIL_RIGHT_LAYER), -1);
         this.swirl = new EntityModel<AvatarRenderState>(context.bakeLayer(SWIRL_LAYER)) {
