@@ -132,7 +132,7 @@ public final class SpiderLegs {
                 Leg leg = rig.legs[i];
                 Vec3[] points = LegCurve.solve(body.hip(leg), between(leg, partial), leg.kneeBefore.lerp(leg.knee, partial), body.scale());
                 draw(brush, skin, body.root(leg), points, body.scale());
-                SpiderLegItems.draw(brush, player, leg, SpiderHarness.held(player, i), points, body, partial);
+                SpiderLegItems.draw(brush, player, leg, i, SpiderHarness.held(player, i), points, body, rig.bows[i / 2], partial);
             }
         }
     }

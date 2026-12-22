@@ -358,5 +358,11 @@ public final class MobAttachments {
             builder -> builder.syncWith(net.minecraft.network.codec.ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
     );
 
+    /** Who the Spider's legs are aiming a bow at, so everyone sees them draw and shoot it. */
+    public static final AttachmentType<com.reality.mobcraft.mob.kit.SpiderHarness.Aim> SPIDER_AIM = AttachmentRegistry.create(
+            MobCraft.id("spider_aim"),
+            builder -> builder.syncWith(com.reality.mobcraft.mob.kit.SpiderHarness.Aim.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
     public static void init() {}
 }

@@ -401,7 +401,7 @@
 - Sneak+V opens your legs: 2 front, 2 back, and the harness. Take the harness out to take it off. Front legs hold things up ready, back legs strap them on.
 - Weapon in a leg: joins in when you hit someone, for a quarter of its damage. Up to 2 legs a hit, 3 energy each. Enchantments don't count.
 - Shield in a leg: blocks one hit from the front by itself, then rests for 8s, or 16s after an axe. 5 energy.
-- Bow or crossbow in a leg: shoots whoever you last hit for 8s, with arrows from your inventory. 3 energy a shot.
+- Bow or crossbow in a leg: takes two legs. One holds it over your head, and the leg beside it nocks the arrow, pulls the string and lets go, so keep that one empty. They shoot whoever you last hit for 8s, with arrows from your inventory. 3 energy a shot.
 - Tool in a leg: 15% faster mining each. Light in a leg: lights up around you. Anything else is just carried.
 - Leg Grab, V: with the harness on, seize an enemy within 5 blocks and hold them up for 2.5s. Press V again to throw them where you look. 2 hits on you and they break free. Not for bosses. 25 energy, 20s cooldown.
 - With the harness on, falls up to 16 blocks don't hurt.

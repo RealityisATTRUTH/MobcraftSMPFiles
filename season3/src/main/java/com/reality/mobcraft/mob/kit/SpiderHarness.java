@@ -5,12 +5,15 @@ import com.reality.mobcraft.mob.MobAttachments;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.moves.Fx;
+import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -89,6 +92,39 @@ public final class SpiderHarness {
         if (item.getItem() instanceof BlockItem block && block.getBlock().defaultBlockState().getLightEmission() >= LIGHT_ENOUGH) return Use.LIGHT;
         boolean digger = item.is(ItemTags.PICKAXES) || item.is(ItemTags.SHOVELS) || item.is(ItemTags.HOES);
         return !digger && weaponDamage(item) > 1 ? Use.STRIKE : Use.CARRY;
+    }
+
+    /**
+     * The leg of a pair (0 front, 1 back) that has a bow it can use, or -1. A bow takes two legs: one
+     * holds it and the one beside it draws, so that one has to be empty.
+     */
+    public static int bowLeg(Player player, int pair) {
+        int left = pair * 2;
+        for (int leg = left; leg <= left + 1; leg++) {
+            if (use(held(player, leg)) == Use.SHOOT && held(player, leg ^ 1).isEmpty()) return leg;
+        }
+        return -1;
+    }
+
+    /** While climbing, one pair has to hang on, so only the first pair with a bow shoots. */
+    public static boolean canAim(Player player, int pair, boolean climbing) {
+        return bowLeg(player, pair) >= 0 && !(climbing && pair == 1 && bowLeg(player, 0) >= 0);
+    }
+
+    /** Who the bows are aimed at, and which shot each pair is drawing. 0 while it isn't drawing. */
+    public record Aim(int target, int front, int back) {
+        public static final Aim NONE = new Aim(-1, 0, 0);
+        public static final StreamCodec<ByteBuf, Aim> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Aim::target, ByteBufCodecs.VAR_INT, Aim::front, ByteBufCodecs.VAR_INT, Aim::back, Aim::new);
+
+        public int shot(int pair) {
+            return pair == 0 ? front : back;
+        }
+    }
+
+    /** How long one shot takes, from reaching for the arrow to letting go. */
+    public static int drawTicks(ItemStack bow) {
+        return bow.getItem() instanceof CrossbowItem ? 48 : 30;
     }
 
     /** Axes are both a tool and a weapon. */

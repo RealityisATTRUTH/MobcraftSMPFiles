@@ -79,6 +79,16 @@ final class SpiderHarnessMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void removed(Player p) {
+        super.removed(p);
+        for (int leg = 0; leg < SpiderHarness.LEGS; leg++) {
+            if (SpiderHarness.use(SpiderHarness.held(player, leg)) != SpiderHarness.Use.SHOOT || SpiderHarness.held(player, leg ^ 1).isEmpty()) continue;
+            KitUtil.actionBar(player, "A bow needs the leg beside it empty, to pull the string.");
+            return;
+        }
+    }
+
+    @Override
     public boolean stillValid(Player p) {
         return p.isAlive() && SpiderHarness.worn(p);
     }

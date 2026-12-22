@@ -27,9 +27,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
@@ -41,7 +43,8 @@ import java.util.UUID;
  *
  *   Weapon   strikes along with your own hit, up to two legs a hit
  *   Shield   takes one hit from the front by itself, then needs a rest
- *   Bow      shoots whoever you last hit, with arrows from your inventory
+ *   Bow      shoots whoever you last hit, with arrows from your inventory. One leg holds it, the
+ *            one beside it draws
  *   Tool     you mine faster
  *   Light    lights up around you
  *   Grab     the front legs seize someone, hold them up, and throw them
@@ -61,8 +64,8 @@ public final class LegArms {
 
     private static final int AIM_TICKS = 160;          // how long a bow leg stays on someone you hit
     private static final double AIM_RANGE = 24;
-    private static final int BOW_EVERY = 40;
-    private static final int CROSSBOW_EVERY = 60;
+    private static final int AFTER_SHOT = 10;
+    private static final int TAKE_TURNS = 14;
     private static final float SHOT_ENERGY = 3;
 
     private static final double MINING = 0.15;         // faster, per tool
@@ -79,7 +82,10 @@ public final class LegArms {
         int markUntil;
         int nextStrike;
         final int[] shieldReady = new int[SpiderHarness.LEGS];
-        final int[] shotReady = new int[SpiderHarness.LEGS];
+        final int[] drawing = new int[2];              // by pair: which shot it's drawing, or 0
+        final int[] drawnFrom = new int[2];
+        final int[] drawAgain = new int[2];
+        int shots;
         LivingEntity grabbed;
         int grabUntil;
         int grabHits;
@@ -100,6 +106,7 @@ public final class LegArms {
         State state = STATES.remove(player.getUUID());
         if (state != null) {
             if (state.grabbed != null) player.removeAttached(MobAttachments.SPIDER_GRAB);
+            player.removeAttached(MobAttachments.SPIDER_AIM);
             darken(state);
         }
         for (int tools = 1; tools <= SpiderHarness.LEGS; tools++) mining(player, tools, false);
@@ -115,13 +122,13 @@ public final class LegArms {
             ItemStack item = SpiderHarness.held(player, leg);
             if (SpiderHarness.isTool(item)) tools++;
             Use use = SpiderHarness.use(item);
-            if (use == Use.SHOOT) shoot(player, state, leg, item);
             if (use == Use.LIGHT && item.getItem() instanceof BlockItem block) {
                 glow = Math.max(glow, block.getBlock().defaultBlockState().getLightEmission());
             }
         }
         for (int n = 1; n <= SpiderHarness.LEGS; n++) mining(player, n, n == tools);
         light(player, state, glow);
+        aim(player, state, working);
     }
 
     private static void mining(ServerPlayer player, int tools, boolean on) {
@@ -203,34 +210,54 @@ public final class LegArms {
 
     // --- Bows ------------------------------------------------------------------------------------
 
-    private static void shoot(ServerPlayer player, State state, int leg, ItemStack bow) {
+    /** Each pair of legs with a bow draws, lets go, and rests a moment before the next one. */
+    private static void aim(ServerPlayer player, State state, boolean working) {
         int now = KitUtil.now(player);
         LivingEntity target = state.mark;
-        if (target == null || now < state.shotReady[leg]) return;
-        if (now > state.markUntil || !target.isAlive() || target.level() != player.level()) {
-            state.mark = null;
-            return;
+        if (target != null && (now > state.markUntil || !target.isAlive() || target.level() != player.level()
+                || target.distanceTo(player) > AIM_RANGE || !UltimateFx.isEnemy(player, target))) target = state.mark = null;
+        boolean climbing = SpiderClimb.holding(player);
+        boolean aiming = false;
+        for (int pair = 0; pair < 2; pair++) {
+            boolean able = working && target != null && SpiderHarness.canAim(player, pair, climbing) && !(pair == 0 && state.grabbed != null);
+            aiming |= able;
+            int leg = SpiderHarness.bowLeg(player, pair);
+            boolean ready = able && player.hasLineOfSight(target) && PlayerMob.energy(player) >= SHOT_ENERGY
+                    && player.getProjectile(SpiderHarness.held(player, leg)).getItem() instanceof ArrowItem;
+            if (!ready) {
+                state.drawing[pair] = 0;
+            } else if (state.drawing[pair] == 0) {
+                // The two pairs take turns instead of moving as one.
+                if (now < state.drawAgain[pair] || state.drawing[1 - pair] > 0 && now - state.drawnFrom[1 - pair] < TAKE_TURNS) continue;
+                state.drawing[pair] = ++state.shots;
+                state.drawnFrom[pair] = now;
+            } else if (now - state.drawnFrom[pair] >= SpiderHarness.drawTicks(SpiderHarness.held(player, leg))) {
+                shoot(player, target, leg, pair);
+                state.drawing[pair] = 0;
+                state.drawAgain[pair] = now + AFTER_SHOT;
+            }
         }
-        if (target.distanceTo(player) > AIM_RANGE || !UltimateFx.isEnemy(player, target) || !player.hasLineOfSight(target)) return;
+        SpiderHarness.Aim aim = aiming ? new SpiderHarness.Aim(target.getId(), state.drawing[0], state.drawing[1]) : SpiderHarness.Aim.NONE;
+        if (!aim.equals(player.getAttachedOrElse(MobAttachments.SPIDER_AIM, SpiderHarness.Aim.NONE))) player.setAttached(MobAttachments.SPIDER_AIM, aim);
+    }
+
+    private static void shoot(ServerPlayer player, LivingEntity target, int leg, int pair) {
+        ItemStack bow = SpiderHarness.held(player, leg);
         ItemStack ammo = player.getProjectile(bow);
-        if (!(ammo.getItem() instanceof ArrowItem arrows) || !PlayerMob.spend(player, SHOT_ENERGY)) {
-            state.shotReady[leg] = now + 20;
-            return;
-        }
+        if (!(ammo.getItem() instanceof ArrowItem arrows) || !PlayerMob.spend(player, SHOT_ENERGY)) return;
         boolean crossbow = bow.getItem() instanceof CrossbowItem;
-        // One leg after another, not all at once.
-        state.shotReady[leg] = now + (crossbow ? CROSSBOW_EVERY : BOW_EVERY);
-        for (int other = 0; other < SpiderHarness.LEGS; other++) state.shotReady[other] = Math.max(state.shotReady[other], now + 6);
         ServerLevel level = player.level();
         AbstractArrow arrow = arrows.createArrow(level, ammo.copyWithCount(1), player, bow);
         boolean free = player.hasInfiniteMaterials() || EnchantmentHelper.processAmmoUse(level, bow, ammo, 1) == 0;
         if (free) arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY; else ammo.shrink(1);
 
-        Vec3 look = Moves.flatLook(player);
-        Vec3 right = new Vec3(-look.z, 0, look.x);
+        // From the bow, which the legs hold up over the head.
         double s = player.getScale();
-        Vec3 from = player.getEyePosition().add(right.scale((leg % 2 == 0 ? -0.9 : 0.9) * s)).add(look.scale(0.4 * s)).add(0, 0.4 * s, 0);
-        Vec3 to = target.getBoundingBox().getCenter().subtract(from);
+        Vec3 middle = target.getBoundingBox().getCenter();
+        Vec3 from = player.position().add(0, (pair == 0 ? 2.1 : 2.8) * s, 0);
+        from = from.add(middle.subtract(from).normalize().scale(0.8 * s));
+        if (level.clip(new ClipContext(player.getEyePosition(), from, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getType() != HitResult.Type.MISS) from = player.getEyePosition();
+        Vec3 to = middle.subtract(from);
         arrow.setPos(from);
         arrow.shoot(to.x, to.y + to.horizontalDistance() * 0.08, to.z, crossbow ? 2.4f : 1.8f, 3);
         level.addFreshEntity(arrow);

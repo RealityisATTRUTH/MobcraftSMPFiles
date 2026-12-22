@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.37
+- The Spider's legs work a bow by hand now. One leg holds it, and the leg beside it takes an arrow, pulls the string back and lets go. Crossbows get cranked and loaded the same way
+- A bow needs the leg beside it empty. With a bow in the front pair and one in the back pair, they take turns
+- Lanterns and torches in a leg are the real 3D blocks. Lanterns hang and swing, and torches burn
 # Season 3 Beta 5.36
 - New upgrade for the Spider: the Weaver's Harness. Your legs turn to steel and each one can hold an item, which everyone can see
 - Craft it with 4 iron blocks, 2 pistons, 2 string and a redstone block, then right-click it as the Spider. Sneak+V opens your legs

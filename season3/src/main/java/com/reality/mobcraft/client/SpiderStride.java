@@ -98,6 +98,7 @@ final class SpiderStride {
         Vec3 lastPos;
         Vec3 pace = Vec3.ZERO;             // the body's movement, evened out
         double stroke;                     // where the legs are in their swimming stroke
+        final BowArms[] bows = {new BowArms(), new BowArms()};   // front pair, back pair
         int seen;
     }
 
@@ -166,6 +167,7 @@ final class SpiderStride {
         boolean canStand = !limp && !player.isPassenger() && !swimming;
         rig.stroke += swimming ? SWIM_STROKE + rig.pace.length() / body.scale * STROKE_BY_SPEED : FLOAT_STROKE;
         Entity grabbed = grabbed(player);
+        for (int pair = 0; pair < 2; pair++) rig.bows[pair].tick(player, pair, body, wall || ceiling, ceiling, limp || pair == 0 && grabbed != null);
         Vec3 toward = wall ? SpiderClimb.surfaces(player, 0.6).toward() : Vec3.ZERO;
         for (int i = 0; i < 4; i++) {
             Leg leg = rig.legs[i];
@@ -176,10 +178,11 @@ final class SpiderStride {
             leg.sinceDown++;
             ItemStack held = SpiderHarness.held(player, i);
             boolean clutch = leg.front && grabbed != null && !limp;
-            leg.arm = clutch || leg.front && !held.isEmpty() && !limp && !wall && !ceiling && !swimming;
-            boolean stab = leg.front && !limp && !clutch && player.isSwinging() && (player.tickCount / 3 % 2 == 0) == (leg.side < 0)
+            BowArms bow = rig.bows[i / 2];
+            leg.arm = clutch || bow.aiming || leg.front && !held.isEmpty() && !limp && !wall && !ceiling && !swimming;
+            boolean stab = leg.front && !limp && !clutch && !bow.aiming && player.isSwinging() && (player.tickCount / 3 % 2 == 0) == (leg.side < 0)
                     && (held.isEmpty() || SpiderHarness.use(held) == SpiderHarness.Use.STRIKE);
-            Vec3 rest = clutch ? clutch(leg, body, grabbed) : leg.arm && !stab ? ready(player, leg, body, held, i) : stab ? stab(player, leg, body) : limp || !player.isInWater() ? resting(player, leg, body, limp, i)
+            Vec3 rest = clutch ? clutch(leg, body, grabbed) : bow.aiming ? bow.claw(body, i) : leg.arm && !stab ? ready(player, leg, body, held, i) : stab ? stab(player, leg, body) : limp || !player.isInWater() ? resting(player, leg, body, limp, i)
                     : swimming ? stroke(leg, body, rig.stroke) : scull(leg, body, rig.stroke, i);
             if (leg.foot == null || jumped) {
                 leg.foot = leg.footBefore = rest;
@@ -188,7 +191,8 @@ final class SpiderStride {
             }
             BlockHitResult spot = canStand && !stab && !leg.arm ? footing(player, leg, body, lead(rig, body), wall, ceiling, toward) : null;
             if (spot == null) {
-                hang(leg, rest, moved, stab || clutch ? STAB : player.isInWater() ? WATER : AIR, i);
+                if (bow.aiming && leg.foot.add(moved).distanceTo(rest) < 0.3 * body.scale) steady(leg, rest);
+                else hang(leg, rest, moved, stab || clutch || bow.aiming ? STAB : player.isInWater() ? WATER : AIR, i);
                 if (swimming && !leg.arm) {
                     leg.normal = body.ahead.scale(-1);     // knees up off the back
                     bubbles(player, leg, rig.stroke, body);
@@ -196,6 +200,7 @@ final class SpiderStride {
             }
             else walk(player, rig, leg, body, spot, i);
             turnKnee(leg, body, rig.pace);
+            SpiderLegItems.burn(player, leg, held, rig.pace);
         }
         sway(rig, body, wall || ceiling);
     }
@@ -300,6 +305,14 @@ final class SpiderStride {
 
     // --- Feet with nothing to stand on ----------------------------------------------------------
 
+    /** Right where it should be, so the claw stays on the string. */
+    private static void steady(Leg leg, Vec3 rest) {
+        leg.down = leg.stepping = false;
+        leg.normal = new Vec3(0, 1, 0);
+        leg.foot = rest;
+        leg.speed = rest.subtract(leg.footBefore);
+    }
+
     /** How a loose foot behaves: how hard it's pulled into place, how much it keeps moving, how far it trails. */
     private record Spring(double pull, double keep, double trail) {}
 
@@ -362,11 +375,16 @@ final class SpiderStride {
                 .add(0, grabbed.getBbHeight() * 0.12, 0);
     }
 
-    /** Holding something up, ready to use it. A shield goes in front, anything else beside the head. */
+    /**
+     * Holding something up, ready to use it. A shield goes in front, anything else beside the head. It turns
+     * with the head and not the body, or it could end up right where you're looking.
+     */
     private static Vec3 ready(Player player, Leg leg, Body body, ItemStack held, int i) {
         double breath = Math.sin(player.tickCount * 0.09 + i * 1.7) * 0.05;
         if (SpiderHarness.use(held) == SpiderHarness.Use.BLOCK) return body.at(0.5 * leg.side, 1.15, breath);
-        return body.at(1.0 * leg.side, 0.85, 0.5 + breath);
+        Vec3 ahead = Vec3.directionFromRotation(0, player.getYHeadRot());
+        Vec3 right = new Vec3(-ahead.z, 0, ahead.x);
+        return body.shoulders.add(right.scale(1.0 * leg.side * body.scale)).add(ahead.scale(0.85 * body.scale)).add(0, (0.5 + breath) * body.scale, 0);
     }
 
     /** Along with a punch, one front leg after the other. */
