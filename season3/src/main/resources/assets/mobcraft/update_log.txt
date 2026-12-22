@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.35
+- The Spider swims with its back legs. They reach forward, then sweep back wide to push off the water, front pair first, with bubbles off the feet
+- Floating upright, the legs scull in slow circles. In shallow water and along the bottom they walk
+- The legs tilt with the body when you dive or swim up
 # Season 3 Beta 5.34
 - The Spider's back legs move like a real spider's. They have more joints, curl as they reach, and swing in smooth arcs
 - All four legs walk on the ground now. The front pair no longer hovers over the shoulders

@@ -3,6 +3,7 @@ package com.reality.mobcraft.client;
 import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.SpiderClimb;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -22,6 +23,9 @@ import net.minecraft.world.phys.Vec3;
  *   - Opposite corners step together, one just after the other, and only while the other two are down.
  *   - Faster movement means longer and quicker steps. Standing still, a foot shifts now and then.
  *   - With nothing to stand on, the feet are on springs, so they trail, overshoot and settle.
+ *   - Swimming, they reach forward tucked in, then sweep back wide to push off the water. The front
+ *     pair goes first and the back pair follows. Floating upright, they scull in slow circles, and
+ *     where the bottom is in reach they simply walk on it.
  *
  * This runs once a tick. Feet keep their speed as well as their place, so SpiderLegs can draw a
  * smooth curve in between.
@@ -31,7 +35,13 @@ final class SpiderStride {
     static final float CRAWL_TIP = 68;                 // degrees the body tips under a ceiling
     private static final double SHOULDERS = 1.3;       // height of the point the body tips around
     private static final double RAISE = 0.3;           // how far the body moves up against a ceiling
-    private static final double FLAT_HEIGHT = 0.3;     // where the shoulders are while swimming
+    private static final double SUNK = 1;              // the game lays a swimmer down this far back,
+    private static final double LIFTED = 0.3;          // and this far up
+
+    private static final double FLOAT_STROKE = 0.13;   // how fast the legs go round, radians a tick
+    private static final double SWIM_STROKE = 0.2;
+    private static final double STROKE_BY_SPEED = 0.9; // faster swimming, faster strokes
+    private static final double FOLLOW = 0.7;          // the back pair comes this much later
 
     private static final double STILL = 0.02;          // blocks a tick
     private static final double SLACK_STILL = 0.25;    // how far a foot may be off before it steps
@@ -80,6 +90,7 @@ final class SpiderStride {
         Vec3 swayBefore = Vec3.ZERO;
         Vec3 lastPos;
         Vec3 pace = Vec3.ZERO;             // the body's movement, evened out
+        double stroke;                     // where the legs are in their swimming stroke
         int seen;
     }
 
@@ -102,16 +113,19 @@ final class SpiderStride {
         }
     }
 
-    static Body body(Player player, Vec3 pos, float yaw, float tip, float flat, Vec3 sway) {
+    /** @param flat 0 upright, 1 lying down to swim or crawl, which also follows the pitch in water */
+    static Body body(Player player, Vec3 pos, float yaw, float pitch, float tip, float flat, Vec3 sway) {
         double scale = player.getScale();
         double turn = Math.toRadians(yaw);
-        double lean = Math.toRadians(Mth.lerp(flat, tip, 90));
-        Vec3 ahead = new Vec3(-Math.sin(turn), 0, Math.cos(turn));
-        Vec3 right = new Vec3(-ahead.z, 0, ahead.x);
-        double height = Mth.lerp(flat, SHOULDERS + raise(tip) - (player.isCrouching() ? 0.2 : 0), FLAT_HEIGHT);
-        Vec3 shoulders = pos.add(ahead.scale(0.3 * flat * scale)).add(0, height * scale, 0).add(sway);
-        return new Body(shoulders, ahead.scale(Math.cos(lean)).add(0, -Math.sin(lean), 0), right,
-                new Vec3(0, Math.cos(lean), 0).add(ahead.scale(Math.sin(lean))), ahead, scale);
+        double lean = Math.toRadians(flat > 0 ? flat * (90 + (player.isInWater() ? pitch : 0)) : tip);
+        Vec3 flatAhead = new Vec3(-Math.sin(turn), 0, Math.cos(turn));
+        Vec3 right = new Vec3(-flatAhead.z, 0, flatAhead.x);
+        Vec3 up = new Vec3(0, Math.cos(lean), 0).add(flatAhead.scale(Math.sin(lean)));
+        Vec3 ahead = flatAhead.scale(Math.cos(lean)).add(0, -Math.sin(lean), 0);
+        double height = SHOULDERS + raise(tip) - (player.isCrouching() ? 0.2 : 0);
+        // Lying down turns the body around its feet. Tipping under a ceiling turns it around the shoulders.
+        Vec3 shoulders = flat > 0 ? up.scale(height - SUNK * flat).subtract(ahead.scale(LIFTED * flat)) : new Vec3(0, height, 0);
+        return new Body(pos.add(shoulders.scale(scale)).add(sway), ahead, right, up, flatAhead, scale);
     }
 
     static double raise(float tip) {
@@ -139,9 +153,11 @@ final class SpiderStride {
         if (jumped) moved = Vec3.ZERO;
         rig.pace = rig.pace.lerp(moved, 0.5);
 
-        Body body = body(player, pos, player.yBodyRot, rig.tip, player.getSwimAmount(1), rig.sway);
+        Body body = body(player, pos, player.yBodyRot, player.getXRot(), rig.tip, player.getSwimAmount(1), rig.sway);
         boolean limp = PlayerMob.isCursed(player);
-        boolean canStand = !limp && !player.isPassenger() && (wall || ceiling || !player.isInWater());
+        boolean swimming = player.isInWater() && player.isVisuallySwimming();
+        boolean canStand = !limp && !player.isPassenger() && !swimming;
+        rig.stroke += swimming ? SWIM_STROKE + rig.pace.length() / body.scale * STROKE_BY_SPEED : FLOAT_STROKE;
         Vec3 toward = wall ? SpiderClimb.surfaces(player, 0.6).toward() : Vec3.ZERO;
         for (int i = 0; i < 4; i++) {
             Leg leg = rig.legs[i];
@@ -151,14 +167,21 @@ final class SpiderStride {
             leg.sinceLift++;
             leg.sinceDown++;
             boolean stab = leg.front && !limp && player.isSwinging() && (player.tickCount / 3 % 2 == 0) == (leg.side < 0);
-            Vec3 rest = stab ? stab(player, leg, body) : resting(player, leg, body, limp, i);
+            Vec3 rest = stab ? stab(player, leg, body) : limp || !player.isInWater() ? resting(player, leg, body, limp, i)
+                    : swimming ? stroke(leg, body, rig.stroke) : scull(leg, body, rig.stroke, i);
             if (leg.foot == null || jumped) {
                 leg.foot = leg.footBefore = rest;
                 leg.speed = leg.speedBefore = Vec3.ZERO;
                 leg.down = leg.stepping = false;
             }
             BlockHitResult spot = canStand && !stab ? footing(player, leg, body, lead(rig, body), wall, ceiling, toward) : null;
-            if (spot == null) hang(leg, rest, moved, stab, i);
+            if (spot == null) {
+                hang(leg, rest, moved, stab ? STAB : player.isInWater() ? WATER : AIR, i);
+                if (swimming) {
+                    leg.normal = body.ahead.scale(-1);     // knees up off the back
+                    bubbles(player, leg, rig.stroke, body);
+                }
+            }
             else walk(player, rig, leg, body, spot, i);
             turnKnee(leg, body, rig.pace);
         }
@@ -265,20 +288,55 @@ final class SpiderStride {
 
     // --- Feet with nothing to stand on ----------------------------------------------------------
 
+    /** How a loose foot behaves: how hard it's pulled into place, how much it keeps moving, how far it trails. */
+    private record Spring(double pull, double keep, double trail) {}
+
+    private static final Spring AIR = new Spring(0.16, 0.68, 0.9);
+    private static final Spring WATER = new Spring(0.34, 0.58, 0.4);
+    private static final Spring STAB = new Spring(0.6, 0.4, 0);
+
     /** On a spring that moves with the body. Each leg's is a bit different, so they don't move as one. */
-    private static void hang(Leg leg, Vec3 rest, Vec3 moved, boolean stab, int i) {
+    private static void hang(Leg leg, Vec3 rest, Vec3 moved, Spring spring, int i) {
         leg.down = leg.stepping = false;
         leg.normal = new Vec3(0, 1, 0);
-        // Jumping and falling drag them behind.
-        Vec3 drag = moved.scale(stab ? 0 : -0.9);
+        // Jumping, falling and swimming drag them behind.
+        Vec3 drag = moved.scale(-spring.trail);
         if (drag.length() > 0.7) drag = drag.normalize().scale(0.7);
-        double pull = stab ? 0.6 : 0.16 + i * 0.015;
-        double keep = stab ? 0.4 : 0.68;
         Vec3 own = leg.speed.subtract(moved);
         own = own.length() > 1.5 ? own.normalize().scale(1.5) : own;
-        own = own.add(rest.add(drag).subtract(leg.foot.add(moved)).scale(pull)).scale(keep);
+        own = own.add(rest.add(drag).subtract(leg.foot.add(moved)).scale(spring.pull + i * 0.015)).scale(spring.keep);
         leg.speed = own.add(moved);
         leg.foot = leg.foot.add(leg.speed);
+    }
+
+    // --- Water ---------------------------------------------------------------------------------
+
+    private static double phase(Leg leg, double stroke) {
+        return stroke - (leg.front ? 0 : FOLLOW);
+    }
+
+    /** Swimming flat out. Sweeping back is wide and quick, reaching forward again is tucked in and slower. */
+    private static Vec3 stroke(Leg leg, Body body, double stroke) {
+        double phase = phase(leg, stroke);
+        double reach = Math.cos(phase - 0.45 * Math.sin(phase));   // 1 all the way forward, -1 swept back
+        double open = Math.max(0, Math.sin(phase));                // only on the way back
+        double forward = (leg.front ? 0.45 : -0.65) + reach * (leg.front ? 0.95 : 0.8);
+        return body.shoulders.add(body.up.scale(forward * body.scale))
+                .add(body.right.scale((0.6 + 0.85 * open) * leg.side * body.scale))
+                .add(body.ahead.scale((-0.4 + 0.45 * open) * body.scale));
+    }
+
+    /** Floating upright: slow circles, opposite corners together. */
+    private static Vec3 scull(Leg leg, Body body, double stroke, int i) {
+        double round = stroke + (i == 0 || i == 3 ? 0 : Math.PI);
+        return body.at((1.25 + 0.2 * Math.cos(round)) * leg.side, (leg.front ? 0.7 : -0.8) + 0.4 * Math.cos(round), -0.35 + 0.35 * Math.sin(round));
+    }
+
+    /** A few off each foot while it's pushing. */
+    private static void bubbles(Player player, Leg leg, double stroke, Body body) {
+        if (Math.sin(phase(leg, stroke)) < 0.6 || player.getRandom().nextInt(3) != 0) return;
+        Vec3 push = body.up.scale(-0.1);
+        player.level().addParticle(ParticleTypes.BUBBLE, leg.foot.x, leg.foot.y, leg.foot.z, push.x, push.y, push.z);
     }
 
     /** Along with a punch, one front leg after the other. */
@@ -289,11 +347,6 @@ final class SpiderStride {
     private static Vec3 resting(Player player, Leg leg, Body body, boolean limp, int i) {
         double breath = Math.sin(player.tickCount * 0.09 + i * 1.7) * 0.07;
         if (limp) return body.at((leg.front ? 0.45 : 0.6) * leg.side, leg.front ? -0.1 : -0.5, -1.15 + breath);
-        if (player.isInWater()) {
-            // Paddling: out wide, then swept back.
-            double stroke = Math.sin(player.tickCount * 0.35 + (i == 0 || i == 3 ? 0 : Math.PI));
-            return body.at((1.35 - 0.2 * stroke) * leg.side, (leg.front ? 0.7 : -0.7) + 0.55 * stroke, -0.1 + 0.2 * Math.cos(player.tickCount * 0.35 + i));
-        }
         return leg.front ? body.at(1.15 * leg.side, 0.9, 0.35 + breath) : body.at(1.25 * leg.side, -0.8, -0.5 + breath);
     }
 

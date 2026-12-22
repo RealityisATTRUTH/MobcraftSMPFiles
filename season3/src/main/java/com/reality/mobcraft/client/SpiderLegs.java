@@ -39,6 +39,7 @@ import java.util.Map;
  *   ON A CEILING  all four reach up and out, and the body tips onto its front below them
  *   ON THE GROUND all four walk alongside the player, or prop on a wall that's close by
  *   IN THE AIR    they trail behind and spread, reaching for something to grab
+ *   IN WATER      they row, or walk along the bottom if it's close
  *
  * SpiderStride decides where the feet go, LegCurve bends each leg to reach, and this draws them.
  * It's all worked out on each player's own game from what's around the Spider. The server only says
@@ -120,7 +121,7 @@ public final class SpiderLegs {
             Rig rig = RIGS.get(player.getId());
             if (rig == null || rig.legs[0].foot == null || !hasLegs(player) || player.isInvisible()) continue;
             float yaw = Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot);
-            Body body = SpiderStride.body(player, player.getPosition(partial), yaw, Mth.lerp(partial, rig.tipBefore, rig.tip),
+            Body body = SpiderStride.body(player, player.getPosition(partial), yaw, player.getXRot(partial), Mth.lerp(partial, rig.tipBefore, rig.tip),
                     player.getSwimAmount(partial), rig.swayBefore.lerp(rig.sway, partial));
             BlockPos at = BlockPos.containing(body.shoulders());
             int light = client.level.getBrightness(LightLayer.BLOCK, at) << 4 | client.level.getBrightness(LightLayer.SKY, at) << 20;
