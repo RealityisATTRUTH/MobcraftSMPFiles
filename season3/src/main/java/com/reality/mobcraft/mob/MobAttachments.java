@@ -376,5 +376,19 @@ public final class MobAttachments {
             builder -> builder.syncWith(com.reality.mobcraft.mob.kit.Webbed.Web.STREAM_CODEC, AttachmentSyncPredicate.all())
     );
 
+    /** What's in the chest on a Llama's back. Only the server needs it. See mob.kit.LlamaPack. */
+    public static final AttachmentType<java.util.List<net.minecraft.world.item.ItemStack>> LLAMA_PACK = AttachmentRegistry.create(
+            MobCraft.id("llama_pack"),
+            builder -> builder.persistent(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.listOf(27, 27)).copyOnDeath()
+    );
+
+    /** How old a Copper Golem's copper is, and whether it's waxed. A new life starts shiny. See mob.kit.Patina. */
+    public static final AttachmentType<com.reality.mobcraft.mob.kit.Patina.Copper> COPPER = AttachmentRegistry.create(
+            MobCraft.id("copper"),
+            builder -> builder
+                    .persistent(com.reality.mobcraft.mob.kit.Patina.Copper.CODEC)
+                    .syncWith(com.reality.mobcraft.mob.kit.Patina.Copper.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
     public static void init() {}
 }

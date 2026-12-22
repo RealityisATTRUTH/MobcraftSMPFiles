@@ -58,6 +58,11 @@ public final class ProjectileHits {
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> FLYING.clear());
     }
 
+    /** A fast one is last seen up to a tick's flight short of what it hit, so it needs a wider splash. */
+    public static double reach(float speed) {
+        return Math.max(SPLASH, speed + 0.2);
+    }
+
     /** trail may be null for none. */
     public static void watch(ServerPlayer owner, Projectile projectile, Hit hit, ParticleOptions trail) {
         watch(owner, projectile, hit, trail, SPLASH);

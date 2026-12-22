@@ -1,5 +1,6 @@
 package com.reality.mobcraft.mob.kit;
 
+import com.reality.mobcraft.mob.MobAttachments;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.moves.Fx;
 import com.reality.mobcraft.mob.kit.moves.Hit;
@@ -33,7 +34,7 @@ import java.util.List;
 import static com.reality.mobcraft.mob.kit.moves.Hit.effect;
 
 /**
- * The mounts: Horse, Camel, Strider and Nautilus. Built from the shared moves like EasyKits and
+ * The mounts: Horse, Camel, Strider, Nautilus and Llama. Built from the shared moves like EasyKits and
  * MediumKits. Teammates can ride them without a saddle, and anyone can with one. The riding itself is
  * in ride.Saddles; here they only do things for whoever is on them.
  */
@@ -259,5 +260,33 @@ public final class RideKits {
                                 }))
                                 .and(p -> Fx.sound(p, SoundEvents.NAUTILUS_DASH, 3, 0.5f))
                                 .and(p -> Fx.sound(p, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, 3, 0.8f)));
+    }
+
+    // --- Llama and Trader Llama ------------------------------------------------------------------
+
+    public static SimpleKit llama() {
+        return SimpleKit.of("llama")
+                .safeFall(6)
+                .allies(EntityTypes.LLAMA, EntityTypes.TRADER_LLAMA)
+                .attribute(Attributes.STEP_HEIGHT, 0.5, AttributeModifier.Operation.ADD_VALUE)
+                .homePassive(MobEffects.SPEED, 1)
+                .home(p -> KitUtil.inBiome(p, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_SAVANNA,
+                        Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.STONY_PEAKS, Biomes.JAGGED_PEAKS, Biomes.FROZEN_PEAKS, Biomes.SNOWY_SLOPES,
+                        Biomes.MEADOW, Biomes.GROVE, Biomes.CHERRY_GROVE))
+                .onTick(Caravan::tick)
+                .onRemove(p -> {
+                    LlamaPack.shut(p);
+                    Caravan.stop(p);
+                    if (p.hasAttached(MobAttachments.LLAMA_PACK)) KitUtil.actionBar(p, "Your pack is put away until you're the Llama again.");
+                })
+                .ability(new Move("llama_spit", "Spit", 10, 4,
+                        Moves.volley(Moves.Throwable.SPIT, 1, 1.7f, 0, Hit.damage(1).then(Hit.knock(1.4, 0.4)).then((o, t) ->
+                                        Fx.burst(o.level(), ParticleTypes.SPIT, t.getEyePosition(), 20, 0.3, 0.1)), ParticleTypes.SPIT)
+                                .and(p -> Fx.burst(p.level(), ParticleTypes.SPIT, p.getEyePosition().add(p.getLookAngle().scale(0.6)), 6, 0.1, 0.05))
+                                .and(p -> Fx.sound(p, SoundEvents.LLAMA_SPIT, 1.5f, 1))))
+                .ability(new Move("caravan", "Caravan", 0, 1, Caravan::toggle)
+                        .only(Caravan::canToggle, "No llamas close by to follow you."))
+                .ability(new Move("llama_pack", "Pack", 0, 0.25, p -> LlamaPack.open(p, p)).lostToCurse())
+                .ultimate("Caravan Charge", Caravan::charge);
     }
 }

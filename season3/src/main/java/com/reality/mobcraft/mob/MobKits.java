@@ -8,6 +8,7 @@ import com.reality.mobcraft.mob.kit.moves.SimpleKit;
 import com.reality.mobcraft.mob.kit.BatKit;
 import com.reality.mobcraft.mob.kit.BlazeKit;
 import com.reality.mobcraft.mob.kit.BreezeKit;
+import com.reality.mobcraft.mob.kit.CopperKit;
 import com.reality.mobcraft.mob.kit.CreeperKit;
 import com.reality.mobcraft.mob.kit.ElderGuardianKit;
 import com.reality.mobcraft.mob.kit.EnderDragonKit;
@@ -103,6 +104,8 @@ public final class MobKits {
         simple(MobType.CAMEL, RideKits.camel());
         simple(MobType.STRIDER, RideKits.strider());
         simple(MobType.NAUTILUS, RideKits.nautilus());
+        simple(MobType.LLAMA, RideKits.llama());
+        simple(MobType.COPPER_GOLEM, CopperKit.copperGolem());
     }
 
     /** A kit built from shared moves. Its abilities show up in /mobcraftsettings on their own. */

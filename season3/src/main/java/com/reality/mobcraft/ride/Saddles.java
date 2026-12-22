@@ -6,6 +6,7 @@ import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.CombatTag;
 import com.reality.mobcraft.mob.kit.KitUtil;
+import com.reality.mobcraft.mob.kit.LlamaPack;
 import com.reality.mobcraft.mob.kit.moves.Fx;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -41,7 +42,7 @@ import java.util.UUID;
  *   Shake a rider off  look up and punch
  *   Take it off        look up and punch with nobody on, or have someone Sneak and right-click it
  *
- * The one being ridden does the walking. Mount mobs (Horse, Camel, Strider, Nautilus) also carry
+ * The one being ridden does the walking. Mount mobs (Horse, Camel, Strider, Nautilus, Llama) also carry
  * teammates without a saddle. A rider who wears a saddle can be ridden too, so towers work.
  *
  * Nobody can saddle or climb on someone in a fight, unless they're on the same team.
@@ -52,7 +53,7 @@ import java.util.UUID;
 public final class Saddles {
 
     /** These carry teammates without a saddle. */
-    private static final Set<MobType> MOUNTS = Set.of(MobType.HORSE, MobType.CAMEL, MobType.STRIDER, MobType.NAUTILUS);
+    private static final Set<MobType> MOUNTS = Set.of(MobType.HORSE, MobType.CAMEL, MobType.STRIDER, MobType.NAUTILUS, MobType.LLAMA);
     private static final int COMBAT_TICKS = 200;
     private static final int MAX_TOWER = 5;
     private static final float LOOK_UP = -60;
@@ -118,6 +119,10 @@ public final class Saddles {
 
     private static InteractionResult use(ServerPlayer user, ServerPlayer other) {
         ItemStack held = user.getMainHandItem();
+        if (user.isShiftKeyDown() && !held.is(Items.SADDLE) && LlamaPack.canOpen(user, other)) {
+            LlamaPack.open(user, other);
+            return InteractionResult.SUCCESS;
+        }
         if (held.is(Items.SADDLE)) {
             if (saddled(other)) return climbOn(user, other);
             return saddle(user, other, held);

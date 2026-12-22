@@ -140,6 +140,8 @@ public final class EnergyHud {
             case CAMEL -> 0xFFD9A860;          // sand
             case STRIDER -> 0xFFB03A3A;        // strider red
             case NAUTILUS -> 0xFFC96A4A;       // shell orange
+            case LLAMA -> 0xFFE3D2AE;          // cream wool
+            case COPPER_GOLEM -> 0xFFD9774F;   // shiny copper
         };
     }
 

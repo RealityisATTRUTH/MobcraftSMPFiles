@@ -1,6 +1,10 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.39
+- New mob: the Llama. It carries a chest that teammates can open, leads caravans of real llamas, spits, and can be ridden
+- New mob: the Copper Golem. It sorts chests, puts your backpack away, presses buttons from far off, and calls down lightning
+- The Copper Golem slowly turns green, which makes it slower but tougher. Wax it with honeycomb to keep it as it is, or scrape it with an axe
 # Season 3 Beta 5.38
 - The Spider stands off walls and ceilings now, held up by its legs instead of pressed flat against them
 - Fall off an edge with a long drop below and the Spider's legs grab it by themselves. Walk or jump toward it to get back up, or sneak to let go

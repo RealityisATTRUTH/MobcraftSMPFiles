@@ -43,6 +43,8 @@ import com.reality.mobcraft.mob.Ultimate;
 import com.reality.mobcraft.mob.kit.BlazeKit;
 import com.reality.mobcraft.mob.kit.DeathOnce;
 import com.reality.mobcraft.mob.kit.KitEvents;
+import com.reality.mobcraft.mob.kit.LlamaPack;
+import com.reality.mobcraft.mob.kit.Patina;
 import com.reality.mobcraft.mob.kit.RabbitKit;
 import com.reality.mobcraft.mob.kit.SculkEruption;
 import com.reality.mobcraft.mob.kit.ShulkerKit;
@@ -125,6 +127,8 @@ public class MobCraft implements ModInitializer {
         GhastWisp.register();
         WebNet.register();
         Webbed.register();
+        LlamaPack.register();
+        Patina.register();
         RabbitEars.register();
         ModEffects.init();
         ArmorUpgrades.register();

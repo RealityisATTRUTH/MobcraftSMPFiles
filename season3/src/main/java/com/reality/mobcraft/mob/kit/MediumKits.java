@@ -791,6 +791,8 @@ public final class MediumKits {
         ROLLED.forget(uuid);
         INFESTING.forget(uuid);
         SpiderClimb.forget(uuid);
+        Caravan.forget(uuid);
+        Patina.forget(uuid);
         NEAR_MUSIC.forget(player);
         Outbreak.forget(uuid);
     }

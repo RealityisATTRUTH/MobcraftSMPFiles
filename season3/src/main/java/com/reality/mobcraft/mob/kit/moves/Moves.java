@@ -13,10 +13,13 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.NeutralMob;
+import net.minecraft.world.entity.projectile.LlamaSpit;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -27,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -221,7 +225,28 @@ public final class Moves {
 
     // --- Throwing ----------------------------------------------------------------------
 
-    public enum Throwable { SNOWBALL, EGG }
+    public enum Throwable { SNOWBALL, EGG, SPIT }
+
+    /**
+     * A blob of llama spit, ready to shoot. A real llama's flies on through whoever it hits. This one stops at the
+     * first enemy and does nothing by itself, like the other throwables.
+     */
+    public static LlamaSpit spit(ServerPlayer spitter, Vec3 from) {
+        LlamaSpit spit = new LlamaSpit(EntityTypes.LLAMA_SPIT, spitter.level()) {
+            @Override
+            protected boolean canHitEntity(Entity entity) {
+                return super.canHitEntity(entity) && UltimateFx.isEnemy(spitter, entity);
+            }
+
+            @Override
+            protected void onHitEntity(EntityHitResult hit) {
+                discard();
+            }
+        };
+        spit.setOwner(spitter);
+        spit.setPos(from.x, from.y, from.z);
+        return spit;
+    }
 
     /**
      * Throws count projectiles spread over spreadDegrees. Each one that lands
@@ -235,10 +260,11 @@ public final class Moves {
                 Projectile projectile = switch (kind) {
                     case SNOWBALL -> new Snowball(level, player, new ItemStack(Items.SNOWBALL));
                     case EGG -> new ThrownEgg(level, player, new ItemStack(Items.EGG));
+                    case SPIT -> spit(player, player.getEyePosition().add(0, -0.1, 0));
                 };
                 projectile.shootFromRotation(player, player.getXRot(), player.getYRot() + offset, 0f, speed, 1.0f);
                 level.addFreshEntity(projectile);
-                ProjectileHits.watch(player, projectile, hit, trail);
+                ProjectileHits.watch(player, projectile, hit, trail, ProjectileHits.reach(speed));
             }
         };
     }

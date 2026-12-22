@@ -584,3 +584,28 @@
 - Curse: no Dive
 - Drops: 8 nautilus shells
 - Ultimate, U: Whirlpool. A vortex drags enemies within 14 blocks toward you for 6s, slows them and hurts anyone who reaches the middle.
+# LLAMA
+- Passive: walks up full blocks without jumping, safe falls up to 6 blocks
+- Mount: teammates can ride you with no saddle. Anyone else needs to saddle you first.
+- Spit, R: spit at whoever you're looking at. 1 heart and a big knock back. 10 energy, 4s cooldown.
+- Caravan, G: up to 6 llamas within 16 blocks line up and follow you, and teammates within 12 blocks of you get Speed I while they do. Teammates can ride tamed ones along. Press again to stop. Free.
+- Pack, V: open the chest on your back, 27 slots. Teammates sneak and right-click you to open it. It drops everything if you die, unless keep inventory is on. If you change mob it's put away until you're the Llama again. Free.
+- Allies: llamas and trader llamas
+- Home: mountains, meadows and savannas: Speed I and double energy regen
+- Self-give: white carpet, hay bales, saddles
+- Curse: your pack stays shut
+- Drops: 64 leather
+- Ultimate, U: Caravan Charge. Eight llamas line up beside you and spit at whoever you're looking at for 5s. Each hit hurts, slows and pushes back.
+# COPPER_GOLEM
+- Passive: 0.6 size, safe falls up to 5 blocks. Lightning doesn't hurt you, it makes you shiny again.
+- Copper: you go a stage greener every 10 minutes, and the rod on your head shows it. Shiny: 15% faster. Exposed: nothing special. Weathered: 10% slower, 3 armor. Oxidized: 20% slower, 7 armor. A new life starts shiny.
+- Honeycomb: right-click it to wax yourself so you stay the way you are. An axe scrapes off the wax, or one stage of green. Teammates can do both for you.
+- Sort, R: empties copper chests you can see within 12 blocks into the other chests and barrels around. Things go where there's already some of them, then into empty chests. 20 energy, 30s cooldown.
+- Sneak+R: puts your backpack away instead, but only where there's already some of it. Your hotbar stays.
+- Remote Press, G: press the button or pull the lever you're looking at, up to 24 blocks away. 10 energy, 5s cooldown.
+- Allies: copper golems
+- Home: trial chambers: double energy regen
+- Self-give: copper ingots
+- Curse: you turn fully green and can't move for the first 10s, and you can't sort
+- Drops: 32 copper ingots
+- Ultimate, U: Lightning Rod. Lightning strikes you and runs out 10 blocks. Enemies take 2.5 hearts and are stunned for 4s, buttons and lightning rods go off, lamps light up, and you're shiny again.

@@ -7,7 +7,7 @@ its own commit with a tag, so any version can be checked out or compared.
 
 | Folder | What it is | Newest version here |
 |---|---|---|
-| `season3/` | MobCraft Season 3 for Fabric 26.3. Sources for 26.2, 26.1.2 and 1.21.4 to 1.21.11 are in `season3/versions/`, at beta 5.15 | beta 5.38 |
+| `season3/` | MobCraft Season 3 for Fabric 26.3. Sources for 26.2, 26.1.2 and 1.21.4 to 1.21.11 are in `season3/versions/`, at beta 5.15 | beta 5.39 |
 | `season3-neoforge/` | MobCraft Season 3 for NeoForge, 1.21.4 to 26.3, with the port scripts | beta 5.16 |
 | `original-paper-plugin/` | The original MobCraft Paper plugin by Bench245, in Kotlin | final version |
 | `extras/dual-hitbox-example/` | The small-mob dual hitbox example | |
@@ -16,7 +16,7 @@ The original plugin's full commit history lives in the [Mobcraft fork](https://g
 
 ## Versions
 
-Each saved version of Season 3 is its own commit, from the first alpha through 0.2.56 alpha, beta 1.0 to 5.10, beta 5.12 to 5.15, and beta 5.17 to 5.38. [VERSIONS.md](VERSIONS.md) lists every version with its commit. Commit dates match when each
+Each saved version of Season 3 is its own commit, from the first alpha through 0.2.56 alpha, beta 1.0 to 5.10, beta 5.12 to 5.15, and beta 5.17 to 5.39. [VERSIONS.md](VERSIONS.md) lists every version with its commit. Commit dates match when each
 version was saved.
 
 To look at an older version, use its commit from VERSIONS.md:

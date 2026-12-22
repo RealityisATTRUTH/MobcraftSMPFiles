@@ -68,7 +68,9 @@ public enum MobType {
     HORSE("Horse", 100, 1.0f),
     CAMEL("Camel", 100, 1.0f),
     STRIDER("Strider", 100, 1.0f),
-    NAUTILUS("Nautilus", 100, 1.0f);
+    NAUTILUS("Nautilus", 100, 1.0f),
+    LLAMA("Llama", 100, 1.0f),
+    COPPER_GOLEM("Copper Golem", 100, 1.0f);
 
     public final String displayName;
     public final int maxEnergy;
