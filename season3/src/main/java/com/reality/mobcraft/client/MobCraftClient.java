@@ -144,6 +144,7 @@ public class MobCraftClient implements ClientModInitializer {
         EvokerChainRenderer.register();
         SpiderLegs.register();
         WebbedRenderer.register();
+        SlimeShape.register();
         TomeChainRenderer.register();
         TomeWordRenderer.register();
         ShadowHandRenderer.register();

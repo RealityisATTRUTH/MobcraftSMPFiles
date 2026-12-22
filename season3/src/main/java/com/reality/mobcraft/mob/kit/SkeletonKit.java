@@ -412,7 +412,11 @@ public final class SkeletonKit implements MobKit {
 
     @Override
     public float modifyIncomingDamage(ServerPlayer player, DamageSource source, float amount) {
-        // Smite: +2.5 damage per level against undead, like vanilla.
+        return smitten(player, source, amount);
+    }
+
+    /** Smite: +2.5 damage per level against undead, like vanilla. */
+    public static float smitten(ServerPlayer player, DamageSource source, float amount) {
         if (source.getEntity() instanceof LivingEntity attacker && source.getDirectEntity() == attacker) {
             ItemStack weapon = attacker.getMainHandItem();
             Holder<Enchantment> smite = KitUtil.enchantment(player.level(), Enchantments.SMITE);

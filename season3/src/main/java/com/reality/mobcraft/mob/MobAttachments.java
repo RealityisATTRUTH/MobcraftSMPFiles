@@ -376,6 +376,18 @@ public final class MobAttachments {
             builder -> builder.syncWith(com.reality.mobcraft.mob.kit.Webbed.Web.STREAM_CODEC, AttachmentSyncPredicate.all())
     );
 
+    /** How wide a Slime player's jelly is, in tenths of a block, while they're jelly. See mob.kit.SlimeForm. */
+    public static final AttachmentType<Integer> SLIME_SHAPE = AttachmentRegistry.create(
+            MobCraft.id("slime_shape"),
+            builder -> builder.syncWith(net.minecraft.network.codec.ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
+    );
+
+    /** Swallowed by a Slime. On anything alive. */
+    public static final AttachmentType<com.reality.mobcraft.mob.kit.Engulf.Inside> ENGULFED = AttachmentRegistry.create(
+            MobCraft.id("engulfed"),
+            builder -> builder.syncWith(com.reality.mobcraft.mob.kit.Engulf.Inside.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
     /** What's in the chest on a Llama's back. Only the server needs it. See mob.kit.LlamaPack. */
     public static final AttachmentType<java.util.List<net.minecraft.world.item.ItemStack>> LLAMA_PACK = AttachmentRegistry.create(
             MobCraft.id("llama_pack"),

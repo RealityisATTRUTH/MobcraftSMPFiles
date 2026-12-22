@@ -70,7 +70,10 @@ public enum MobType {
     STRIDER("Strider", 100, 1.0f),
     NAUTILUS("Nautilus", 100, 1.0f),
     LLAMA("Llama", 100, 1.0f),
-    COPPER_GOLEM("Copper Golem", 100, 1.0f);
+    COPPER_GOLEM("Copper Golem", 100, 1.0f),
+    WITHER_SKELETON("Wither Skeleton", 100, 1.0f),
+    PHANTOM("Phantom", 100, 1.0f),
+    SLIME("Slime", 100, 1.0f);
 
     public final String displayName;
     public final int maxEnergy;

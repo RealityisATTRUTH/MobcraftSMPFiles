@@ -4,6 +4,7 @@ import com.reality.mobcraft.mob.MobKit;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.KitUtil;
+import com.reality.mobcraft.mob.kit.SkeletonKit;
 import com.reality.mobcraft.mob.kit.UltimateFx;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
@@ -305,7 +306,7 @@ public final class SimpleKit implements MobKit {
 
     @Override
     public float modifyIncomingDamage(ServerPlayer player, DamageSource source, float amount) {
-        return incoming.apply(player, source, amount);
+        return incoming.apply(player, source, undead ? SkeletonKit.smitten(player, source, amount) : amount);
     }
 
     @Override

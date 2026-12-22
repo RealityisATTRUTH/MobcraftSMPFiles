@@ -793,6 +793,7 @@ public final class MediumKits {
         SpiderClimb.forget(uuid);
         Caravan.forget(uuid);
         Patina.forget(uuid);
+        SlimeForm.forget(player);
         NEAR_MUSIC.forget(player);
         Outbreak.forget(uuid);
     }

@@ -609,3 +609,34 @@
 - Curse: you turn fully green and can't move for the first 10s, and you can't sort
 - Drops: 32 copper ingots
 - Ultimate, U: Lightning Rod. Lightning strikes you and runs out 10 blocks. Enemies take 2.5 hearts and are stunned for 4s, buttons and lightning rods go off, lamps light up, and you're shiny again.
+# WITHER_SKELETON
+- Passive: 1.2 times normal size, undead, and never hurt by fire, lava or Wither. Your melee hits give Wither I for 4s.
+- Wither Strike, R: your next hit within 5s gives Wither II for 6s instead. 15 energy, 8s cooldown.
+- Skull Toss, G: throw a slow blue wither skull. It explodes and breaks blocks where it lands. 25 energy, 20s cooldown.
+- Allies: wither skeletons and the Wither
+- Home: Nether Fortress: Strength I and double energy regen
+- Self-give: coal, bones
+- Curse: your hits don't give Wither, and you can't use Wither Strike. Smite always hurts you more.
+- Drops: 64 coal, 64 bones, 1 wither skeleton skull
+- Ultimate, U: Coalfire. Ash fills the air, enemies within 12 blocks get Darkness and Wither, and 4 wither skeletons fight for you for 15s.
+# PHANTOM
+- Passive: undead, flies, no fall damage. The sun burns you unless you wear a helmet.
+- Swoop, R: dive the way you look and hit everything you pass, for 2.5 hearts and a knock back. Players who haven't slept for 3 days take 4 hearts. 15 energy, 8s cooldown.
+- Night Hunt, G: for 10s you fly twice as fast and see in the dark, and enemies within 24 blocks glow. 25 energy, 30s cooldown.
+- Allies: phantoms
+- Home: under the open sky at night in the Overworld: double energy regen
+- Self-give: phantom membrane
+- Curse: you can't fly, and the sun burns you even with a helmet on. So does the Nether. Smite always hurts you more.
+- Drops: 32 phantom membranes
+- Ultimate, U: Insomnia. 6 phantoms circle over you for 12s and take turns diving at enemies within 20 blocks. They hit players who haven't slept for 3 days twice as hard. A roof keeps them off.
+# SLIME
+- Passive: no fall damage. You bounce when you land from high up. Sneak to land flat.
+- Bounce, R: a high jump forward. 10 energy, 4s cooldown.
+- Engulf, G: look at an enemy within 4 blocks. You swell into a big cube of jelly and swallow them. They float inside you for 3s and lose a heart each second, then you spit them out the way you look. Press G again to spit them out early. It doesn't work on bosses or anything as big as a ravager. 40 energy, 30s cooldown.
+- While someone is inside, hits meant for them land on you. Lose 4 hearts and you cough them up, and they can hit you from in there too.
+- Allies: slimes, magma cubes and sulfur cubes
+- Home: Swamp and Mangrove Swamp: double energy regen
+- Self-give: slime balls
+- Curse: you can't use Engulf
+- Drops: 64 slime balls
+- Ultimate, U: Gelatinous Flood. For 8s you're a giant slime, 5 blocks wide, that bounds along the way you look. Every landing hurts and throws everyone within 6 blocks.

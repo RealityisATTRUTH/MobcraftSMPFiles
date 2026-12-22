@@ -84,7 +84,7 @@ public final class AntiCheat {
 
     /** Mobs that fly, so they're never checked for flying. */
     private static final Set<MobType> FLYING_MOBS = EnumSet.of(MobType.BAT, MobType.GHAST, MobType.VEX,
-            MobType.WITHER, MobType.BLAZE, MobType.ENDER_DRAGON);
+            MobType.WITHER, MobType.BLAZE, MobType.ENDER_DRAGON, MobType.PHANTOM);
 
     // Settings, from the config file.
     private static boolean checkFlight = true;

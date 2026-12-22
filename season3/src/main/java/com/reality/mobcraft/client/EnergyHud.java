@@ -142,6 +142,9 @@ public final class EnergyHud {
             case NAUTILUS -> 0xFFC96A4A;       // shell orange
             case LLAMA -> 0xFFE3D2AE;          // cream wool
             case COPPER_GOLEM -> 0xFFD9774F;   // shiny copper
+            case WITHER_SKELETON -> 0xFF4A4F55;   // charred bone
+            case PHANTOM -> 0xFF5A78B0;        // night blue
+            case SLIME -> 0xFF76BE6D;          // slime green
         };
     }
 

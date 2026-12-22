@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.40
+- New mob: the Slime. It bounces instead of taking fall damage, and Engulf swallows an enemy so everyone can see them floating inside
+- New mob: the Phantom. It flies and swoops, and hits players harder if they haven't slept for 3 days. The sun burns it
+- New mob: the Wither Skeleton. Its hits give Wither, it throws blue skulls, and fire can't hurt it
+- Smite does its extra damage to the Zombie now too, like it does to the Skeleton
 # Season 3 Beta 5.39
 - New mob: the Llama. It carries a chest that teammates can open, leads caravans of real llamas, spits, and can be ridden
 - New mob: the Copper Golem. It sorts chests, puts your backpack away, presses buttons from far off, and calls down lightning
