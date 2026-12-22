@@ -139,3 +139,4 @@ Every saved version and the commit that holds it, oldest first. Check one out wi
 | beta 5.36 | `f5ab911` | 2026-12-21 |
 | beta 5.37 | `58f1e56` | 2026-12-21 |
 | beta 5.38 | `b91bd8f` | 2026-12-22 |
+| beta 5.39 | `bb92ea8` | 2026-12-22 |
