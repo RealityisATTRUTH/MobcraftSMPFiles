@@ -520,10 +520,13 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 MobLookLayer.scale(leftMount, 1.5F);
                 MobLookLayer.scale(rightMount, 1.5F);
                 float o = MobLookLayer.open(state);
-                float flutter = 0.75F + Mth.sin(state.ageInTicks * 0.9F) * 0.12F;
-                float spread = MobLookLayer.lerp(o, flutter, 0.6F + MobLookLayer.data(state, MobLookLayer.FLAP_UP) * 0.55F);
-                MobLookLayer.place(right, 0.0F, 0.0F, 0.0F, 0.3F, -spread, 0.35F);
-                MobLookLayer.place(left, 0.0F, 0.0F, 0.0F, 0.3F, spread, -0.35F);
+                // At rest they hang down flat against the back. In flight they stand out and beat.
+                float shiver = Mth.sin(state.ageInTicks * 0.1F) * 0.05F + Math.abs(Mth.sin(state.ageInTicks * 0.9F)) * 0.03F;
+                float spread = MobLookLayer.lerp(o, -1.25F + shiver, 0.6F + MobLookLayer.data(state, MobLookLayer.FLAP_UP) * 0.55F);
+                float droop = MobLookLayer.lerp(o, -1.4F, 0.3F);
+                float roll = MobLookLayer.lerp(o, 0.12F + shiver, 0.35F);
+                MobLookLayer.place(right, 0.0F, 0.0F, 0.0F, droop, -spread, roll);
+                MobLookLayer.place(left, 0.0F, 0.0F, 0.0F, droop, spread, -roll);
             }
         };
     }
@@ -845,6 +848,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         }
 
         if (mob != null && !hidden) {
+            MobParts.submit(mob, this.getParentModel(), poseStack, collector, light, state);
             switch (mob) {
                 case "warden":
                     String helmet = (String)state.getData(HelmetUpgradeLayer.UPGRADE);
@@ -1115,6 +1119,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         SaddleLayer.extract(entity, state);
         CarriedLayer.extract(entity, state);
         state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
+        state.setData(MobParts.CHESTPLATE, !entity.getItemBySlot(EquipmentSlot.CHEST).isEmpty());
         state.setData(ThornCrownLayer.WEARING, entity.getItemBySlot(EquipmentSlot.HEAD).is(ThornCrown.ITEM));
         state.setData(REALLY_INVISIBLE, entity.isInvisible());
         Integer shellBits = (Integer)entity.getAttached(MobAttachments.LOOK);
@@ -1180,14 +1185,14 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
             state.setData(FUSE, Math.max(mob.equals("creeper") ? fuse : 0.0F, selfFuse));
             state.setData(CHARGED, mob.equals("creeper") && (look & 2) != 0);
             state.setData(SHAKE, ease(SHAKE_STATE, id, (look & 8) != 0, now, 4.0F, 20.0F));
-            state.setData(WINGS_OPEN, ease(WING_STATE, id, (look & 16) != 0, now, 6.0F, 8.0F));
+            state.setData(WINGS_OPEN, ease(WING_STATE, id, (look & 16) != 0 || mob.equals("chicken") && !entity.onGround() && !entity.isInWater(), now, 6.0F, 8.0F));
             state.setData(FULL_WINGS, Boolean.TRUE.equals(entity.getAttached(MobAttachments.DRAGON_WINGS)));
             state.setData(SHIELD, (look & 32) != 0);
             if (WING_STATE.size() > 256) {
                 WING_STATE.clear();
             }
 
-            if (mob.equals("ender_dragon") || mob.equals("bat") || mob.equals("vex")) {
+            if (mob.equals("ender_dragon") || mob.equals("bat") || mob.equals("vex") || MobParts.winged(mob)) {
                 flap(entity, state, id, now, !mob.equals("ender_dragon"));
             }
 

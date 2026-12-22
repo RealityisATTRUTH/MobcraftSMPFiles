@@ -1,6 +1,12 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.44
+- 37 mobs now look the part. There are ears, horns, tails, shells, fins, beaks, a witch's hat and more, and every one of them moves a little even when you stand still
+- The Pig has a curly tail that is a real spring. It stretches when you jump and goes boing
+- Wings fold against your back at rest and open when you fly: the new Bee, Parrot, Allay and Phantom wings, and the Vex's too. The Chicken's open as it floats down
+- 12 new mob items to eat, dropped when a player kills that mob: Feathered Drumstick, Marbled Steak, Prize Ham, Deepwater Fillet, Sweet Bamboo, Frostbitten Salmon, Stubborn Flesh, Frosted Berries, Royal Jelly, Frog Legs, Crimson Chop and Golden Oats
+- A helmet with ears or tendrils on it hides the mob's own ears, and an elytra hides its wings
 # Season 3 Beta 5.43
 - Balance: mobs that arrive in a pack hit softer, since they all go for one enemy. This is for the Pillager's Raid Night, the Hoglin's Stampede, the Wolf's Howl and Pack Hunt, the Wither Skeleton's Coalfire and the Zombie's Rise
 - The Pillager's Raid Night lasts 20 seconds, down from 30

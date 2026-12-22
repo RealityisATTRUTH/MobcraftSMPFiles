@@ -2,6 +2,7 @@ package com.reality.mobcraft.mob.kit.moves;
 
 import com.reality.mobcraft.mob.MobKit;
 import com.reality.mobcraft.mob.MobType;
+import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.KitUtil;
 import com.reality.mobcraft.mob.kit.SkeletonKit;
@@ -262,6 +263,8 @@ public final class SimpleKit implements MobKit {
         for (Modifier m : modifiers) KitUtil.modifier(player, m.attribute(), m.name(), m.amount(), m.operation(), true);
         if (!allies.isEmpty() && player.tickCount % 10 == 0 && !(cursed && alliesTurnWhileCursed)) KitUtil.calmAllies(player, 32, allies);
         tick.accept(player);
+        // Opens the wings of the ones that have them.
+        MobLook.set(player, MobLook.FLYING, player.getAbilities().flying);
     }
 
     @Override

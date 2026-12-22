@@ -169,8 +169,12 @@ public final class ModItems {
     }
 
     private static Item registerMobItem(String name, String mob, String how, String does) {
+        return registerMobItem(name, mob, how, does, new Properties());
+    }
+
+    static Item registerMobItem(String name, String mob, String how, String does, Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MobCraft.id(name));
-        return Registry.register(BuiltInRegistries.ITEM, key, new Item(new Properties().setId(key).component(DataComponents.LORE, mobItemLore(mob, how, does))));
+        return Registry.register(BuiltInRegistries.ITEM, key, new Item(properties.setId(key).component(DataComponents.LORE, mobItemLore(mob, how, does))));
     }
 
     private static Item registerSkullVisor() {
@@ -233,6 +237,7 @@ public final class ModItems {
     }
 
     public static void init() {
+        MobFood.init();
         Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             TAB_KEY,
@@ -282,6 +287,8 @@ public final class ModItems {
                         )) {
                             output.accept(item);
                         }
+
+                        MobFood.ALL.values().forEach(output::accept);
 
                         for (Holder<Potion> potion : MobRelics.POTIONS) {
                             output.accept(PotionContents.createItemStack(Items.POTION, potion));

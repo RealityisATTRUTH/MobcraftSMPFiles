@@ -45,7 +45,7 @@ import java.util.UUID;
  *           Shulker Essence (ShulkerEssence), Dragon Essence (DragonEssence),
  *           Broken Totem (EvokerEssence)
  *   Eaten   effects that wear off (ModItems.registerFood): Piglin Truffle,
- *           Silverfish Grub, Villager Bread, Axolotl Roe
+ *           Silverfish Grub, Villager Bread, Axolotl Roe, and everything in MobFood
  *   Brewed  Awkward Potion + item makes a potion, and gunpowder and dragon's
  *           breath make splash and lingering ones like any potion. Ghast Wisp,
  *           Blaze Ember. Recipes are JSON in
@@ -78,6 +78,7 @@ public final class MobRelics {
         DROPS.put(MobType.BLAZE, ModItems.BLAZE_EMBER);
         DROPS.put(MobType.VEX, ModItems.VEX_WING);
         DROPS.put(MobType.EVOKER, ModItems.BROKEN_TOTEM);
+        DROPS.putAll(MobFood.ALL);
     }
 
     // --- The Evoker's Fang Guard ---------------------------------------------------------
