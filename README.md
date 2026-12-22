@@ -1,7 +1,7 @@
 # MobcraftSMPFiles
 
 All of MobCraft SMP's source code in one place, released under CC0. Every saved version of MobCraft Season 3 is
-its own commit with a tag, so any version can be checked out or compared.
+its own commit, so any version can be checked out or compared.
 
 ## What's here
 
