@@ -500,7 +500,7 @@
 - Self-give: arrows, crossbows
 - Curse: no Volley
 - Drops: 64 arrows, 1 ominous banner. The Evoker can wear the banner for Raid Captain.
-- Ultimate, U: Raid Night. 4 pillagers, 2 vindicators and a ravager march in for 30s. Enemies within 16 blocks get Darkness and glow.
+- Ultimate, U: Raid Night. 4 pillagers, 2 vindicators and a ravager march in for 20s. Enemies within 16 blocks get Darkness and glow.
 # VINDICATOR
 - Cleave, R: a wide red axe swing. Enemies in front take 3 hearts and are knocked back. 20 energy, 8s cooldown.
 - Here's Johnny, G: Speed I and Strength I for 8s. 35 energy, 45s cooldown.

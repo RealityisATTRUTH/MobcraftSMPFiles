@@ -1,6 +1,7 @@
 package com.reality.mobcraft.mob.kit;
 
 import com.reality.mobcraft.item.ArmorUpgrades;
+import com.reality.mobcraft.mob.MobAttachments;
 import com.reality.mobcraft.mob.MobKit;
 import com.reality.mobcraft.mob.MobKits;
 import com.reality.mobcraft.mob.MobType;
@@ -145,6 +146,8 @@ public final class KitEvents {
 
     /** Called from the damage mixin with the raw damage amount. */
     public static float modifyDamage(LivingEntity victim, DamageSource source, float amount) {
+        Float strength = source.getEntity() == null ? null : source.getEntity().getAttached(MobAttachments.PACK_STRENGTH);
+        if (strength != null) amount *= strength;
         MobKit attackerKit = kitOf(source.getEntity());
         if (attackerKit != null) {
             amount = attackerKit.modifyOutgoingDamage((ServerPlayer) source.getEntity(), victim, source, amount);

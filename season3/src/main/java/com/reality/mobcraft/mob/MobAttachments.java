@@ -388,6 +388,12 @@ public final class MobAttachments {
             builder -> builder.syncWith(com.reality.mobcraft.mob.kit.Engulf.Inside.STREAM_CODEC, AttachmentSyncPredicate.all())
     );
 
+    /** On a mob summoned as part of a pack: how much of its normal damage it does. See Moves.pack. */
+    public static final AttachmentType<Float> PACK_STRENGTH = AttachmentRegistry.create(
+            MobCraft.id("pack_strength"),
+            builder -> builder.persistent(Codec.FLOAT)
+    );
+
     /** What's in the chest on a Llama's back. Only the server needs it. See mob.kit.LlamaPack. */
     public static final AttachmentType<java.util.List<net.minecraft.world.item.ItemStack>> LLAMA_PACK = AttachmentRegistry.create(
             MobCraft.id("llama_pack"),

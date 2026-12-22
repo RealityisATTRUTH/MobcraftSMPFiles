@@ -1,6 +1,7 @@
 package com.reality.mobcraft.mob.kit.moves;
 
 import com.reality.mobcraft.AntiCheat;
+import com.reality.mobcraft.mob.MobAttachments;
 import com.reality.mobcraft.mob.kit.KitUtil;
 import com.reality.mobcraft.mob.kit.UltimateFx;
 import net.minecraft.core.BlockPos;
@@ -313,6 +314,10 @@ public final class Moves {
 
     /** The same, standing radius blocks out from you. */
     public static Move.Action summon(String entityId, int count, int seconds, String nbt, double radius) {
+        return summon(entityId, count, seconds, nbt, radius, 1);
+    }
+
+    private static Move.Action summon(String entityId, int count, int seconds, String nbt, double radius, float strength) {
         String all = nbt == null || nbt.isEmpty() ? NO_LOOT : NO_LOOT + "," + nbt;
         return player -> {
             for (int i = 0; i < count; i++) {
@@ -325,7 +330,8 @@ public final class Moves {
                     y = player.getY();
                     z = player.getZ();
                 }
-                UltimateFx.summonFor(player, entityId, x, y, z, all, seconds * 20);
+                Mob mob = UltimateFx.summonFor(player, entityId, x, y, z, all, seconds * 20);
+                if (mob != null && strength < 1) mob.setAttached(MobAttachments.PACK_STRENGTH, strength);
             }
         };
     }
@@ -351,8 +357,16 @@ public final class Moves {
 
     /** Summons count mobs radius blocks out that hunt on their own until they leave. */
     public static Move.Action pack(EntityType<?> kind, int count, int seconds, String nbt, double radius) {
+        return pack(kind, count, seconds, nbt, radius, 1);
+    }
+
+    /**
+     * The same, doing only part of their normal damage. A pack all goes for one enemy, so mobs that hit hard
+     * add up fast. Aim for about 25 hearts over the whole time on someone in no armor who never fights back.
+     */
+    public static Move.Action pack(EntityType<?> kind, int count, int seconds, String nbt, double radius, float strength) {
         String id = EntityType.getKey(kind).toString();
-        return summon(id, count, seconds, nbt, radius).and(hunt(24, seconds, kind));
+        return summon(id, count, seconds, nbt, radius, strength).and(hunt(24, seconds, kind));
     }
 
     // --- Short-lived blocks ------------------------------------------------------------

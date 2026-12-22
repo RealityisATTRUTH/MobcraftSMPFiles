@@ -94,7 +94,7 @@ public final class MediumKits {
                                 .and(p -> Fx.burst(p.level(), Fx.dust(0x5E8C3A, 1.0f), Fx.chest(p), 12, 0.3, 0.02))
                                 .and(p -> Fx.sound(p, SoundEvents.ZOMBIE_AMBIENT, 1.0f, 0.7f))))
                 .ability(new Move("rise", "Rise", 30, 30, p -> {
-                    Moves.pack(zombieForm(p), 3, 30, "", 2.5).run(p);
+                    Moves.pack(zombieForm(p), 3, 30, "", 2.5, 0.55f).run(p);
                     for (int i = 0; i < 3; i++) graveBurst(p, p.position().add(UltimateFx.around(i, 3, 0).scale(2.5)));
                     Fx.sound(p, SoundEvents.ROOTED_DIRT_BREAK, 2.0f, 0.5f);
                     Fx.sound(p, SoundEvents.ZOMBIE_AMBIENT, 1.2f, 0.6f);
@@ -196,7 +196,7 @@ public final class MediumKits {
                 .homePassive(MobEffects.STRENGTH, 1)
                 .home(MediumKits::woods)
                 .ability(new Move("howl", "Howl", 30, 30,
-                        Moves.pack(EntityTypes.WOLF, 3, 30, "", 3)
+                        Moves.pack(EntityTypes.WOLF, 3, 30, "", 3, 0.4f)
                                 .and(p -> Fx.shockwave(p, Fx.dust(0xE6ECFF, 1.5f), 10, 12))
                                 .and(p -> Fx.column(p.level(), ParticleTypes.END_ROD, p.position().add(0, 1, 0), 6, 30))
                                 .and(p -> growl(p, 2.5f, 0.5f))).lostToCurse())
@@ -206,7 +206,7 @@ public final class MediumKits {
                                         Fx.burst(o.level(), ParticleTypes.SWEEP_ATTACK, t.position().add(0, 0.8, 0), 3, 0.3, 0))))
                                 .and(p -> growl(p, 1.0f, 1.2f))))
                 .ultimate("Pack Hunt",
-                        Moves.pack(EntityTypes.WOLF, 10, 15, "", 9)
+                        Moves.pack(EntityTypes.WOLF, 10, 15, "", 9, 0.5f)
                                 .and(Moves.buff(effect(MobEffects.SPEED, 15, 2)))
                                 .and(Moves.reveal(24, 15))
                                 .and(p -> Fx.shockwave(p, Fx.dust(0xC02020, 1.8f), 16, 14))
@@ -476,7 +476,7 @@ public final class MediumKits {
                                 .and(Moves.every(2, 0.6, p -> Fx.burst(p.level(), Fx.block(Blocks.CRIMSON_NYLIUM), p.position(), 12, 0.4, 0.05)))
                                 .and(p -> Fx.sound(p, SoundEvents.HOGLIN_ANGRY, 1.5f, 0.8f))).lostToCurse())
                 .ultimate("Stampede",
-                        Moves.pack(EntityTypes.HOGLIN, 6, 12, "IsImmuneToZombification:1b", 4)
+                        Moves.pack(EntityTypes.HOGLIN, 6, 12, "IsImmuneToZombification:1b", 4, 0.45f)
                                 .and(Moves.pulse(8, Hit.knock(1.2, 0.6).then(Hit.damage(2))))
                                 .and(p -> Fx.shockwave(p, Fx.block(Blocks.CRIMSON_NYLIUM), 8, 8))
                                 .and(p -> Fx.burst(p.level(), ParticleTypes.CRIMSON_SPORE, p.position().add(0, 2, 0), 200, 5, 0.05))
@@ -551,9 +551,9 @@ public final class MediumKits {
                                 .and(p -> Fx.shockwave(p, Fx.dust(0xA02020, 1.8f), 10, 12))
                                 .and(p -> Fx.sound(p, SoundEvents.RAID_HORN.value(), 48.0f, 1.0f))))
                 .ultimate("Raid Night",
-                        Moves.pack(EntityTypes.PILLAGER, 4, 30, CROSSBOW, 5)
-                                .and(Moves.pack(EntityTypes.VINDICATOR, 2, 30, IRON_AXE, 3))
-                                .and(Moves.pack(EntityTypes.RAVAGER, 1, 30, "", 4))
+                        Moves.pack(EntityTypes.PILLAGER, 4, 20, CROSSBOW, 5, 0.2f)
+                                .and(Moves.pack(EntityTypes.VINDICATOR, 2, 20, IRON_AXE, 3, 0.2f))
+                                .and(Moves.pack(EntityTypes.RAVAGER, 1, 20, "", 4, 0.2f))
                                 .and(Moves.pulse(16, Hit.effects(effect(MobEffects.DARKNESS, 6, 1), effect(MobEffects.GLOWING, 20, 1))))
                                 .and(Moves.every(10, 6, p -> Fx.burst(p.level(), Fx.dust(0x801818, 2.2f), p.position().add(0, 2, 0), 60, 6, 0.01)))
                                 .and(p -> Fx.burst(p.level(), ParticleTypes.RAID_OMEN, Fx.chest(p), 60, 2, 0.1))

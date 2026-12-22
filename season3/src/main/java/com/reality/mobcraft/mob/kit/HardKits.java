@@ -54,7 +54,7 @@ public final class HardKits {
                                 .and(p -> Fx.sound(p, SoundEvents.WITHER_SKELETON_AMBIENT, 1.4f, 0.6f))).lostToCurse())
                 .ability(new Move("skull_toss", "Skull Toss", 25, 20, HardKits::tossSkull))
                 .ultimate("Coalfire",
-                        Moves.pack(EntityTypes.WITHER_SKELETON, 4, 15, "equipment:{mainhand:{id:\"minecraft:stone_sword\",count:1}},drop_chances:{mainhand:0f}", 3)
+                        Moves.pack(EntityTypes.WITHER_SKELETON, 4, 15, "equipment:{mainhand:{id:\"minecraft:stone_sword\",count:1}},drop_chances:{mainhand:0f}", 3, 0.45f)
                                 .and(Moves.pulse(12, Hit.effects(effect(MobEffects.DARKNESS, 10, 1), effect(MobEffects.WITHER, 4, 1))))
                                 .and(p -> Fx.shockwave(p, ParticleTypes.SOUL_FIRE_FLAME, 12, 12))
                                 .and(Moves.every(3, 10, p -> {
