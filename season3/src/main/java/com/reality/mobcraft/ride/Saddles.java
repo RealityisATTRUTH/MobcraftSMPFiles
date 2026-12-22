@@ -53,7 +53,7 @@ import java.util.UUID;
 public final class Saddles {
 
     /** These carry teammates without a saddle. */
-    private static final Set<MobType> MOUNTS = Set.of(MobType.HORSE, MobType.CAMEL, MobType.STRIDER, MobType.NAUTILUS, MobType.LLAMA);
+    private static final Set<MobType> MOUNTS = Set.of(MobType.HORSE, MobType.CAMEL, MobType.STRIDER, MobType.NAUTILUS, MobType.LLAMA, MobType.RAVAGER);
     private static final int COMBAT_TICKS = 200;
     private static final int MAX_TOWER = 5;
     private static final float LOOK_UP = -60;

@@ -60,7 +60,11 @@ public final class KitEvents {
 
         // After damage: escorts join in, the golem's toss, hunting partner tracking.
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damage, blocked) -> {
-            if (blocked) return;
+            if (blocked) {
+                MobKit stopped = source.getDirectEntity() == source.getEntity() ? kitOf(source.getEntity()) : null;
+                if (stopped != null) stopped.afterBlocked((ServerPlayer) source.getEntity(), victim);
+                return;
+            }
             if (source.getEntity() instanceof ServerPlayer attacker) CombatTag.mark(attacker);
             if (victim instanceof ServerPlayer hurt && source.getEntity() != null) CombatTag.mark(hurt);
             MobKit attackerKit = kitOf(source.getEntity());

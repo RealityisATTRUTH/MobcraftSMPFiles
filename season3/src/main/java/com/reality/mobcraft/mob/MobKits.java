@@ -9,7 +9,9 @@ import com.reality.mobcraft.mob.kit.BatKit;
 import com.reality.mobcraft.mob.kit.BlazeKit;
 import com.reality.mobcraft.mob.kit.BreezeKit;
 import com.reality.mobcraft.mob.kit.CopperKit;
+import com.reality.mobcraft.mob.kit.CreakingKit;
 import com.reality.mobcraft.mob.kit.HardKits;
+import com.reality.mobcraft.mob.kit.RavagerKit;
 import com.reality.mobcraft.mob.kit.CreeperKit;
 import com.reality.mobcraft.mob.kit.ElderGuardianKit;
 import com.reality.mobcraft.mob.kit.EnderDragonKit;
@@ -110,6 +112,8 @@ public final class MobKits {
         simple(MobType.WITHER_SKELETON, HardKits.witherSkeleton());
         simple(MobType.PHANTOM, HardKits.phantom());
         simple(MobType.SLIME, HardKits.slime());
+        simple(MobType.RAVAGER, RavagerKit.ravager());
+        simple(MobType.CREAKING, CreakingKit.creaking());
     }
 
     /** A kit built from shared moves. Its abilities show up in /mobcraftsettings on their own. */

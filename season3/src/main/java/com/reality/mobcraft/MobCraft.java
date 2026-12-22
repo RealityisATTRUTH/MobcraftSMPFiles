@@ -56,6 +56,7 @@ import com.reality.mobcraft.mob.kit.UltimateFx;
 import com.reality.mobcraft.mob.kit.VillagerKit;
 import com.reality.mobcraft.mob.kit.WebNet;
 import com.reality.mobcraft.mob.kit.Webbed;
+import com.reality.mobcraft.mob.kit.CreakingHeart;
 import com.reality.mobcraft.mob.kit.Engulf;
 import com.reality.mobcraft.mob.kit.Insomnia;
 import com.reality.mobcraft.net.AbilityPayload;
@@ -131,6 +132,7 @@ public class MobCraft implements ModInitializer {
         Webbed.register();
         Engulf.register();
         Insomnia.register();
+        CreakingHeart.register();
         LlamaPack.register();
         Patina.register();
         RabbitEars.register();

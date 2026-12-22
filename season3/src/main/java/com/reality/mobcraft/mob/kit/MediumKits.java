@@ -794,6 +794,8 @@ public final class MediumKits {
         Caravan.forget(uuid);
         Patina.forget(uuid);
         SlimeForm.forget(player);
+        RavagerKit.forget(player);
+        CreakingKit.forget(player);
         NEAR_MUSIC.forget(player);
         Outbreak.forget(uuid);
     }

@@ -73,7 +73,9 @@ public enum MobType {
     COPPER_GOLEM("Copper Golem", 100, 1.0f),
     WITHER_SKELETON("Wither Skeleton", 100, 1.0f),
     PHANTOM("Phantom", 100, 1.0f),
-    SLIME("Slime", 100, 1.0f);
+    SLIME("Slime", 100, 1.0f),
+    RAVAGER("Ravager", 100, 1.0f),
+    CREAKING("Creaking", 100, 1.0f);
 
     public final String displayName;
     public final int maxEnergy;

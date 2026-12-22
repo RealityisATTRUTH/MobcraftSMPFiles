@@ -640,3 +640,25 @@
 - Curse: you can't use Engulf
 - Drops: 64 slime balls
 - Ultimate, U: Gelatinous Flood. For 8s you're a giant slime, 5 blocks wide, that bounds along the way you look. Every landing hurts and throws everyone within 6 blocks.
+# RAVAGER
+- Passive: 1.35 times normal size, can't be knocked back, walks up full blocks, safe falls up to 6 blocks
+- Mount: teammates can ride you with no saddle. Anyone else needs to saddle you first.
+- Roar, R: after a short wind-up, enemies within 8 blocks take 2 hearts, get slowed and are blown away. 30 energy, 30s cooldown.
+- Trample, G: turns on and off. While it's on, sprinting breaks leaves, crops and flowers in your way and knocks enemies aside for 1 heart. Free.
+- Allies: ravagers, pillagers, vindicators, evokers, illusioners and witches
+- Home: Pillager Outpost: Strength I and double energy regen
+- Self-give: saddles
+- Curse: you're stunned for 2s whenever a shield blocks your hit
+- Drops: 1 saddle, 32 leather
+- Ultimate, U: Siege. You charge for 8s and can only turn slowly. You smash through soft blocks like dirt, sand, glass and leaves, and fling enemies aside for 3 hearts. Hit a solid wall and it ends in a crash that hurts enemies nearby and stuns you for 2s.
+- If the server doesn't let mobs break blocks, Trample and Siege break nothing.
+# CREAKING
+- Passive: 1.25 times normal size
+- Stalk, R: for 10s you get Speed III and Strength I while no enemy player is looking at you. When one does, you freeze: you can't move or attack, and nothing can hurt you. Walls hide you, glass doesn't. Press again to stop. 20 energy, 20s cooldown.
+- Heart Link, G: put a beating heart where you're looking, up to 10 blocks away. For 20s nothing can hurt you while you're within 24 blocks of it. Every hit it takes for you shows a trail to it, and everyone can see it glow through walls. Enemies break it with 5 hits, which costs you 4 hearts and slows you. 40 energy, 2 minute cooldown.
+- Allies: creakings
+- Home: Pale Garden: Resistance I and double energy regen
+- Self-give: pale oak logs
+- Curse: you can't use Stalk
+- Drops: 4 resin clumps
+- Ultimate, U: Pale Night. For 12s pale oaks rise around you and enemies within 20 blocks can barely see. Look at a tree and press R to step into it, clawing enemies beside it for 2 hearts. The trees aren't solid, so you can hide in them.

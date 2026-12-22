@@ -5,6 +5,7 @@ import com.reality.mobcraft.mob.kit.UltimateFx;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.state.BlockState;
@@ -46,15 +47,20 @@ public final class Scenery {
                 if (prop == null) continue;
                 prop.setBlockState(blocks.get(player.getRandom().nextInt(blocks.size())));
                 prop.setPos(x, y, z);
-                prop.addTag(TAG);
-                placing = true;
-                try {
-                    level.addFreshEntity(prop);
-                } finally {
-                    placing = false;
-                }
-                UltimateFx.temporary(prop, seconds * 20);
+                show(level, prop, seconds * 20);
             }
         };
+    }
+
+    /** Adds something that's only there for show, and takes it away again after the given ticks. */
+    public static void show(ServerLevel level, Entity entity, int ticks) {
+        entity.addTag(TAG);
+        placing = true;
+        try {
+            level.addFreshEntity(entity);
+        } finally {
+            placing = false;
+        }
+        UltimateFx.temporary(entity, ticks);
     }
 }

@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.41
+- New mob: the Ravager. Teammates can ride it, it roars enemies away, and Siege charges straight through dirt, glass and people
+- New mob: the Creaking. It stalks fast while nobody is looking and freezes when they do. A heart you can hide keeps it from being hurt
 # Season 3 Beta 5.40
 - New mob: the Slime. It bounces instead of taking fall damage, and Engulf swallows an enemy so everyone can see them floating inside
 - New mob: the Phantom. It flies and swoops, and hits players harder if they haven't slept for 3 days. The sun burns it

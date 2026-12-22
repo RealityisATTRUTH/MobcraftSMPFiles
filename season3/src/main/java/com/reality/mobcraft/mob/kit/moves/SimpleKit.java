@@ -64,6 +64,7 @@ public final class SimpleKit implements MobKit {
     private BiPredicate<ServerPlayer, LivingEntity> mayAttack = (player, victim) -> true;
     private Hit onMelee;
     private Consumer<ServerPlayer> hurt = p -> {};
+    private Hit whenBlocked = (player, target) -> {};
     private boolean alliesTurnWhileCursed;
 
     /** Changes damage this mob takes. */
@@ -194,6 +195,12 @@ public final class SimpleKit implements MobKit {
         return this;
     }
 
+    /** When a shield stops this mob's melee hit. */
+    public SimpleKit whenBlocked(Hit then) {
+        this.whenBlocked = then;
+        return this;
+    }
+
     public SimpleKit whenHurt(Consumer<ServerPlayer> hurt) {
         this.hurt = hurt;
         return this;
@@ -297,6 +304,11 @@ public final class SimpleKit implements MobKit {
     @Override
     public boolean allowAttack(ServerPlayer player, LivingEntity victim, DamageSource source) {
         return source.getDirectEntity() != player || mayAttack.test(player, victim);
+    }
+
+    @Override
+    public void afterBlocked(ServerPlayer player, LivingEntity victim) {
+        whenBlocked.apply(player, victim);
     }
 
     @Override

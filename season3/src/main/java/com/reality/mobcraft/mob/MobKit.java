@@ -84,6 +84,9 @@ public interface MobKit {
     /** After this player damaged something. */
     default void afterAttack(ServerPlayer player, LivingEntity victim, DamageSource source, float damage) {}
 
+    /** After a shield stopped this player's melee hit completely. */
+    default void afterBlocked(ServerPlayer player, LivingEntity victim) {}
+
     /** After this player took damage from anything. */
     default void afterHurt(ServerPlayer player, DamageSource source, float damage) {}
 

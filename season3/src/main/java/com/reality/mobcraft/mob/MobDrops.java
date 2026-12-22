@@ -82,6 +82,8 @@ public final class MobDrops {
         DROPS.put(MobType.WITHER_SKELETON, List.of(new Drop("coal", 64), new Drop("bone", 64), new Drop("wither_skeleton_skull", 1)));
         DROPS.put(MobType.PHANTOM, List.of(new Drop("phantom_membrane", 32)));
         DROPS.put(MobType.SLIME, List.of(new Drop("slime_ball", 64)));
+        DROPS.put(MobType.RAVAGER, List.of(new Drop("saddle", 1), new Drop("leather", 32)));
+        DROPS.put(MobType.CREAKING, List.of(new Drop("resin_clump", 4)));
         // Axolotl, Bat, Vex and Endermite drop nothing by design.
         // Silverfish, Enderman, Illusioner, Warden, Villager: not on the sheets yet.
     }
