@@ -1,6 +1,12 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.34
+- The Spider's back legs move like a real spider's. They have more joints, curl as they reach, and swing in smooth arcs
+- All four legs walk on the ground now. The front pair no longer hovers over the shoulders
+- Feet stay planted until the body leaves them behind, then opposite corners step together to where you're heading
+- Standing still, a foot shifts now and then. Jumping and falling make the legs trail behind, and in water they paddle
+- On walls and ceilings the body sways a little as its feet let go and grab on
 # Season 3 Beta 5.33
 - You can ride other players. Right-click someone with a saddle and it goes on their head like a hat, then right-click them again to climb on. They do the walking
 - Sneak to get off. If you're the one being ridden, look up and punch to shake the rider off, and again to take the saddle off. Anyone can take a saddle off by sneaking and right-clicking with an empty hand
