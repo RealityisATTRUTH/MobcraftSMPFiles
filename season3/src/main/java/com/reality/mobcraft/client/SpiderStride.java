@@ -5,6 +5,7 @@ import com.reality.mobcraft.mob.MobLook;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.SpiderClimb;
 import com.reality.mobcraft.mob.kit.SpiderHarness;
+import com.reality.mobcraft.mob.kit.WebCast;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -57,6 +58,9 @@ final class SpiderStride {
     private static final double SLOWEST_STEP = 6;      // ticks
     private static final double QUICKEST_STEP = 3;
     private static final int SHIFT_CHANCE = 70;        // one in this many ticks, standing still
+    private static final double GRAB_STEP = 2.2;       // ticks to shoot out and take hold
+    private static final int GRABBING = 6;             // ticks after grabbing on
+    private static final double[] SPREAD = {1, 0.35};  // near the end of a surface the feet go closer together
 
     private SpiderStride() {}
 
@@ -99,6 +103,7 @@ final class SpiderStride {
         Vec3 pace = Vec3.ZERO;             // the body's movement, evened out
         double stroke;                     // where the legs are in their swimming stroke
         final BowArms[] bows = {new BowArms(), new BowArms()};   // front pair, back pair
+        int sinceGrab;                     // ticks since taking hold of a wall or ceiling
         int seen;
     }
 
@@ -167,8 +172,10 @@ final class SpiderStride {
         boolean canStand = !limp && !player.isPassenger() && !swimming;
         rig.stroke += swimming ? SWIM_STROKE + rig.pace.length() / body.scale * STROKE_BY_SPEED : FLOAT_STROKE;
         Entity grabbed = grabbed(player);
-        for (int pair = 0; pair < 2; pair++) rig.bows[pair].tick(player, pair, body, wall || ceiling, ceiling, limp || pair == 0 && grabbed != null);
-        Vec3 toward = wall ? SpiderClimb.surfaces(player, 0.6).toward() : Vec3.ZERO;
+        boolean weaving = !limp && WebCast.weaving(player);
+        for (int pair = 0; pair < 2; pair++) rig.bows[pair].tick(player, pair, body, wall || ceiling, ceiling, limp || pair == 0 && (grabbed != null || weaving));
+        Wall held = wall ? Wall.of(player) : null;
+        rig.sinceGrab = wall || ceiling ? rig.sinceGrab + 1 : 0;
         for (int i = 0; i < 4; i++) {
             Leg leg = rig.legs[i];
             leg.footBefore = leg.foot;
@@ -176,20 +183,31 @@ final class SpiderStride {
             leg.kneeBefore = leg.knee;
             leg.sinceLift++;
             leg.sinceDown++;
-            ItemStack held = SpiderHarness.held(player, i);
+            ItemStack item = SpiderHarness.held(player, i);
             boolean clutch = leg.front && grabbed != null && !limp;
             BowArms bow = rig.bows[i / 2];
-            leg.arm = clutch || bow.aiming || leg.front && !held.isEmpty() && !limp && !wall && !ceiling && !swimming;
-            boolean stab = leg.front && !limp && !clutch && !bow.aiming && player.isSwinging() && (player.tickCount / 3 % 2 == 0) == (leg.side < 0)
-                    && (held.isEmpty() || SpiderHarness.use(held) == SpiderHarness.Use.STRIKE);
-            Vec3 rest = clutch ? clutch(leg, body, grabbed) : bow.aiming ? bow.claw(body, i) : leg.arm && !stab ? ready(player, leg, body, held, i) : stab ? stab(player, leg, body) : limp || !player.isInWater() ? resting(player, leg, body, limp, i)
+            boolean weaves = weaving && leg.front;
+            leg.arm = !weaves && (clutch || bow.aiming || leg.front && !item.isEmpty() && !limp && !wall && !ceiling && !swimming);
+            boolean stab = leg.front && !weaves && !limp && !clutch && !bow.aiming && player.isSwinging() && (player.tickCount / 3 % 2 == 0) == (leg.side < 0)
+                    && (item.isEmpty() || SpiderHarness.use(item) == SpiderHarness.Use.STRIKE);
+            Vec3 rest = weaves ? WebArms.claw(player, leg.side > 0) : clutch ? clutch(leg, body, grabbed) : bow.aiming ? bow.claw(body, i) : leg.arm && !stab ? ready(player, leg, body, item, i) : stab ? stab(player, leg, body) : limp || !player.isInWater() ? resting(player, leg, body, limp, i)
                     : swimming ? stroke(leg, body, rig.stroke) : scull(leg, body, rig.stroke, i);
             if (leg.foot == null || jumped) {
                 leg.foot = leg.footBefore = rest;
                 leg.speed = leg.speedBefore = Vec3.ZERO;
                 leg.down = leg.stepping = false;
             }
-            BlockHitResult spot = canStand && !stab && !leg.arm ? footing(player, leg, body, lead(rig, body), wall, ceiling, toward) : null;
+            if (weaves) {
+                follow(leg, rest, moved);
+                turnKnee(leg, body, rig.pace);
+                continue;
+            }
+            if (wall && held == null && leg.down && leg.foot.distanceTo(body.hip(leg)) < LegCurve.LENGTH * 0.95 * body.scale) {
+                leg.speed = Vec3.ZERO;                 // going round a corner, it holds on where it is
+                turnKnee(leg, body, rig.pace);
+                continue;
+            }
+            BlockHitResult spot = canStand && !stab && !leg.arm ? footing(player, leg, body, lead(rig, body), held, ceiling) : null;
             if (spot == null) {
                 if (bow.aiming && leg.foot.add(moved).distanceTo(rest) < 0.3 * body.scale) steady(leg, rest);
                 else hang(leg, rest, moved, stab || clutch || bow.aiming ? STAB : player.isInWater() ? WATER : AIR, i);
@@ -200,7 +218,7 @@ final class SpiderStride {
             }
             else walk(player, rig, leg, body, spot, i);
             turnKnee(leg, body, rig.pace);
-            SpiderLegItems.burn(player, leg, held, rig.pace);
+            SpiderLegItems.burn(player, leg, item, rig.pace);
         }
         sway(rig, body, wall || ceiling);
     }
@@ -228,6 +246,7 @@ final class SpiderStride {
             RandomSource random = player.getRandom();
             leg.scatter = new Vec3(random.nextDouble() - 0.5, random.nextDouble() - 0.5, random.nextDouble() - 0.5).scale(0.28 * body.scale);
             leg.pace = 1 / (Mth.clamp(SLOWEST_STEP - speed * 11, QUICKEST_STEP, SLOWEST_STEP) + random.nextDouble() * 0.6);
+            if (rig.sinceGrab > 0 && rig.sinceGrab <= GRABBING) leg.pace = 1 / GRAB_STEP;
             leg.lift = (0.2 + 0.2 * Math.min(1.5, leg.from.distanceTo(target) / body.scale)) * body.scale;
         }
         if (!leg.stepping) {
@@ -273,23 +292,47 @@ final class SpiderStride {
         return leg.from.lerp(target, over).add(leg.normal.scale(high * leg.lift));
     }
 
+    /** The wall being held: which way it is, and how far from the middle of the body. */
+    private record Wall(Vec3 toward, double distance) {
+        /** Null while going round a corner, when there's nothing straight ahead to hold. */
+        static Wall of(Player player) {
+            SpiderClimb.Surfaces near = SpiderClimb.surfaces(player, SpiderClimb.reach(player));
+            return near.wall() ? new Wall(near.toward(), near.gap() + player.getBbWidth() / 2) : null;
+        }
+    }
+
     /** Somewhere real for this foot to stand, or null if there's nothing in reach. */
-    private static BlockHitResult footing(Player player, Leg leg, Body body, Vec3 lead, boolean wall, boolean ceiling, Vec3 toward) {
+    private static BlockHitResult footing(Player player, Leg leg, Body body, Vec3 lead, Wall wall, boolean ceiling) {
         double s = body.scale;
         Vec3 up = new Vec3(0, 1, 0);
         if (ceiling) {
-            return reach(player, body.shoulders, body.at(1.2 * leg.side, leg.front ? 1.25 : -1.1, -0.3).add(lead), up.scale(1.7 * s));
+            for (double wide : SPREAD) {
+                BlockHitResult hold = reach(player, body.shoulders, body.at(1.2 * wide * leg.side, (leg.front ? 1.25 : -1.1) * wide, -0.3).add(lead), up.scale(2.2 * s));
+                if (hold != null) return hold;
+            }
+            return null;
         }
-        if (wall && toward.lengthSqr() > 0) {
+        if (wall != null) {
             // Spread over the wall: left legs on your left as you see it, front legs high.
-            Vec3 along = body.right.subtract(toward.scale(body.right.dot(toward)));
+            Vec3 along = body.right.subtract(wall.toward.scale(body.right.dot(wall.toward)));
             along = along.length() < 0.3 ? body.flatAhead : along.normalize();
-            Vec3 over = body.shoulders.add(along.scale(1.2 * leg.side * s)).add(0, (leg.front ? 0.95 : -0.85) * s, 0).add(lead);
-            return reach(player, body.shoulders, over, toward.scale(1.8 * s));
+            for (double wide : SPREAD) {
+                Vec3 over = body.shoulders.add(along.scale(1.2 * wide * leg.side * s)).add(0, (leg.front ? 0.95 : -0.85) * s, 0).add(lead);
+                BlockHitResult hold = reach(player, body.shoulders, over, wall.toward.scale(wall.distance + 0.4 * s));
+                if (hold == null) hold = hook(player, over.add(wall.toward.scale(wall.distance + 0.3 * s)), s);
+                if (hold != null) return hold;
+            }
+            return null;
         }
         // On the ground all four walk, the front pair wide and ahead so they stay clear of the arms.
         Vec3 over = body.at((leg.front ? 1.2 : 1.1) * leg.side, leg.front ? 0.65 : -0.85, 0.1).add(lead.multiply(1, 0, 1));
         return reach(player, body.shoulders, over, up.scale(-2.0 * s));
+    }
+
+    /** Past the edge of a wall, a foot hooks round it: down onto the top, or up against the underside. */
+    private static BlockHitResult hook(Player player, Vec3 beyond, double s) {
+        BlockHitResult top = clip(player, beyond.add(0, 0.2 * s, 0), beyond.add(0, -1.7 * s, 0));
+        return top != null ? top : clip(player, beyond.add(0, -0.2 * s, 0), beyond.add(0, 1.7 * s, 0));
     }
 
     /** Out sideways first, then toward the surface. Something in the way going out is as good a foothold. */
@@ -311,6 +354,14 @@ final class SpiderStride {
         leg.normal = new Vec3(0, 1, 0);
         leg.foot = rest;
         leg.speed = rest.subtract(leg.footBefore);
+    }
+
+    /** Weaving: quick and exact, but not so exact that it looks like a machine. */
+    private static void follow(Leg leg, Vec3 rest, Vec3 moved) {
+        leg.down = leg.stepping = false;
+        leg.normal = new Vec3(0, 1, 0);
+        leg.foot = leg.foot.add(moved).lerp(rest, 0.8);
+        leg.speed = leg.foot.subtract(leg.footBefore);
     }
 
     /** How a loose foot behaves: how hard it's pulled into place, how much it keeps moving, how far it trails. */

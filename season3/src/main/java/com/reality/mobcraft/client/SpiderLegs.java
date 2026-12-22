@@ -71,6 +71,7 @@ public final class SpiderLegs {
     }
 
     private static void tick(Minecraft client) {
+        SpiderMove.report(client.player);
         if (client.level == null) {
             RIGS.clear();
             return;
@@ -134,6 +135,7 @@ public final class SpiderLegs {
                 draw(brush, skin, body.root(leg), points, body.scale());
                 SpiderLegItems.draw(brush, player, leg, i, SpiderHarness.held(player, i), points, body, rig.bows[i / 2], partial);
             }
+            WebArms.draw(brush, player, partial);
         }
     }
 

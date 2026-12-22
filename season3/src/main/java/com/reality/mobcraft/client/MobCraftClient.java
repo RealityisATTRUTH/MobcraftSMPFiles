@@ -13,6 +13,7 @@ import com.reality.mobcraft.item.Hush;
 import com.reality.mobcraft.item.Tiers;
 import com.reality.mobcraft.item.TomeBinding;
 import com.reality.mobcraft.mixin.client.MultiPlayerGameModeAccessor;
+import com.reality.mobcraft.mob.kit.WebNet;
 import com.reality.mobcraft.net.EssenceOrbPayload;
 import com.reality.mobcraft.net.GhostSyncPayload;
 import com.reality.mobcraft.net.GlowPayload;
@@ -131,6 +132,7 @@ public class MobCraftClient implements ClientModInitializer {
         RabbitDisguise.register();
         EntityRendererRegistry.register(CreeperEssence.ENTITY, context -> new ThrownItemRenderer<>(context, 1.0F, true));
         EntityRendererRegistry.register(GhastWisp.ENTITY, GhastWispRenderer::new);
+        EntityRendererRegistry.register(WebNet.ENTITY, WebNetRenderer::new);
         MobLookLayer.register();
         ColossusRenderer.register();
         ThornCrownLayer.register();
@@ -140,6 +142,7 @@ public class MobCraftClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(GloamwingsClient::tick);
         EvokerChainRenderer.register();
         SpiderLegs.register();
+        WebbedRenderer.register();
         TomeChainRenderer.register();
         TomeWordRenderer.register();
         ShadowHandRenderer.register();

@@ -219,7 +219,7 @@ public final class LegArms {
         boolean climbing = SpiderClimb.holding(player);
         boolean aiming = false;
         for (int pair = 0; pair < 2; pair++) {
-            boolean able = working && target != null && SpiderHarness.canAim(player, pair, climbing) && !(pair == 0 && state.grabbed != null);
+            boolean able = working && target != null && SpiderHarness.canAim(player, pair, climbing) && !(pair == 0 && (state.grabbed != null || WebCast.weaving(player)));
             aiming |= able;
             int leg = SpiderHarness.bowLeg(player, pair);
             boolean ready = able && player.hasLineOfSight(target) && PlayerMob.energy(player) >= SHOT_ENERGY

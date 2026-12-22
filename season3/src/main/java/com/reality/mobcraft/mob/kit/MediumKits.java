@@ -135,19 +135,17 @@ public final class MediumKits {
                 .allies(EntityTypes.SPIDER, EntityTypes.CAVE_SPIDER)
                 .home(p -> p.level().getMaxLocalRawBrightness(p.blockPosition()) <= 7)
                 .onTick(SpiderClimb::tick)
-                .onRemove(SpiderClimb::remove)
+                .onRemove(p -> {
+                    SpiderClimb.remove(p);
+                    WebCast.stop(p);
+                })
                 .onMelee(LegArms::afterHit)
                 .whenHurt(LegArms::afterHurt)
                 .block(LegArms::blocks)
                 .onKey(MediumKits::legKey)
-                .ability(new Move("web_shot", "Web Shot", 15, 10,
-                        Moves.aim(16, (o, t) -> {
-                            Fx.line(o.level(), ParticleTypes.ITEM_COBWEB, o.getEyePosition().add(0, -0.2, 0), t.position().add(0, 0.8, 0), 0.25);
-                            TempBlocks.place(o.level(), t.blockPosition(), web, 100);
-                            TempBlocks.place(o.level(), t.blockPosition().above(), web, 100);
-                            effect(MobEffects.SLOWNESS, 5, 2).give(t);
-                            Fx.soundAt(o.level(), t.position(), SoundEvents.COBWEB_PLACE, 1.5f, 0.8f);
-                        }).and(p -> Fx.sound(p, SoundEvents.SPIDER_AMBIENT, 1.0f, 1.5f))).needsTarget(16))
+                .ability(new Move("web_shot", "Web Shot", 15, 10, WebCast::start)
+                        .only(p -> !LegArms.isHolding(p), "Your legs are full.")
+                        .lostToCurse())
                 .ability(new Move("venom_bite", "Venom Bite", 10, 5,
                         Moves.prime(3, Hit.effects(effect(MobEffects.POISON, 5, 2))
                                         .then((o, t) -> Fx.burst(o.level(), Fx.dust(0x6FA030, 1.2f), t.position().add(0, 1, 0), 25, 0.4, 0.02)))
@@ -155,6 +153,7 @@ public final class MediumKits {
                 .ability(new Move("leg_grab", "Leg Grab", 25, 20, Moves.aim(LegArms.GRAB_RANGE, LegArms::grab))
                         .only(SpiderHarness::worn, "Your legs need a Weaver's Harness for that.")
                         .needsTarget(LegArms.GRAB_RANGE)
+                        .only(p -> !WebCast.weaving(p), "Your legs are busy weaving.")
                         .only(LegArms::canLift, "They're too big to lift.")
                         .lostToCurse())
                 .ultimate("Brood", p -> {

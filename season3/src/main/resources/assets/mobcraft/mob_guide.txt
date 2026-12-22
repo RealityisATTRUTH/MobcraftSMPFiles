@@ -392,10 +392,11 @@
 - Ultimate, U: Outbreak. For 10s, anything that dies within 12 blocks gets back up as a zombie that fights for you for 20s, up to 8 of them. Enemies nearby get Darkness and Hunger.
 # SPIDER
 - Passive: four long legs on your back that everyone can see. They plant on the ground, walls and ceilings around you and walk along as you move. Cobwebs don't slow you. No fall damage up to 8 blocks.
-- Walls: walk into a wall to grab it, then move the way you look. You stay put when you stop. Grabbing a wall while falling stops the fall.
+- Walls: walk into a wall to grab it, then move the way you look. Your legs hold you a little way off it, and you stay put when you stop. Grabbing a wall while falling stops the fall.
 - Ceilings: climb up a wall onto the ceiling, or look up and hold jump under a low one. Going off an edge takes you round it.
+- Edges: fall off something with more than 8 blocks below you and your legs grab the edge by themselves. Walk or jump toward it to get back up. To drop on purpose, sneak once they've caught you, or jump clear.
 - Jump leaps off the way you look. Sneak lets go.
-- Web Shot, R: look at an enemy within 16 blocks and a line of silk wraps them in cobwebs for 5s. 15 energy, 10s cooldown.
+- Web Shot, R: your front legs weave a web in front of you and throw it the way you look. It takes about a second and a half. Whoever it hits is wrapped up and can't move or jump for 4s. Players can swing 6 times to tear free, and fire burns it off. Bosses are only slowed. 15 energy, 10s cooldown.
 - Venom Bite, G: your next hit within 3s gives Poison II for 5s. 10 energy, 5s cooldown.
 - Upgrade: the Weaver's Harness turns your legs to steel and lets each one hold an item. Craft it with 4 iron blocks in the corners, a piston top and bottom, string left and right, and a redstone block in the middle. Right-click it to put it on.
 - Sneak+V opens your legs: 2 front, 2 back, and the harness. Take the harness out to take it off. Front legs hold things up ready, back legs strap them on.

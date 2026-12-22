@@ -1,6 +1,11 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.38
+- The Spider stands off walls and ceilings now, held up by its legs instead of pressed flat against them
+- Fall off an edge with a long drop below and the Spider's legs grab it by themselves. Walk or jump toward it to get back up, or sneak to let go
+- Web Shot is a real web now. The front legs weave it strand by strand, then throw it. It wraps up whoever it hits for 4 seconds, and players can swing 6 times to tear free
+- Web Shot no longer hits instantly, so it can be dodged. It doesn't leave cobwebs behind either
 # Season 3 Beta 5.37
 - The Spider's legs work a bow by hand now. One leg holds it, and the leg beside it takes an arrow, pulls the string back and lets go. Crossbows get cranked and loaded the same way
 - A bow needs the leg beside it empty. With a bow in the front pair and one in the back pair, they take turns

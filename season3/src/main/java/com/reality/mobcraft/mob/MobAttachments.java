@@ -364,5 +364,17 @@ public final class MobAttachments {
             builder -> builder.syncWith(com.reality.mobcraft.mob.kit.SpiderHarness.Aim.STREAM_CODEC, AttachmentSyncPredicate.all())
     );
 
+    /** The game time a Spider started weaving a web, while its front legs are at it (WebCast). */
+    public static final AttachmentType<Long> SPIDER_WEAVE = AttachmentRegistry.create(
+            MobCraft.id("spider_weave"),
+            builder -> builder.syncWith(net.minecraft.network.codec.ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.all())
+    );
+
+    /** Wrapped up in a Spider's web. On anything alive. */
+    public static final AttachmentType<com.reality.mobcraft.mob.kit.Webbed.Web> WEBBED = AttachmentRegistry.create(
+            MobCraft.id("webbed"),
+            builder -> builder.syncWith(com.reality.mobcraft.mob.kit.Webbed.Web.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
     public static void init() {}
 }
