@@ -1,6 +1,9 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.42
+- MobCraft now runs on Minecraft 26.4.1 and 26.4 as well as 26.3. Get the jar that matches your game: a jar for another version now tells you so when the game starts
+- Fixed the energy bar staying hidden if the screen for moving it closed on its own, like when you died
 # Season 3 Beta 5.41
 - New mob: the Ravager. Teammates can ride it, it roars enemies away, and Siege charges straight through dirt, glass and people
 - New mob: the Creaking. It stalks fast while nobody is looking and freezes when they do. A heart you can hide keeps it from being hurt

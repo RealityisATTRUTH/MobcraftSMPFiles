@@ -1,5 +1,6 @@
 package com.reality.mobcraft.client;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -14,8 +15,6 @@ import net.minecraft.network.chat.Component;
  */
 public class HudEditorScreen extends Screen {
 
-    private static boolean open = false;
-
     private final float startX = HudConfig.energyBarX();
     private final float startY = HudConfig.energyBarY();
 
@@ -23,12 +22,11 @@ public class HudEditorScreen extends Screen {
 
     public HudEditorScreen() {
         super(Component.literal("Move Energy Bar"));
-        open = true;
     }
 
     /** True while the editor is showing, so the normal HUD copy hides. */
     public static boolean isOpen() {
-        return open;
+        return Minecraft.getInstance().gui.screen() instanceof HudEditorScreen;
     }
 
     @Override
@@ -39,7 +37,6 @@ public class HudEditorScreen extends Screen {
         int bottom = this.height - 28;
         this.addRenderableWidget(Button.builder(Component.literal("Done"), button -> {
             HudConfig.save();
-            open = false;
             this.minecraft.gui.setScreen(null);
         }).bounds(centerX - 102, bottom, 100, 20).build());
         this.addRenderableWidget(Button.builder(Component.literal("Reset"), button -> {
@@ -52,7 +49,6 @@ public class HudEditorScreen extends Screen {
     @Override
     public void onClose() {
         HudConfig.setEnergyBar(startX, startY);
-        open = false;
         super.onClose();
     }
 
