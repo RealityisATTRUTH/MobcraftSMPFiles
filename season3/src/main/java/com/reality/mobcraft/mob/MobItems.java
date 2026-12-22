@@ -76,6 +76,10 @@ public final class MobItems {
         ITEMS.put(MobType.VINDICATOR, List.of("iron_axe"));
         ITEMS.put(MobType.ALLAY, List.of("amethyst_shard"));
         ITEMS.put(MobType.SNIFFER, List.of("moss_block"));
+        ITEMS.put(MobType.HORSE, List.of("hay_block", "apple", "saddle"));
+        ITEMS.put(MobType.CAMEL, List.of("cactus", "saddle"));
+        ITEMS.put(MobType.STRIDER, List.of("warped_fungus", "string", "saddle"));
+        ITEMS.put(MobType.NAUTILUS, List.of("nautilus_shell", "saddle"));
         // The Endermite gives itself nothing.
         // Axolotl and Villager have no self-give items. Bat has none yet.
     }

@@ -1112,6 +1112,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
         state.setData(MOB, mob);
         SkybreakerClient.extract(entity, state, partialTicks);
         MantleRenderer.extract(entity, state, partialTicks);
+        SaddleLayer.extract(entity, state);
         state.setData(HELMET, !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty());
         state.setData(ThornCrownLayer.WEARING, entity.getItemBySlot(EquipmentSlot.HEAD).is(ThornCrown.ITEM));
         state.setData(REALLY_INVISIBLE, entity.isInvisible());

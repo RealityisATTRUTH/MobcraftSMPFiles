@@ -63,7 +63,12 @@ public enum MobType {
     VINDICATOR("Vindicator", 100, 1.0f),
     ENDERMITE("Endermite", 100, 1.0f),
     ALLAY("Allay", 100, 1.0f),
-    SNIFFER("Sniffer", 100, 1.0f);
+    SNIFFER("Sniffer", 100, 1.0f),
+    // Mounts: teammates ride them without a saddle (see RideKits)
+    HORSE("Horse", 100, 1.0f),
+    CAMEL("Camel", 100, 1.0f),
+    STRIDER("Strider", 100, 1.0f),
+    NAUTILUS("Nautilus", 100, 1.0f);
 
     public final String displayName;
     public final int maxEnergy;

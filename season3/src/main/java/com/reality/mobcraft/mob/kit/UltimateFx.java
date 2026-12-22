@@ -104,6 +104,7 @@ public final class UltimateFx {
     public static boolean isEnemy(ServerPlayer player, Entity entity) {
         if (entity == player || !(entity instanceof LivingEntity living) || !living.isAlive()) return false;
         if (entity instanceof ArmorStand || entity.isAlliedTo(player)) return false;
+        if (com.reality.mobcraft.ride.Saddles.together(player, entity)) return false; // riding, or being ridden
         if (entity instanceof Player other) return !other.isCreative() && !other.isSpectator();
         if (!(entity instanceof Mob mob)) return false;
         if (RtsControl.canCommand(mob, player)) return false;

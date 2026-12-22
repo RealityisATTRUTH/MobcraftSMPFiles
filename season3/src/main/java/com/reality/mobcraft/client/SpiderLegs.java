@@ -279,6 +279,12 @@ public final class SpiderLegs {
 
     // --- Every frame: drawing ------------------------------------------------------------
 
+    /** How far a Spider's body is tipped under a ceiling, 0 to 1. */
+    static float tipped(AvatarRenderState state) {
+        Rig rig = RIGS.get(state.id);
+        return rig == null ? 0 : Mth.clamp(rig.tip / CRAWL_TIP, 0, 1);
+    }
+
     /** Called from the player renderer: tips the body forward under a ceiling, around the shoulders. */
     public static void tipBody(AvatarRenderState state, PoseStack pose) {
         Rig rig = RIGS.get(state.id);

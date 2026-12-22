@@ -136,6 +136,10 @@ public final class EnergyHud {
             case ENDERMITE -> 0xFF5E3A78;      // ender purple
             case ALLAY -> 0xFF57C8F0;          // allay blue
             case SNIFFER -> 0xFFB8402E;        // ancient red
+            case HORSE -> 0xFF8A5A32;          // chestnut
+            case CAMEL -> 0xFFD9A860;          // sand
+            case STRIDER -> 0xFFB03A3A;        // strider red
+            case NAUTILUS -> 0xFFC96A4A;       // shell orange
         };
     }
 

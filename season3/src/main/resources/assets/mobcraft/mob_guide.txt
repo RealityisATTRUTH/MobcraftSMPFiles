@@ -531,3 +531,47 @@
 - Curse: no Dig
 - Drops: 4 sniffer eggs, 8 torchflower seeds
 - Ultimate, U: Ancient Garden. Torchflowers and pitcher plants burst out for 12s. You and teammates within 8 blocks get Regeneration II and Resistance I.
+# HORSE
+- Passive: Jump Boost II, steps up taller blocks, safe falls up to 7 blocks
+- Mount: teammates can right-click you with an empty hand to ride, no saddle needed. Anyone else needs to saddle you first. You do the walking.
+- Gallop, R: Speed III for 6s in a cloud of dust. Your rider gets Strength I. 20 energy, 20s cooldown.
+- Kick, G: kick back with both legs. Enemies behind you take 2 hearts and fly. 10 energy, 5s cooldown.
+- Allies: horses, donkeys, mules, skeleton horses, zombie horses
+- Home: Plains and Savanna: Speed I and double energy regen
+- Self-give: hay bales, apples, saddles
+- Curse: nobody can ride you
+- Drops: 64 leather
+- Ultimate, U: Cavalry Charge. Six skeleton horses gallop beside you for 6s and trample what's in front. You get Speed III and Resistance I, and your rider gets Strength II.
+# CAMEL
+- Passive: 1.35 size, walks up full blocks, safe falls up to 8 blocks
+- Mount: carries two teammates at once, no saddle needed. Anyone else needs to saddle you first.
+- Dash, R: a long, low leap. 20 energy, 15s cooldown.
+- Sand Spit, G: spit sand that blinds whoever it hits for 3s. 10 energy, 6s cooldown.
+- Allies: camels and camel husks
+- Home: Desert: Speed I and double energy regen
+- Self-give: cactus, saddles
+- Curse: only one rider
+- Drops: 32 leather
+- Ultimate, U: Sandstorm. Sand whips round you for 8s. Enemies within 15 blocks get Blindness and Slowness II.
+# STRIDER
+- Passive: walks on lava, Fire Resistance, Speed I on lava. Shivers with Slowness I anywhere else outside the Nether. Hold Sneak to sink into lava and Jump to come back up.
+- Mount: teammates can ride you with no saddle, and riders get Fire Resistance. Anyone else needs to saddle you first.
+- Warm Up, R: you and teammates within 6 blocks get Fire Resistance for 30s and Speed I for 8s. 20 energy, 30s cooldown.
+- Magma Stomp, G: enemies within 5 blocks take 1.5 hearts, bounce back and burn for 4s. 20 energy, 12s cooldown.
+- Allies: striders
+- Home: on lava: double energy regen
+- Self-give: warped fungus, string, saddles
+- Curse: you can't walk on lava, and riders lose their Fire Resistance
+- Drops: 32 string
+- Ultimate, U: Lava Bridge. Lava ahead hardens into a basalt road 3 wide and up to 32 long. It turns back to lava after 20s, so keep moving.
+# NAUTILUS
+- Passive: Water Breathing, and Dolphin's Grace in water
+- Mount: teammates can ride you with no saddle, and riders get Water Breathing. Anyone else needs to saddle you first.
+- Dive, R: shoot through the water the way you're looking. 10 energy, 5s cooldown. Only in water.
+- Shell Spin, G: spin in your shell. Enemies within 4.5 blocks take 2 hearts and get knocked away. 20 energy, 12s cooldown.
+- Allies: nautiluses and zombie nautiluses
+- Home: in water: double energy regen
+- Self-give: nautilus shells, saddles
+- Curse: no Dive
+- Drops: 8 nautilus shells
+- Ultimate, U: Whirlpool. A vortex drags enemies within 14 blocks toward you for 6s, slows them and hurts anyone who reaches the middle.

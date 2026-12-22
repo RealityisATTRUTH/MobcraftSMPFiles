@@ -111,7 +111,10 @@ public final class KitEvents {
         UseEntityCallback.EVENT.register((player, level, hand, target, hitResult) -> {
             if (level.isClientSide()) return InteractionResult.PASS;
             if (!(player instanceof ServerPlayer helper) || !(target instanceof ServerPlayer other)) return InteractionResult.PASS;
-            if (PlayerMob.has(other, MobType.GHAST)) return GhastKit.board(helper, other, hand);
+            // Teammates sit in the Ghast's own seats. A stranger can still use a saddle on it.
+            boolean saddling = helper.getItemInHand(hand).is(net.minecraft.world.item.Items.SADDLE)
+                    || com.reality.mobcraft.ride.Saddles.saddled(other) && !helper.isAlliedTo(other);
+            if (PlayerMob.has(other, MobType.GHAST) && !saddling) return GhastKit.board(helper, other, hand);
             if (!PlayerMob.has(other, MobType.IRON_GOLEM)) return InteractionResult.PASS;
             return IronGolemKit.repairByTeammate(helper, other, hand);
         });

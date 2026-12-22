@@ -15,14 +15,15 @@ import java.util.List;
 /**
  * Blocks a move puts down for a while: wool walls, bamboo cages, snow trails.
  *
- * Only air is ever replaced, so a move can't destroy builds. When the time is
- * up the block goes back to air, but only if it's still the block the move
+ * Only air is ever replaced, so a move can't destroy builds. The one exception is
+ * lava, which the Strider hardens and which comes back. When the time is up the
+ * block goes back to what was there, but only if it's still the block the move
  * placed: a player who broke or changed it keeps what they did. Everything
  * is cleared when the server stops, so no temporary block is saved by mistake.
  */
 public final class TempBlocks {
 
-    private record Placed(ServerLevel level, BlockPos pos, BlockState state, int removeAt) {}
+    private record Placed(ServerLevel level, BlockPos pos, BlockState state, BlockState before, int removeAt) {}
 
     private static final List<Placed> PLACED = new ArrayList<>();
 
@@ -40,7 +41,16 @@ public final class TempBlocks {
     public static boolean place(ServerLevel level, BlockPos pos, BlockState state, int ticks) {
         if (!level.getBlockState(pos).isAir() || !level.isInWorldBounds(pos)) return false;
         level.setBlockAndUpdate(pos, state);
-        PLACED.add(new Placed(level, pos.immutable(), state, level.getServer().getTickCount() + ticks));
+        PLACED.add(new Placed(level, pos.immutable(), state, Blocks.AIR.defaultBlockState(), level.getServer().getTickCount() + ticks));
+        return true;
+    }
+
+    /** Turns a lava block into something solid for a while. It's lava again afterwards. */
+    public static boolean hardenLava(ServerLevel level, BlockPos pos, BlockState state, int ticks) {
+        BlockState lava = level.getBlockState(pos);
+        if (!lava.is(Blocks.LAVA) || !level.isInWorldBounds(pos)) return false;
+        level.setBlockAndUpdate(pos, state);
+        PLACED.add(new Placed(level, pos.immutable(), state, lava, level.getServer().getTickCount() + ticks));
         return true;
     }
 
@@ -58,7 +68,7 @@ public final class TempBlocks {
 
     private static void restore(Placed p) {
         if (p.level().getBlockState(p.pos()) == p.state()) {
-            p.level().setBlockAndUpdate(p.pos(), Blocks.AIR.defaultBlockState());
+            p.level().setBlockAndUpdate(p.pos(), p.before());
         }
     }
 }

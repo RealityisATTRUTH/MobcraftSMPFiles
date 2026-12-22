@@ -3,6 +3,7 @@ package com.reality.mobcraft.mob;
 import com.reality.mobcraft.mob.kit.AxolotlKit;
 import com.reality.mobcraft.mob.kit.EasyKits;
 import com.reality.mobcraft.mob.kit.MediumKits;
+import com.reality.mobcraft.mob.kit.RideKits;
 import com.reality.mobcraft.mob.kit.moves.SimpleKit;
 import com.reality.mobcraft.mob.kit.BatKit;
 import com.reality.mobcraft.mob.kit.BlazeKit;
@@ -97,6 +98,11 @@ public final class MobKits {
         simple(MobType.ENDERMITE, MediumKits.endermite());
         simple(MobType.ALLAY, MediumKits.allay());
         simple(MobType.SNIFFER, MediumKits.sniffer());
+
+        simple(MobType.HORSE, RideKits.horse());
+        simple(MobType.CAMEL, RideKits.camel());
+        simple(MobType.STRIDER, RideKits.strider());
+        simple(MobType.NAUTILUS, RideKits.nautilus());
     }
 
     /** A kit built from shared moves. Its abilities show up in /mobcraftsettings on their own. */

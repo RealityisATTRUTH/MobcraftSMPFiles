@@ -1,6 +1,17 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.33
+- You can ride other players. Right-click someone with a saddle and it goes on their head like a hat, then right-click them again to climb on. They do the walking
+- Sneak to get off. If you're the one being ridden, look up and punch to shake the rider off, and again to take the saddle off. Anyone can take a saddle off by sneaking and right-clicking with an empty hand
+- When someone swims, crawls or glides, the saddle slides onto their back and the rider sits there. On a Spider crossing a ceiling, the rider hangs underneath by the hands
+- Someone with a saddle can ride someone else with a saddle, up to 5 players tall
+- You can't saddle or climb on someone in a fight, unless you're on the same team
+- A saddle stays on through logging out. It drops when its wearer dies, unless the server keeps inventories
+- 4 new mobs that carry teammates without a saddle: Horse, Camel, Strider and Nautilus. The Mob Guide has them all
+- The Strider walks on lava, and its Lava Bridge hardens lava into a road that turns back after 20 seconds
+- Strangers can ride a Ghast if they saddle it. Teammates still use its own seats
+- New mobs have no mob item yet
 # Season 3 Beta 5.32
 - The Spider has four long legs on its back. Each foot finds a real spot on the ground, wall or ceiling, stays planted there and steps when you move on, two at a time like a real spider
 - The Spider sticks to walls and ceilings and stays there when you stop. Before, it only climbed while you walked into a wall

@@ -73,6 +73,10 @@ public final class MobDrops {
         DROPS.put(MobType.VINDICATOR, List.of(new Drop("emerald", 32)));
         DROPS.put(MobType.ALLAY, List.of(new Drop("amethyst_shard", 16)));
         DROPS.put(MobType.SNIFFER, List.of(new Drop("sniffer_egg", 4), new Drop("torchflower_seeds", 8)));
+        DROPS.put(MobType.HORSE, List.of(new Drop("leather", 64)));
+        DROPS.put(MobType.CAMEL, List.of(new Drop("leather", 32)));
+        DROPS.put(MobType.STRIDER, List.of(new Drop("string", 32)));
+        DROPS.put(MobType.NAUTILUS, List.of(new Drop("nautilus_shell", 8)));
         // Axolotl, Bat, Vex and Endermite drop nothing by design.
         // Silverfish, Enderman, Illusioner, Warden, Villager: not on the sheets yet.
     }

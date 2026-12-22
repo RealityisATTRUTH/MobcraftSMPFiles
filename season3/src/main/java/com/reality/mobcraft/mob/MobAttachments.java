@@ -328,5 +328,17 @@ public final class MobAttachments {
             builder -> builder.persistent(net.minecraft.world.item.ItemStack.CODEC)
     );
 
+    /**
+     * The saddle a player wears on their head, so they can be ridden. The item itself, so an
+     * enchanted or renamed one comes back the same. Everyone's game draws it. See ride.Saddles.
+     */
+    public static final AttachmentType<net.minecraft.world.item.ItemStack> SADDLE = AttachmentRegistry.create(
+            MobCraft.id("saddle"),
+            builder -> builder
+                    .persistent(net.minecraft.world.item.ItemStack.CODEC)
+                    .copyOnDeath()
+                    .syncWith(net.minecraft.world.item.ItemStack.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
     public static void init() {}
 }

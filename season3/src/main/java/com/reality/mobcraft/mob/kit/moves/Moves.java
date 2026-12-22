@@ -48,6 +48,7 @@ import java.util.UUID;
  *   cleanse     clears bad effects from you and teammates nearby
  *   pulse       hits every enemy around you
  *   ahead       hits every enemy in front of you, for charges and rams
+ *   behind      the same behind you, for kicks
  *   dash        throws you forward and up
  *   volley      throws snowballs or eggs that hit enemies where they land
  *   summon      mobs that fight for you for a while, with RTS orders
@@ -154,6 +155,17 @@ public final class Moves {
         return player -> {
             LivingEntity target = aimedAt(player, range);
             if (target != null) hit.apply(player, target);
+        };
+    }
+
+    /** The same behind you, for kicks. */
+    public static Move.Action behind(double range, Hit hit) {
+        return player -> {
+            Vec3 look = flatLook(player);
+            for (LivingEntity target : UltimateFx.enemies(player, range)) {
+                Vec3 flat = target.position().subtract(player.position()).multiply(1, 0, 1);
+                if (flat.lengthSqr() < 1.0E-4 || flat.normalize().dot(look) < -0.45) hit.apply(player, target);
+            }
         };
     }
 
