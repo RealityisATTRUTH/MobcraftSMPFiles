@@ -150,7 +150,7 @@ E = 'entity/'
 Q = math.pi / 2
 SIDES = (1, -1)
 HEAD = ('cat_ears', 'goat_horns', 'parrot_wings', 'wolf_hood', 'ancient_moss', 'nautilus_cap')
-LEGS = ('scute_greaves', 'strider_boots', 'woolly_cuffs')
+LEGS = ('scute_greaves', 'strider_boots', 'woolly_cuffs', 'magma_soles')
 ITEMS = {}
 
 
@@ -259,6 +259,14 @@ def _(p):       # the camel's own hump, stood up against the back
 @make('strider_boots',(18,212))
 def _(p):
     for s in SIDES: boot(p,s*2.56,0,0,s)
+@make('magma_soles',(16,212))
+def _(p):       # a boot made of a magma cube's slabs, with the core glowing between them
+    T=(E+'slime/magmacube',64,64)
+    for s in SIDES:
+        at=lambda: p(*T,s*2.95,24.1,0)
+        for low,tall,wide,front,back in ((-1.1,1.1,5.8,-5.4,3.5),(-3,1.2,5.7,-4.6,3.45),(-4.9,1.2,5.6,-3.6,3.4),(-6.8,1.2,5.8,-3.7,3.5)): at().face((8,0,8,8),-wide/2,low,front,wide,tall,back-front)
+        for low,front in ((-1.8,-4.4),(-3.7,-3.4),(-5.6,-3.3)): at().face((28,44,4,4),-2.65,low,front,5.3,.7,3.25-front)
+        for e in SIDES: at().face((9,35,2,1),e*1.3-.65,-2.85,-4.72,1.3,.85,.2)
 @make('nautilus_cap',(12,232))
 def _(p):
     T=(E+'nautilus/nautilus',128,128); j=p(*T,0,-8.2,.3).size(.6)
@@ -331,6 +339,8 @@ for name, (parts, look) in ITEMS.items():
         pivot = (HIPS[where], 12, 0) if where in HIPS else (0, 0, 0)
         save('worn', f'{name}_{where}', elements([p for p in parts if p['limb'] == where], WORN_SCALE, np.array([8, 8, 8]), pivot))
 save('item', 'strider_boots', item_model(boots_icon(), ITEMS['strider_boots'][1]))   # stood apart, so you can see there are two
+apart = [dict(p, t=p['t'] + np.array([1.3, 0, 1.4]) * (1 if p['t'][0] > 0 else -1)) for p in ITEMS['magma_soles'][0]]
+save('item', 'magma_soles', item_model(apart, ITEMS['magma_soles'][1]))
 for name, build in (('allay', allay), ('allay_wing', allay_wing)):
     parts = []
     build(lambda *a: part(parts, *a))

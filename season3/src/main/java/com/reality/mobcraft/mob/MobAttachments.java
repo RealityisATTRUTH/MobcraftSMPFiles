@@ -388,7 +388,19 @@ public final class MobAttachments {
             builder -> builder.syncWith(net.minecraft.network.codec.ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
     );
 
-    /** Swallowed by a Slime. On anything alive. */
+    /** How big a Magma Cube player's cube is and how it holds itself, while they are one. See mob.kit.MagmaCubeKit. */
+    public static final AttachmentType<com.reality.mobcraft.mob.kit.MagmaCubeKit.Shape> MAGMA_SHAPE = AttachmentRegistry.create(
+            MobCraft.id("magma_shape"),
+            builder -> builder.syncWith(com.reality.mobcraft.mob.kit.MagmaCubeKit.Shape.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
+    /** Where a Magma Cube's Meteor is up to. */
+    public static final AttachmentType<com.reality.mobcraft.mob.kit.Meteor.Flight> METEOR = AttachmentRegistry.create(
+            MobCraft.id("meteor"),
+            builder -> builder.syncWith(com.reality.mobcraft.mob.kit.Meteor.Flight.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
+    /** Swallowed by a Slime, or in a Magma Cube's mouth. On anything alive. */
     public static final AttachmentType<com.reality.mobcraft.mob.kit.Engulf.Inside> ENGULFED = AttachmentRegistry.create(
             MobCraft.id("engulfed"),
             builder -> builder.syncWith(com.reality.mobcraft.mob.kit.Engulf.Inside.STREAM_CODEC, AttachmentSyncPredicate.all())

@@ -75,7 +75,8 @@ public enum MobType {
     PHANTOM("Phantom", 100, 1.0f),
     SLIME("Slime", 100, 1.0f),
     RAVAGER("Ravager", 100, 1.0f),
-    CREAKING("Creaking", 100, 1.0f);
+    CREAKING("Creaking", 100, 1.0f),
+    MAGMA_CUBE("Magma Cube", 100, 1.0f);
 
     public final String displayName;
     public final int maxEnergy;

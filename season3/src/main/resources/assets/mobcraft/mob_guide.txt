@@ -738,3 +738,18 @@
 - Drops: 4 resin clumps
 - Ultimate, U: Pale Night. For 12s pale oaks rise around you and enemies within 20 blocks can barely see. Look at a tree and press R to step into it, clawing enemies beside it for 2 hearts. The trees aren't solid, so you can hide in them.
 - Mob item: Creaking Heart. Goes on a chestplate: 30% less damage from anyone while no enemy player within 32 blocks is looking at you. Drops when another player kills you.
+
+# MAGMA_CUBE
+- Energy: 100, 1 per second
+- Magma head: your head is a magma cube, face and all. It stays shut on the ground and springs open in the air, with the core glowing inside. A helmet fits over it.
+- Passive: fire and lava can't hurt you, and you swim in lava like water. No fall damage.
+- Weakness: cold. Freezing does 3 times the damage, and a Frozen Jack slows you for 8s instead of 4s.
+- Lava Leap, R: a long jump forward, longer still out of lava. Enemies within 3 blocks of where you land burn for 3s. 15 energy, 6s cooldown.
+- Chomp, G: look at an enemy within 4 blocks. You swell into a big cube, catch them in your open mouth and slam it shut: 2.5 hearts, burning for 5s, and they're spat out the way you look. 30 energy, 15s cooldown. Anything too big to fit still gets bitten.
+- Home: Basalt Deltas: double energy regen
+- Allies: magma cubes, slimes and sulfur cubes
+- Self-give: magma cream
+- Curse: you can't use Chomp, and fire and lava hurt you again
+- Drops: 64 magma cream
+- Ultimate, U: Meteor. The ground cracks open under you and you swell into a giant cube 8 blocks wide, climb high above the spot you're looking at, up to 40 blocks away, hang there with your shell open, then crash down. 5 hearts to enemies within 3.5 blocks, 3 hearts within 8, and everyone hit is thrown and burns for 5s. A ring of fire shows where you'll land, so they have about 3 and a half seconds to run. Under a low roof you don't go as high.
+- Mob item: Magma Soles. Goes on boots: landing from 4 blocks or higher sets enemies within 3 blocks on fire for 4s. The fall still hurts you. Drops when another player kills you.

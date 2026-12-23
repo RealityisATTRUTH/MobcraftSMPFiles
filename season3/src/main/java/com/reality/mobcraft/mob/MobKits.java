@@ -2,6 +2,7 @@ package com.reality.mobcraft.mob;
 
 import com.reality.mobcraft.mob.kit.AxolotlKit;
 import com.reality.mobcraft.mob.kit.EasyKits;
+import com.reality.mobcraft.mob.kit.MagmaCubeKit;
 import com.reality.mobcraft.mob.kit.MediumKits;
 import com.reality.mobcraft.mob.kit.RideKits;
 import com.reality.mobcraft.mob.kit.moves.SimpleKit;
@@ -114,6 +115,7 @@ public final class MobKits {
         simple(MobType.SLIME, HardKits.slime());
         simple(MobType.RAVAGER, RavagerKit.ravager());
         simple(MobType.CREAKING, CreakingKit.creaking());
+        simple(MobType.MAGMA_CUBE, MagmaCubeKit.magmaCube());
     }
 
     /** A kit built from shared moves. Its abilities show up in /mobcraftsettings on their own. */

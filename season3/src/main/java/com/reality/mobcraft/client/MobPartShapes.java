@@ -337,6 +337,13 @@ final class MobPartShapes {
                 .box(32, 8, 0, -3, -3.5, 1, 1, 1).moves(MobParts.jelly());
         look("slime", "slime/slime", 64, 32).asHead().clear().head(0, 0, 0).size(1.08).box(0, 0, -4, -8, -4, 8, 8, 8).moves(MobParts.jelly());
 
+        // The magma cube is the player's head too. Its slabs come apart in the air and the core shows.
+        Look magma = look("magma_cube", "slime/magmacube", 64, 64).asHead().glowing();
+        for (int i = 0; i < 8; i++) {
+            magma.head(0, 0, 0).size(1.08).box(i < 4 ? 0 : 32, i < 4 ? i * 9 : (i - 4) * 9, -4, -8 + i, -4, 8, 1, 8).moves(MobParts.slab(7 - i));
+        }
+        magma.head(0, 0, 0).size(1.08).box(24, 40, -2, -6, -2, 4, 4, 4).moves(MobParts.core(-4));
+
         Look creaking = look("creaking", "creaking/creaking", 64, 64);
         creaking.pair((look, side) -> look.head(side * 2.5, -6.5, 0.5).size(1)
                 .box(side > 0 ? 12 : 34, side > 0 ? 40 : 12, side > 0 ? 0 : -9, -13, 0, 9, 14, 0).moves(MobParts.creak()));

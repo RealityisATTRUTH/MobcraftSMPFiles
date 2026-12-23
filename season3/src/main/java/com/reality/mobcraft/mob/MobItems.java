@@ -85,6 +85,7 @@ public final class MobItems {
         ITEMS.put(MobType.WITHER_SKELETON, List.of("coal", "bone"));
         ITEMS.put(MobType.PHANTOM, List.of("phantom_membrane"));
         ITEMS.put(MobType.SLIME, List.of("slime_ball"));
+        ITEMS.put(MobType.MAGMA_CUBE, List.of("magma_cream"));
         ITEMS.put(MobType.RAVAGER, List.of("saddle"));
         ITEMS.put(MobType.CREAKING, List.of("pale_oak_log"));
         // The Endermite gives itself nothing.

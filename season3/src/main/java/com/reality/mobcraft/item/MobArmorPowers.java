@@ -6,6 +6,7 @@ import com.reality.mobcraft.mob.kit.CreakingKit;
 import com.reality.mobcraft.mob.kit.KitUtil;
 import com.reality.mobcraft.mob.kit.UltimateFx;
 import com.reality.mobcraft.mob.kit.moves.Fx;
+import com.reality.mobcraft.mob.kit.moves.GroundFx;
 import com.reality.mobcraft.mob.kit.moves.Moves;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
@@ -69,6 +70,9 @@ public final class MobArmorPowers {
     private static final int SHIELD_DOWN = 3 * SECOND;
     private static final float CROSSBOW_TIME = 0.75f;
     private static final double SLIDE_SPEED = 0.12;
+    private static final double STOMP_FALL = 4;
+    private static final double STOMP_RADIUS = 3;
+    private static final int STOMP_BURN = 4;                // seconds
     private static final int CHARGED_HITS = 3;
     private static final int STRUCK_TICKS = SECOND;        // how long it takes the fire of a strike to be put out
     private static final float ZAP_DAMAGE = 4;
@@ -79,6 +83,8 @@ public final class MobArmorPowers {
     private static final Map<UUID, Set<UUID>> WARNED = new HashMap<>();
     /** Hits each Storm Coils wearer has left. */
     private static final Map<UUID, Integer> CHARGE = new HashMap<>();
+    /** How far each Magma Soles wearer has fallen so far. */
+    private static final Map<UUID, Double> FALLS = new HashMap<>();
     private static final KitUtil.Timers STRUCK = new KitUtil.Timers();
     private static boolean zapping;
 
@@ -100,6 +106,8 @@ public final class MobArmorPowers {
         AllayHelper.tick(player);
         if (MobArmor.wears(player, MobArmor.STORM_COILS)) coils(player);
         else CHARGE.remove(player.getUUID());
+        if (MobArmor.wears(player, MobArmor.MAGMA_SOLES)) stomp(player);
+        else FALLS.remove(player.getUUID());
         // The sliding itself happens on the player's own game. From here it's a fall this slow.
         if (MobArmor.wears(player, MobArmor.SPINNERET) && player.getKnownMovement().y >= -SLIDE_SPEED * 1.5) player.resetFallDistance();
         MobArmor.Piece head = MobArmor.get(player.getItemBySlot(EquipmentSlot.HEAD).get(ModItems.ARMOR_UPGRADE));
@@ -127,6 +135,7 @@ public final class MobArmorPowers {
     static void forget(ServerPlayer player) {
         WARNED.remove(player.getUUID());
         CHARGE.remove(player.getUUID());
+        FALLS.remove(player.getUUID());
         STRUCK.stop(player);
         AllayHelper.forget(player);
     }
@@ -182,6 +191,23 @@ public final class MobArmorPowers {
                 }
             }
         }
+    }
+
+    // --- Boots ---------------------------------------------------------------------------------
+
+    /** Landing after a long enough fall burns everyone close by. The fall still hurts the wearer as usual. */
+    private static void stomp(ServerPlayer player) {
+        if (!player.onGround()) {
+            FALLS.put(player.getUUID(), player.isInWater() ? 0 : (double) player.fallDistance);
+            return;
+        }
+        Double fell = FALLS.remove(player.getUUID());
+        if (fell == null || fell < STOMP_FALL) return;
+        Moves.pulse(STOMP_RADIUS, (owner, target) -> target.igniteForSeconds(STOMP_BURN)).run(player);
+        Fx.shockwave(player, ParticleTypes.FLAME, STOMP_RADIUS, 4);
+        GroundFx.cracks(player, player.position(), 4, STOMP_RADIUS, 40);
+        Fx.sound(player, SoundEvents.FIRECHARGE_USE, 1, 0.7f);
+        Fx.sound(player, SoundEvents.MACE_SMASH_GROUND, 0.7f, 0.8f);
     }
 
     // --- Damage --------------------------------------------------------------------------------------

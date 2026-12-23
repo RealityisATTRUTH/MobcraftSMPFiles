@@ -5,6 +5,7 @@ import com.reality.mobcraft.AntiCheat;
 import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.effect.ModEffects;
 import com.reality.mobcraft.mob.MobType;
+import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.KitUtil;
 import com.reality.mobcraft.mob.kit.UltimateFx;
 import com.reality.mobcraft.mob.kit.moves.Fx;
@@ -161,7 +162,10 @@ public final class MobThrowables {
         level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 0.6, at.z, 90, 1.1, 0.6, 1.1, 0.12);
         level.sendParticles(Fx.block(Blocks.PACKED_ICE), at.x, at.y + 0.4, at.z, 30, 0.9, 0.3, 0.9, 0.1);
         level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.3, at.z, 10, 0.5, 0.2, 0.5, 0.08);
-        Hit freeze = Hit.freeze(8).then(Hit.effects(Hit.effect(MobEffects.SLOWNESS, 4, 4))); // frost thaws two ticks at a time
+        Hit crawl = Hit.effects(Hit.effect(MobEffects.SLOWNESS, 4, 4));
+        Hit longCrawl = Hit.effects(Hit.effect(MobEffects.SLOWNESS, 8, 4)); // cold is what a Magma Cube can't stand
+        Hit freeze = Hit.freeze(8) // frost thaws two ticks at a time
+                .then((thrower, frozen) -> (frozen instanceof Player player && PlayerMob.has(player, MobType.MAGMA_CUBE) ? longCrawl : crawl).apply(thrower, frozen));
         for (LivingEntity enemy : enemiesIn(level, owner, at, FROST_RADIUS, 2)) freeze.apply(owner, enemy);
         if (directHit != null) freeze.apply(owner, directHit);
         BlockState snow = Blocks.SNOW.defaultBlockState();

@@ -21,6 +21,7 @@
     "LastHurtAccessor",
     "ride.RidePlayersMixin",
     "ride.SeatMixin",
+    "ride.LavaSwimMixin",
     "ride.LavaWalkMixin",
     "ride.HeatproofMixin",
     "ride.RiderSaveMixin",

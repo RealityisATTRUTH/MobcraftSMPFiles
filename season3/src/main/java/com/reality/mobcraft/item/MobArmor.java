@@ -36,6 +36,7 @@ public final class MobArmor {
     public static final String SPINNERET = "spinneret";
     public static final String STRIDER_BOOTS = "strider_boots";
     public static final String WOOLLY_CUFFS = "woolly_cuffs";
+    public static final String MAGMA_SOLES = "magma_soles";
 
     /** One of them. The name and what it does are for tooltips. */
     public record Piece(String id, EquipmentSlot slot, String name, List<String> does, Item item) {}
@@ -65,6 +66,7 @@ public final class MobArmor {
         add(MobType.SPIDER, SPINNERET, EquipmentSlot.LEGS, "Spinneret", "Cobwebs don't slow you", "Press against a wall to slide down it");
         add(MobType.STRIDER, STRIDER_BOOTS, EquipmentSlot.FEET, "Strider Boots", "Walk on lava. Sneak to sink into it");
         add(MobType.SHEEP, WOOLLY_CUFFS, EquipmentSlot.FEET, "Woolly Cuffs", "Silent steps: wardens and sculk sensors can't hear them");
+        add(MobType.MAGMA_CUBE, MAGMA_SOLES, EquipmentSlot.FEET, "Magma Soles", "Land from 4 blocks or higher to burn enemies around you");
     }
 
     private MobArmor() {}

@@ -30,6 +30,7 @@ import java.util.function.Consumer;
  *
  *   later      runs something a few ticks from now, for ultimates that come in
  *              waves. Skipped if the player has died or left by then.
+ *   soon       the same for scenery, whatever happens to the player.
  *   temporary  mobs an ultimate summons go away on their own after a while.
  *              If the server stops first, they're removed then.
  *   enemies    who an ultimate hits: other players not on your team, hostile
@@ -43,8 +44,11 @@ public final class UltimateFx {
 
     private record Temp(Entity entity, int at) {}
 
+    private record Step(int at, Runnable run) {}
+
     private static final List<Task> TASKS = new ArrayList<>();
     private static final List<Temp> TEMPS = new ArrayList<>();
+    private static final List<Step> STEPS = new ArrayList<>();
 
     private UltimateFx() {}
 
@@ -54,12 +58,18 @@ public final class UltimateFx {
             for (Temp temp : TEMPS) temp.entity().discard();
             TEMPS.clear();
             TASKS.clear();
+            STEPS.clear();
         });
     }
 
     /** Runs this in the given ticks with the player, if they're still alive and online. */
     public static void later(ServerPlayer player, int ticks, Consumer<ServerPlayer> run) {
         TASKS.add(new Task(KitUtil.now(player) + Math.max(1, ticks), player.getUUID(), run));
+    }
+
+    /** Runs this in the given ticks whatever happens to the player, for scenery that has to finish moving. */
+    public static void soon(ServerLevel level, int ticks, Runnable run) {
+        STEPS.add(new Step(level.getServer().getTickCount() + Math.max(1, ticks), run));
     }
 
     /** This entity goes away after the given ticks. */
@@ -84,6 +94,11 @@ public final class UltimateFx {
                 if (player == null || !player.isAlive()) continue;
                 task.run().accept(player);
             }
+        }
+        if (!STEPS.isEmpty()) {
+            List<Step> due = STEPS.stream().filter(step -> now >= step.at()).toList();
+            STEPS.removeAll(due);
+            for (Step step : due) step.run().run();
         }
         if (!TEMPS.isEmpty()) {
             Iterator<Temp> it = TEMPS.iterator();

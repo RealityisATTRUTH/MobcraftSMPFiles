@@ -460,6 +460,31 @@ public final class MobParts {
     }
 
     /**
+     * One slab of a magma cube for a head, `below` slabs up from the neck. They lie shut, breathe a little, and come
+     * apart whenever the player is off the ground.
+     */
+    static Motion slab(int below) {
+        return (j, s, t) -> j.part.y -= below * MagmaShape.GAP * slabsOpen(s, t);
+    }
+
+    /** The glowing middle of it, which grows into the space. */
+    static Motion core(double middle) {
+        return (j, s, t) -> {
+            float open = slabsOpen(s, t);
+            float grown = 1 + 0.6f * open, taller = 1 + 1.6f * open;
+            j.part.xScale *= grown;
+            j.part.yScale *= taller;
+            j.part.zScale *= grown;
+            j.part.y += (float) middle * (1 - taller) - 3.5f * MagmaShape.GAP * open;
+        };
+    }
+
+    private static float slabsOpen(AvatarRenderState state, float t) {
+        float air = Mth.clamp((Math.abs(jump(state)) - 0.06f) * 2.4f, 0, 1);
+        return cursed(state) ? 0 : Math.max(air, 0.07f + 0.05f * Mth.sin(t * 0.1f));
+    }
+
+    /**
      * A wing, folded at rest and beating in flight. Angles are for the left wing and mirror on the right: roll is
      * how far it's turned down from straight out, sweep is how far it points behind.
      */

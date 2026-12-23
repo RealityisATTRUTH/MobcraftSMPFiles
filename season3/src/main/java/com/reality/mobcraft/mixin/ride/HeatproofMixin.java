@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A Strider doesn't catch fire, so walking on lava doesn't fill the screen with flames. */
+/** Striders and Magma Cubes don't catch fire, so being on lava doesn't fill the screen with flames. */
 @Mixin(Entity.class)
 public abstract class HeatproofMixin {
 

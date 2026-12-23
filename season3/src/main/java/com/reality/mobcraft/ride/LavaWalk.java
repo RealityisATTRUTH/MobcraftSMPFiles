@@ -22,22 +22,31 @@ public final class LavaWalk {
 
     private LavaWalk() {}
 
-    /** Lava and fire don't touch a Strider, unless it's cursed. */
+    /** Lava and fire don't touch a Strider or a Magma Cube, unless it's cursed. */
     public static boolean heatproof(Player player) {
+        return isStrider(player) || swimsInLava(player);
+    }
+
+    /** A Magma Cube goes into lava instead of over it, and swims in it like water. */
+    public static boolean swimsInLava(Player player) {
+        return PlayerMob.has(player, MobType.MAGMA_CUBE) && !PlayerMob.isCursed(player);
+    }
+
+    private static boolean isStrider(Player player) {
         return PlayerMob.has(player, MobType.STRIDER) && !PlayerMob.isCursed(player);
     }
 
     public static boolean canStand(Player player) {
-        return (heatproof(player) || MobArmor.wears(player, MobArmor.STRIDER_BOOTS)) && !player.isShiftKeyDown() && !under(player);
+        return (isStrider(player) || MobArmor.wears(player, MobArmor.STRIDER_BOOTS)) && !player.isShiftKeyDown() && !under(player);
     }
 
     /** What they stand on. */
     public static VoxelShape top(Player player) {
-        return heatproof(player) ? STRIDER_TOP : BOOTS_TOP;
+        return isStrider(player) ? STRIDER_TOP : BOOTS_TOP;
     }
 
     private static boolean under(Player player) {
         double intoBlock = player.getY() - Math.floor(player.getY());
-        return intoBlock < (heatproof(player) ? SURFACE : CLEAR) / 16 - 0.01 && player.level().getFluidState(player.blockPosition()).is(FluidTags.LAVA);
+        return intoBlock < (isStrider(player) ? SURFACE : CLEAR) / 16 - 0.01 && player.level().getFluidState(player.blockPosition()).is(FluidTags.LAVA);
     }
 }

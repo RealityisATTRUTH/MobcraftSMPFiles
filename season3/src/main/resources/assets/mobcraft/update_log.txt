@@ -1,6 +1,13 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.49
+- New mob, the Magma Cube! It's its own mob, not a Slime variant. Its head is a magma cube that springs open in the air
+- Lava Leap: a long jump, even out of lava, that burns whoever is around when you land
+- Chomp: swell into a big cube, catch an enemy in your open mouth and slam it shut
+- Ultimate, Meteor: the ground cracks open, you swell into a giant cube 8 blocks wide, climb into the sky and crash down on the ring of fire
+- Fire and lava can't hurt it, and it swims in lava like water. Cold is its weakness
+- Its mob item is Magma Soles, for boots: land from 4 blocks or higher and enemies around you burn
 # Season 3 Beta 5.48
 - 18 new mob items for armor, dropped when a player kills that mob. Put one on a piece of armor in a crafting grid and you can see it on you
 - Helmet: Cat Ears, Goat Horns, Parrot Wings, Wolf Hood, Ancient Moss and Nautilus Cap

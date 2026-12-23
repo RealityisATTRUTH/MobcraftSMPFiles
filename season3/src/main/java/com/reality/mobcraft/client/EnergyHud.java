@@ -147,6 +147,7 @@ public final class EnergyHud {
             case SLIME -> 0xFF76BE6D;          // slime green
             case RAVAGER -> 0xFF7A7269;        // hide gray
             case CREAKING -> 0xFFFF7A1E;       // resin eyes
+            case MAGMA_CUBE -> 0xFFE8501A;     // glowing core
         };
     }
 

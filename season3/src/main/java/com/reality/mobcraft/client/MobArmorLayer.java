@@ -58,6 +58,7 @@ public final class MobArmorLayer extends RenderLayer<AvatarRenderState, PlayerMo
             MobArmor.SCUTE_GREAVES, List.of(Limb.LEFT_LEG, Limb.RIGHT_LEG),
             MobArmor.STRIDER_BOOTS, List.of(Limb.LEFT_LEG, Limb.RIGHT_LEG),
             MobArmor.WOOLLY_CUFFS, List.of(Limb.LEFT_LEG, Limb.RIGHT_LEG),
+            MobArmor.MAGMA_SOLES, List.of(Limb.LEFT_LEG, Limb.RIGHT_LEG),
             MobArmor.LITTLE_ALLAY, List.of());
 
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};

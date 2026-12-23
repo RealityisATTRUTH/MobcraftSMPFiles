@@ -67,6 +67,10 @@
     {
       "type": "minecraft:single",
       "resource": "minecraft:entity/wolf/wolf_ashen"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/slime/magmacube"
     }
   ]
 }
