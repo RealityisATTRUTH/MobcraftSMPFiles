@@ -147,3 +147,4 @@ Every saved version and the commit that holds it, oldest first. Check one out wi
 | beta 5.44 | `736a39c` | 2026-12-22 |
 | beta 5.45 | `5c732dd` | 2026-12-22 |
 | beta 5.46 | `3cd886e` | 2026-12-22 |
+| beta 5.48 (with 5.47) | `a338e92` | 2026-12-22 |
