@@ -297,6 +297,7 @@
 - Curse: no Wool Wall
 - Drops: 64 white wool, 32 raw mutton
 - Ultimate, U: Rainbow Fleece. Rings of rainbow color spread round you for 8s. You and teammates within 8 blocks get Regeneration II and Resistance I.
+- Mob item: Woolly Cuffs. Goes on boots: your steps make no sound, and wardens and sculk sensors can't feel them. Drops when another player kills you.
 # SQUID
 - Arms: six arms hang from your back and drift about.
 - Passive: Water Breathing, Dolphin's Grace in water. After 2 minutes out of water and rain you dry out: half a heart every 2 seconds until wet.
@@ -308,6 +309,7 @@
 - Curse: no Ink Cloud, and you dry out twice as fast
 - Drops: 64 ink sacs
 - Ultimate, U: Abyss. A huge cloud of ink and glow ink. Enemies within 10 blocks get Blindness and Darkness for 8s, and glow so you can see them.
+- Mob item: Ink Bladder. Throw it: it bursts into a cloud of ink 4 blocks wide for 2s, and enemies inside get Blindness for 4s. Blinded monsters lose their target. 6s cooldown. Drops when another player kills you.
 # FISH
 - Fins: a fin on your head, one on each side of it, and a tail that swishes.
 - Passive: tiny, instant respawn, Water Breathing, Dolphin's Grace in water. Slowness III on land.
@@ -331,6 +333,7 @@
 - Curse: no Shell Up
 - Drops: 16 turtle scutes, 64 seagrass
 - Ultimate, U: Tidal Shell. A wave splashes out. You and teammates within 8 blocks get Resistance II and Regeneration II for 10s and Water Breathing for a minute.
+- Mob item: Turtle Shell. Goes on a chestplate: hits from behind do half damage. Drops when another player kills you.
 # SNOW_GOLEM
 - Snowman: a carved pumpkin sits on your head, and you have a snow body with buttons and two stick arms with twig fingers.
 - Passive: never freezes. Melts in hot biomes, water and rain: half a heart every 2 seconds.
@@ -342,6 +345,7 @@
 - Curse: melts everywhere, no Snowball Storm
 - Drops: 64 snowballs and a carved pumpkin
 - Ultimate, U: Blizzard. A storm of snow for 8s. Enemies within 12 blocks freeze like in powder snow and slow to a crawl.
+- Mob item: Frozen Jack, a pumpkin caked in snow. Throw it: enemies within 3 blocks freeze and get Slowness IV for 4s. It leaves snow that melts after 8s. 6s cooldown. Drops when another player kills you.
 # CAT
 - Ears and tail: ears that twitch and a long tail that curls slowly.
 - Passive: half size, no fall damage. Creepers and phantoms won't go after you.
@@ -353,6 +357,7 @@
 - Curse: creepers and phantoms come for you again
 - Drops: 64 string
 - Ultimate, U: Nine Lives. For 20s, the next hit that would kill you misses: you vanish and reappear behind whoever made it. You also turn invisible with Speed II for 5s.
+- Mob item: Cat Ears. Goes on a helmet: creepers and phantoms leave you alone. Drops when another player kills you.
 # PARROT
 - Feathers: a red crest, a beak, a tail, and bright wings that fold on your back and open when you fly.
 - Passive: tiny, flies at walking speed, no fall damage, instant respawn
@@ -364,6 +369,7 @@
 - Curse: can't fly
 - Drops: 32 feathers
 - Ultimate, U: Parrot Party. Music notes spin round you for 8s. Enemies within 10 blocks get Nausea and Slowness II, and mobs nearby stop going after you.
+- Mob item: Parrot Wings, a feathered wing on each side of a helmet. They squawk when an enemy comes up behind you within 10 blocks. Monsters only count when they're after you. Drops when another player kills you.
 # PANDA
 - Ears: round black ears and a stub of a tail.
 - Passive: 1.2 size. A personality is picked when you become the Panda: aggressive gives Strength I, lazy Regeneration I, playful Speed I.
@@ -399,6 +405,7 @@
 - Curse: no Ram
 - Drops: 2 goat horns, 32 raw mutton
 - Ultimate, U: Mountain's Call. A great horn blast and a ring of stone. Every enemy within 10 blocks is thrown away and takes 2 hearts.
+- Mob item: Goat Horns. Goes on a helmet: sprint into an enemy to ram them back about 5 blocks, for 1 heart. 3s cooldown. Drops when another player kills you.
 # ZOMBIE
 - Torn shirt: strips of a zombie's shirt hang from your belt.
 - Passive: undead, with 4 extra armor. Your form follows where you stand. In a desert or badlands you're a Husk and your hits give Hunger, in water you're a Drowned and breathe, and in the Nether you're a Zombified Piglin with Fire Resistance.
@@ -433,6 +440,7 @@
 - Curse: you can't hold on to walls or ceilings, and your legs hang limp and do nothing with what they hold
 - Drops: 64 string, 16 spider eyes, plus your harness and everything it holds
 - Ultimate, U: Brood. Webs cover the ground around you for 10s, and 8 cave spiders hunt your enemies for 12s.
+- Mob item: Spinneret. Goes on leggings: cobwebs don't slow you, and pressing against a wall as you fall lets you slide down it with no fall damage. Drops when another player kills you.
 # WOLF
 - Ears and tail: ears, and a tail that wags.
 - Passive: half size, Speed I
@@ -444,6 +452,7 @@
 - Curse: no wolves answer your Howl
 - Drops: 32 bones
 - Ultimate, U: Pack Hunt. 10 wolves close in from all sides for 15s. Enemies within 24 blocks glow, and you get Speed II.
+- Mob item: Wolf Hood, a wolf's head and pelt worn over a helmet. Your pets hit 25% harder, and wild wolves leave you alone. Drops when another player kills you.
 # FOX
 - Ears and tail: ears with black tips and a big orange tail.
 - Passive: half size, Night Vision, fast sneaking, no fall damage up to 8 blocks
@@ -491,6 +500,7 @@
 - Curse: no Roll Up
 - Drops: 8 armadillo scutes
 - Ultimate, U: Living Boulder. You roll the way you look for 8s with Resistance II, and anything you touch is thrown aside and takes 1.5 hearts.
+- Mob item: Scute Greaves. Goes on leggings: 40% less damage while you sneak. Drops when another player kills you.
 # DOLPHIN
 - Tail: a dolphin's tail that beats up and down, faster when you move.
 - Passive: Water Breathing, Dolphin's Grace in water. Teammates swimming within 10 blocks get Dolphin's Grace too. After 2 minutes out of water and rain you dry out.
@@ -502,6 +512,7 @@
 - Curse: teammates don't get your Dolphin's Grace
 - Drops: 32 raw cod
 - Ultimate, U: Pod Rush. 6 dolphins join you for 12s. You and teammates within 12 blocks are pulled through the water the way you look for 6s, with Dolphin's Grace II, Speed II and Water Breathing.
+- Mob item: Tide Pearl. Brew it into an Awkward Potion: Potion of Tides, Dolphin's Grace and Water Breathing for 3:00. Drops when another player kills you.
 # HOGLIN
 - Tusks and mane: a snout, long tusks that bend up, ears and a dark mane down your back. You look like a zoglin while cursed.
 - Passive: 1.25 size, half knockback. Warped fungus within 7 blocks scares you: Weakness I.
@@ -525,6 +536,7 @@
 - Curse: Brew always goes wrong and gives you a hex, and magic does full damage
 - Drops: 32 redstone, 32 glowstone dust, 16 sugar
 - Ultimate, U: Coven. 3 witches fight for you for 15s, and you throw 5 hexes at once every 2s for 8s.
+- Mob item: Witch's Hat, your own hat with a gold buckle. Brew it into an Awkward Potion: Potion of Mischief, one good effect at random at level II for 1:00: Speed, Strength, Regeneration, Haste, Jump Boost or Resistance. Drops when another player kills you.
 # PILLAGER
 - Nose and coat: a pillager's nose and the torn bottom of its coat.
 - Volley, R: while holding a crossbow, 4 fans of 5 arrows fire in 2s. 25 energy, 40s cooldown.
@@ -535,6 +547,7 @@
 - Curse: no Volley
 - Drops: 64 arrows, 1 ominous banner. The Evoker can wear the banner for Raid Captain.
 - Ultimate, U: Raid Night. 4 pillagers, 2 vindicators and a ravager march in for 20s. Enemies within 16 blocks get Darkness and glow.
+- Mob item: Raider's Quiver. Goes on leggings: crossbows load 25% faster. Drops when another player kills you.
 # VINDICATOR
 - Nose and coat: a vindicator's nose and the bottom of its coat.
 - Cleave, R: a wide red axe swing. Enemies in front take 3 hearts and are knocked back. 20 energy, 8s cooldown.
@@ -545,6 +558,7 @@
 - Curse: you can't hit with an axe
 - Drops: 32 emeralds
 - Ultimate, U: Breach. You charge forward, wooden doors within 5 blocks smash open, and enemies around you are thrown away for 3 hearts. You get Strength II and Resistance I for 8s.
+- Mob item: Cracked Axe. Brew it into an Awkward Potion: Potion of Fury, Strength II and Speed I for 0:45. The catch is Reckless: whoever drinks it takes 25% more damage from everyone. Drops when another player kills you.
 # ENDERMITE
 - Endermite: a little endermite crawls round and round your body, faster when you walk.
 - Passive: tiny, instant respawn. Wild endermen within 12 blocks attack you.
@@ -556,6 +570,7 @@
 - Curse: no Blink
 - Drops: nothing
 - Ultimate, U: Infestation. 12 endermites hunt for you for 15s, and wild endermen within 32 blocks attack your enemies instead of you.
+- Mob item: Blink Mite. Throw it: whoever it hits is teleported up to 8 blocks away, to a random safe spot. Wardens and bosses don't move. 3s cooldown. Drops when another player kills you.
 # ALLAY
 - Wings: glowing blue wings that fold on your back and flutter when you fly.
 - Passive: tiny, flies at walking speed, no fall damage, instant respawn
@@ -567,6 +582,7 @@
 - Curse: you can't fly
 - Drops: 16 amethyst shards
 - Ultimate, U: Choir. 6 allays fly round you for 8s. You and teammates within 12 blocks heal a heart a second and get 2 hearts of absorption.
+- Mob item: Little Allay. Goes on a chestplate: it flies around you, and fetches items from up to 6 blocks away one at a time. It leaves what you dropped yourself. Drops when another player kills you.
 # SNIFFER
 - Ears and moss: big floppy red ears and a back covered in moss.
 - Passive: 1.6 size, 5 extra hearts, barely knocked back, steps up full blocks, but 15% slower
@@ -578,6 +594,7 @@
 - Curse: no Dig
 - Drops: 4 sniffer eggs, 8 torchflower seeds
 - Ultimate, U: Ancient Garden. Torchflowers and pitcher plants burst out for 12s. You and teammates within 8 blocks get Regeneration II and Resistance I.
+- Mob item: Ancient Moss, with a torchflower growing on it. Goes on a helmet: suspicious sand and gravel within 12 blocks sparkles, even when it is buried. Only you see it. Drops when another player kills you.
 # HORSE
 - Mane and tail: ears, a mane down the back of your head and a long tail.
 - Passive: Jump Boost II, steps up taller blocks, safe falls up to 7 blocks
@@ -603,6 +620,7 @@
 - Curse: only one rider
 - Drops: 32 leather
 - Ultimate, U: Sandstorm. Sand whips round you for 8s. Enemies within 15 blocks get Blindness and Slowness II.
+- Mob item: Camel Hump. Goes on a chestplate: you get hungry half as fast. Drops when another player kills you.
 # STRIDER
 - Bristles: long hairs stand out from both sides of your head. They turn cold and gray while cursed.
 - Passive: walks on lava, Fire Resistance, Speed I on lava. Shivers with Slowness I anywhere else outside the Nether. Hold Sneak to sink into lava and Jump to come back up.
@@ -615,6 +633,7 @@
 - Curse: you can't walk on lava, and riders lose their Fire Resistance
 - Drops: 32 string
 - Ultimate, U: Lava Bridge. Lava ahead hardens into a basalt road 3 wide and up to 32 long. It turns back to lava after 20s, so keep moving.
+- Mob item: Strider Boots. Goes on boots: you walk on lava without burning. Sneak to sink into it, which does burn. Drops when another player kills you.
 # NAUTILUS
 - Shell: a striped shell on your back and feelers under your chin.
 - Passive: Water Breathing, and Dolphin's Grace in water
@@ -627,6 +646,7 @@
 - Curse: no Dive
 - Drops: 8 nautilus shells
 - Ultimate, U: Whirlpool. A vortex drags enemies within 14 blocks toward you for 6s, slows them and hurts anyone who reaches the middle.
+- Mob item: Nautilus Cap. Goes on a helmet: your air lasts 5 times as long underwater. Drops when another player kills you.
 # LLAMA
 - Ears and tail: tall ears and a woolly tail, along with the chest on your back.
 - Passive: walks up full blocks without jumping, safe falls up to 6 blocks
@@ -640,6 +660,7 @@
 - Curse: your pack stays shut
 - Drops: 64 leather
 - Ultimate, U: Caravan Charge. Eight llamas line up beside you and spit at whoever you're looking at for 5s. Each hit hurts, slows and pushes back.
+- Mob item: Bottled Spit. Throw it: whoever it hits is knocked about 8 blocks back, for half a heart. A shield stops it. 2s cooldown. Drops when another player kills you.
 # COPPER_GOLEM
 - Passive: 0.6 size, safe falls up to 5 blocks. Lightning doesn't hurt you, it makes you shiny again.
 - Copper: you go a stage greener every 10 minutes, and the rod on your head shows it. Shiny: 15% faster. Exposed: nothing special. Weathered: 10% slower, 3 armor. Oxidized: 20% slower, 7 armor. A new life starts shiny.
@@ -653,6 +674,7 @@
 - Curse: you turn fully green and can't move for the first 10s, and you can't sort
 - Drops: 32 copper ingots
 - Ultimate, U: Lightning Rod. Lightning strikes you and runs out 10 blocks. Enemies take 2.5 hearts and are stunned for 4s, buttons and lightning rods go off, lamps light up, and you're shiny again.
+- Mob item: Storm Coils. Goes on a chestplate: lightning can't hurt you, and charges your next 3 hits. A charged hit zaps the enemy and up to 2 more near them for 2 hearts. Outside in a thunderstorm, lightning finds you about once a minute, with no fire. Drops when another player kills you.
 # WITHER_SKELETON
 - Bones: black ribs over your chest and a small black skull hung from your belt.
 - Passive: 1.2 times normal size, undead, and never hurt by fire, lava or Wither. Your melee hits give Wither I for 4s.
@@ -664,6 +686,7 @@
 - Curse: your hits don't give Wither, and you can't use Wither Strike. Smite always hurts you more.
 - Drops: 64 coal, 64 bones, 1 wither skeleton skull
 - Ultimate, U: Coalfire. Ash fills the air, enemies within 12 blocks get Darkness and Wither, and 4 wither skeletons fight for you for 15s.
+- Mob item: Withered Ribs, a rib cage with a wither rose growing in it. Brew it into an Awkward Potion: Potion of Decay. For 1:30, melee hits give Wither I for 4s. Drops when another player kills you.
 # PHANTOM
 - Wings: a bony tail, and wide wings that fold up behind your shoulders and spread when you fly.
 - Passive: undead, flies, no fall damage. The sun burns you unless you wear a helmet.
@@ -675,6 +698,7 @@
 - Curse: you can't fly, and the sun burns you even with a helmet on. So does the Nether. Smite always hurts you more.
 - Drops: 32 phantom membranes
 - Ultimate, U: Insomnia. 6 phantoms circle over you for 12s and take turns diving at enemies within 20 blocks. They hit players who haven't slept for 3 days twice as hard. A roof keeps them off.
+- Mob item: Phantom Cloak. Goes on a chestplate: at night, monsters notice you from half as far away. Drops when another player kills you.
 # SLIME
 - Slime head: your head is a slime, face and all. It wobbles, and squashes when you land. A helmet fits over it.
 - Passive: no fall damage. You bounce when you land from high up. Sneak to land flat.
@@ -687,6 +711,7 @@
 - Curse: you can't use Engulf
 - Drops: 64 slime balls
 - Ultimate, U: Gelatinous Flood. For 8s you're a giant slime, 5 blocks wide, that bounds along the way you look. Every landing hurts and throws everyone within 6 blocks.
+- Mob item: Sticky Slimeling, a dripping little slime. Throw it: a puddle 5 blocks wide for 8s. Enemies in it are 45% slower and can't jump. 8s cooldown. Drops when another player kills you.
 # RAVAGER
 - Horns: a ravager's two big horns, out of the sides of your head and forward past your face, and a tail.
 - Passive: 1.35 times normal size, can't be knocked back, walks up full blocks, safe falls up to 6 blocks
@@ -700,6 +725,7 @@
 - Drops: 1 saddle, 32 leather
 - Ultimate, U: Siege. You charge for 8s and can only turn slowly. You smash through soft blocks like dirt, sand, glass and leaves, and fling enemies aside for 3 hearts. Hit a solid wall and it ends in a crash that hurts enemies nearby and stuns you for 2s.
 - If the server doesn't let mobs break blocks, Trample and Siege break nothing.
+- Mob item: Ravager Harness, horned shoulder plates. Goes on a chestplate: hitting a raised shield knocks it down for 3s. Drops when another player kills you.
 # CREAKING
 - Branches: a crown of bark and pale branches that creak now and then.
 - Passive: 1.25 times normal size
@@ -711,3 +737,4 @@
 - Curse: you can't use Stalk
 - Drops: 4 resin clumps
 - Ultimate, U: Pale Night. For 12s pale oaks rise around you and enemies within 20 blocks can barely see. Look at a tree and press R to step into it, clawing enemies beside it for 2 hearts. The trees aren't solid, so you can hide in them.
+- Mob item: Creaking Heart. Goes on a chestplate: 30% less damage from anyone while no enemy player within 32 blocks is looking at you. Drops when another player kills you.

@@ -1,5 +1,6 @@
 package com.reality.mobcraft.mixin;
 
+import com.reality.mobcraft.item.MobArmor;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.SpiderClimb;
@@ -15,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * A Spider player holding on to a wall or ceiling counts as climbing, and cobwebs don't slow it, like a
- * vanilla spider. The movement itself is in SpiderMove, on the player's own game.
+ * vanilla spider. They don't slow anyone with a Spinneret either. The movement itself is in SpiderMove, on the player's own game.
  */
 @Mixin(Player.class)
 public abstract class SpiderPlayerMixin {
@@ -29,6 +30,7 @@ public abstract class SpiderPlayerMixin {
 
     @Inject(method = "makeStuckInBlock", at = @At("HEAD"), cancellable = true)
     private void mobcraft$walkOnWebs(BlockState state, Vec3 slow, CallbackInfo ci) {
-        if (state.is(Blocks.COBWEB) && PlayerMob.has((Player) (Object) this, MobType.SPIDER)) ci.cancel();
+        Player self = (Player) (Object) this;
+        if (state.is(Blocks.COBWEB) && (PlayerMob.has(self, MobType.SPIDER) || MobArmor.wears(self, MobArmor.SPINNERET))) ci.cancel();
     }
 }

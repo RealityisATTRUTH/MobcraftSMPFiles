@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.effect.ModEffects;
 import java.util.List;
+import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -173,8 +174,12 @@ public final class ModItems {
     }
 
     static Item registerMobItem(String name, String mob, String how, String does, Properties properties) {
+        return registerMobItem(name, mob, how, does, properties, Item::new);
+    }
+
+    static Item registerMobItem(String name, String mob, String how, String does, Properties properties, Function<Properties, Item> kind) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MobCraft.id(name));
-        return Registry.register(BuiltInRegistries.ITEM, key, new Item(properties.setId(key).component(DataComponents.LORE, mobItemLore(mob, how, does))));
+        return Registry.register(BuiltInRegistries.ITEM, key, kind.apply(properties.setId(key).component(DataComponents.LORE, mobItemLore(mob, how, does))));
     }
 
     private static Item registerSkullVisor() {
@@ -238,6 +243,9 @@ public final class ModItems {
 
     public static void init() {
         MobFood.init();
+        MobBrews.init();
+        MobThrowables.init();
+        MobArmor.init();
         Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             TAB_KEY,
@@ -289,8 +297,15 @@ public final class ModItems {
                         }
 
                         MobFood.ALL.values().forEach(output::accept);
+                        MobBrews.ALL.values().forEach(output::accept);
+                        MobThrowables.ALL.values().forEach(output::accept);
+                        MobArmor.ALL.values().forEach(output::accept);
 
                         for (Holder<Potion> potion : MobRelics.POTIONS) {
+                            output.accept(PotionContents.createItemStack(Items.POTION, potion));
+                        }
+
+                        for (Holder<Potion> potion : MobBrews.POTIONS) {
                             output.accept(PotionContents.createItemStack(Items.POTION, potion));
                         }
 

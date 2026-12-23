@@ -1,6 +1,7 @@
 package com.reality.mobcraft.item;
 
 import com.reality.mobcraft.MobCraft;
+import com.reality.mobcraft.effect.ModEffects;
 import com.reality.mobcraft.mob.MobType;
 import com.reality.mobcraft.mob.PlayerMob;
 import com.reality.mobcraft.mob.kit.DeathOnce;
@@ -37,10 +38,10 @@ import java.util.UUID;
  * Enderman and Wither already had theirs: the Bat Ear, Warden Tendril, Ender Pearl
  * Shard and Star Fragment, which drop the way they always did.
  *
- * Three kinds:
+ * The kinds:
  *   Armor   attach to armor like the other upgrades and work while worn
  *           (ArmorUpgrades): Rabbit Ears, Breeze Core, Iron Golem Head, Creeper Fuse, Vex Wing,
- *           Skull Visor, Illusion Lens, Elder Spike
+ *           Skull Visor, Illusion Lens, Elder Spike, and everything in MobArmor
  *   Essence absorbed by right-clicking, used with the Essence Power key:
  *           Shulker Essence (ShulkerEssence), Dragon Essence (DragonEssence),
  *           Broken Totem (EvokerEssence)
@@ -48,8 +49,10 @@ import java.util.UUID;
  *           Silverfish Grub, Villager Bread, Axolotl Roe, and everything in MobFood
  *   Brewed  Awkward Potion + item makes a potion, and gunpowder and dragon's
  *           breath make splash and lingering ones like any potion. Ghast Wisp,
- *           Blaze Ember. Recipes are JSON in
+ *           Blaze Ember, and everything in MobBrews. Recipes are JSON in
  *           data/mobcraft/recipe/brewing.
+ *   Thrown  used up on whoever or whatever they hit: Ghast Wisp, and everything
+ *           in MobThrowables
  *
  * The Potion of Fangs and its Fang Guard came from the Evoker Fang, which the Broken Totem
  * replaced. They stay registered so old worlds with the potion still load, but can't be
@@ -79,6 +82,9 @@ public final class MobRelics {
         DROPS.put(MobType.VEX, ModItems.VEX_WING);
         DROPS.put(MobType.EVOKER, ModItems.BROKEN_TOTEM);
         DROPS.putAll(MobFood.ALL);
+        DROPS.putAll(MobBrews.ALL);
+        DROPS.putAll(MobThrowables.ALL);
+        DROPS.putAll(MobArmor.ALL);
     }
 
     // --- The Evoker's Fang Guard ---------------------------------------------------------
@@ -92,23 +98,21 @@ public final class MobRelics {
 
     // --- Potions ---------------------------------------------------------------------------
 
-    public static final Holder<Potion> DRIFTING = potion("drifting",
+    public static final Holder<Potion> DRIFTING = ModEffects.potion("drifting",
             new MobEffectInstance(MobEffects.SLOW_FALLING, 3600, 0), new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 3600, 0));
-    public static final Holder<Potion> BLAZING = potion("blazing",
+    public static final Holder<Potion> BLAZING = ModEffects.potion("blazing",
             new MobEffectInstance(MobEffects.STRENGTH, 1800, 0), new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1800, 0));
-    public static final Holder<Potion> VEX = potion("vex",
+    public static final Holder<Potion> VEX = ModEffects.potion("vex",
             new MobEffectInstance(MobEffects.SPEED, 1800, 1), new MobEffectInstance(MobEffects.SLOW_FALLING, 1800, 0));
-    public static final Holder<Potion> FANGS = potion("fangs", new MobEffectInstance(FANG_GUARD, 1800, 0));
+    public static final Holder<Potion> FANGS = ModEffects.potion("fangs", new MobEffectInstance(FANG_GUARD, 1800, 0));
 
     public static final List<Holder<Potion>> POTIONS = List.of(DRIFTING, BLAZING);
 
     private MobRelics() {}
 
-    private static Holder<Potion> potion(String name, MobEffectInstance... effects) {
-        return Registry.registerForHolder(BuiltInRegistries.POTION, MobCraft.id(name), new Potion(name, effects));
-    }
-
     public static void register() {
+        MobBrews.register();
+        MobThrowables.register();
         // A mob's item drops when another player kills them.
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity instanceof ServerPlayer victim)) return;

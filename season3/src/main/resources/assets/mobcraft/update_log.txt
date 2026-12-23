@@ -1,6 +1,17 @@
 ## Edit this file to change the Update Log on the title screen.
 ## Lines starting with "# " are version headings, lines starting with "- " are entries.
 ## Newest at the top. Lines starting with ## don't show, like these.
+# Season 3 Beta 5.48
+- 18 new mob items for armor, dropped when a player kills that mob. Put one on a piece of armor in a crafting grid and you can see it on you
+- Helmet: Cat Ears, Goat Horns, Parrot Wings, Wolf Hood, Ancient Moss and Nautilus Cap
+- Chestplate: Turtle Shell, Camel Hump, Phantom Cloak, Ravager Harness, Storm Coils, Creaking Heart, and a Little Allay that flies around you and fetches items
+- Leggings can take mob items now too: Scute Greaves, Raider's Quiver and Spinneret
+- Boots: Strider Boots walk on lava, and Woolly Cuffs make no sound
+- Every mob has a mob item now
+# Season 3 Beta 5.47
+- 9 new mob items, dropped when a player kills that mob. They fly past teammates and only bother enemies
+- To brew into an Awkward Potion: the Witch's Hat (Mischief), Cracked Axe (Fury), Tide Pearl (Tides) and Withered Ribs (Decay)
+- To throw: the Ink Bladder blinds, the Frozen Jack freezes, the Blink Mite teleports whoever it hits, the Bottled Spit knocks them back, and the Sticky Slimeling leaves a puddle nobody can jump out of
 # Season 3 Beta 5.46
 - The Slime's head is a slime now, with its face. Helmets fit over it
 - A little endermite crawls round and round the Endermite's body

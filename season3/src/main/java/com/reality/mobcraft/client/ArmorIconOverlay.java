@@ -2,6 +2,7 @@ package com.reality.mobcraft.client;
 
 import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.item.ArmorUpgrades;
+import com.reality.mobcraft.item.MobArmor;
 import com.reality.mobcraft.item.ModItems;
 import net.fabricmc.fabric.api.client.rendering.v1.ExtractItemDecorationsCallback;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -13,9 +14,11 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Draws a piece's upgrade on top of its icon in inventories and the hotbar:
  * the orange eye or the pearl trim on a chestplate, ears or tendrils on top
- * of a helmet. The armor's own icon is drawn first, so trims still show.
+ * of a helmet, or a small picture of the mob item. The armor's own icon is drawn first, so trims still show.
  */
 public final class ArmorIconOverlay {
+
+    private static final float CORNER = 0.6f;
 
     private ArmorIconOverlay() {}
 
@@ -27,7 +30,10 @@ public final class ArmorIconOverlay {
         String upgrade = stack.get(ModItems.ARMOR_UPGRADE);
         if (upgrade == null) return;
         EquipmentSlot slot = ArmorUpgrades.armorSlot(stack);
-        if (slot == EquipmentSlot.CHEST) {
+        MobArmor.Piece piece = MobArmor.get(upgrade);
+        if (piece != null) {
+            corner(graphics, piece, x, y);
+        } else if (slot == EquipmentSlot.CHEST) {
             if (upgrade.equals(ArmorUpgrades.STALKER_SHARD)) overlay(graphics, "stalker_eye", x, y);
             else if (upgrade.equals(ArmorUpgrades.ENDER_SHARD)) overlay(graphics, "pearl_trim", x, y);
         } else if (slot == EquipmentSlot.HEAD) {
@@ -48,6 +54,15 @@ public final class ArmorIconOverlay {
                 default -> { }
             }
         }
+    }
+
+    /** A mob item is shown small in the top right corner. */
+    private static void corner(GuiGraphicsExtractor graphics, MobArmor.Piece piece, int x, int y) {
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x + 7, y - 1);
+        graphics.pose().scale(CORNER, CORNER);
+        graphics.fakeItem(new ItemStack(piece.item()), 0, 0);
+        graphics.pose().popMatrix();
     }
 
     /** Each overlay is a 16x16 picture laid over the whole icon. */

@@ -22,6 +22,6 @@ public abstract class LavaWalkMixin {
 
     @Inject(method = "getLiquidCollisionShape", at = @At("HEAD"), cancellable = true)
     private void mobcraft$lavaSurface(CallbackInfoReturnable<VoxelShape> cir) {
-        if ((Object) this instanceof Player player && LavaWalk.canStand(player)) cir.setReturnValue(LavaWalk.TOP);
+        if ((Object) this instanceof Player player && LavaWalk.canStand(player)) cir.setReturnValue(LavaWalk.top(player));
     }
 }

@@ -103,19 +103,23 @@ public final class UltimateFx {
 
     public static boolean isEnemy(ServerPlayer player, Entity entity) {
         if (entity == player || !(entity instanceof LivingEntity living) || !living.isAlive()) return false;
-        if (entity instanceof ArmorStand || entity.isAlliedTo(player)) return false;
-        if (com.reality.mobcraft.ride.Saddles.together(player, entity)) return false; // riding, or being ridden
+        if (entity instanceof ArmorStand || isFriend(player, entity)) return false;
         if (entity instanceof Player other) return !other.isCreative() && !other.isSpectator();
         if (!(entity instanceof Mob mob)) return false;
-        if (RtsControl.canCommand(mob, player)) return false;
-        String owner = mob.getAttached(MobAttachments.OWNER);
-        if (owner != null) {
-            ServerPlayer ownerPlayer = ownerOf(player, owner);
-            return ownerPlayer == null || !ownerPlayer.isAlliedTo(player);
-        }
+        if (mob.getAttached(MobAttachments.OWNER) != null) return true; // someone else's pet
         MobType type = PlayerMob.get(player);
         if (type != null && MobKits.get(type).allies().contains(mob.getType())) return false;
         return mob instanceof Enemy;
+    }
+
+    /** A teammate, whoever they're riding with, or a pet of theirs or a teammate's. */
+    public static boolean isFriend(ServerPlayer player, Entity entity) {
+        if (entity.isAlliedTo(player) || com.reality.mobcraft.ride.Saddles.together(player, entity)) return true;
+        if (!(entity instanceof Mob mob)) return false;
+        if (RtsControl.canCommand(mob, player)) return true;
+        String owner = mob.getAttached(MobAttachments.OWNER);
+        ServerPlayer ownerPlayer = owner == null ? null : ownerOf(player, owner);
+        return ownerPlayer != null && ownerPlayer.isAlliedTo(player);
     }
 
     private static ServerPlayer ownerOf(ServerPlayer player, String uuid) {

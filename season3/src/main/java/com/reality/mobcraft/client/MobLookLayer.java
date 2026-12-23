@@ -3,6 +3,7 @@ package com.reality.mobcraft.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.reality.mobcraft.MobCraft;
 import com.reality.mobcraft.boss.ThornCrown;
+import com.reality.mobcraft.item.MobArmor;
 import com.reality.mobcraft.item.ModItems;
 import com.reality.mobcraft.item.StrongholdTome;
 import com.reality.mobcraft.mob.MobAttachments;
@@ -1464,7 +1465,7 @@ public final class MobLookLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     static boolean helmetHeadPiece(String helmet) {
-        return tendrils(helmet) || batEars(helmet) || "lucky_paw".equals(helmet);
+        return tendrils(helmet) || batEars(helmet) || "lucky_paw".equals(helmet) || MobArmor.get(helmet) != null;
     }
 
     private static boolean tendrils(String helmet) {

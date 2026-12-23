@@ -1,0 +1,1 @@
+{"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/potion_overlay", "layer1": "minecraft:item/potion", "layer2": "mobcraft:item/bottled_spit_froth", "layer3": "mobcraft:item/bottled_spit_band"}}

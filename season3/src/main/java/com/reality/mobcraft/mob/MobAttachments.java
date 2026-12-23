@@ -192,6 +192,12 @@ public final class MobAttachments {
             builder -> builder.persistent(Codec.INT)
     );
 
+    /** On a player wearing a Little Allay: the id of the item it's fetching, so everyone sees it fly there. Not saved. */
+    public static final AttachmentType<Integer> ALLAY_FETCHING = AttachmentRegistry.create(
+            MobCraft.id("allay_fetching"),
+            builder -> builder.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all())
+    );
+
     /**
      * On a player who just chained someone with the Broken Totem: that entity's id, while the
      * red chain shows between them (client/EvokerChainRenderer). Not saved.

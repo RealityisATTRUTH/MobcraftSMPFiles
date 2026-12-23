@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/bad_omen",
+      "sprite": "mobcraft:mob_effect/reckless"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/wither",
+      "sprite": "mobcraft:mob_effect/withering_touch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/oozing",
+      "sprite": "mobcraft:mob_effect/stuck"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/luck",
+      "sprite": "mobcraft:mob_effect/mischief"
+    }
+  ]
+}

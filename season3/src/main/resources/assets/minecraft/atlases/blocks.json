@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/skeleton/wither_skeleton"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/allay/allay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/armadillo/armadillo"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/camel/camel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/cat/cat_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/cat/cat_tabby"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/goat/goat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/illager/pillager"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/illager/ravager"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/nautilus/nautilus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/parrot/parrot_red_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/phantom/phantom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/projectiles/arrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/spider/spider"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/strider/strider"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/turtle/turtle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/wolf/wolf_ashen"
+    }
+  ]
+}

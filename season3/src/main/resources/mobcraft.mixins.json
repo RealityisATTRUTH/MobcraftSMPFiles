@@ -48,7 +48,10 @@
     "BowTierMixin",
     "CrossbowTierMixin",
     "ServerPlayerGameModeAccessor",
-    "ServerLevelSoundMixin"
+    "ServerLevelSoundMixin",
+    "MobArmorPlayerMixin",
+    "MobArmorEntityMixin",
+    "MobArmorVisibilityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

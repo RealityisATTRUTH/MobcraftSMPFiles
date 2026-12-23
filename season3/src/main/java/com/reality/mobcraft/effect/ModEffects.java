@@ -26,6 +26,14 @@ public final class ModEffects {
 
     private ModEffects() {}
 
+    public static Holder<MobEffect> effect(String name, MobEffect effect) {
+        return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, MobCraft.id(name), effect);
+    }
+
+    public static Holder<Potion> potion(String name, MobEffectInstance... effects) {
+        return Registry.registerForHolder(BuiltInRegistries.POTION, MobCraft.id(name), new Potion(name, effects));
+    }
+
     /** Loads the class so the effect and potion register. Brewing recipes are JSON files. */
     public static void init() {}
 }

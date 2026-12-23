@@ -87,7 +87,7 @@ public final class CreakingKit {
     }
 
     /** Whether an enemy player has it in view, with nothing in between. */
-    private static boolean watched(ServerPlayer player) {
+    public static boolean watched(ServerPlayer player) {
         for (ServerPlayer other : player.level().players()) {
             if (other.distanceTo(player) > SEEN_FROM || !UltimateFx.isEnemy(player, other)) continue;
             if (player.isLookingAtMe(other, GAZE, false, true, player.getEyeY(), player.getY() + 0.5 * player.getScale(), (player.getEyeY() + player.getY()) / 2)) return true;

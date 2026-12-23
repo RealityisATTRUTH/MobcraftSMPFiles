@@ -21,6 +21,18 @@
           "height": 16
         }
       ]
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/slime/slime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/witch/witch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/endermite/endermite"
     }
   ]
 }

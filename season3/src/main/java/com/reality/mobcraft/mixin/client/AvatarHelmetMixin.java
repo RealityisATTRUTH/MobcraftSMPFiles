@@ -27,6 +27,7 @@ public abstract class AvatarHelmetMixin<AvatarlikeEntity extends Avatar & Client
         ItemStack chestplate = entity.getItemBySlot(EquipmentSlot.CHEST);
         state.setData(HelmetUpgradeLayer.CHEST_UPGRADE, chestplate.get(ModItems.ARMOR_UPGRADE));
         state.setData(HelmetUpgradeLayer.CHEST_FOIL, chestplate.hasFoil());
+        com.reality.mobcraft.client.MobArmorLayer.extract(entity, state);
         com.reality.mobcraft.client.MobLookLayer.extract(entity, state, partialTicks);
     }
 }

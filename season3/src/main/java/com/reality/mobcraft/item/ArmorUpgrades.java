@@ -69,7 +69,7 @@ import java.util.UUID;
  *                            With an Ender Pearl Shard on the chestplate too,
  *                            sneak+Z uses its safe teleport instead.
  *
- * Mob items (see MobRelics) also go on armor:
+ * Mob items (see MobRelics) also go on armor. The ones for mobs from beta 5.30 on are in MobArmor. The older ones:
  *   Helmet + Rabbit Ears     Armor Power key: turn into a rabbit (RabbitEars)
  *   Boots + Lucky Paw        (before 0.2.41) jump higher, 3 more blocks before fall damage
  *   Boots + Breeze Core      no fall damage
@@ -137,6 +137,7 @@ public final class ArmorUpgrades {
         });
         StarBlade.register();
         VexWing.register();
+        MobArmorPowers.register();
         // Creakings drop a splinter.
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity.getType() == EntityTypes.CREAKING) dropAt(entity, ModItems.CREAKING_SPLINTER);
@@ -161,7 +162,7 @@ public final class ArmorUpgrades {
             case BREEZE_CORE -> slot == EquipmentSlot.FEET;
             case IRON_HEART, CREEPER_FUSE, VEX_WING, ELDER_SCALE -> slot == EquipmentSlot.CHEST;
             case LUCKY_PAW, SKULL_VISOR, ILLUSION_LENS, Hush.UPGRADE -> slot == EquipmentSlot.HEAD;
-            default -> false;
+            default -> MobArmor.get(id) != null && MobArmor.get(id).slot() == slot;
         };
     }
 
@@ -234,7 +235,7 @@ public final class ArmorUpgrades {
                     "then let go to fire a beam of star energy.",
                     "16 damage to everything in its path. Cooldown: 45 seconds",
                     "If you die, it shatters and is gone for good.");
-            default -> List.of();
+            default -> MobArmor.get(id) == null ? List.of() : MobArmor.get(id).does();
         };
     }
 
@@ -254,16 +255,16 @@ public final class ArmorUpgrades {
         if (stack.is(ModItems.ILLUSION_LENS)) return ILLUSION_LENS;
         if (stack.is(ModItems.ELDER_SCALE)) return ELDER_SCALE;
         if (stack.is(Hush.ITEM) && Hush.enabled()) return Hush.UPGRADE;
-        return null;
+        return MobArmor.idOf(stack);
     }
 
-    /** HEAD, CHEST or FEET for helmets, chestplates and boots, MAINHAND for a netherite sword, otherwise null. */
+    /** HEAD, CHEST, LEGS or FEET for armor a player wears, MAINHAND for a netherite sword, otherwise null. */
     public static EquipmentSlot armorSlot(ItemStack stack) {
         if (stack.is(Items.NETHERITE_SWORD)) return EquipmentSlot.MAINHAND;
         Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
         if (equippable == null) return null;
         EquipmentSlot slot = equippable.slot();
-        return slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST || slot == EquipmentSlot.FEET ? slot : null;
+        return slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR ? slot : null;
     }
 
     /** Goes left of the helmet when crafting. The tendrils' names are swapped from their ids. */
@@ -304,7 +305,7 @@ public final class ArmorUpgrades {
             case ILLUSION_LENS -> "Illusion Lens";
             case ELDER_SCALE -> "Elder Spike";
             case Hush.UPGRADE -> "The Hush";
-            default -> id;
+            default -> MobArmor.get(id) == null ? id : MobArmor.get(id).name();
         };
     }
 
@@ -375,14 +376,14 @@ public final class ArmorUpgrades {
 
     /** Damage a mob item on armor cancels completely: a Breeze Core stops fall damage. Called from KitEvents. */
     public static boolean blocksDamage(LivingEntity victim, DamageSource source) {
-        if (SkullVisor.blocksDamage(victim, source)) return true;
+        if (SkullVisor.blocksDamage(victim, source) || MobArmorPowers.blocksDamage(victim, source)) return true;
         return victim instanceof Player player && source.is(DamageTypeTags.IS_FALL)
                 && BREEZE_CORE.equals(upgradeOn(player, EquipmentSlot.FEET));
     }
 
     /** Damage changes from mob items on armor. Called from KitEvents.modifyDamage. */
     public static float modifyIncoming(LivingEntity victim, DamageSource source, float amount) {
-        amount = SkullVisor.modifyIncoming(victim, source, amount);
+        amount = MobArmorPowers.modifyDamage(victim, source, SkullVisor.modifyIncoming(victim, source, amount));
         if (!(victim instanceof Player player)) return amount;
         String chest = upgradeOn(player, EquipmentSlot.CHEST);
         if (CREEPER_FUSE.equals(chest) && source.is(DamageTypeTags.IS_EXPLOSION)) return amount * FUSE_EXPLOSION;
@@ -395,10 +396,12 @@ public final class ArmorUpgrades {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             StarBlade.tick(player);
             tickMobItems(player);
+            MobArmorPowers.tick(player);
             VexWing.tick(player);
             // Advancement: wearing armor with an upgrade on it.
             if (player.tickCount % 40 == 0 && (upgradeOn(player, EquipmentSlot.HEAD) != null
-                    || upgradeOn(player, EquipmentSlot.CHEST) != null || upgradeOn(player, EquipmentSlot.FEET) != null)) {
+                    || upgradeOn(player, EquipmentSlot.CHEST) != null || upgradeOn(player, EquipmentSlot.LEGS) != null
+                    || upgradeOn(player, EquipmentSlot.FEET) != null)) {
                 com.reality.mobcraft.MobAdvancements.award(player, "armored_up");
             }
             if (PlayerMob.has(player, MobType.WARDEN)) {
@@ -587,5 +590,6 @@ public final class ArmorUpgrades {
         VexWing.forget(player);
         SENSING.remove(player.getUUID());
         StarBlade.forget(player);
+        MobArmorPowers.forget(player);
     }
 }
